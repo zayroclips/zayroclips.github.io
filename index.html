@@ -50,6 +50,25 @@ footer{margin-top:26px;font-size:13px;opacity:.7}
 @keyframes hz{from{transform:translateY(-6px);opacity:.3}to{transform:translateY(8px);opacity:1}}
 @media(max-width:899px){.wrap{padding:8px 16px 40px}.lang button{min-height:34px;font-size:12px;padding:4px 8px}.lang{margin-bottom:8px}.date{font-size:12px;padding:4px 12px}.hero{margin-top:6px;width:150px;height:132px}.kade{width:100px;left:25px;top:4px}.bubble{font-size:10px;padding:3px 7px;top:-6px}.cross{width:36px;height:36px;left:-34px;bottom:10px}h1{font-size:clamp(36px,11.5vw,50px);margin-top:0}.welcome{margin-top:8px;font-size:15px}.hype{margin-top:8px;gap:6px}.hype p{font-size:13px;padding:5px 10px}.squad{margin-top:10px;gap:12px}.squad svg{width:42px;height:42px}.btn{min-height:54px;padding:8px 16px;font-size:18px;border-radius:16px}.links{margin-top:12px;gap:12px}}
 @media(min-width:900px){.wrap{max-width:980px;padding:24px 24px 150px}.cols{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center;margin-top:10px}.hero{margin-top:0}.welcome{margin-top:0}.road{height:110px}.road .sun{display:none}h1{font-size:72px}}
+.gear{margin-top:14px;display:grid;gap:10px}
+.weap{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.wp{background:rgba(20,0,45,.55);border:1.5px solid #ff2bd6aa;border-radius:12px;padding:6px 4px 5px;text-align:center;animation:wpg 3.4s ease-in-out infinite}
+.wp:nth-child(2){animation-delay:.4s;border-color:#00e5ffaa}.wp:nth-child(3){animation-delay:.8s;border-color:#ffe600aa}.wp:nth-child(4){animation-delay:1.2s;border-color:#7df9ffaa}
+@keyframes wpg{50%{box-shadow:0 0 12px #ff2bd699}}
+.wp svg{width:100%;height:34px;display:block;fill:#1d0640;stroke:#ffe600;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round;filter:drop-shadow(0 0 4px #ffe600)}
+.wp span{display:block;font-size:11px;font-weight:800;letter-spacing:.5px;color:#7df9ff;margin-top:2px}
+.pan2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.panel{background:rgba(14,0,34,.6);border:1.5px solid #7df9ff88;border-radius:12px;padding:8px 10px;text-align:start;box-shadow:inset 0 0 14px rgba(125,249,255,.12)}
+.panel h3{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:#ffe600;margin-bottom:6px;text-shadow:0 0 6px #ffe600;text-align:center}
+.panel svg{display:block;margin:0 auto;width:100%;max-width:96px;height:auto}
+.ms{grid-column:1/-1}
+.ms ul{list-style:none;display:grid;gap:5px}
+.ms li{font-size:13px;font-weight:700;display:flex;gap:8px;align-items:center;background:rgba(255,255,255,.05);border-radius:6px;padding:4px 8px}
+.ms li::before{content:"";flex:none;width:12px;height:12px;border:2px solid #00e5ff;border-radius:3px}
+.ms li.d::before{background:#ffe600;border-color:#ffe600;box-shadow:0 0 6px #ffe600}
+.spin{transform-origin:50px 50px;animation:spin 6s linear infinite}
+.blink{animation:tw 1.6s ease-in-out infinite alternate}
+@media(min-width:900px){.gear{grid-column:1/-1;grid-template-columns:1fr 1fr 1fr;align-items:stretch;margin-top:20px}.weap{grid-column:1/-1;max-width:560px;margin:0 auto;width:100%}.pan2{display:contents}.ms{grid-column:auto;order:2}.panel svg{max-width:120px}}
 @media(prefers-reduced-motion:reduce){*,*::after{animation:none!important}}
 </style>
 </head>
@@ -67,11 +86,11 @@ footer{margin-top:26px;font-size:13px;opacity:.7}
 <div class="cols"><div class="left">
   <div class="hero" aria-hidden="true">
     <svg class="cross" viewBox="0 0 60 60" fill="none" stroke="#00e5ff" stroke-width="3"><circle cx="30" cy="30" r="18"/><path d="M30 2v14M30 44v14M2 30h14M44 30h14"/></svg>
-    <!-- KADE: original mascot -->
+    <!-- Ze2Roo: original mascot -->
     <svg class="kade" viewBox="0 0 160 180">
       <path d="M18 180C18 142 46 126 80 126s62 16 62 54z" fill="#7a1fd1" stroke="#ff2bd6" stroke-width="3"/>
       <path d="M62 126l18 22 18-22" fill="none" stroke="#ffe600" stroke-width="4" stroke-linejoin="round"/>
-      <text x="80" y="170" text-anchor="middle" font-family="Impact,Arial Black,sans-serif" font-size="26" fill="#ffe600">K</text>
+      <text x="80" y="170" text-anchor="middle" font-family="Impact,Arial Black,sans-serif" font-size="26" fill="#ffe600">Z</text>
       <rect x="68" y="100" width="24" height="30" rx="8" fill="#a8683d"/>
       <ellipse cx="80" cy="78" rx="38" ry="40" fill="#bd7b4a"/>
       <path d="M40 68C40 36 60 24 80 24s40 12 40 44z" fill="#ffe600"/>
@@ -80,6 +99,7 @@ footer{margin-top:26px;font-size:13px;opacity:.7}
       <path d="M52 76l16 0" stroke="#7df9ff" stroke-width="2.5" stroke-linecap="round"/>
       <path d="M58 106Q80 130 102 106Z" fill="#fff" stroke="#3a0a1e" stroke-width="3" stroke-linejoin="round"/>
       <path d="M64 108h32" stroke="#3a0a1e" stroke-width="2"/>
+      <path d="M57 103Q68 92 80 99Q92 92 103 103Q92 110 80 104Q68 110 57 103Z" fill="#2a1208" stroke="#12000a" stroke-width="1.5" stroke-linejoin="round"/>
       <circle cx="42" cy="86" r="5" fill="#bd7b4a"/><circle cx="118" cy="86" r="5" fill="#bd7b4a"/>
     </svg>
     <div class="bubble" id="kade"></div>
@@ -107,7 +127,21 @@ footer{margin-top:26px;font-size:13px;opacity:.7}
       TikTok
     </a>
   </nav>
-</div></div>
+</div>
+<section class="gear" aria-label="Gear">
+  <div class="weap" aria-hidden="true">
+    <div class="wp"><svg viewBox="0 0 100 50"><rect x="10" y="12" width="62" height="13" rx="3"/><path d="M72 15h14v7H72"/><path d="M28 25h16l-3 20H27z"/><path d="M46 25v8h-9"/></svg><span data-i="w1"></span></div>
+    <div class="wp"><svg viewBox="0 0 100 50"><path d="M4 20h14v14L4 38z"/><rect x="18" y="20" width="64" height="9" rx="2"/><path d="M82 23h14"/><path d="M40 29h10l-2 14H38z"/><rect x="34" y="12" width="20" height="6" rx="2"/></svg><span data-i="w2"></span></div>
+    <div class="wp"><svg viewBox="0 0 100 50"><path d="M6 32L58 14Q70 20 62 32Z"/><rect x="62" y="21" width="30" height="11" rx="5"/><path d="M62 18v18"/></svg><span data-i="w3"></span></div>
+    <div class="wp"><svg viewBox="0 0 100 50"><circle cx="46" cy="30" r="16"/><rect x="40" y="8" width="12" height="8" rx="2"/><path d="M52 11h14l5 8"/><circle cx="74" cy="25" r="5"/><path d="M38 28v6M46 26v10M54 28v6"/></svg><span data-i="w4"></span></div>
+  </div>
+  <div class="pan2" aria-hidden="true">
+    <div class="panel"><h3 data-i="p1"></h3><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="#12002b" stroke="#00e5ff" stroke-width="3"/><g class="spin"><path d="M50 50L50 8A42 42 0 0 1 79.7 20.3Z" fill="#ffe600" opacity=".55"/></g><g stroke="#7df9ff" stroke-width="2" opacity=".7"><path d="M50 6v88M6 50h88M19 19l62 62M81 19L19 81"/></g><circle cx="50" cy="50" r="13" fill="#12002b" stroke="#ff2bd6" stroke-width="3"/><circle cx="50" cy="22" r="4" fill="#ff2bd6"/><circle cx="78" cy="50" r="4" fill="#ffe600"/><circle cx="50" cy="78" r="4" fill="#00e5ff"/><circle cx="22" cy="50" r="4" fill="#fff"/></svg></div>
+    <div class="panel"><h3 data-i="p3"></h3><svg viewBox="0 0 100 100"><g fill="#1d0640" stroke="#7df9ff" stroke-width="2"><rect x="6" y="6" width="26" height="26" rx="4"/><rect x="37" y="6" width="26" height="26" rx="4"/><rect x="68" y="6" width="26" height="26" rx="4"/><rect x="6" y="37" width="26" height="26" rx="4"/><rect x="37" y="37" width="26" height="26" rx="4" stroke="#ffe600" stroke-width="3"/><rect x="68" y="37" width="26" height="26" rx="4"/><rect x="6" y="68" width="26" height="26" rx="4"/><rect x="37" y="68" width="26" height="26" rx="4"/><rect x="68" y="68" width="26" height="26" rx="4"/></g><rect x="12" y="16" width="14" height="6" fill="#ff2bd6"/><circle cx="50" cy="19" r="7" fill="#00e5ff"/><path d="M74 26l14-14" stroke="#ffe600" stroke-width="3"/><circle class="blink" cx="50" cy="50" r="7" fill="#ffe600"/><rect x="12" y="46" width="14" height="8" fill="#ff2bd6"/><circle cx="81" cy="81" r="7" fill="#fff"/><path d="M42 80h16" stroke="#00e5ff" stroke-width="4"/></svg></div>
+    <div class="panel ms"><h3 data-i="p2"></h3><ul><li class="d" data-i="m1"></li><li data-i="m2"></li><li data-i="m3"></li></ul></div>
+  </div>
+</section>
+</div>
   <footer>© Zayro Clips</footer>
 </main>
 
@@ -129,16 +163,16 @@ var SLOTS=[
  {name:"Discord",url:""}
 ];
 var T={
- en:{loc:"en-US",dir:"ltr",today:"Today",kade:"I'm KADE!",welcome:"Welcome, player. You just found the best clips on the map.",h1:"Fresh gaming clips, zero filler.",h2:"Hit follow so you never miss the next drop."},
- ar:{loc:"ar-EG",dir:"rtl",today:"النهارده",kade:"أنا كيد!",welcome:"أهلاً بيك يا بطل! وصلت لأحلى كليبات الألعاب.",h1:"كليبات جيمنج جديدة من غير حشو.",h2:"اضغط متابعة عشان ماتفوتكش الفيديو الجاي."},
- es:{loc:"es-ES",dir:"ltr",today:"Hoy",kade:"¡Soy KADE!",welcome:"Bienvenido, jugador. Acabas de encontrar los mejores clips del mapa.",h1:"Clips de gaming nuevos, sin relleno.",h2:"Dale a seguir y no te pierdas el próximo drop."},
- pt:{loc:"pt-BR",dir:"ltr",today:"Hoje",kade:"Eu sou o KADE!",welcome:"Bem-vindo, player. Você achou os melhores clipes do mapa.",h1:"Clipes novos de games, sem enrolação.",h2:"Segue o canal pra não perder o próximo vídeo."}
+ en:{loc:"en-US",dir:"ltr",today:"Today",kade:"I'm Ze2Roo!",welcome:"Welcome, player. You just found the best clips on the map.",h1:"Fresh gaming clips, zero filler.",h2:"Hit follow so you never miss the next drop.",w1:"PISTOL",w2:"RIFLE",w3:"KNIFE",w4:"GRENADE",p1:"Weapon wheel",p2:"Missions",p3:"Loadout",m1:"Find the best clips",m2:"Hit follow",m3:"Drop a like"},
+ ar:{loc:"ar-EG",dir:"rtl",today:"النهارده",kade:"أنا زءروو!",welcome:"أهلاً بيك يا بطل! وصلت لأحلى كليبات الألعاب.",h1:"كليبات جيمنج جديدة من غير حشو.",h2:"اضغط متابعة عشان ماتفوتكش الفيديو الجاي.",w1:"مسدس",w2:"بندقية",w3:"سكينة",w4:"قنبلة",p1:"عجلة الأسلحة",p2:"المهام",p3:"العدّة",m1:"لاقي أحلى الكليبات",m2:"اضغط متابعة",m3:"ادّي لايك"},
+ es:{loc:"es-ES",dir:"ltr",today:"Hoy",kade:"¡Soy Ze2Roo!",welcome:"Bienvenido, jugador. Acabas de encontrar los mejores clips del mapa.",h1:"Clips de gaming nuevos, sin relleno.",h2:"Dale a seguir y no te pierdas el próximo drop.",w1:"PISTOLA",w2:"RIFLE",w3:"CUCHILLO",w4:"GRANADA",p1:"Rueda de armas",p2:"Misiones",p3:"Equipo",m1:"Encuentra los mejores clips",m2:"Dale a seguir",m3:"Deja un like"},
+ pt:{loc:"pt-BR",dir:"ltr",today:"Hoje",kade:"Eu sou o Ze2Roo!",welcome:"Bem-vindo, player. Você achou os melhores clipes do mapa.",h1:"Clipes novos de games, sem enrolação.",h2:"Segue o canal pra não perder o próximo vídeo.",w1:"PISTOLA",w2:"RIFLE",w3:"FACA",w4:"GRANADA",p1:"Roda de armas",p2:"Missões",p3:"Equipamento",m1:"Ache os melhores clipes",m2:"Segue o canal",m3:"Deixa o like"}
 };
 var cur="en";
 function $(i){return document.getElementById(i)}
 function paintDate(){var t=T[cur];try{$("date").textContent=t.today+" · "+new Date().toLocaleDateString(t.loc,{weekday:"long",year:"numeric",month:"long",day:"numeric"})}catch(e){$("date").textContent=t.today+" · "+new Date().toDateString()}}
 function setLang(l){if(!T[l])l="en";cur=l;var t=T[l],h=document.documentElement;h.lang=l==="pt"?"pt-BR":l;h.dir=t.dir;
- ["kade","welcome","h1","h2"].forEach(function(k){$(k).textContent=t[k]});
+ ["kade","welcome","h1","h2"].forEach(function(k){$(k).textContent=t[k]});[].forEach.call(document.querySelectorAll("[data-i]"),function(e){e.textContent=t[e.dataset.i]});
  [].forEach.call(document.querySelectorAll("#lang button"),function(b){b.setAttribute("aria-pressed",b.dataset.l===l)});
  paintDate();try{localStorage.setItem("zc_lang",l)}catch(e){}}
 [].forEach.call(document.querySelectorAll("#lang button"),function(b){b.addEventListener("click",function(){setLang(b.dataset.l)})});
