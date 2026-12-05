@@ -48,7 +48,7 @@ footer{margin-top:26px;font-size:13px;opacity:.7}
 @keyframes roadv{from{transform:translateY(0)}to{transform:translateY(0)}}
 .road .h line{animation:hz 2s linear infinite}
 @keyframes hz{from{transform:translateY(-6px);opacity:.3}to{transform:translateY(8px);opacity:1}}
-@media(min-width:760px){.wrap{max-width:640px;padding-top:28px}.hero{transform:scale(1.2);margin-top:30px;margin-bottom:20px}.btn{font-size:22px}}
+@media(min-width:900px){.wrap{max-width:980px;padding:24px 24px 150px}.cols{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center;margin-top:10px}.hero{margin-top:0}.welcome{margin-top:0}.road{height:110px}.road .sun{display:none}h1{font-size:72px}}
 @media(prefers-reduced-motion:reduce){*,*::after{animation:none!important}}
 </style>
 </head>
@@ -63,6 +63,7 @@ footer{margin-top:26px;font-size:13px;opacity:.7}
   </div>
   <div class="date" id="date"></div>
 
+<div class="cols"><div class="left">
   <div class="hero" aria-hidden="true">
     <svg class="cross" viewBox="0 0 60 60" fill="none" stroke="#00e5ff" stroke-width="3"><circle cx="30" cy="30" r="18"/><path d="M30 2v14M30 44v14M2 30h14M44 30h14"/></svg>
     <!-- KADE: original mascot -->
@@ -84,6 +85,7 @@ footer{margin-top:26px;font-size:13px;opacity:.7}
   </div>
 
   <h1>Zayro<br>Clips</h1>
+</div><div class="right">
   <p class="welcome" id="welcome"></p>
   <div class="hype"><p id="h1"></p><p id="h2"></p></div>
 
@@ -104,12 +106,13 @@ footer{margin-top:26px;font-size:13px;opacity:.7}
       TikTok
     </a>
   </nav>
+</div></div>
   <footer>© Zayro Clips</footer>
 </main>
 
 <div class="road" aria-hidden="true">
 <svg viewBox="0 0 400 170" preserveAspectRatio="none">
-  <circle cx="200" cy="40" r="46" fill="#ffe600" opacity=".9"/>
+  <circle class="sun" cx="200" cy="40" r="46" fill="#ffe600" opacity=".9"/>
   <rect x="0" y="40" width="400" height="130" fill="#12002b"/>
   <g class="h" stroke="#ff2bd6" stroke-width="1.5"><line x1="0" y1="40" x2="400" y2="40"/><line x1="0" y1="52" x2="400" y2="52"/><line x1="0" y1="68" x2="400" y2="68"/><line x1="0" y1="92" x2="400" y2="92"/><line x1="0" y1="128" x2="400" y2="128"/></g>
   <g stroke="#ff2bd6" stroke-width="1.5" opacity=".9"><line x1="200" y1="40" x2="-300" y2="170"/><line x1="200" y1="40" x2="-100" y2="170"/><line x1="200" y1="40" x2="50" y2="170"/><line x1="200" y1="40" x2="200" y2="170"/><line x1="200" y1="40" x2="350" y2="170"/><line x1="200" y1="40" x2="500" y2="170"/><line x1="200" y1="40" x2="700" y2="170"/></g>
