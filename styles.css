@@ -22,9 +22,9 @@
 @media(max-width:720px){.brand-logo{width:56px;height:56px;border-width:2px}.brand{gap:9px}}
 
 .comments-section{padding:105px 0;background:linear-gradient(180deg,#0d0c12,#151019 60%,#09090d)}
-.comments-head{display:flex;flex-direction:column;align-items:flex-start;gap:14px;margin-bottom:30px}
-.comments-head h2{margin:10px 0 0;max-width:100%;white-space:normal;overflow-wrap:anywhere}
-.comments-intro{max-width:640px;margin:0;color:var(--muted);font-size:16px;line-height:1.7}
+.comments-head{display:block;margin-bottom:28px}
+.comments-head h2{margin:8px 0 14px;width:100%;max-width:100%;white-space:normal}
+.comments-intro{max-width:640px;margin:0 0 4px;color:var(--muted);font-size:16px;line-height:1.7}
 .comments-card{background:#f7f4f2;border:1px solid var(--line);border-radius:18px;padding:8px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
 .comments-frame{display:block;width:100%;height:820px;border:0;border-radius:12px;background:#fff}
 .comments-note{margin:18px 0 0;color:var(--muted);font-size:14px;line-height:1.6}
