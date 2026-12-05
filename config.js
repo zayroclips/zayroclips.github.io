@@ -16,6 +16,8 @@ window.ZAYRO_CONFIG = {
     { key: "tiktok", label: "TikTok", url: "https://www.tiktok.com/@zayroclips3", handle: "@zayroclips3" }
   ],
   videos: [
+    { title: "GTA 6 GUIDE #04 | Wanted System Explained: Every Star Level | GTA VI", game: "GTA VI", type: "SHORTS", url: "https://youtube.com/shorts/_EUAIwdoa7U", duration: "SHORT" },
+    { title: "GTA 6 GUIDE #03 | Best Settings to Change Immediately | GTA VI", game: "GTA VI", type: "SHORTS", url: "https://youtube.com/shorts/hGjiKWguDUQ", duration: "SHORT" },
     { title: "GTA 6 GUIDE #02 | Mistakes to Avoid: 10 Beginner Errors | GTA VI", game: "GTA VI", type: "SHORTS", url: "https://youtube.com/shorts/7o-TfIRgQVc", duration: "SHORT" },
     { title: "GTA 6 GUIDE #01 | Everything You Need to Know Before You Play GTA 6", game: "GTA VI", type: "SHORTS", url: "https://youtube.com/shorts/I1neQoJojNc", duration: "SHORT" },
     { title: "GTA VI A Dog On A Jet Ski ?", game: "GTA VI", type: "SHORTS", url: "https://youtube.com/shorts/31yw2T4itno", duration: "SHORT" },
