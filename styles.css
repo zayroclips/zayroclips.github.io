@@ -24,5 +24,4 @@
 [dir=rtl] .weapon span{letter-spacing:0}
 @media(max-width:620px){.weapon-strip{gap:8px}.weapon{padding:9px 4px 8px}.weapon svg{height:32px}.weapon span{font-size:9px;letter-spacing:.5px}}
 
-html,body{overflow-x:clip;max-width:100%}
-.ambient{max-width:100vw}
+html{overflow-x:hidden}body{position:relative;overflow-x:hidden}
