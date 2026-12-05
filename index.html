@@ -1,186 +1,112 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" dir="ltr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Zayro Clips | All Links</title>
-<meta name="description" content="Zayro Clips - gaming clips on YouTube and TikTok.">
-<meta name="theme-color" content="#1a0033">
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{min-height:100%}
-body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Arabic",Arial,sans-serif;color:#fff;background:linear-gradient(180deg,#12002b 0%,#3a0a6e 45%,#b0158f 85%,#ff2bd6 100%);background-attachment:fixed;min-height:100vh;overflow-x:hidden;position:relative}
-.stars{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:radial-gradient(2px 2px at 12% 18%,#fff,transparent),radial-gradient(1.5px 1.5px at 78% 12%,#7df9ff,transparent),radial-gradient(2px 2px at 40% 30%,#ffe600,transparent),radial-gradient(1.5px 1.5px at 90% 40%,#fff,transparent),radial-gradient(2px 2px at 25% 52%,#ff9cf0,transparent),radial-gradient(1.5px 1.5px at 62% 6%,#fff,transparent);animation:tw 3.5s ease-in-out infinite alternate}
-@keyframes tw{from{opacity:.35}to{opacity:1}}
-.wrap{position:relative;z-index:2;max-width:520px;margin:0 auto;padding:14px 18px 200px;text-align:center}
-.lang{direction:ltr;display:flex;gap:6px;justify-content:center;margin-bottom:12px}
-.lang button{font:inherit;font-size:13px;font-weight:800;min-width:48px;min-height:40px;padding:6px 10px;border-radius:12px;color:#fff;background:rgba(20,0,45,.65);border:1.5px solid #7df9ff55;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.lang button[aria-pressed=true]{border-color:#ffe600;color:#ffe600;box-shadow:0 0 10px #ffe600}
-.date{display:inline-block;font-size:13px;letter-spacing:1px;color:#7df9ff;background:rgba(0,0,0,.3);border:1px solid #7df9ff66;border-radius:999px;padding:5px 14px}
-.hero{position:relative;margin:14px auto 0;width:220px;height:200px}
-.kade{width:150px;height:auto;position:absolute;left:35px;top:6px;animation:float 3.2s ease-in-out infinite;filter:drop-shadow(0 0 12px #ff2bd6)}
-@keyframes float{50%{transform:translateY(-9px)}}
-.bubble{position:absolute;right:-30px;top:0;background:#ffe600;color:#2a0050;font-weight:900;font-size:12px;padding:5px 9px;border-radius:12px 12px 12px 2px;transform:rotate(6deg);animation:pop 2.4s ease-in-out infinite}
-@keyframes pop{50%{transform:rotate(6deg) scale(1.08)}}
-.cross{position:absolute;left:-26px;bottom:18px;width:54px;height:54px;animation:spin 8s linear infinite;opacity:.9}
-@keyframes spin{to{transform:rotate(360deg)}}
-h1{font-family:Impact,"Arial Black",system-ui,sans-serif;font-weight:900;font-size:clamp(46px,15vw,76px);line-height:.95;letter-spacing:2px;color:#ffe600;text-shadow:0 0 8px #ffe600,0 0 24px #ff2bd6,0 4px 0 #b36b00;text-transform:uppercase;animation:glow 2.6s ease-in-out infinite alternate;margin-top:4px}
-@keyframes glow{to{text-shadow:0 0 14px #ffe600,0 0 38px #ff2bd6,0 4px 0 #b36b00}}
-.welcome{margin-top:14px;font-size:18px;font-weight:800;color:#ffd6fa;text-shadow:0 0 10px #ff2bd6}
-.hype{margin-top:12px;display:flex;flex-direction:column;gap:8px}
-.hype p{font-size:15px;font-weight:700;color:#fff;background:rgba(20,0,45,.45);border-inline-start:4px solid #ffe600;border-radius:8px;padding:8px 12px;text-align:start}
-.hype p:nth-child(2){border-color:#00e5ff}
-.squad{display:flex;justify-content:center;gap:14px;margin-top:18px}
-.squad svg{width:62px;height:62px;filter:drop-shadow(0 0 7px #ff2bd6);animation:float 3s ease-in-out infinite}
-.squad svg:nth-child(2){animation-delay:.5s}.squad svg:nth-child(3){animation-delay:1s}
-.links{margin-top:22px;display:flex;flex-direction:column;gap:16px}
-.btn{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:12px;min-height:70px;padding:14px 20px;border-radius:18px;font-size:20px;font-weight:800;letter-spacing:1px;text-decoration:none;color:#fff;background:rgba(20,0,45,.72);border:2px solid #ff2bd6;box-shadow:0 0 14px #ff2bd6,inset 0 0 12px rgba(255,43,214,.35);-webkit-tap-highlight-color:transparent;transition:transform .12s}
-.btn::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);transform:skewX(-20deg);animation:shine 4s ease-in-out infinite}
-@keyframes shine{0%,60%{left:-60%}100%{left:130%}}
-.btn:active{transform:scale(.97)}
-.btn.yt{border-color:#ffe600;box-shadow:0 0 14px #ffe600,inset 0 0 12px rgba(255,230,0,.3)}
-.btn.tt{border-color:#00e5ff;box-shadow:0 0 14px #00e5ff,inset 0 0 12px rgba(0,229,255,.3)}
-.btn svg{width:28px;height:28px;flex:none}
-footer{margin-top:26px;font-size:13px;opacity:.7}
-.road{position:fixed;left:0;right:0;bottom:0;height:170px;z-index:1;pointer-events:none}
-.road svg{width:100%;height:100%;display:block}
-.road .v{animation:roadv 1.2s linear infinite}
-@keyframes roadv{from{transform:translateY(0)}to{transform:translateY(0)}}
-.road .h line{animation:hz 2s linear infinite}
-@keyframes hz{from{transform:translateY(-6px);opacity:.3}to{transform:translateY(8px);opacity:1}}
-@media(max-width:899px){.wrap{padding:8px 16px 40px}.lang button{min-height:34px;font-size:12px;padding:4px 8px}.lang{margin-bottom:8px}.date{font-size:12px;padding:4px 12px}.hero{margin-top:6px;width:150px;height:132px}.kade{width:100px;left:25px;top:4px}.bubble{font-size:10px;padding:3px 7px;top:-6px}.cross{width:36px;height:36px;left:-34px;bottom:10px}h1{font-size:clamp(36px,11.5vw,50px);margin-top:0}.welcome{margin-top:8px;font-size:15px}.hype{margin-top:8px;gap:6px}.hype p{font-size:13px;padding:5px 10px}.squad{margin-top:10px;gap:12px}.squad svg{width:42px;height:42px}.btn{min-height:54px;padding:8px 16px;font-size:18px;border-radius:16px}.links{margin-top:12px;gap:12px}}
-@media(min-width:900px){.wrap{max-width:980px;padding:24px 24px 150px}.cols{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center;margin-top:10px}.hero{margin-top:0}.welcome{margin-top:0}.road{height:110px}.road .sun{display:none}h1{font-size:72px}}
-.gear{margin-top:14px;display:grid;gap:10px}
-.weap{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.wp{background:rgba(20,0,45,.55);border:1.5px solid #ff2bd6aa;border-radius:12px;padding:6px 4px 5px;text-align:center;animation:wpg 3.4s ease-in-out infinite}
-.wp:nth-child(2){animation-delay:.4s;border-color:#00e5ffaa}.wp:nth-child(3){animation-delay:.8s;border-color:#ffe600aa}.wp:nth-child(4){animation-delay:1.2s;border-color:#7df9ffaa}
-@keyframes wpg{50%{box-shadow:0 0 12px #ff2bd699}}
-.wp svg{width:100%;height:34px;display:block;fill:#1d0640;stroke:#ffe600;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round;filter:drop-shadow(0 0 4px #ffe600)}
-.wp span{display:block;font-size:11px;font-weight:800;letter-spacing:.5px;color:#7df9ff;margin-top:2px}
-.pan2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.panel{background:rgba(14,0,34,.6);border:1.5px solid #7df9ff88;border-radius:12px;padding:8px 10px;text-align:start;box-shadow:inset 0 0 14px rgba(125,249,255,.12)}
-.panel h3{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:#ffe600;margin-bottom:6px;text-shadow:0 0 6px #ffe600;text-align:center}
-.panel svg{display:block;margin:0 auto;width:100%;max-width:96px;height:auto}
-.ms{grid-column:1/-1}
-.ms ul{list-style:none;display:grid;gap:5px}
-.ms li{font-size:13px;font-weight:700;display:flex;gap:8px;align-items:center;background:rgba(255,255,255,.05);border-radius:6px;padding:4px 8px}
-.ms li::before{content:"";flex:none;width:12px;height:12px;border:2px solid #00e5ff;border-radius:3px}
-.ms li.d::before{background:#ffe600;border-color:#ffe600;box-shadow:0 0 6px #ffe600}
-.spin{transform-origin:50px 50px;animation:spin 6s linear infinite}
-.blink{animation:tw 1.6s ease-in-out infinite alternate}
-@media(min-width:900px){.gear{grid-column:1/-1;grid-template-columns:1fr 1fr 1fr;align-items:stretch;margin-top:20px}.weap{grid-column:1/-1;max-width:560px;margin:0 auto;width:100%}.pan2{display:contents}.ms{grid-column:auto;order:2}.panel svg{max-width:120px}}
-@media(prefers-reduced-motion:reduce){*,*::after{animation:none!important}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090812">
+  <meta name="description" content="Zayro Clips — epic gaming moments, funny fails, intense highlights and gaming shorts.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Zayro Clips | Gaming Moments">
+  <meta property="og:description" content="The best moments from the games you love. Watch, follow and join the Zayro community.">
+  <meta property="og:url" content="https://Ownershehata2030m.github.io/zayroclips-links/">
+  <title>Zayro Clips — Gaming Moments</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<div class="stars" aria-hidden="true"></div>
-<main class="wrap">
-  <div class="lang" id="lang" role="group" aria-label="Language">
-    <button data-l="en" aria-pressed="true">EN</button>
-    <button data-l="ar" aria-pressed="false">عربي</button>
-    <button data-l="es" aria-pressed="false">ES</button>
-    <button data-l="pt" aria-pressed="false">PT</button>
-  </div>
-  <div class="date" id="date"></div>
-
-<div class="cols"><div class="left">
-  <div class="hero" aria-hidden="true">
-    <svg class="cross" viewBox="0 0 60 60" fill="none" stroke="#00e5ff" stroke-width="3"><circle cx="30" cy="30" r="18"/><path d="M30 2v14M30 44v14M2 30h14M44 30h14"/></svg>
-    <!-- Ze2Roo: original mascot -->
-    <svg class="kade" viewBox="0 0 160 180">
-      <path d="M18 180C18 142 46 126 80 126s62 16 62 54z" fill="#7a1fd1" stroke="#ff2bd6" stroke-width="3"/>
-      <path d="M62 126l18 22 18-22" fill="none" stroke="#ffe600" stroke-width="4" stroke-linejoin="round"/>
-      <text x="80" y="170" text-anchor="middle" font-family="Impact,Arial Black,sans-serif" font-size="26" fill="#ffe600">Z</text>
-      <rect x="68" y="100" width="24" height="30" rx="8" fill="#a8683d"/>
-      <ellipse cx="80" cy="78" rx="38" ry="40" fill="#bd7b4a"/>
-      <path d="M40 68C40 36 60 24 80 24s40 12 40 44z" fill="#ffe600"/>
-      <path d="M36 70h60c16 0 34 3 34 9-14 5-34 3-50 3H36z" fill="#e6c800"/>
-      <rect x="47" y="72" width="66" height="19" rx="8" fill="#12002b" stroke="#00e5ff" stroke-width="2.5"/>
-      <path d="M52 76l16 0" stroke="#7df9ff" stroke-width="2.5" stroke-linecap="round"/>
-      <path d="M58 106Q80 130 102 106Z" fill="#fff" stroke="#3a0a1e" stroke-width="3" stroke-linejoin="round"/>
-      <path d="M64 108h32" stroke="#3a0a1e" stroke-width="2"/>
-      <path d="M57 103Q68 92 80 99Q92 92 103 103Q92 110 80 104Q68 110 57 103Z" fill="#2a1208" stroke="#12000a" stroke-width="1.5" stroke-linejoin="round"/>
-      <circle cx="42" cy="86" r="5" fill="#bd7b4a"/><circle cx="118" cy="86" r="5" fill="#bd7b4a"/>
-    </svg>
-    <div class="bubble" id="kade"></div>
-  </div>
-
-  <h1>Zayro<br>Clips</h1>
-</div><div class="right">
-  <p class="welcome" id="welcome"></p>
-  <div class="hype"><p id="h1"></p><p id="h2"></p></div>
-
-  <div class="squad" aria-hidden="true">
-    <!-- original game-style faces -->
-    <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#2a0050" stroke="#ffe600" stroke-width="2.5"/><path d="M12 34C12 16 22 10 32 10s20 6 20 24z" fill="#ffe600"/><rect x="14" y="30" width="36" height="9" rx="4" fill="#ff2bd6"/><path d="M18 40h28v6c0 8-6 12-14 12s-14-4-14-12z" fill="#c68a5c"/><path d="M24 50h16" stroke="#3a0a1e" stroke-width="2.5" stroke-linecap="round"/></svg>
-    <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#12002b" stroke="#00e5ff" stroke-width="2.5"/><path d="M10 40C10 16 20 8 32 8s22 8 22 32c0 12-10 18-22 18S10 52 10 40z" fill="#2c1250" stroke="#7df9ff" stroke-width="1.5"/><rect x="16" y="28" width="32" height="10" rx="5" fill="#0a0018"/><circle cx="25" cy="33" r="3.2" fill="#00e5ff"/><circle cx="39" cy="33" r="3.2" fill="#00e5ff"/><path d="M8 24l12 4M56 24l-12 4" stroke="#ff2bd6" stroke-width="3" stroke-linecap="round"/></svg>
-    <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#2a0050" stroke="#ff2bd6" stroke-width="2.5"/><path d="M32 4v8" stroke="#ffe600" stroke-width="3"/><circle cx="32" cy="4" r="3" fill="#ffe600"/><rect x="14" y="14" width="36" height="34" rx="9" fill="#9aa4c7" stroke="#fff" stroke-width="1.5"/><rect x="19" y="24" width="26" height="11" rx="5" fill="#12002b"/><circle cx="26" cy="29.5" r="3.4" fill="#ffe600"/><circle cx="38" cy="29.5" r="3.4" fill="#ffe600"/><path d="M23 42h18" stroke="#12002b" stroke-width="3" stroke-dasharray="3 3"/></svg>
-  </div>
-
-  <nav class="links" id="links">
-    <a class="btn yt" href="https://youtube.com/@zayroclips-w5o" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" fill="#ffe600"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2C.5 9.1.5 12 .5 12s0 2.9.5 4.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-4.8.5-4.8s0-2.9-.5-4.8zM9.7 15.5v-7l6 3.5z"/></svg>
-      YouTube
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar wrap">
+    <a class="brand" href="#home" aria-label="Zayro Clips home">
+      <span class="brand-mark">Z</span><span>ZAYRO<span class="brand-accent">CLIPS</span></span>
     </a>
-    <a class="btn tt" href="https://www.tiktok.com/@zayroclips3" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" fill="#00e5ff"><path d="M16.6 2h-3.2v13.2a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.1a6.2 6.2 0 1 0 5.2 6.1V8.6a7.600 7.600 0 0 0 4.400 1.400V6.800A4.500 4.500 0 0 1 16.600 2z"/></svg>
-      TikTok
-    </a>
-  </nav>
-</div>
-<section class="gear" aria-label="Gear">
-  <div class="weap" aria-hidden="true">
-    <div class="wp"><svg viewBox="0 0 100 50"><rect x="10" y="12" width="62" height="13" rx="3"/><path d="M72 15h14v7H72"/><path d="M28 25h16l-3 20H27z"/><path d="M46 25v8h-9"/></svg><span data-i="w1"></span></div>
-    <div class="wp"><svg viewBox="0 0 100 50"><path d="M4 20h14v14L4 38z"/><rect x="18" y="20" width="64" height="9" rx="2"/><path d="M82 23h14"/><path d="M40 29h10l-2 14H38z"/><rect x="34" y="12" width="20" height="6" rx="2"/></svg><span data-i="w2"></span></div>
-    <div class="wp"><svg viewBox="0 0 100 50"><path d="M6 32L58 14Q70 20 62 32Z"/><rect x="62" y="21" width="30" height="11" rx="5"/><path d="M62 18v18"/></svg><span data-i="w3"></span></div>
-    <div class="wp"><svg viewBox="0 0 100 50"><circle cx="46" cy="30" r="16"/><rect x="40" y="8" width="12" height="8" rx="2"/><path d="M52 11h14l5 8"/><circle cx="74" cy="25" r="5"/><path d="M38 28v6M46 26v10M54 28v6"/></svg><span data-i="w4"></span></div>
-  </div>
-  <div class="pan2" aria-hidden="true">
-    <div class="panel"><h3 data-i="p1"></h3><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="#12002b" stroke="#00e5ff" stroke-width="3"/><g class="spin"><path d="M50 50L50 8A42 42 0 0 1 79.7 20.3Z" fill="#ffe600" opacity=".55"/></g><g stroke="#7df9ff" stroke-width="2" opacity=".7"><path d="M50 6v88M6 50h88M19 19l62 62M81 19L19 81"/></g><circle cx="50" cy="50" r="13" fill="#12002b" stroke="#ff2bd6" stroke-width="3"/><circle cx="50" cy="22" r="4" fill="#ff2bd6"/><circle cx="78" cy="50" r="4" fill="#ffe600"/><circle cx="50" cy="78" r="4" fill="#00e5ff"/><circle cx="22" cy="50" r="4" fill="#fff"/></svg></div>
-    <div class="panel"><h3 data-i="p3"></h3><svg viewBox="0 0 100 100"><g fill="#1d0640" stroke="#7df9ff" stroke-width="2"><rect x="6" y="6" width="26" height="26" rx="4"/><rect x="37" y="6" width="26" height="26" rx="4"/><rect x="68" y="6" width="26" height="26" rx="4"/><rect x="6" y="37" width="26" height="26" rx="4"/><rect x="37" y="37" width="26" height="26" rx="4" stroke="#ffe600" stroke-width="3"/><rect x="68" y="37" width="26" height="26" rx="4"/><rect x="6" y="68" width="26" height="26" rx="4"/><rect x="37" y="68" width="26" height="26" rx="4"/><rect x="68" y="68" width="26" height="26" rx="4"/></g><rect x="12" y="16" width="14" height="6" fill="#ff2bd6"/><circle cx="50" cy="19" r="7" fill="#00e5ff"/><path d="M74 26l14-14" stroke="#ffe600" stroke-width="3"/><circle class="blink" cx="50" cy="50" r="7" fill="#ffe600"/><rect x="12" y="46" width="14" height="8" fill="#ff2bd6"/><circle cx="81" cy="81" r="7" fill="#fff"/><path d="M42 80h16" stroke="#00e5ff" stroke-width="4"/></svg></div>
-    <div class="panel ms"><h3 data-i="p2"></h3><ul><li class="d" data-i="m1"></li><li data-i="m2"></li><li data-i="m3"></li></ul></div>
-  </div>
-</section>
-</div>
-  <footer>© Zayro Clips</footer>
-</main>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a href="#videos" data-i18n="navVideos">Videos</a><a href="#games" data-i18n="navGames">Games</a>
+      <a href="#stats" data-i18n="navStats">Stats</a><a href="#social" data-i18n="navSocial">Social</a>
+    </nav>
+    <div class="top-actions">
+      <label class="language-wrap"><span class="sr-only">Language</span>
+        <select id="languageSelect" aria-label="Choose language"><option value="en">EN</option><option value="ar">عربي</option><option value="es">ES</option><option value="pt">PT</option></select>
+      </label>
+      <a class="button button-small button-outline" href="https://youtube.com/@zayroclips-w5o" target="_blank" rel="noopener" data-i18n="subscribe">Subscribe ↗</a>
+    </div>
+  </header>
 
-<div class="road" aria-hidden="true">
-<svg viewBox="0 0 400 170" preserveAspectRatio="none">
-  <circle class="sun" cx="200" cy="40" r="46" fill="#ffe600" opacity=".9"/>
-  <rect x="0" y="40" width="400" height="130" fill="#12002b"/>
-  <g class="h" stroke="#ff2bd6" stroke-width="1.5"><line x1="0" y1="40" x2="400" y2="40"/><line x1="0" y1="52" x2="400" y2="52"/><line x1="0" y1="68" x2="400" y2="68"/><line x1="0" y1="92" x2="400" y2="92"/><line x1="0" y1="128" x2="400" y2="128"/></g>
-  <g stroke="#ff2bd6" stroke-width="1.5" opacity=".9"><line x1="200" y1="40" x2="-300" y2="170"/><line x1="200" y1="40" x2="-100" y2="170"/><line x1="200" y1="40" x2="50" y2="170"/><line x1="200" y1="40" x2="200" y2="170"/><line x1="200" y1="40" x2="350" y2="170"/><line x1="200" y1="40" x2="500" y2="170"/><line x1="200" y1="40" x2="700" y2="170"/></g>
-</svg>
-</div>
+  <main>
+    <section class="hero wrap" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="live-dot"></span><span data-i18n="eyebrow">YOUR DAILY DOSE OF GAMING</span></div>
+        <div class="today" id="today"></div>
+        <h1><span data-i18n="heroLine1">BIG PLAYS.</span><br><span class="gradient-text" data-i18n="heroLine2">WILD MOMENTS.</span></h1>
+        <p class="hero-description" data-i18n="heroText">The funniest fails, craziest clutch moments and unforgettable scenes from the games you love. Welcome to the Zayro universe.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="https://youtube.com/@zayroclips-w5o" target="_blank" rel="noopener"><span data-i18n="watchYoutube">Watch on YouTube</span><span>↗</span></a>
+          <a class="button button-ghost" href="#videos" data-i18n="exploreClips">Explore clips ↓</a>
+        </div>
+        <div class="hero-proof"><span class="proof-icon">✦</span><span data-i18n="proof">Gaming highlights • Shorts • Good vibes</span></div>
+      </div>
+      <div class="mascot-stage" aria-label="Ze2Roo mascot">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        <div class="mascot-glow"></div>
+        <div class="mascot-card">
+          <div class="mascot-top"><span>PLAYER 01</span><span class="status-pill">ONLINE</span></div>
+          <svg class="mascot" viewBox="0 0 300 330" role="img" aria-label="Ze2Roo cartoon mascot">
+            <defs><linearGradient id="hood" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b75cff"/><stop offset="1" stop-color="#5a27e8"/></linearGradient><linearGradient id="face" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffe2c3"/><stop offset="1" stop-color="#eaa477"/></linearGradient></defs>
+            <path d="M47 302 Q30 245 62 174 Q50 74 150 43 Q250 74 238 174 Q270 245 253 302Z" fill="url(#hood)" stroke="#d7a4ff" stroke-width="5"/>
+            <path d="M85 160 Q80 91 150 83 Q220 91 215 160 L205 239 Q190 278 150 281 Q110 278 95 239Z" fill="url(#face)" stroke="#6b32c9" stroke-width="5"/>
+            <path d="M82 153 Q86 76 150 65 Q214 76 218 153 Q185 125 150 132 Q115 125 82 153Z" fill="#171326"/>
+            <path d="M111 185 Q124 171 137 185 M163 185 Q176 171 189 185" fill="none" stroke="#24152f" stroke-width="8" stroke-linecap="round"/>
+            <path d="M126 224 Q150 244 177 220" fill="none" stroke="#7d2947" stroke-width="7" stroke-linecap="round"/>
+            <path d="M116 215Q133 197 150 209Q167 197 184 215Q167 224 150 217Q133 224 116 215Z" fill="#1a0f14" stroke="#0d070a" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M95 158 Q76 142 66 160 L75 191 Q91 193 101 179 M205 158 Q224 142 234 160 L225 191 Q209 193 199 179" fill="#f3bd9b" stroke="#6b32c9" stroke-width="5"/>
+            <path d="M100 270 Q150 295 200 270 L218 318 L82 318Z" fill="#20163b"/>
+            <path d="M125 291 L150 309 L175 291" fill="none" stroke="#50f2ff" stroke-width="5"/>
+            <path d="M55 108 L35 91 M245 108 L265 91" stroke="#50f2ff" stroke-width="5" stroke-linecap="round"/>
+            <path d="M150 25 L150 8 M142 15 L150 8 L158 15" fill="none" stroke="#ff4fd8" stroke-width="5" stroke-linecap="round"/>
+          </svg>
+          <div class="mascot-name"><span class="mn" data-i18n="mascotName">Ze2Roo</span> <span>★</span></div><div class="mascot-caption" data-i18n="mascotCaption">THE HYPE SIDEKICK</div>
+        </div>
+        <span class="float-tag tag-one">+ GG</span><span class="float-tag tag-two">★ MVP</span><span class="float-tag tag-three">⚡</span>
+      </div>
+      <div class="hero-bottom-line"><span></span><span data-i18n="scroll">SCROLL TO EXPLORE</span><span></span></div>
+    </section>
 
-<script>
-/* ===== SLOTS: to add a social, paste its profile URL between the quotes. Empty = hidden. ===== */
-var SLOTS=[
- {name:"Instagram",url:""},
- {name:"Facebook",url:""},
- {name:"X",url:""},
- {name:"Discord",url:""}
-];
-var T={
- en:{loc:"en-US",dir:"ltr",today:"Today",kade:"I'm Ze2Roo!",welcome:"Welcome, player. You just found the best clips on the map.",h1:"Fresh gaming clips, zero filler.",h2:"Hit follow so you never miss the next drop.",w1:"PISTOL",w2:"RIFLE",w3:"KNIFE",w4:"GRENADE",p1:"Weapon wheel",p2:"Missions",p3:"Loadout",m1:"Find the best clips",m2:"Hit follow",m3:"Drop a like"},
- ar:{loc:"ar-EG",dir:"rtl",today:"النهارده",kade:"أنا زءروو!",welcome:"أهلاً بيك يا بطل! وصلت لأحلى كليبات الألعاب.",h1:"كليبات جيمنج جديدة من غير حشو.",h2:"اضغط متابعة عشان ماتفوتكش الفيديو الجاي.",w1:"مسدس",w2:"بندقية",w3:"سكينة",w4:"قنبلة",p1:"عجلة الأسلحة",p2:"المهام",p3:"العدّة",m1:"لاقي أحلى الكليبات",m2:"اضغط متابعة",m3:"ادّي لايك"},
- es:{loc:"es-ES",dir:"ltr",today:"Hoy",kade:"¡Soy Ze2Roo!",welcome:"Bienvenido, jugador. Acabas de encontrar los mejores clips del mapa.",h1:"Clips de gaming nuevos, sin relleno.",h2:"Dale a seguir y no te pierdas el próximo drop.",w1:"PISTOLA",w2:"RIFLE",w3:"CUCHILLO",w4:"GRANADA",p1:"Rueda de armas",p2:"Misiones",p3:"Equipo",m1:"Encuentra los mejores clips",m2:"Dale a seguir",m3:"Deja un like"},
- pt:{loc:"pt-BR",dir:"ltr",today:"Hoje",kade:"Eu sou o Ze2Roo!",welcome:"Bem-vindo, player. Você achou os melhores clipes do mapa.",h1:"Clipes novos de games, sem enrolação.",h2:"Segue o canal pra não perder o próximo vídeo.",w1:"PISTOLA",w2:"RIFLE",w3:"FACA",w4:"GRANADA",p1:"Roda de armas",p2:"Missões",p3:"Equipamento",m1:"Ache os melhores clipes",m2:"Segue o canal",m3:"Deixa o like"}
-};
-var cur="en";
-function $(i){return document.getElementById(i)}
-function paintDate(){var t=T[cur];try{$("date").textContent=t.today+" · "+new Date().toLocaleDateString(t.loc,{weekday:"long",year:"numeric",month:"long",day:"numeric"})}catch(e){$("date").textContent=t.today+" · "+new Date().toDateString()}}
-function setLang(l){if(!T[l])l="en";cur=l;var t=T[l],h=document.documentElement;h.lang=l==="pt"?"pt-BR":l;h.dir=t.dir;
- ["kade","welcome","h1","h2"].forEach(function(k){$(k).textContent=t[k]});[].forEach.call(document.querySelectorAll("[data-i]"),function(e){e.textContent=t[e.dataset.i]});
- [].forEach.call(document.querySelectorAll("#lang button"),function(b){b.setAttribute("aria-pressed",b.dataset.l===l)});
- paintDate();try{localStorage.setItem("zc_lang",l)}catch(e){}}
-[].forEach.call(document.querySelectorAll("#lang button"),function(b){b.addEventListener("click",function(){setLang(b.dataset.l)})});
-(function(){var nav=$("links");SLOTS.forEach(function(s){if(!s.url||!/^https?:\/\//.test(s.url))return;var a=document.createElement("a");a.className="btn";a.href=s.url;a.target="_blank";a.rel="noopener";a.textContent=s.name;nav.appendChild(a);});})();
-var s=null;try{s=localStorage.getItem("zc_lang")}catch(e){}
-if(!s){var n=(navigator.language||"en").slice(0,2).toLowerCase();s=T[n]?n:"en"}
-setLang(s);
-setInterval(paintDate,60000);
-</script>
+    <section class="section wrap" id="videos">
+      <div class="section-heading"><div><div class="eyebrow" data-i18n="freshDrops">FRESH DROPS</div><h2 data-i18n="latestTitle">Latest <span class="gradient-text">Clips</span></h2></div><a class="text-link" href="https://youtube.com/@zayroclips-w5o" target="_blank" rel="noopener" data-i18n="allYoutube">Visit YouTube channel ↗</a></div>
+      <div class="video-grid" id="videoGrid"></div>
+    </section>
+
+    <section class="stats-band" id="stats"><div class="wrap stats-inner">
+      <div class="stats-intro"><div class="eyebrow" data-i18n="statsEyebrow">THE CHANNEL STATUS</div><h2 data-i18n="statsTitle">Small numbers.<br><span class="gradient-text">Big energy.</span></h2><p data-i18n="statsText">Real channel stats belong here. Update the values in config.js whenever you want.</p></div>
+      <div class="stat-box"><span class="stat-icon">▶</span><strong data-stat="subscribers">—</strong><span data-i18n="subscribers">Subscribers</span></div>
+      <div class="stat-box"><span class="stat-icon">▣</span><strong data-stat="views">—</strong><span data-i18n="views">Total views</span></div>
+      <div class="stat-box"><span class="stat-icon">✦</span><strong data-stat="clips">—</strong><span data-i18n="clips">Published clips</span></div>
+    </div></section>
+
+    <section class="section wrap" id="games">
+      <div class="section-heading"><div><div class="eyebrow" data-i18n="gameZone">THE GAME ZONE</div><h2 data-i18n="gamesTitle">Many games. <span class="gradient-text">One vibe.</span></h2></div><p class="heading-aside" data-i18n="gamesText">From open worlds to chaotic multiplayer — every game has a moment worth clipping.</p></div>
+      <div class="game-grid">
+        <article class="game-card game-gta"><span class="game-number">01 / OPEN WORLD</span><div class="game-symbol">🏙️</div><h3>GTA</h3><p data-i18n="gtaDesc">Wild streets & unexpected chaos</p></article>
+        <article class="game-card game-fortnite"><span class="game-number">02 / BATTLE ROYALE</span><div class="game-symbol">⚡</div><h3>FORTNITE</h3><p data-i18n="fortniteDesc">Clutches, builds & crazy finales</p></article>
+        <article class="game-card game-mix"><span class="game-number">03 / MORE GAMES</span><div class="game-symbol">🎮</div><h3 data-i18n="moreGames">AND MORE</h3><p data-i18n="moreDesc">New worlds, new challenges, new clips</p></article>
+      </div>
+      <div class="weapon-strip" aria-label="Arsenal"><div class="weapon"><svg viewBox="0 0 100 50" aria-hidden="true"><rect x="10" y="12" width="62" height="13" rx="3"/><path d="M72 15h14v7H72"/><path d="M28 25h16l-3 20H27z"/><path d="M46 25v8h-9"/></svg><span data-i18n="w1">PISTOL</span></div><div class="weapon"><svg viewBox="0 0 100 50" aria-hidden="true"><path d="M4 20h14v14L4 38z"/><rect x="18" y="20" width="64" height="9" rx="2"/><path d="M82 23h14"/><path d="M40 29h10l-2 14H38z"/><rect x="34" y="12" width="20" height="6" rx="2"/></svg><span data-i18n="w2">RIFLE</span></div><div class="weapon"><svg viewBox="0 0 100 50" aria-hidden="true"><path d="M6 32L58 14Q70 20 62 32Z"/><rect x="62" y="21" width="30" height="11" rx="5"/><path d="M62 18v18"/></svg><span data-i18n="w3">KNIFE</span></div><div class="weapon"><svg viewBox="0 0 100 50" aria-hidden="true"><circle cx="46" cy="30" r="16"/><rect x="40" y="8" width="12" height="8" rx="2"/><path d="M52 11h14l5 8"/><circle cx="74" cy="25" r="5"/><path d="M38 28v6M46 26v10M54 28v6"/></svg><span data-i18n="w4">GRENADE</span></div></div>
+    </section>
+
+    <section class="social-section" id="social"><div class="wrap social-inner">
+      <div><div class="eyebrow" data-i18n="stayConnected">STAY IN THE LOOP</div><h2 data-i18n="socialTitle">Catch the next <span class="gradient-text">moment.</span></h2><p data-i18n="socialText">Follow Zayro Clips and never miss a clutch, a fail or a plot twist.</p></div>
+      <div class="social-links">
+        <a class="social-card youtube" href="https://youtube.com/@zayroclips-w5o" target="_blank" rel="noopener"><span class="social-icon">▶</span><span><b>YouTube</b><small data-i18n="youtubeSub">Videos & Shorts</small></span><span class="arrow">↗</span></a>
+        <a class="social-card tiktok" href="https://www.tiktok.com/@zayroclips3" target="_blank" rel="noopener"><span class="social-icon">♪</span><span><b>TikTok</b><small data-i18n="tiktokSub">Quick gaming moments</small></span><span class="arrow">↗</span></a>
+        <a class="social-card instagram" data-social="instagram" href="#" hidden><span class="social-icon">◎</span><span><b>Instagram</b><small>Behind the scenes</small></span><span class="arrow">↗</span></a>
+        <a class="social-card discord" data-social="discord" href="#" hidden><span class="social-icon">◉</span><span><b>Discord</b><small>Join the community</small></span><span class="arrow">↗</span></a>
+      </div>
+    </div></section>
+  </main>
+
+  <footer class="footer wrap"><a class="brand" href="#home"><span class="brand-mark">Z</span><span>ZAYRO<span class="brand-accent">CLIPS</span></span></a><p data-i18n="footerLine">Made for gamers. Powered by good moments.</p><a href="#home" class="back-top" data-i18n="backTop">Back to top ↑</a><small>© <span id="year"></span> Zayro Clips</small></footer>
+  <script src="config.js"></script><script src="script.js"></script>
 </body>
 </html>
