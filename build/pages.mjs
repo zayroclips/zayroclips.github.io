@@ -285,6 +285,7 @@ pages.push({
       </div>
     </section>
 
+${statsSection()}
 ${socialBand}
 ${finalCta}`
 });

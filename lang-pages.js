@@ -7,9 +7,9 @@
 window.ZAYRO_I18N = window.ZAYRO_I18N || {};
 
 Object.assign(window.ZAYRO_I18N.en = window.ZAYRO_I18N.en || {}, {
-  navHome: "HOME",
-  navSocials: "SOCIALS",
-  navContact: "CONTACT",
+  navHome: "Home",
+  navSocials: "Socials",
+  navContact: "Contact",
   followEverywhere: "FOLLOW EVERYWHERE",
   latestDrop: "LATEST DROP",
   follow: "FOLLOW",
