@@ -15,7 +15,10 @@
 }
 
 /* ---------- persistent social strip ---------- */
-.social-strip{display:flex;align-items:center;gap:20px;padding:9px max(24px,calc((100vw - 1180px)/2));border-bottom:1px solid var(--line);background:#07070bee;font-size:10px;font-weight:900;letter-spacing:1.4px;position:sticky;top:88px;z-index:39;backdrop-filter:blur(14px);overflow:hidden}
+.social-strip{display:flex;align-items:center;gap:20px;padding:9px max(24px,calc((100vw - 1180px)/2));border-bottom:1px solid var(--line);background:#07070bee;font-size:10px;font-weight:900;letter-spacing:1.4px;position:sticky;top:88px;z-index:39;backdrop-filter:blur(14px);overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-ms-overflow-style:none}
+.social-strip::-webkit-scrollbar{display:none}
+.social-strip>*{flex:0 0 auto}
+.social-strip .strip-latest{flex:1 1 auto}
 .social-strip .strip-label{color:#8b8492;white-space:nowrap}
 .social-strip a{display:inline-flex;align-items:center;gap:7px;color:#cfc8d4;white-space:nowrap}
 .social-strip a svg{width:17px;height:17px;flex:0 0 17px;display:block}
@@ -222,3 +225,13 @@ html[data-theme="light"] .icon-btn .ico-moon{display:none}
 .install-banner{max-width:calc(100vw - 30px);white-space:normal;flex-wrap:wrap;justify-content:center;row-gap:8px;text-align:center}
 body.has-install-bar{padding-bottom:86px}
 @media(max-width:720px){.install-banner{left:12px;right:12px;transform:none;bottom:10px;font-size:11px;gap:10px}}
+
+/* ---------- strip and install bar on phones ---------- */
+@media(max-width:720px){
+  .social-strip{padding-inline:14px;gap:14px}
+  .social-strip .strip-label{display:none}
+  .social-strip .strip-latest span{max-width:16ch}
+  /* the install bar sits in the page, not on top of it */
+  .install-banner{position:static;left:auto;right:auto;bottom:auto;transform:none;margin:16px 12px;width:calc(100% - 24px);max-width:none}
+  body.has-install-bar{padding-bottom:0}
+}
