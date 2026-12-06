@@ -255,3 +255,7 @@ body.has-install-bar{padding-bottom:86px}
 
 /* balanced wrapping for the hero kicker in long languages */
 .kicker span{text-wrap:balance}
+/* Section-foot buttons keep their own colours: the pink link rule must not paint a pink button pink. */
+.section-foot .btn.primary{color:#170a12;background:var(--pink);border:1px solid var(--pink)}
+.section-foot .btn.ghost{color:var(--text);border:1px solid var(--line)}
+.section-foot .btn{font-size:11px;letter-spacing:1.2px;padding:12px 16px}
