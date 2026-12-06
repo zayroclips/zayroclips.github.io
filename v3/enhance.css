@@ -251,3 +251,7 @@ html[data-theme="light"] .menu-toggle{color:var(--text);border:1px solid var(--l
 
 html[data-theme="light"] .icon-btn{color:var(--text);background:#fff;border-color:var(--line)}
 html[data-theme="light"] .icon-btn.muted{opacity:1;color:var(--muted)}
+
+/* keep numeric stats intact in RTL */
+[data-stat],#updatedAt{unicode-bidi:isolate;direction:ltr;white-space:nowrap}
+.stat strong{font-size:clamp(20px,6vw,30px)}
