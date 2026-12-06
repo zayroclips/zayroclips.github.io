@@ -2503,3 +2503,8 @@ Object.assign(window.ZAYRO_I18N.ja = window.ZAYRO_I18N.ja || {}, {
   gameLabel: "ゲーム",
   languageLabel: "言語"
 });
+
+/* German hero kicker: short enough to wrap cleanly at 390. */
+Object.assign(window.ZAYRO_I18N.de = window.ZAYRO_I18N.de || {}, {
+  kicker: "DIE NÄCHSTE STUFE DES GAMINGS"
+});

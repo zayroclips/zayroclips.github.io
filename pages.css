@@ -252,3 +252,6 @@ body.has-install-bar{padding-bottom:86px}
   .hero-meta{font-size:11px;letter-spacing:1px;line-height:2.1;margin-top:34px}
   .hero-meta b{padding:0 5px}
 }
+
+/* balanced wrapping for the hero kicker in long languages */
+.kicker span{text-wrap:balance}
