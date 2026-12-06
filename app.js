@@ -494,8 +494,10 @@
     if (!host) return;
     const options = community.pollOptions || (community.poll && community.poll.options) || ["GTA VI", "Fortnite", "AI Video", "Other"];
     pollButtons(host, pollItems(options), store.get("zayro-vote", ""), async (value) => {
+      const already = store.get("zayro-vote", "");
       store.set("zayro-vote", value);
       const note = $("#voteNote");
+      if (already) { if (note) note.textContent = t("voteThanks", "Vote counted. Thanks."); loadResults(); return; }
       const r = await post({ type: "vote", poll: "next-game", value: value, lang: state.lang });
       if (note) note.textContent = connected() && r.ok ? t("voteThanks", "Vote counted. Thanks.") : t("voteLocal", "Saved on this device. The shared counter is not connected yet.");
       loadResults();
@@ -505,8 +507,10 @@
       const wk = community.weeklyOptions || (community.weeklyPoll && community.weeklyPoll.options) || [];
       const key = "zayro-weekly-" + (community.weeklyPollId || (community.weeklyPoll && community.weeklyPoll.id) || "w1");
       pollButtons(weekly, pollItems(wk), store.get(key, ""), async (value) => {
+        const already = store.get(key, "");
         store.set(key, value);
         const note = $("#weeklyNote");
+        if (already) { if (note) note.textContent = t("voteThanks", "Vote counted. Thanks."); loadResults(); return; }
         const r = await post({ type: "weekly", poll: community.weeklyPollId || (community.weeklyPoll && community.weeklyPoll.id) || "weekly", value: value, lang: state.lang });
         if (note) note.textContent = connected() && r.ok ? t("voteThanks", "Vote counted. Thanks.") : t("voteLocal", "Saved on this device. The shared counter is not connected yet.");
         loadResults();
