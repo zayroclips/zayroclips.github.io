@@ -306,7 +306,7 @@ window.ZAYRO_CONFIG = {
   pollOptions:["GTA VI","Fortnite","AI Video","Other Games"],
   community: {
     /* Google Apps Script web app bound to the owner's Sheet. Empty = not connected yet. */
-    endpoint: "",
+    endpoint: "https://script.google.com/macros/s/AKfycby0pEmvgtfy1zeR7dncbqSOedYTz8kUiiaBaC5eQUtHQSWRTa5Yw19eFM4fjlhDS59h/exec",
     commentsForm: "https://docs.google.com/forms/d/e/1FAIpQLScGnVnSrehPk0uhYrN1Oq81C-9L_eFA9Yg-odg3qja_08YJ-w/viewform?embedded=true",
     commentsSheet: "https://docs.google.com/spreadsheets/d/1hf1j-RuEwbwEuqIGnEzsPAWzR4gbR_fpbDcBvQYvjWk/edit",
     suggestForm: "https://docs.google.com/forms/d/e/1FAIpQLScGnVnSrehPk0uhYrN1Oq81C-9L_eFA9Yg-odg3qja_08YJ-w/viewform?embedded=true",
