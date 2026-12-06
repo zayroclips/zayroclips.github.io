@@ -245,3 +245,4 @@ html[data-theme="light"] .install-banner{background:#fff;color:var(--text);borde
 html[data-theme="light"] #bootScreen{background:#f7f6fa;color:#15151f}
 html[data-theme="light"] #bootScreen .boot-mark{color:#15151f}
 html[data-theme="light"] #zayroToast{background:#15151f;color:#fff}
+@media (max-width:600px){ .header-tiktok{display:none} }
