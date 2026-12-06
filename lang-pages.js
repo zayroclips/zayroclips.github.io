@@ -2163,3 +2163,93 @@ Object.assign(window.ZAYRO_I18N.ar = window.ZAYRO_I18N.ar || {}, {
   commentsIndex: "كلامك",
   commentsLabel: "مفتوح للكل"
 });
+
+/* Poll and weekly-poll option labels (the option values stay English in the sheet). */
+Object.assign(window.ZAYRO_I18N.en = window.ZAYRO_I18N.en || {}, {
+  pollOther: "Other",
+  pollAiVideo: "AI video",
+  weeklyOpt1: "GTA VI police chases",
+  weeklyOpt2: "Fortnite clutch endings",
+  weeklyOpt3: "AI-made cinematics",
+  weeklyOpt4: "Minecraft builds"
+});
+Object.assign(window.ZAYRO_I18N.ar = window.ZAYRO_I18N.ar || {}, {
+  pollOther: "غير كده",
+  pollAiVideo: "فيديو AI",
+  weeklyOpt1: "مطاردات الشرطة في GTA VI",
+  weeklyOpt2: "لحظات الكلتش في فورتنايت",
+  weeklyOpt3: "مشاهد معمولة بالـ AI",
+  weeklyOpt4: "بنايات ماينكرافت"
+});
+Object.assign(window.ZAYRO_I18N.de = window.ZAYRO_I18N.de || {}, {
+  pollOther: "Anderes",
+  pollAiVideo: "KI-Video",
+  weeklyOpt1: "Verfolgungsjagden in GTA VI",
+  weeklyOpt2: "Fortnite-Clutch-Finals",
+  weeklyOpt3: "KI-Szenen",
+  weeklyOpt4: "Minecraft-Bauten"
+});
+Object.assign(window.ZAYRO_I18N.es = window.ZAYRO_I18N.es || {}, {
+  pollOther: "Otro",
+  pollAiVideo: "Vídeo con IA",
+  weeklyOpt1: "Persecuciones en GTA VI",
+  weeklyOpt2: "Finales clutch en Fortnite",
+  weeklyOpt3: "Escenas hechas con IA",
+  weeklyOpt4: "Construcciones en Minecraft"
+});
+Object.assign(window.ZAYRO_I18N.fr = window.ZAYRO_I18N.fr || {}, {
+  pollOther: "Autre",
+  pollAiVideo: "Vidéo IA",
+  weeklyOpt1: "Poursuites dans GTA VI",
+  weeklyOpt2: "Fins clutch sur Fortnite",
+  weeklyOpt3: "Scènes faites à l'IA",
+  weeklyOpt4: "Constructions Minecraft"
+});
+Object.assign(window.ZAYRO_I18N.it = window.ZAYRO_I18N.it || {}, {
+  pollOther: "Altro",
+  pollAiVideo: "Video IA",
+  weeklyOpt1: "Inseguimenti in GTA VI",
+  weeklyOpt2: "Finali clutch su Fortnite",
+  weeklyOpt3: "Scene fatte con l'IA",
+  weeklyOpt4: "Costruzioni Minecraft"
+});
+Object.assign(window.ZAYRO_I18N.pt = window.ZAYRO_I18N.pt || {}, {
+  pollOther: "Outro",
+  pollAiVideo: "Vídeo com IA",
+  weeklyOpt1: "Perseguições no GTA VI",
+  weeklyOpt2: "Finais clutch no Fortnite",
+  weeklyOpt3: "Cenas feitas com IA",
+  weeklyOpt4: "Construções no Minecraft"
+});
+Object.assign(window.ZAYRO_I18N.ru = window.ZAYRO_I18N.ru || {}, {
+  pollOther: "Другое",
+  pollAiVideo: "ИИ-видео",
+  weeklyOpt1: "Погони в GTA VI",
+  weeklyOpt2: "Клатчи в Fortnite",
+  weeklyOpt3: "Сцены, сделанные ИИ",
+  weeklyOpt4: "Постройки в Minecraft"
+});
+Object.assign(window.ZAYRO_I18N.id = window.ZAYRO_I18N.id || {}, {
+  pollOther: "Lainnya",
+  pollAiVideo: "Video AI",
+  weeklyOpt1: "Kejar-kejaran di GTA VI",
+  weeklyOpt2: "Akhir clutch di Fortnite",
+  weeklyOpt3: "Adegan buatan AI",
+  weeklyOpt4: "Bangunan Minecraft"
+});
+Object.assign(window.ZAYRO_I18N.hi = window.ZAYRO_I18N.hi || {}, {
+  pollOther: "अन्य",
+  pollAiVideo: "AI वीडियो",
+  weeklyOpt1: "GTA VI में पुलिस का पीछा",
+  weeklyOpt2: "Fortnite के क्लच फिनिश",
+  weeklyOpt3: "AI से बने सीन",
+  weeklyOpt4: "Minecraft बिल्ड"
+});
+Object.assign(window.ZAYRO_I18N.ja = window.ZAYRO_I18N.ja || {}, {
+  pollOther: "その他",
+  pollAiVideo: "AI動画",
+  weeklyOpt1: "GTA VI のカーチェイス",
+  weeklyOpt2: "Fortnite のクラッチ",
+  weeklyOpt3: "AIで作ったシーン",
+  weeklyOpt4: "Minecraft の建築"
+});

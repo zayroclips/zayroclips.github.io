@@ -448,8 +448,21 @@
     } catch (e) { return { ok: false, error: true }; }
   }
 
+  /* Poll option labels are translated; the stored value stays the English key. */
+  const POLL_LABELS = {
+    "Other": "pollOther", "Other Games": "pollOther", "AI Video": "pollAiVideo",
+    "GTA VI police chases": "weeklyOpt1", "Fortnite clutch endings": "weeklyOpt2",
+    "AI-made cinematics": "weeklyOpt3", "Minecraft builds": "weeklyOpt4"
+  };
+  const pollLabel = (value) => (POLL_LABELS[value] ? t(POLL_LABELS[value], value) : value);
+  const pollItems = (options) => options.map((o) => ({ value: o, label: pollLabel(o) }));
+
   function pollButtons(host, options, picked, onPick) {
-    host.innerHTML = options.map((o) => '<button type="button" class="poll-option' + (picked === o ? " selected" : "") + '" data-value="' + esc(o) + '"><span>' + esc(o) + '</span><span class="bar"><i></i></span><b>' + (picked === o ? "✓" : "+") + '</b></button>').join("");
+    host.innerHTML = options.map((o) => {
+      const value = typeof o === "string" ? o : o.value;
+      const label = typeof o === "string" ? o : (o.label || o.value);
+      return '<button type="button" class="poll-option' + (picked === value ? " selected" : "") + '" data-value="' + esc(value) + '"><span>' + esc(label) + '</span><span class="bar"><i></i></span><b>' + (picked === value ? "✓" : "+") + '</b></button>';
+    }).join("");
     host.onclick = (e) => {
       const btn = e.target.closest("[data-value]");
       if (!btn) return;
@@ -468,7 +481,7 @@
     const host = $("#pollOptions");
     if (!host) return;
     const options = community.pollOptions || (community.poll && community.poll.options) || ["GTA VI", "Fortnite", "AI Video", "Other"];
-    pollButtons(host, options, store.get("zayro-vote", ""), async (value) => {
+    pollButtons(host, pollItems(options), store.get("zayro-vote", ""), async (value) => {
       store.set("zayro-vote", value);
       const note = $("#voteNote");
       const r = await post({ type: "vote", poll: "next-game", value: value, lang: state.lang });
@@ -479,7 +492,7 @@
     if (weekly) {
       const wk = community.weeklyOptions || (community.weeklyPoll && community.weeklyPoll.options) || [];
       const key = "zayro-weekly-" + (community.weeklyPollId || (community.weeklyPoll && community.weeklyPoll.id) || "w1");
-      pollButtons(weekly, wk, store.get(key, ""), async (value) => {
+      pollButtons(weekly, pollItems(wk), store.get(key, ""), async (value) => {
         store.set(key, value);
         const note = $("#weeklyNote");
         const r = await post({ type: "weekly", poll: community.weeklyPollId || (community.weeklyPoll && community.weeklyPoll.id) || "weekly", value: value, lang: state.lang });
