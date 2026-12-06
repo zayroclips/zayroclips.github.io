@@ -173,7 +173,7 @@
     set("videos", Number(fb.videos).toLocaleString());
     const up = $("#updatedAt"); if (up && up.textContent === "—") up.textContent = fb.asOf || "";
     const note = $("#statsStatus");
-    if (note) note.textContent = `Channel numbers updated ${fb.asOf}.`;
+    if (note) { const t=(window.ZAYRO_I18N||{})[document.documentElement.lang]||{}; note.innerHTML = `${t.statsUpdated || "Channel numbers updated"} <span dir="ltr">${fb.asOf}</span>`; }
   }
 
   /* ---------- 9. games filter ---------- */
