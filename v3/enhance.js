@@ -116,30 +116,6 @@
     }, true);
   }
 
-  /* ---------- 5. custom cursor ---------- */
-  function initCursor() {
-    if (window.matchMedia("(pointer: coarse)").matches) return;
-    const dot = document.createElement("div");
-    const ring = document.createElement("div");
-    dot.className = "cursor-dot"; ring.className = "cursor-ring";
-    document.body.append(dot, ring);
-    document.documentElement.classList.add("has-cursor");
-    let x = innerWidth / 2, y = innerHeight / 2, rx = x, ry = y;
-    addEventListener("pointermove", e => {
-      x = e.clientX; y = e.clientY;
-      dot.style.transform = `translate(${x}px, ${y}px)`;
-      const hot = e.target.closest("a, button, .clip-card, .post-card, input, select");
-      ring.classList.toggle("hot", !!hot);
-    });
-    (function loop() {
-      rx += (x - rx) * 0.18; ry += (y - ry) * 0.18;
-      ring.style.transform = `translate(${rx}px, ${ry}px)`;
-      requestAnimationFrame(loop);
-    })();
-    addEventListener("pointerdown", () => ring.classList.add("press"));
-    addEventListener("pointerup", () => ring.classList.remove("press"));
-  }
-
   /* ---------- 6. share ---------- */
   function toast(msg) {
     let t = $("#zayroToast");
@@ -306,7 +282,7 @@
   function boot() {
     watchLanguage();
     applyLang();
-    initTheme(); initSound(); initCursor(); initShare();
+    initTheme(); initSound(); initShare();
     initFeatured(); initStats(); initGames(); initCommunity();
     setTimeout(applyLang, 60);
     setTimeout(applyLang, 400);
