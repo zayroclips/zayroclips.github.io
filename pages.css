@@ -51,10 +51,10 @@ html[data-theme="light"] .social-strip a,html[data-theme="light"] .social-strip 
 .hero-video.ready{opacity:.34}
 .hero-video iframe{position:absolute;top:50%;left:50%;width:max(100%,177.78vh);height:max(100%,56.25vw);transform:translate(-50%,-50%);border:0}
 .hero-video:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#09090d 0%,#09090de0 40%,#09090d55 75%,#09090d99 100%)}
-.hero-art .hero-character{position:absolute;z-index:2;right:-4%;bottom:-6%;height:112%;width:auto;border:0!important;border-radius:0!important;box-shadow:none!important;filter:drop-shadow(0 26px 46px rgba(0,0,0,.6));pointer-events:none}
+.hero-art .hero-character{position:absolute;z-index:2;right:-2%;bottom:-14%;height:230%;width:auto;border:0!important;border-radius:0!important;box-shadow:none!important;filter:drop-shadow(0 26px 46px rgba(0,0,0,.6));pointer-events:none}
 .hero-art .hero-art-cover{position:relative;z-index:1}
 @media(max-width:900px){
-  .hero-art .hero-character{right:-6%;bottom:auto;top:-8%;height:104%}
+  .hero-art .hero-character{right:-4%;bottom:-10%;top:auto;height:180%}
   .hero-video{display:none}
 }
 html[data-theme="light"] .hero-video:after{background:linear-gradient(90deg,#f7f6fa 0%,#f7f6fae0 40%,#f7f6fa66 100%)}
@@ -203,7 +203,9 @@ html[lang="ar"] .hero-meta,html[lang="ar"] .brand-word{font-family:var(--arabic)
 html[lang="ar"] h1,html[lang="ar"] h2,html[lang="ar"] h3,html[lang="ar"] h4,
 html[lang="ar"] .hero h1,html[lang="ar"] .section-heading h2,html[lang="ar"] .featured-inner h2,
 html[lang="ar"] .numbers-wrap h2,html[lang="ar"] .final-cta h2,html[lang="ar"] .reader-modal h2,
-html[lang="ar"] .page-hero h1{line-height:1.42}
+html[lang="ar"] .page-hero h1{line-height:1.34}
+html[lang="ar"] .hero h1{font-size:clamp(38px,5.6vw,78px)}
+html[lang="ar"] .section-heading h2,html[lang="ar"] .featured-inner h2,html[lang="ar"] .numbers-wrap h2,html[lang="ar"] .final-cta h2{font-size:clamp(30px,3.6vw,52px)}
 /* handles and addresses stay left-to-right inside a right-to-left page */
 .account-handle,.social-handle{unicode-bidi:plaintext}
 /* the offset shadow is drawn for a Latin baseline and reads as a rule through Arabic glyphs */
