@@ -56,7 +56,7 @@ html[data-theme="light"] .social-strip a,html[data-theme="light"] .social-strip 
 .hero-art .hero-art-cover{position:relative;z-index:1}
 @media(max-width:900px){
   .hero-art .hero-character{right:-6%;bottom:-6%;top:auto;height:265%}
-  .hero-video{display:none}
+  .hero-video{opacity:.34}
 }
 html[data-theme="light"] .hero-video:after{background:linear-gradient(90deg,#f7f6fa 0%,#f7f6fae0 40%,#f7f6fa66 100%)}
 
