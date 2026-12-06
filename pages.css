@@ -18,7 +18,7 @@
 .social-strip{display:flex;align-items:center;gap:20px;padding:9px max(24px,calc((100vw - 1180px)/2));border-bottom:1px solid var(--line);background:#07070bee;font-size:10px;font-weight:900;letter-spacing:1.4px;position:sticky;top:88px;z-index:39;backdrop-filter:blur(14px);overflow:hidden}
 .social-strip .strip-label{color:#8b8492;white-space:nowrap}
 .social-strip a{display:inline-flex;align-items:center;gap:7px;color:#cfc8d4;white-space:nowrap}
-.social-strip a svg{color:var(--cyan)}
+.social-strip a svg{width:17px;height:17px;flex:0 0 17px;display:block}
 .social-strip a:hover{color:var(--pink)}
 .social-strip a:hover svg{color:var(--pink)}
 .social-strip .strip-latest{margin-inline-start:auto;color:#8b8492;min-width:0}
@@ -26,6 +26,7 @@
 .social-strip .strip-latest span{max-width:32ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;letter-spacing:0;font-weight:700;color:#cfc8d4;text-transform:none}
 .social-strip .strip-latest i{width:7px;height:7px;border-radius:50%;background:#ff2d6f;box-shadow:0 0 10px #ff2d6f;flex:0 0 auto}
 html[data-theme="light"] .social-strip{background:#ffffffee;border-color:var(--line)}
+html[data-theme="light"]{--brand-ink:#111}
 html[data-theme="light"] .social-strip a,html[data-theme="light"] .social-strip .strip-latest span{color:#3a3346}
 @media(max-width:900px){
   .social-strip{top:72px;gap:14px;overflow-x:auto;scrollbar-width:none}
@@ -119,9 +120,10 @@ html[data-theme="light"] .rate-row button{color:#00000026}
 .account-card{position:relative;display:flex;flex-direction:column;gap:9px;padding:30px 26px;background:var(--panel);border:1px solid var(--line);transition:.25s;overflow:hidden}
 .account-card:hover{transform:translateY(-6px);border-color:var(--pink)}
 .account-icon{width:48px;height:48px;display:grid;place-items:center;border:1px solid #ffffff26;color:var(--cyan);margin-bottom:4px}
-.account-card.youtube .account-icon{color:#ff2d55}
-.account-card.tiktok .account-icon{color:#25f4ee}
-.account-card.instagram .account-icon{color:#f0709b}
+.account-icon svg{width:26px;height:26px;display:block}
+.account-card.youtube .account-icon{border-color:#ff000040}
+.account-card.tiktok .account-icon{border-color:#25f4ee40}
+.account-card.instagram .account-icon{border-color:#d6297640}
 .account-card h3{font:900 34px/.9 var(--display);margin:0}
 .account-handle{font-size:12px;font-weight:900;letter-spacing:1px;color:#ffc85a}
 .account-card p:not(.account-handle){color:var(--muted);font-size:13px;line-height:1.7}
