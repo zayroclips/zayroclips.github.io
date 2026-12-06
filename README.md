@@ -36,7 +36,10 @@ node build/pages.mjs
 - `pages.css` — the additive layer for the new pages.
 - `data/videos.json` — uploads synced from the channel RSS feed by GitHub Actions.
 - `sw.js` — service worker: network-first for pages, scripts and data, cache-first for images.
-- `scripts/sync-youtube.mjs`, `.github/workflows/sync-youtube.yml` — the six-hourly sync.
+- `scripts/sync-youtube.mjs` — the RSS sync script.
+- `build/sync-youtube.workflow.yml` — the six-hourly GitHub Actions workflow. Move it to
+  `.github/workflows/sync-youtube.yml` to switch the sync on: pushing it needs a token with
+  the `workflow` scope, which the current one does not have.
 - `tests/smoke.test.mjs` — `npm test`.
 
 ## Content

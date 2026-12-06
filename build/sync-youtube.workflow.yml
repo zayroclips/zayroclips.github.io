@@ -1,3 +1,7 @@
+# Move this file to .github/workflows/sync-youtube.yml to enable the six-hourly
+# upload sync. It is kept out of .github/ here because the token used for this
+# push is not allowed to create workflow files; a token with the `workflow`
+# scope, or the GitHub web UI, can add it in one step.
 name: Sync YouTube uploads
 
 on:

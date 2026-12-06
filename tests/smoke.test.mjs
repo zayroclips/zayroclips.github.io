@@ -68,7 +68,7 @@ test("the feed sync reads the RSS feed and writes data/videos.json", async () =>
   const s = await read("scripts/sync-youtube.mjs");
   assert.match(s, /youtube\.com\/feeds\/videos\.xml/);
   assert.match(s, /data\/videos\.json/);
-  const wf = await read(".github/workflows/sync-youtube.yml");
+  const wf = await read("build/sync-youtube.workflow.yml");
   assert.match(wf, /cron: '17 \*\/6 \* \* \*'/);
   assert.match(wf, /git push/);
 });
