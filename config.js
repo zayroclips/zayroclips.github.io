@@ -9,7 +9,7 @@ window.ZAYRO_CONFIG = {
     tiktok: "https://www.tiktok.com/@zayro.clips1",
     instagram: "https://www.instagram.com/zayroclips1/",
     apiKey: "AIzaSyAmUZck4k7PO_m0ZukzGU_hexVyNT2wiuo", // Referrer-restricted YouTube Data API v3 key (https://zayroclips.github.io/*).
-    statsFallback: { subscribers: 2, views: 2665, videos: 10, asOf: "2026-12-06" },
+    statsFallback: { subscribers: 4, views: 3303, videos: 11, asOf: "2026-12-06" },
     maxVideos: 50
   },
   /* These are your known uploads and remain visible if the API is not configured. */

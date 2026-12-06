@@ -639,17 +639,19 @@
 
   /* ---------- filters ---------- */
   function initFilters() {
+    /* Load-more: one press shows the next batch of clips. Attached once, at the top level. */
+    const moreBtn = $("#seeMoreBtn");
+    if (moreBtn) moreBtn.addEventListener("click", () => { state.limit += 12; renderClips(); });
     const bar = $("#filterList");
     if (bar) {
       bar.addEventListener("click", (e) => {
         const b = e.target.closest("[data-filter]");
         if (!b) return;
         state.filter = b.dataset.filter;
+        state.limit = PAGE === "videos" ? 12 : 4;
         $$(".filter-chip", bar).forEach((x) => x.classList.toggle("active", x === b));
         state.query = "";
-        const moreBtn = $("#seeMoreBtn");
-    if (moreBtn) moreBtn.addEventListener("click", () => { state.limit += 12; renderClips(); });
-    const search = $("#clipSearch");
+        const search = $("#clipSearch");
         if (search) search.value = "";
         renderClips();
       });
