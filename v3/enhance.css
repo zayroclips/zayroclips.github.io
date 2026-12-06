@@ -109,10 +109,12 @@ html[data-theme="light"] #bootScreen{background:#f4f4f8;color:#14141f}
 /* hero: cover art beside the copy, never behind the text */
 .hero-bg{background:linear-gradient(118deg,#09090d 0%,#140d1b 52%,#241029 100%) !important;opacity:1 !important}
 .hero{min-height:auto !important;padding-block:56px 40px}
-.hero-content{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,44%);column-gap:40px;align-items:center;padding-top:10px;padding-bottom:30px}
+.hero-content{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);column-gap:36px;align-items:center;padding-top:10px;padding-bottom:30px}
 .hero-content > *{grid-column:1;min-width:0}
 .hero-content > .hero-art{grid-column:2;grid-row:1 / span 8;align-self:center;justify-self:end;width:100%}
-.hero-art{position:relative}
+.hero-art{position:relative;display:block;text-decoration:none;transition:transform .25s ease,filter .25s ease}
+.hero-art:hover{transform:translateY(-4px);filter:brightness(1.05)}
+.hero-art-badge{position:absolute;inset-block-end:14px;inset-inline-end:14px;z-index:2;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:rgba(8,8,14,.72);color:#fff;font-size:11px;font-weight:900;letter-spacing:1.2px;backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.28)}
 .hero-art:before{content:"";position:absolute;inset:-14% -8%;background:radial-gradient(ellipse at 50% 50%,rgba(139,92,246,.38),rgba(34,211,238,.14) 45%,transparent 72%);filter:blur(6px);z-index:0}
 .hero-art img{position:relative;z-index:1;display:block;width:100%;height:auto;border-radius:22px;border:1px solid rgba(255,255,255,.22);box-shadow:0 30px 70px rgba(0,0,0,.7)}
 .hero-tiktok{justify-self:start;display:inline-flex;align-items:center;gap:8px;margin-top:20px;padding:12px 20px;border:1px solid rgba(255,255,255,.3);border-radius:999px;color:#fff;font-size:11px;font-weight:900;letter-spacing:1.4px;text-decoration:none;background:rgba(255,255,255,.06)}
@@ -255,3 +257,9 @@ html[data-theme="light"] .icon-btn.muted{opacity:1;color:var(--muted)}
 /* keep numeric stats intact in RTL */
 [data-stat],#updatedAt{unicode-bidi:isolate;direction:ltr;white-space:nowrap}
 .stat strong{font-size:clamp(20px,6vw,30px)}
+
+/* decorative section bands */
+.band-art{display:block;width:100%;height:auto;border-radius:18px;border:1px solid var(--z-line);margin:0 0 22px;box-shadow:0 16px 38px rgba(0,0,0,.35)}
+.featured-band .band-art{max-width:1120px;margin:34px auto 26px}
+html[data-theme="light"] .band-art{border-color:rgba(20,20,45,.10);box-shadow:0 14px 30px rgba(30,20,60,.14)}
+@media (max-width:600px){ .band-art{border-radius:14px;margin-bottom:16px} }
