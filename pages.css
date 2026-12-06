@@ -244,3 +244,11 @@ body.has-install-bar{padding-bottom:86px}
   .install-banner{position:static;left:auto;right:auto;bottom:auto;transform:none;margin:16px 12px;width:calc(100% - 24px);max-width:none}
   body.has-install-bar{padding-bottom:0}
 }
+
+/* ---------- hero meta row must never clip or widen the page ---------- */
+.hero-meta{max-width:100%;overflow-wrap:anywhere}
+.hero-content{min-width:0}
+@media(max-width:720px){
+  .hero-meta{font-size:11px;letter-spacing:1px;line-height:2.1;margin-top:34px}
+  .hero-meta b{padding:0 5px}
+}
