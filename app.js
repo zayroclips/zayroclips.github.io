@@ -87,7 +87,7 @@
     if (!btn) return;
     const paint = () => {
       const light = document.documentElement.dataset.theme === "light";
-      btn.textContent = light ? "☀" : "☾";
+      btn.dataset.state = light ? "light" : "dark";
       btn.setAttribute("aria-pressed", String(light));
     };
     paint();
@@ -323,7 +323,7 @@
     const q = state.query.trim().toLowerCase();
     let list = state.videos.slice();
     if (q) list = list.filter((v) => (v.title + " " + gameOf(v)).toLowerCase().includes(q));
-    else if (state.filter === "recent") list = list.slice(0, 3);
+    else if (state.filter === "recent") list = list.slice(0, 4);
     else if (state.filter !== "all") list = list.filter((v) => gameOf(v) === state.filter);
     if (state.sort === "views") list = list.slice().sort((a, b) => (state.views[b.videoId] || 0) - (state.views[a.videoId] || 0));
     else if (state.sort === "old") list = list.slice().sort((a, b) => new Date(a.publishedAt || 0) - new Date(b.publishedAt || 0));
@@ -660,7 +660,7 @@
     window.addEventListener("beforeinstallprompt", (e) => {
       e.preventDefault(); prompt = e;
       const banner = $("#installBanner");
-      if (banner) banner.hidden = false;
+      if (banner) { banner.hidden = false; document.body.classList.add("has-install-bar"); }
     });
     const btn = $("#installButton");
     if (btn) btn.addEventListener("click", async () => {
@@ -669,10 +669,14 @@
       try { await prompt.userChoice; } catch (e) { /* dismissed */ }
       prompt = null;
       const banner = $("#installBanner");
-      if (banner) banner.hidden = true;
+      if (banner) { banner.hidden = true; document.body.classList.remove("has-install-bar"); }
     });
     const dismiss = $("#installDismiss");
-    if (dismiss) dismiss.addEventListener("click", () => { const b = $("#installBanner"); if (b) b.hidden = true; });
+    if (dismiss) dismiss.addEventListener("click", () => {
+      const b = $("#installBanner");
+      if (b) b.hidden = true;
+      document.body.classList.remove("has-install-bar");
+    });
     if ("serviceWorker" in navigator && location.protocol.indexOf("http") === 0) {
       window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
     }

@@ -7,6 +7,7 @@
 window.ZAYRO_I18N = window.ZAYRO_I18N || {};
 
 Object.assign(window.ZAYRO_I18N.en = window.ZAYRO_I18N.en || {}, {
+  seeMore: "SEE MORE ↗",
   navHome: "Home",
   navSocials: "Socials",
   navContact: "Contact",
@@ -162,6 +163,7 @@ Object.assign(window.ZAYRO_I18N.en = window.ZAYRO_I18N.en || {}, {
 });
 
 Object.assign(window.ZAYRO_I18N.ar = window.ZAYRO_I18N.ar || {}, {
+  seeMore: "شاهد المزيد ↗",
   navHome: "الرئيسية",
   navSocials: "حساباتنا",
   navContact: "تواصل",

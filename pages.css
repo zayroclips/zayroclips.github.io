@@ -203,3 +203,20 @@ html[lang="ar"] .hero h1{line-height:1.1}
 /* handles and addresses stay left-to-right inside a right-to-left page */
 .account-handle,.social-handle{unicode-bidi:plaintext}
 html[lang="ar"] .hero h1 em{text-shadow:3px 3px 0 #51213f,0 0 32px #ff4d9d55}
+
+/* ---------- header tool icons ---------- */
+.icon-btn svg{display:block;pointer-events:none}
+.icon-btn .ico-sun{display:none}
+html[data-theme="light"] .icon-btn .ico-sun{display:block}
+html[data-theme="light"] .icon-btn .ico-moon{display:none}
+#soundToggle .sound-off{display:none}
+#soundToggle.muted .sound-waves{display:none}
+#soundToggle.muted .sound-off{display:block}
+
+/* ---------- see more under the four newest clips ---------- */
+.section-foot .see-more{font-size:11px;font-weight:900;letter-spacing:1.2px;color:var(--pink);border-bottom:1px solid var(--pink);padding-bottom:5px}
+
+/* ---------- install bar: a bar that pushes the page, never covers it ---------- */
+.install-banner{max-width:calc(100vw - 30px);white-space:normal;flex-wrap:wrap;justify-content:center;row-gap:8px;text-align:center}
+body.has-install-bar{padding-bottom:86px}
+@media(max-width:720px){.install-banner{left:12px;right:12px;transform:none;bottom:10px;font-size:11px;gap:10px}}
