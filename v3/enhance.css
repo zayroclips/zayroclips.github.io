@@ -128,3 +128,120 @@ html[data-theme="light"] #bootScreen{background:#f4f4f8;color:#14141f}
 }
 @media (max-width:900px){ .header-tiktok{padding:8px 10px;font-size:10px} }
 @media (max-width:600px){ .header-tiktok span{display:none} .header-tiktok{padding:8px 9px} }
+
+/* ---------- light theme: one coherent palette ---------- */
+html[data-theme="light"]{
+  --bg:#f7f6fa; --panel:#ffffff; --panel2:#f0eef8; --text:#15151f; --muted:#5f5f74;
+  --pink:#d81b7c; --cyan:#0d7d89; --orange:#b9521f; --line:rgba(20,20,45,.14);
+}
+html[data-theme="light"] body{background:var(--bg);color:var(--text)}
+html[data-theme="light"] .noise{opacity:.02}
+html[data-theme="light"] .site-header{background:rgba(255,255,255,.92) !important;border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}
+html[data-theme="light"] .site-header .brand-word,
+html[data-theme="light"] .main-nav a{color:var(--text)}
+html[data-theme="light"] .main-nav a:hover{color:var(--pink)}
+html[data-theme="light"] .icon-btn{border-color:var(--line);background:#fff;color:var(--text)}
+html[data-theme="light"] .header-tiktok{color:var(--text);border-color:var(--line);background:#fff}
+html[data-theme="light"] .header-tiktok svg{color:var(--cyan)}
+html[data-theme="light"] .language-control select{background:#fff;color:var(--text);border-color:var(--line)}
+
+/* hero */
+html[data-theme="light"] .hero-bg{background:linear-gradient(118deg,#f7f6fa 0%,#f1ecf8 55%,#e9e2f6 100%) !important}
+html[data-theme="light"] .hero-grid{opacity:.25}
+html[data-theme="light"] .hero h1{color:var(--text)}
+html[data-theme="light"] .hero h1 em{color:var(--pink);text-shadow:none}
+html[data-theme="light"] .hero-copy,
+html[data-theme="light"] .hero-meta,
+html[data-theme="light"] .overline,
+html[data-theme="light"] .hero-index,
+html[data-theme="light"] .scroll-cue{color:var(--muted)}
+html[data-theme="light"] .hero-meta b{color:var(--pink)}
+html[data-theme="light"] .kicker{color:var(--cyan)}
+html[data-theme="light"] .btn.ghost{color:var(--text);border-color:var(--line);background:#fff}
+html[data-theme="light"] .btn.primary{background:var(--pink);color:#fff;box-shadow:5px 5px 0 rgba(13,125,137,.35)}
+html[data-theme="light"] .hero-tiktok{color:var(--text);border-color:var(--line);background:#fff}
+html[data-theme="light"] .hero-tiktok svg{color:var(--cyan)}
+html[data-theme="light"] .hero-art img{border-color:var(--line);box-shadow:0 24px 50px rgba(30,20,60,.18)}
+
+/* ticker + bands */
+html[data-theme="light"] .ticker{background:var(--pink);color:#fff}
+html[data-theme="light"] .featured-band{background:var(--panel2);border-block:1px solid var(--line)}
+html[data-theme="light"] .featured-band h2,
+html[data-theme="light"] .featured-band p{color:var(--text)}
+html[data-theme="light"] .text-link{color:var(--pink)}
+
+/* section chrome */
+html[data-theme="light"] .section-top span,
+html[data-theme="light"] .section-top small{color:var(--muted)}
+html[data-theme="light"] .section-top i{background:var(--line)}
+html[data-theme="light"] .eyebrow{color:var(--cyan)}
+html[data-theme="light"] .section-heading h2{color:var(--text)}
+html[data-theme="light"] .section-heading h2 em{color:var(--pink)}
+html[data-theme="light"] .section-heading > p{color:var(--muted)}
+
+/* cards */
+html[data-theme="light"] .clip-card,
+html[data-theme="light"] .post-card,
+html[data-theme="light"] .community-card,
+html[data-theme="light"] .vote-panel,
+html[data-theme="light"] .idea-panel{background:var(--panel);border:1px solid var(--line);color:var(--text)}
+html[data-theme="light"] .clip-card h3,
+html[data-theme="light"] .post-card h3{color:var(--text)}
+html[data-theme="light"] .clip-card p,
+html[data-theme="light"] .post-card p{color:var(--muted)}
+html[data-theme="light"] .clip-card small,
+html[data-theme="light"] .post-card small{color:var(--cyan)}
+html[data-theme="light"] .post-card span{color:var(--pink)}
+html[data-theme="light"] .card-share{background:#fff;color:var(--text);border-color:var(--line)}
+
+/* filters + search */
+html[data-theme="light"] .filter-chip{background:#fff;border-color:var(--line);color:var(--muted)}
+html[data-theme="light"] .filter-chip.active{background:var(--pink);border-color:var(--pink);color:#fff}
+html[data-theme="light"] #clipSearch{background:#fff;border-color:var(--line);color:var(--text)}
+html[data-theme="light"] #clipSearch::placeholder{color:#9a9aae}
+html[data-theme="light"] .feed-status,
+html[data-theme="light"] .empty-state,
+html[data-theme="light"] .section-foot{color:var(--muted)}
+
+/* games */
+html[data-theme="light"] .games-section{background:var(--panel2)}
+html[data-theme="light"] .game-card{color:#fff}
+
+/* community */
+html[data-theme="light"] .community-section{background:var(--bg)}
+html[data-theme="light"] .poll-option{background:#fff;border-color:var(--line);color:var(--text)}
+html[data-theme="light"] .poll-option b{color:var(--cyan)}
+html[data-theme="light"] .poll-option.selected{background:#fde8f2;border-color:var(--pink)}
+html[data-theme="light"] .idea-row input{background:#fff;border-color:var(--line);color:var(--text)}
+html[data-theme="light"] .rate-row button{background:#fff;border-color:var(--line);color:#b9b9c8}
+html[data-theme="light"] .rate-row button.on{color:#e0a200;border-color:#e0a200}
+html[data-theme="light"] .local-note,
+html[data-theme="light"] .small-note{color:var(--muted)}
+
+/* comments + stats */
+html[data-theme="light"] .embed-shell{background:var(--panel);border-color:var(--line)}
+html[data-theme="light"] .numbers-section{background:var(--panel2);color:var(--text)}
+html[data-theme="light"] .stat{background:#fff;border:1px solid var(--line)}
+html[data-theme="light"] .stat strong{color:var(--text)}
+html[data-theme="light"] .stat span,
+html[data-theme="light"] .stats-note{color:var(--muted)}
+html[data-theme="light"] #statsStatus{color:var(--muted)}
+
+/* closing + footer */
+html[data-theme="light"] .final-cta h2{color:var(--text)}
+html[data-theme="light"] .final-cta h2 em{color:var(--pink)}
+html[data-theme="light"] .site-footer{background:#fff;border-top:1px solid var(--line);color:var(--text)}
+html[data-theme="light"] .site-footer p,
+html[data-theme="light"] .footer-bottom{color:var(--muted)}
+html[data-theme="light"] .footer-links a{color:var(--text)}
+html[data-theme="light"] .footer-links a:hover{color:var(--pink)}
+
+/* modals */
+html[data-theme="light"] .reader-modal article,
+html[data-theme="light"] .video-modal{background:#fff;color:var(--text)}
+html[data-theme="light"] #readerContent h2{color:var(--text)}
+html[data-theme="light"] #readerContent p{color:#33333f}
+html[data-theme="light"] .install-banner{background:#fff;color:var(--text);border-color:var(--line)}
+html[data-theme="light"] #bootScreen{background:#f7f6fa;color:#15151f}
+html[data-theme="light"] #bootScreen .boot-mark{color:#15151f}
+html[data-theme="light"] #zayroToast{background:#15151f;color:#fff}
