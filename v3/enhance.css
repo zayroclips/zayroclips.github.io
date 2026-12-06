@@ -9,14 +9,7 @@
 #bootScreen .boot-bar i{display:block;height:100%;width:40%;border-radius:99px;background:linear-gradient(90deg,#8b5cf6,#22d3ee);animation:bootSlide 1.1s ease-in-out infinite}
 @keyframes bootSlide{0%{transform:translateX(-110%)}100%{transform:translateX(320%)}}
 
-/* cursor */
-.has-cursor, .has-cursor a, .has-cursor button{cursor:none}
-.cursor-dot,.cursor-ring{position:fixed;top:0;left:0;z-index:9998;pointer-events:none;border-radius:50%;translate:-50% -50%}
-.cursor-dot{width:6px;height:6px;background:#22d3ee;box-shadow:0 0 10px #22d3ee}
-.cursor-ring{width:30px;height:30px;border:1.5px solid rgba(139,92,246,.75);transition:width .18s,height .18s,border-color .18s,opacity .18s}
-.cursor-ring.hot{width:46px;height:46px;border-color:rgba(34,211,238,.9)}
-.cursor-ring.press{width:22px;height:22px}
-@media (pointer:coarse){.cursor-dot,.cursor-ring{display:none}}
+/* custom cursor removed at the owner's request */
 
 /* theme */
 :root{--z-bg:#07070b;--z-panel:#111118;--z-line:rgba(255,255,255,.09);--z-text:#ececf4;--z-muted:#9a9ab0}
@@ -111,3 +104,22 @@ html[data-theme="light"] #bootScreen{background:#f4f4f8;color:#14141f}
   .icon-btn{width:32px;height:32px}
   .site-header{overflow:visible}
 }
+
+
+/* hero: cover art beside the copy, never behind the text */
+.hero-bg{background:linear-gradient(118deg,#09090d 0%,#140d1b 52%,#241029 100%) !important;opacity:1 !important}
+.hero{min-height:auto !important;padding-block:56px 40px}
+.hero-content{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,44%);column-gap:40px;align-items:center;padding-top:10px;padding-bottom:30px}
+.hero-content > *{grid-column:1;min-width:0}
+.hero-content > .hero-art{grid-column:2;grid-row:1 / span 8;align-self:center;justify-self:end;width:100%}
+.hero-art img{display:block;width:100%;height:auto;border-radius:22px;border:1px solid rgba(255,255,255,.16);box-shadow:0 28px 60px rgba(0,0,0,.6)}
+.hero-tiktok{display:inline-flex;align-items:center;gap:6px;margin-top:18px;padding:9px 16px;border:1px solid rgba(255,255,255,.3);border-radius:999px;color:#fff;font-size:11px;font-weight:900;letter-spacing:1.4px;text-decoration:none;background:rgba(255,255,255,.06)}
+.hero-tiktok:hover{border-color:#22d3ee}
+.header-tiktok{padding:0 12px;color:#fff;font-size:11px;font-weight:900;letter-spacing:1.3px;text-decoration:none;opacity:.85}
+.header-tiktok:hover{opacity:1;color:#22d3ee}
+@media (max-width:900px){
+  .hero-content{grid-template-columns:1fr;row-gap:18px}
+  .hero-content > .hero-art{grid-column:1;grid-row:auto;order:10;justify-self:stretch;margin-top:6px}
+  .hero h1{font-size:clamp(46px,12vw,76px)}
+}
+@media (max-width:600px){ .header-tiktok{padding:0 6px;font-size:10px} }
