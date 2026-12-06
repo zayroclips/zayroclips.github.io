@@ -194,5 +194,8 @@ html[lang="ar"] h1,html[lang="ar"] h2,html[lang="ar"] h3,html[lang="ar"] h4,
 html[lang="ar"] .hero h1,html[lang="ar"] .section-heading h2,html[lang="ar"] .featured-inner h2,
 html[lang="ar"] .numbers-wrap h2,html[lang="ar"] .final-cta h2,html[lang="ar"] .reader-modal h2,
 html[lang="ar"] .page-hero h1{line-height:1.24}
+html[lang="ar"] h1,html[lang="ar"] h2,html[lang="ar"] h3,html[lang="ar"] h4,
+html[lang="ar"] .hero h1,html[lang="ar"] .vice-card>span,html[lang="ar"] .stat strong,
+html[lang="ar"] .hero-meta,html[lang="ar"] .brand-word{font-family:var(--arabic)}
 html[lang="ar"] .hero h1{line-height:1.1}
 html[lang="ar"] .hero h1 em{text-shadow:3px 3px 0 #51213f,0 0 32px #ff4d9d55}

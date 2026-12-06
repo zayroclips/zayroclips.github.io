@@ -11,7 +11,7 @@ import { dirname, join } from "node:path";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "https://zayroclips.github.io/";
-const V = "404";
+const V = process.env.ASSET_V || new Date().toISOString().replace(/[-:T]/g, "").slice(0, 12);
 
 const NAV = [
   ["index.html", "navHome", "Home", "home"],

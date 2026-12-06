@@ -42,7 +42,7 @@ self.addEventListener("fetch", (event) => {
   if (isDoc || isCode) {
     event.respondWith((async () => {
       try {
-        const fresh = await fetch(req);
+        const fresh = await fetch(req, { cache: "no-store" });
         if (fresh && fresh.ok) {
           const copy = fresh.clone();
           caches.open(CACHE).then((c) => c.put(req, copy));
