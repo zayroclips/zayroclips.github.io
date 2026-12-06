@@ -202,7 +202,8 @@ html[lang="ar"] .hero-meta,html[lang="ar"] .brand-word{font-family:var(--arabic)
 html[lang="ar"] .hero h1{line-height:1.1}
 /* handles and addresses stay left-to-right inside a right-to-left page */
 .account-handle,.social-handle{unicode-bidi:plaintext}
-html[lang="ar"] .hero h1 em{text-shadow:3px 3px 0 #51213f,0 0 32px #ff4d9d55}
+/* the offset shadow is drawn for a Latin baseline and reads as a rule through Arabic glyphs */
+html[lang="ar"] .hero h1 em{text-shadow:none}
 
 /* ---------- header tool icons ---------- */
 .icon-btn svg{display:block;pointer-events:none}
