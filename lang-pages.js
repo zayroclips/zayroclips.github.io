@@ -46,7 +46,7 @@ Object.assign(window.ZAYRO_I18N.en = window.ZAYRO_I18N.en || {}, {
   feedConfigNote: "(saved list)",
   feedEmpty: "The channel feed could not be read. Open the channel on YouTube for the latest uploads.",
   featuredEmpty: "The next drop is on its way.",
-  featuredEyebrow2: "THE SPOTLIGHT / HAND-PICKED MOMENT",
+  featuredEyebrow2: "THE SPOTLIGHT",
   featuredLabel: "NEWEST FROM THE CHANNEL",
   gameGtaSub: "THE CITY IS YOURS ↗",
   gameFortniteSub: "DROP IN. STAND OUT. ↗",

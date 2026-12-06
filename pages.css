@@ -230,6 +230,11 @@ body.has-install-bar{padding-bottom:86px}
 
 /* ---------- strip and install bar on phones ---------- */
 @media(max-width:720px){
+  /* phone hero: no badge over the character, and room around the banner card */
+  .hero-art-badge{display:none}
+  .hero-art{margin-bottom:34px}
+  .hero-art .hero-character{height:238%;bottom:4%;right:-7%}
+  html[dir="rtl"] .hero-art .hero-character{left:-7%}
   .social-strip{padding-inline:14px;gap:14px}
   .social-strip .strip-label{display:none}
   .social-strip .strip-latest span{max-width:16ch}
