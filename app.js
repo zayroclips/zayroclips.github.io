@@ -41,7 +41,9 @@
   const DICT = () => window.ZAYRO_I18N || {};
   const t = (key, fallback) => {
     const d = DICT();
-    return (d[state.lang] && d[state.lang][key]) || (d.en && d.en[key]) || fallback || key;
+    const v = (d[state.lang] && d[state.lang][key]) || (d.en && d.en[key]) || fallback || key;
+    /* Right-to-left: the arrow glyphs in the copy point the other way. */
+    return state.lang === "ar" ? String(v).replace(/\u2197/g, "\u2196").replace(/\u2198/g, "\u2199").replace(/\u2192/g, "\u2190") : v;
   };
 
   function setLanguage(next) {
