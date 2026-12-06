@@ -2434,3 +2434,72 @@ Object.assign(window.ZAYRO_I18N.ja = window.ZAYRO_I18N.ja || {}, {
   ideaNoteShared: "アイデアはチャンネル所有者に直接届きます。アカウント不要。",
   commIntroShared: "ベストクリップに投票し、ゲームを提案し、動画を評価し、今週の瞬間を選んでください。送ったものはすべてチャンネル自身のシートに届きます。",
 });
+
+
+/* Hero index, ticker, game label and language label: translated in every language. */
+Object.assign(window.ZAYRO_I18N.en = window.ZAYRO_I18N.en || {}, {
+  heroIndex: "01 / VICE CITY ENERGY",
+  ticker: "GTA VI　✦　NO REPLAY NEEDED　✦　FORTNITE　✦　PURE CHAOS　✦　GAMING HIGHLIGHTS　✦　AI SCENES　✦　GTA VI　✦　NO REPLAY NEEDED　✦　",
+  gameLabel: "GAME",
+  languageLabel: "Language"
+});
+Object.assign(window.ZAYRO_I18N.ar = window.ZAYRO_I18N.ar || {}, {
+  heroIndex: "01 / طاقة ڤايس سيتي",
+  ticker: "GTA VI　✦　مفيش إعادة　✦　FORTNITE　✦　شوية فوضى　✦　أقوى اللحظات　✦　مشاهد AI　✦　GTA VI　✦　مفيش إعادة　✦　",
+  gameLabel: "لعبة",
+  languageLabel: "اللغة"
+});
+Object.assign(window.ZAYRO_I18N.de = window.ZAYRO_I18N.de || {}, {
+  heroIndex: "01 / VICE-CITY-ENERGIE",
+  ticker: "GTA VI　✦　KEIN REPLAY NÖTIG　✦　FORTNITE　✦　REINES CHAOS　✦　GAMING-HIGHLIGHTS　✦　KI-SZENEN　✦　GTA VI　✦　KEIN REPLAY NÖTIG　✦　",
+  gameLabel: "SPIEL",
+  languageLabel: "Sprache"
+});
+Object.assign(window.ZAYRO_I18N.es = window.ZAYRO_I18N.es || {}, {
+  heroIndex: "01 / ENERGÍA DE VICE CITY",
+  ticker: "GTA VI　✦　SIN REPETIR　✦　FORTNITE　✦　PURO CAOS　✦　MOMENTOS DE JUEGO　✦　ESCENAS IA　✦　GTA VI　✦　SIN REPETIR　✦　",
+  gameLabel: "JUEGO",
+  languageLabel: "Idioma"
+});
+Object.assign(window.ZAYRO_I18N.fr = window.ZAYRO_I18N.fr || {}, {
+  heroIndex: "01 / ÉNERGIE VICE CITY",
+  ticker: "GTA VI　✦　AUCUN REPLAY　✦　FORTNITE　✦　PUR CHAOS　✦　MOMENTS DE JEU　✦　SCÈNES IA　✦　GTA VI　✦　AUCUN REPLAY　✦　",
+  gameLabel: "JEU",
+  languageLabel: "Langue"
+});
+Object.assign(window.ZAYRO_I18N.it = window.ZAYRO_I18N.it || {}, {
+  heroIndex: "01 / ENERGIA VICE CITY",
+  ticker: "GTA VI　✦　NESSUN REPLAY　✦　FORTNITE　✦　PURO CAOS　✦　MOMENTI DI GIOCO　✦　SCENE IA　✦　GTA VI　✦　NESSUN REPLAY　✦　",
+  gameLabel: "GIOCO",
+  languageLabel: "Lingua"
+});
+Object.assign(window.ZAYRO_I18N.pt = window.ZAYRO_I18N.pt || {}, {
+  heroIndex: "01 / ENERGIA VICE CITY",
+  ticker: "GTA VI　✦　SEM REPLAY　✦　FORTNITE　✦　PURO CAOS　✦　MOMENTOS DE JOGO　✦　CENAS DE IA　✦　GTA VI　✦　SEM REPLAY　✦　",
+  gameLabel: "JOGO",
+  languageLabel: "Idioma"
+});
+Object.assign(window.ZAYRO_I18N.ru = window.ZAYRO_I18N.ru || {}, {
+  heroIndex: "01 / ЭНЕРГИЯ ВАЙС-СИТИ",
+  ticker: "GTA VI　✦　БЕЗ ПОВТОРОВ　✦　FORTNITE　✦　ЧИСТЫЙ ХАОС　✦　ЯРКИЕ МОМЕНТЫ　✦　СЦЕНЫ ИИ　✦　GTA VI　✦　БЕЗ ПОВТОРОВ　✦　",
+  gameLabel: "ИГРА",
+  languageLabel: "Язык"
+});
+Object.assign(window.ZAYRO_I18N.id = window.ZAYRO_I18N.id || {}, {
+  heroIndex: "01 / ENERGI VICE CITY",
+  ticker: "GTA VI　✦　TANPA ULANGAN　✦　FORTNITE　✦　KACAU MURNI　✦　MOMEN GAMING　✦　ADEGAN AI　✦　GTA VI　✦　TANPA ULANGAN　✦　",
+  gameLabel: "GAME",
+  languageLabel: "Bahasa"
+});
+Object.assign(window.ZAYRO_I18N.hi = window.ZAYRO_I18N.hi || {}, {
+  heroIndex: "01 / वाइस सिटी एनर्जी",
+  ticker: "GTA VI　✦　कोई रीप्ले नहीं　✦　FORTNITE　✦　पूरा कैओस　✦　गेमिंग हाइलाइट्स　✦　AI सीन　✦　GTA VI　✦　कोई रीप्ले नहीं　✦　",
+  gameLabel: "गेम",
+  languageLabel: "भाषा"
+});
+Object.assign(window.ZAYRO_I18N.ja = window.ZAYRO_I18N.ja || {}, {
+  heroIndex: "01 / バイスシティの熱",
+  ticker: "GTA VI　✦　リプレイ不要　✦　FORTNITE　✦　純粋なカオス　✦　ゲーミング名場面　✦　AIシーン　✦　GTA VI　✦　リプレイ不要　✦　",
+  gameLabel: "ゲーム",
+  languageLabel: "言語"
+});

@@ -86,7 +86,7 @@ function shell({ page, title, desc, titleKey, descKey, path, body }) {
         <button class="icon-btn" id="themeToggle" type="button" title="Switch theme" aria-label="Switch theme" data-i18n-label="themeLabel"><svg class="ico-moon" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M20.4 14.6A8.6 8.6 0 0 1 9.4 3.6a8.6 8.6 0 1 0 11 11Z"/></svg><svg class="ico-sun" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.9"/><path stroke="currentColor" stroke-width="1.9" stroke-linecap="round" d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6"/></svg></button>
         <button class="icon-btn muted" id="soundToggle" type="button" title="Sound" aria-label="Sound effects" data-i18n-label="soundLabel"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" d="M4 9.5h3L12 5.5v13L7 14.5H4Z"/><path class="sound-waves" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="sound-off" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
       </div>
-      <label class="language-control"><span class="sr-only">Language</span>
+      <label class="language-control"><span class="sr-only" data-i18n="languageLabel">Language</span>
         <select id="languageSelect" aria-label="Choose language">${langs}</select>
       </label>
       <a class="header-cta" href="https://youtube.com/@zayroclips-w5o" target="_blank" rel="noopener" data-i18n="subscribe">SUBSCRIBE ↗</a>
@@ -208,11 +208,11 @@ pages.push({
         <a class="hero-tiktok" href="https://www.tiktok.com/@zayro.clips1" target="_blank" rel="noopener">${icon("tiktok")}<span>TIKTOK</span></a>
         <a class="hero-art" href="https://youtube.com/@zayroclips-w5o" target="_blank" rel="noopener" aria-label="ZAYRO CLIPS on YouTube"><img class="hero-character" src="assets/zayro-character.png" alt="ZAYRO, the Zayro Clips character" width="720" height="900" onerror="this.remove()"><img class="hero-art-cover" src="assets/cover-hero.webp" srcset="assets/cover-hero-800.webp 800w, assets/cover-hero.webp 1600w" sizes="(max-width:900px) 92vw, 560px" alt="" width="1600" height="385" decoding="async"><span class="hero-art-badge">▶ YOUTUBE</span></a>
       </div>
-      <div class="hero-index">01 / VICE CITY ENERGY</div>
-      <a class="scroll-cue" href="#featuredClip">SCROLL TO DISCOVER ↓</a>
+      <div class="hero-index" data-i18n="heroIndex">01 / VICE CITY ENERGY</div>
+      <a class="scroll-cue" href="#featuredClip" data-i18n="scrollCue">SCROLL TO DISCOVER ↓</a>
     </section>
 
-    <div class="ticker"><div>GTA VI　✦　NO REPLAY NEEDED　✦　FORTNITE　✦　PURE CHAOS　✦　GAMING HIGHLIGHTS　✦　AI SCENES　✦　GTA VI　✦　NO REPLAY NEEDED　✦　</div></div>
+    <div class="ticker"><div data-i18n="ticker">GTA VI　✦　NO REPLAY NEEDED　✦　FORTNITE　✦　PURE CHAOS　✦　GAMING HIGHLIGHTS　✦　AI SCENES　✦　GTA VI　✦　NO REPLAY NEEDED　✦　</div></div>
 
     <section class="section wrap" id="featuredClip">
       <div class="section-top"><span>01 / <b data-i18n="featuredEyebrow">FEATURED</b></span><i></i><small data-i18n="featuredLabel">NEWEST FROM THE CHANNEL</small></div>
@@ -240,7 +240,7 @@ pages.push({
     <section class="featured-band">
       <div class="wrap featured-inner">
         <div><p class="eyebrow" data-i18n="featuredEyebrow2">THE SPOTLIGHT / HAND-PICKED MOMENT</p><h2><span data-i18n="featuredTitleA">THE CITY</span><br><em data-i18n="featuredTitleB">NEVER SLEEPS.</em></h2><p data-i18n="featuredText">Step into the chaos. Catch the details. Stay for the moments that make every game unforgettable.</p><a class="text-link" href="videos.html" data-i18n="browseLatest">BROWSE LATEST CLIPS ↗</a></div>
-        <div class="vice-card"><div class="sun"></div><div class="skyline"></div><span>ZAYRO<br><b>AFTER DARK</b></span><small>GAMING CULTURE / 2026</small></div>
+        <div class="vice-card"><div class="sun"></div><div class="skyline"></div><span>ZAYRO<br><b data-i18n="viceB">AFTER DARK</b></span><small data-i18n="viceSmall">GAMING CULTURE / 2026</small></div>
       </div>
     </section>
 
@@ -256,10 +256,10 @@ pages.push({
         <div class="section-top"><span>04 / <b data-i18n="gamesIndex">THE PLAYGROUND</b></span><i></i><small data-i18n="gamesLabel">ONE CHANNEL / MANY WORLDS</small></div>
         <div class="section-heading"><div><p class="eyebrow" data-i18n="gamesEyebrow">CHOOSE YOUR WORLD</p><h2><span data-i18n="gamesTitleA">MORE GAMES.</span><br><em data-i18n="gamesTitleB">MORE STORIES.</em></h2></div><p data-i18n="gamesIntro">From neon-soaked streets to last-player-standing chaos. The game changes, the energy doesn't.</p></div>
         <div class="game-grid">
-          <a class="game-card gta" href="games.html#gta"><small>GAME / 01</small><strong>GTA <em>VI</em></strong><span data-i18n="gameGtaSub">THE CITY IS YOURS ↗</span></a>
-          <a class="game-card fortnite" href="games.html#fortnite"><small>GAME / 02</small><strong>FORTNITE</strong><span data-i18n="gameFortniteSub">DROP IN. STAND OUT. ↗</span></a>
-          <a class="game-card ai" href="games.html#ai"><small>GAME / 03</small><strong>AI <em>VIDEO</em></strong><span data-i18n="gameAiSub">MADE BY MACHINE ↗</span></a>
-          <a class="game-card minecraft" href="games.html#minecraft"><small>GAME / 04+</small><strong>MINECRAFT</strong><span data-i18n="gameMinecraftSub">BUILD IT YOUR WAY ↗</span></a>
+          <a class="game-card gta" href="games.html#gta"><small><span data-i18n="gameLabel">GAME</span> / 01</small><strong>GTA <em>VI</em></strong><span data-i18n="gameGtaSub">THE CITY IS YOURS ↗</span></a>
+          <a class="game-card fortnite" href="games.html#fortnite"><small><span data-i18n="gameLabel">GAME</span> / 02</small><strong>FORTNITE</strong><span data-i18n="gameFortniteSub">DROP IN. STAND OUT. ↗</span></a>
+          <a class="game-card ai" href="games.html#ai"><small><span data-i18n="gameLabel">GAME</span> / 03</small><strong>AI <em>VIDEO</em></strong><span data-i18n="gameAiSub">MADE BY MACHINE ↗</span></a>
+          <a class="game-card minecraft" href="games.html#minecraft"><small><span data-i18n="gameLabel">GAME</span> / 04+</small><strong>MINECRAFT</strong><span data-i18n="gameMinecraftSub">BUILD IT YOUR WAY ↗</span></a>
         </div>
       </div>
     </section>
@@ -329,34 +329,34 @@ pages.push({
   body: `${pageHead("gamesIndex", "THE PLAYGROUND", "gamesTitleA", "CHOOSE YOUR", "gamesTitleB", "WORLD.", "gamesPageLead", "Four worlds, four looks. Each game has its own section, its own colour and its own clips.")}
     <section class="section wrap">
       <div class="game-library">
-        <a class="game-card gta" href="#gta"><small>GAME / 01</small><strong>GTA <em>VI</em></strong><span data-i18n="gameGtaSub">THE CITY IS YOURS ↗</span><b class="game-count" id="gameCount-gta"></b></a>
-        <a class="game-card fortnite" href="#fortnite"><small>GAME / 02</small><strong>FORTNITE</strong><span data-i18n="gameFortniteSub">DROP IN. STAND OUT. ↗</span><b class="game-count" id="gameCount-fortnite"></b></a>
-        <a class="game-card ai" href="#ai"><small>GAME / 03</small><strong>AI <em>VIDEO</em></strong><span data-i18n="gameAiSub">MADE BY MACHINE ↗</span><b class="game-count" id="gameCount-ai"></b></a>
-        <a class="game-card minecraft" href="#minecraft"><small>GAME / 04</small><strong>MINECRAFT</strong><span data-i18n="gameMinecraftSub">BUILD IT YOUR WAY ↗</span><b class="game-count" id="gameCount-minecraft"></b></a>
+        <a class="game-card gta" href="#gta"><small><span data-i18n="gameLabel">GAME</span> / 01</small><strong>GTA <em>VI</em></strong><span data-i18n="gameGtaSub">THE CITY IS YOURS ↗</span><b class="game-count" id="gameCount-gta"></b></a>
+        <a class="game-card fortnite" href="#fortnite"><small><span data-i18n="gameLabel">GAME</span> / 02</small><strong>FORTNITE</strong><span data-i18n="gameFortniteSub">DROP IN. STAND OUT. ↗</span><b class="game-count" id="gameCount-fortnite"></b></a>
+        <a class="game-card ai" href="#ai"><small><span data-i18n="gameLabel">GAME</span> / 03</small><strong>AI <em>VIDEO</em></strong><span data-i18n="gameAiSub">MADE BY MACHINE ↗</span><b class="game-count" id="gameCount-ai"></b></a>
+        <a class="game-card minecraft" href="#minecraft"><small><span data-i18n="gameLabel">GAME</span> / 04</small><strong>MINECRAFT</strong><span data-i18n="gameMinecraftSub">BUILD IT YOUR WAY ↗</span><b class="game-count" id="gameCount-minecraft"></b></a>
       </div>
     </section>
 
     <section class="game-world gta" id="gta">
       <div class="wrap game-world-inner">
-        <div class="game-world-copy"><p class="eyebrow">GAME / 01</p><h2>GTA <em>VI</em></h2><p data-i18n="gameGtaCopy">Vice City at full volume: wanted-system guides, police chases, the details nobody notices and the fails that follow.</p><a class="text-link" href="videos.html" data-i18n="watchGame">WATCH THE CLIPS ↗</a></div>
+        <div class="game-world-copy"><p class="eyebrow"><span data-i18n="gameLabel">GAME</span> / 01</p><h2>GTA <em>VI</em></h2><p data-i18n="gameGtaCopy">Vice City at full volume: wanted-system guides, police chases, the details nobody notices and the fails that follow.</p><a class="text-link" href="videos.html" data-i18n="watchGame">WATCH THE CLIPS ↗</a></div>
         <div class="clip-grid game-clips" id="gameGrid-gta"></div>
       </div>
     </section>
     <section class="game-world fortnite" id="fortnite">
       <div class="wrap game-world-inner">
-        <div class="game-world-copy"><p class="eyebrow">GAME / 02</p><h2>FORTNITE</h2><p data-i18n="gameFortniteCopy">Drop in, build fast, clutch harder. Event coverage, clutch endings and the moments that decide a match in the last three seconds.</p><a class="text-link" href="videos.html" data-i18n="watchGame">WATCH THE CLIPS ↗</a></div>
+        <div class="game-world-copy"><p class="eyebrow"><span data-i18n="gameLabel">GAME</span> / 02</p><h2>FORTNITE</h2><p data-i18n="gameFortniteCopy">Drop in, build fast, clutch harder. Event coverage, clutch endings and the moments that decide a match in the last three seconds.</p><a class="text-link" href="videos.html" data-i18n="watchGame">WATCH THE CLIPS ↗</a></div>
         <div class="clip-grid game-clips" id="gameGrid-fortnite"></div>
       </div>
     </section>
     <section class="game-world ai" id="ai">
       <div class="wrap game-world-inner">
-        <div class="game-world-copy"><p class="eyebrow">GAME / 03</p><h2>AI <em>VIDEO</em></h2><p data-i18n="gameAiCopy">Scenes built with AI video generators, then cut and graded like a game trailer. Made by machine, edited by a human, judged by you.</p><a class="text-link" href="videos.html" data-i18n="watchGame">WATCH THE CLIPS ↗</a></div>
+        <div class="game-world-copy"><p class="eyebrow"><span data-i18n="gameLabel">GAME</span> / 03</p><h2>AI <em>VIDEO</em></h2><p data-i18n="gameAiCopy">Scenes built with AI video generators, then cut and graded like a game trailer. Made by machine, edited by a human, judged by you.</p><a class="text-link" href="videos.html" data-i18n="watchGame">WATCH THE CLIPS ↗</a></div>
         <div class="clip-grid game-clips" id="gameGrid-ai"></div>
       </div>
     </section>
     <section class="game-world minecraft" id="minecraft">
       <div class="wrap game-world-inner">
-        <div class="game-world-copy"><p class="eyebrow">GAME / 04</p><h2>MINECRAFT</h2><p data-i18n="gameMinecraftCopy">Builds, redstone and the kind of plans that go wrong in the best way. The calmer world in the ZAYRO universe, until it isn't.</p><a class="text-link" href="videos.html" data-i18n="watchGame">WATCH THE CLIPS ↗</a></div>
+        <div class="game-world-copy"><p class="eyebrow"><span data-i18n="gameLabel">GAME</span> / 04</p><h2>MINECRAFT</h2><p data-i18n="gameMinecraftCopy">Builds, redstone and the kind of plans that go wrong in the best way. The calmer world in the ZAYRO universe, until it isn't.</p><a class="text-link" href="videos.html" data-i18n="watchGame">WATCH THE CLIPS ↗</a></div>
         <div class="clip-grid game-clips" id="gameGrid-minecraft"></div>
       </div>
     </section>
