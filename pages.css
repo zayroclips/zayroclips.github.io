@@ -198,4 +198,6 @@ html[lang="ar"] h1,html[lang="ar"] h2,html[lang="ar"] h3,html[lang="ar"] h4,
 html[lang="ar"] .hero h1,html[lang="ar"] .vice-card>span,html[lang="ar"] .stat strong,
 html[lang="ar"] .hero-meta,html[lang="ar"] .brand-word{font-family:var(--arabic)}
 html[lang="ar"] .hero h1{line-height:1.1}
+/* handles and addresses stay left-to-right inside a right-to-left page */
+.account-handle,.social-handle{unicode-bidi:plaintext}
 html[lang="ar"] .hero h1 em{text-shadow:3px 3px 0 #51213f,0 0 32px #ff4d9d55}
