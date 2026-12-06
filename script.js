@@ -1,132 +1,217 @@
-const config = window.ZAYRO_CONFIG || {};
-const videos = Array.isArray(config.videos) ? config.videos : [];
-const translations = {
-en:{navFeatured:"Featured",navClips:"Clips",navGames:"Games",navAbout:"About",subscribe:"SUBSCRIBE",heroKicker:"THE NEXT LEVEL OF GAMING MOMENTS",heroOverline:"WELCOME TO THE ZAYRO UNIVERSE",heroTitleTop:"PLAY LOUD.",heroTitleMain:"LIVE WILD.",heroDescription:"The wildest missions, funniest fails and insane clutch moments — all in one place.",explore:"EXPLORE THE CLIPS",watchChannel:"WATCH CHANNEL",heroMeta:"GTA VI • FORTNITE • MORE GAMES",scroll:"SCROLL TO DISCOVER",followUs:"FOLLOW THE CHAOS",featuredIndex:"THE SPOTLIGHT",featuredLabel:"HAND-PICKED MOMENT",featuredEyebrow:"FEATURED DROP",featuredTitle:"THE CITY<br>NEVER SLEEPS.",featuredText:"Step into the chaos. Catch the details. Stay for the moments that make every game unforgettable.",browseLatest:"BROWSE LATEST CLIPS",clipsIndex:"THE ARCHIVE",clipsLabel:"FRESH FROM THE CHANNEL",clipsEyebrow:"RECENT UPLOADS",clipsTitle:"LATEST <em>DROPS.</em>",clipsIntro:"Quick hits, big reactions and moments worth watching twice. Pick your next clip.",filterRecent:"RECENTLY ADDED",filterOther:"OTHER GAMES",searchPlaceholder:"Search clips...",emptyState:"No clips match your search yet.",clipsCtaLine:"Watch all our videos here",clipsCtaBtn:"Visit the channel on YouTube",viewYoutube:"VIEW ALL ON YOUTUBE",gamesIndex:"THE PLAYGROUND",gamesLabel:"ONE CHANNEL / MANY WORLDS",gamesEyebrow:"CHOOSE YOUR WORLD",gamesTitle:"MORE GAMES.<br><em>MORE STORIES.</em>",gamesIntro:"From neon-soaked streets to last-player-standing chaos. The game changes, the energy doesn't.",gtaSub:"THE CITY IS YOURS",fortniteSub:"DROP IN. STAND OUT.",moreGames:"MORE<br>GAMES",moreSub:"THE NEXT SURPRISE",numbersEyebrow:"THE COMMUNITY",numbersTitle:"BUILT ON<br><em>BIG MOMENTS.</em>",numbersText:"Every view, every comment and every new subscriber helps build the Zayro universe. Thanks for being part of it.",joinCommunity:"JOIN THE COMMUNITY",subscribers:"SUBSCRIBERS",views:"TOTAL VIEWS",published:"PUBLISHED CLIPS",communityCard:"GOOD GAMES.<br>GREAT PEOPLE.<br><b>UNREAL MOMENTS.</b>",ctaEyebrow:"YOUR NEXT FAVORITE CLIP IS WAITING",ctaTitle:"DON'T JUST<br><em>HEAR ABOUT IT.</em>",subscribeNow:"SUBSCRIBE TO ZAYRO",footerText:"Gaming is better when the moment is shared.",footerNote:"NOT AFFILIATED WITH ROCKSTAR GAMES.",backTop:"BACK TO TOP",play:"PLAY CLIP",short:"SHORT",navBlog:"Blog",blogIndex:"THE BLOG",blogLabel:"READ IT ON THE PAGE",blogEyebrow:"FROM THE BLOG",blogTitle:"GOOD READS.<br><em>RIGHT HERE.</em>",blogIntro:"Short reads from the channel. Open one and read it without leaving the page.",readPost:"READ ARTICLE",allPosts:"ALL ARTICLES",navComments:"Comments",commentsIndex:"THE GUEST BOOK",commentsLabel:"YOUR TURN",commentsEyebrow:"VISITOR COMMENTS",commentsTitle:"LEAVE A <em>MARK.</em>",commentsIntro:"Say what you think about the channel, a clip or an idea for the next one. It goes straight to me.",commentsNote:"No account needed. Comments land in a private sheet only the channel owner can read."},
-ar:{navFeatured:"المميز",navClips:"المقاطع",navGames:"الألعاب",navAbout:"عن القناة",subscribe:"اشترك الآن",heroKicker:"مستوى جديد من لحظات الألعاب",heroOverline:"أهلاً بك في عالم ZAYRO",heroTitleTop:"العب بقوة.",heroTitleMain:"وعِش اللحظة.",heroDescription:"أقوى المهمات وأطرف المواقف واللقطات الحاسمة — كلها في مكان واحد.",explore:"اكتشف المقاطع",watchChannel:"شاهد القناة",heroMeta:"GTA VI • FORTNITE • ألعاب أخرى",scroll:"مرر لاكتشاف المزيد",followUs:"تابع الحماس",featuredIndex:"في دائرة الضوء",featuredLabel:"لحظة مختارة",featuredEyebrow:"اختيار مميز",featuredTitle:"المدينة<br>لا تنام أبداً.",featuredText:"ادخل قلب الأحداث، انتبه للتفاصيل، واستمتع بلحظات تجعل كل لعبة تجربة لا تُنسى.",browseLatest:"تصفح أحدث المقاطع",clipsIndex:"الأرشيف",clipsLabel:"جديد القناة",clipsEyebrow:"أحدث المنشورات",clipsTitle:"أحدث <em>المقاطع.</em>",clipsIntro:"لقطات سريعة وردود فعل قوية ولحظات تستحق المشاهدة مرتين. اختر مقطعك القادم.",filterRecent:"مضاف حديثاً",filterOther:"ألعاب أخرى",searchPlaceholder:"ابحث عن مقطع...",emptyState:"لا توجد مقاطع تطابق بحثك حالياً.",clipsCtaLine:"شاهد جميع فيديوهاتنا هنا",clipsCtaBtn:"زور القناة على يوتيوب",viewYoutube:"شاهد الكل على يوتيوب",gamesIndex:"ساحة اللعب",gamesLabel:"قناة واحدة / عوالم متعددة",gamesEyebrow:"اختر عالمك",gamesTitle:"ألعاب أكثر.<br><em>حكايات أكثر.</em>",gamesIntro:"من شوارع النيون إلى معارك البقاء حتى النهاية. تتغير اللعبة وتبقى الطاقة كما هي.",gtaSub:"المدينة أصبحت ملكك",fortniteSub:"انزل إلى المعركة وتميز",moreGames:"ألعاب<br>أكثر",moreSub:"المفاجأة القادمة",numbersEyebrow:"المجتمع",numbersTitle:"نبني عالمنا<br><em>بلحظات عظيمة.</em>",numbersText:"كل مشاهدة وتعليق ومشترك جديد يساهم في بناء عالم Zayro. شكراً لكونك جزءاً منه.",joinCommunity:"انضم للمجتمع",subscribers:"المشتركون",views:"إجمالي المشاهدات",published:"المقاطع المنشورة",communityCard:"ألعاب ممتعة.<br>أشخاص رائعون.<br><b>لحظات استثنائية.</b>",ctaEyebrow:"مقطعك المفضل القادم في انتظارك",ctaTitle:"لا تكتفِ<br><em>بسماع الحكاية.</em>",subscribeNow:"اشترك في ZAYRO",footerText:"الألعاب أجمل عندما نتشارك لحظاتها.",footerNote:"لا توجد شراكة مع ROCKSTAR GAMES.",backTop:"العودة للأعلى",play:"شاهد المقطع",short:"شورتس",navBlog:"المدونة",blogIndex:"المدونة",blogLabel:"اقرأها على الصفحة",blogEyebrow:"من المدونة",blogTitle:"مقالات.<br><em>اقرأها هنا.</em>",blogIntro:"مقالات قصيرة من القناة. افتح أي مقال واقرأه دون مغادرة الصفحة.",readPost:"اقرأ المقال",allPosts:"كل المقالات",navComments:"التعليقات",commentsIndex:"سجل الزوار",commentsLabel:"دورك",commentsEyebrow:"تعليقات الزوار",commentsTitle:"سيب <em>بصمتك.</em>",commentsIntro:"قول رأيك في القناة أو في مقطع، أو اقترح فكرة للمقطع الجاي. كلامك يوصلني على طول.",commentsNote:"مش محتاج حساب. التعليقات بتوصل في جدول خاص بصاحب القناة بس."},
-es:{navFeatured:"Destacado",navClips:"Clips",navGames:"Juegos",navAbout:"Acerca de",subscribe:"SUSCRÍBETE",heroKicker:"EL SIGUIENTE NIVEL DE MOMENTOS GAMING",heroOverline:"BIENVENIDO AL UNIVERSO ZAYRO",heroTitleTop:"JUEGA FUERTE.",heroTitleMain:"VIVE SALVAJE.",heroDescription:"Misiones increíbles, fails divertidos y jugadas épicas — todo en un solo lugar.",explore:"EXPLORAR CLIPS",watchChannel:"VER CANAL",heroMeta:"GTA VI • FORTNITE • MÁS JUEGOS",scroll:"DESLIZA PARA DESCUBRIR",followUs:"SIGUE EL CAOS",featuredIndex:"EL FOCO",featuredLabel:"MOMENTO SELECCIONADO",featuredEyebrow:"DESTACADO",featuredTitle:"LA CIUDAD<br>NUNCA DUERME.",featuredText:"Entra en el caos y disfruta de los momentos que hacen inolvidable cada juego.",browseLatest:"VER LOS ÚLTIMOS CLIPS",clipsIndex:"EL ARCHIVO",clipsLabel:"RECIÉN EN EL CANAL",clipsEyebrow:"SUBIDAS RECIENTES",clipsTitle:"ÚLTIMOS <em>CLIPS.</em>",clipsIntro:"Acción rápida, grandes reacciones y momentos para ver dos veces.",filterRecent:"AÑADIDOS RECIENTEMENTE",filterOther:"OTROS JUEGOS",searchPlaceholder:"Buscar clips...",emptyState:"No hay clips que coincidan.",clipsCtaLine:"Mira todos nuestros vídeos aquí",clipsCtaBtn:"Visitar el canal en YouTube",viewYoutube:"VER TODO EN YOUTUBE",gamesIndex:"EL PATIO DE JUEGO",gamesLabel:"UN CANAL / MUCHOS MUNDOS",gamesEyebrow:"ELIGE TU MUNDO",gamesTitle:"MÁS JUEGOS.<br><em>MÁS HISTORIAS.</em>",gamesIntro:"De calles de neón a batallas intensas. Cambia el juego, no la energía.",gtaSub:"LA CIUDAD ES TUYA",fortniteSub:"ENTRA Y DESTACA",moreGames:"MÁS<br>JUEGOS",moreSub:"LA PRÓXIMA SORPRESA",numbersEyebrow:"LA COMUNIDAD",numbersTitle:"HECHO DE<br><em>GRANDES MOMENTOS.</em>",numbersText:"Cada vista y cada suscriptor construyen el universo Zayro. Gracias por formar parte.",joinCommunity:"ÚNETE",subscribers:"SUSCRIPTORES",views:"VISUALIZACIONES",published:"CLIPS PUBLICADOS",communityCard:"BUENOS JUEGOS.<br>GRAN GENTE.<br><b>MOMENTOS ÚNICOS.</b>",ctaEyebrow:"TU PRÓXIMO CLIP FAVORITO TE ESPERA",ctaTitle:"NO TE LO<br><em>CUENTEN.</em>",subscribeNow:"SUSCRÍBETE A ZAYRO",footerText:"Jugar es mejor cuando compartimos el momento.",footerNote:"NO AFILIADO A ROCKSTAR GAMES.",backTop:"VOLVER ARRIBA",play:"VER CLIP",short:"SHORT",navBlog:"Blog",blogIndex:"EL BLOG",blogLabel:"LÉELO EN LA PÁGINA",blogEyebrow:"DEL BLOG",blogTitle:"BUENAS LECTURAS.<br><em>AQUÍ MISMO.</em>",blogIntro:"Lecturas cortas del canal. Abre una y léela sin salir de la página.",readPost:"LEER ARTÍCULO",allPosts:"TODOS LOS ARTÍCULOS",navComments:"Comentarios",commentsIndex:"EL LIBRO DE VISITAS",commentsLabel:"TU TURNO",commentsEyebrow:"COMENTARIOS DE VISITANTES",commentsTitle:"DEJA TU <em>HUELLA.</em>",commentsIntro:"Cuéntame qué piensas del canal, de un clip o de una idea para el próximo.",commentsNote:"Sin cuenta. Los comentarios llegan a una hoja privada solo del dueño del canal."},
-pt:{navFeatured:"Destaque",navClips:"Clipes",navGames:"Jogos",navAbout:"Sobre",subscribe:"INSCREVA-SE",heroKicker:"O PRÓXIMO NÍVEL DOS MOMENTOS GAMING",heroOverline:"BEM-VINDO AO UNIVERSO ZAYRO",heroTitleTop:"JOGUE FORTE.",heroTitleMain:"VIVA INTENSO.",heroDescription:"Missões insanas, fails engraçados e jogadas épicas — tudo em um só lugar.",explore:"EXPLORAR CLIPES",watchChannel:"VER CANAL",heroMeta:"GTA VI • FORTNITE • MAIS JOGOS",scroll:"ROLE PARA DESCOBRIR",followUs:"SIGA O CAOS",featuredIndex:"EM DESTAQUE",featuredLabel:"MOMENTO SELECIONADO",featuredEyebrow:"DESTAQUE",featuredTitle:"A CIDADE<br>NUNCA DORME.",featuredText:"Entre no caos e aproveite os momentos que tornam cada jogo inesquecível.",browseLatest:"VER CLIPES RECENTES",clipsIndex:"O ARQUIVO",clipsLabel:"NOVO NO CANAL",clipsEyebrow:"ENVIADOS RECENTEMENTE",clipsTitle:"ÚLTIMOS <em>CLIPES.</em>",clipsIntro:"Ação rápida, reações incríveis e momentos para assistir de novo.",filterRecent:"ADICIONADOS RECENTEMENTE",filterOther:"OUTROS JOGOS",searchPlaceholder:"Buscar clipes...",emptyState:"Nenhum clipe encontrado.",clipsCtaLine:"Veja todos os nossos vídeos aqui",clipsCtaBtn:"Visitar o canal no YouTube",viewYoutube:"VER TUDO NO YOUTUBE",gamesIndex:"O PLAYGROUND",gamesLabel:"UM CANAL / VÁRIOS MUNDOS",gamesEyebrow:"ESCOLHA SEU MUNDO",gamesTitle:"MAIS JOGOS.<br><em>MAIS HISTÓRIAS.</em>",gamesIntro:"Das ruas neon às batalhas intensas. O jogo muda, a energia não.",gtaSub:"A CIDADE É SUA",fortniteSub:"ENTRE E DESTAQUE-SE",moreGames:"MAIS<br>JOGOS",moreSub:"A PRÓXIMA SURPRESA",numbersEyebrow:"A COMUNIDADE",numbersTitle:"FEITO DE<br><em>GRANDES MOMENTOS.</em>",numbersText:"Cada visualização e inscrito ajuda a construir o universo Zayro. Obrigado por fazer parte.",joinCommunity:"JUNTE-SE",subscribers:"INSCRITOS",views:"VISUALIZAÇÕES",published:"CLIPES PUBLICADOS",communityCard:"BONS JOGOS.<br>GENTE BOA.<br><b>MOMENTOS INCRÍVEIS.</b>",ctaEyebrow:"SEU PRÓXIMO CLIPE FAVORITO ESTÁ ESPERANDO",ctaTitle:"NÃO FIQUE SÓ<br><em>NA HISTÓRIA.</em>",subscribeNow:"INSCREVA-SE NO ZAYRO",footerText:"Jogar é melhor quando compartilhamos o momento.",footerNote:"NÃO AFILIADO À ROCKSTAR GAMES.",backTop:"VOLTAR AO TOPO",play:"VER CLIPE",short:"SHORT",navBlog:"Blog",blogIndex:"O BLOG",blogLabel:"LEIA NA PÁGINA",blogEyebrow:"DO BLOG",blogTitle:"BOAS LEITURAS.<br><em>AQUI MESMO.</em>",blogIntro:"Leituras curtas do canal. Abra uma e leia sem sair da página.",readPost:"LER ARTIGO",allPosts:"TODOS OS ARTIGOS",navComments:"Comentários",commentsIndex:"O LIVRO DE VISITAS",commentsLabel:"SUA VEZ",commentsEyebrow:"COMENTÁRIOS DOS VISITANTES",commentsTitle:"DEIXE SUA <em>MARCA.</em>",commentsIntro:"Diga o que acha do canal, de um clipe ou de uma ideia para o próximo.",commentsNote:"Sem conta. Os comentários vão para uma planilha privada só do dono do canal."},
-de:{navFeatured:"Highlight",navClips:"Clips",navGames:"Spiele",navAbout:"Über uns",subscribe:"ABONNIEREN",heroKicker:"DAS NÄCHSTE LEVEL DER GAMING-MOMENTE",heroOverline:"WILLKOMMEN IM ZAYRO-UNIVERSUM",heroTitleTop:"SPIEL LAUT.",heroTitleMain:"LEB WILD.",heroDescription:"Die wildesten Missionen, lustigsten Fails und verrücktesten Clutch-Momente – alles an einem Ort.",explore:"CLIPS ENTDECKEN",watchChannel:"KANAL ANSEHEN",heroMeta:"GTA VI • FORTNITE • MEHR SPIELE",scroll:"SCROLLEN ZUM ENTDECKEN",followUs:"FOLGE DEM CHAOS",featuredIndex:"IM RAMPENLICHT",featuredLabel:"AUSGEWÄHLTER MOMENT",featuredEyebrow:"HIGHLIGHT",featuredTitle:"DIE STADT<br>SCHLÄFT NIE.",featuredText:"Tauch ein ins Chaos. Achte auf die Details. Bleib für die Momente, die jedes Spiel unvergesslich machen.",browseLatest:"NEUESTE CLIPS ANSEHEN",clipsIndex:"DAS ARCHIV",clipsLabel:"FRISCH VOM KANAL",clipsEyebrow:"NEUE UPLOADS",clipsTitle:"NEUESTE <em>CLIPS.</em>",clipsIntro:"Schnelle Treffer, starke Reaktionen und Momente, die man zweimal ansehen will. Such dir deinen nächsten Clip aus.",filterRecent:"KÜRZLICH HINZUGEFÜGT",filterOther:"ANDERE SPIELE",searchPlaceholder:"Clips suchen...",emptyState:"Noch keine passenden Clips gefunden.",clipsCtaLine:"Alle unsere Videos hier ansehen",clipsCtaBtn:"Kanal auf YouTube besuchen",viewYoutube:"ALLES AUF YOUTUBE ANSEHEN",gamesIndex:"DER SPIELPLATZ",gamesLabel:"EIN KANAL / VIELE WELTEN",gamesEyebrow:"WÄHLE DEINE WELT",gamesTitle:"MEHR SPIELE.<br><em>MEHR GESCHICHTEN.</em>",gamesIntro:"Von neonbeleuchteten Straßen bis zum Kampf ums Überleben. Das Spiel wechselt, die Energie bleibt.",gtaSub:"DIE STADT GEHÖRT DIR",fortniteSub:"LANDEN. AUFFALLEN.",moreGames:"MEHR<br>SPIELE",moreSub:"DIE NÄCHSTE ÜBERRASCHUNG",numbersEyebrow:"DIE COMMUNITY",numbersTitle:"GEBAUT AUF<br><em>GROSSEN MOMENTEN.</em>",numbersText:"Jeder Aufruf, jeder Kommentar und jeder neue Abonnent hilft, das Zayro-Universum aufzubauen. Danke, dass du dabei bist.",joinCommunity:"COMMUNITY BEITRETEN",subscribers:"ABONNENTEN",views:"GESAMTAUFRUFE",published:"VERÖFFENTLICHTE CLIPS",communityCard:"GUTE SPIELE.<br>TOLLE LEUTE.<br><b>UNGLAUBLICHE MOMENTE.</b>",ctaEyebrow:"DEIN NÄCHSTER LIEBLINGSCLIP WARTET",ctaTitle:"HÖR NICHT NUR<br><em>DAVON.</em>",subscribeNow:"ZAYRO ABONNIEREN",footerText:"Gaming ist besser, wenn man den Moment teilt.",footerNote:"NICHT MIT ROCKSTAR GAMES VERBUNDEN.",backTop:"NACH OBEN",play:"CLIP ANSEHEN",short:"SHORT",navBlog:"Blog",blogIndex:"DER BLOG",blogLabel:"HIER AUF DER SEITE LESEN",blogEyebrow:"AUS DEM BLOG",blogTitle:"GUTE BEITRÄGE.<br><em>DIREKT HIER.</em>",blogIntro:"Kurze Beiträge vom Kanal. Öffne einen und lies ihn, ohne die Seite zu verlassen.",readPost:"ARTIKEL LESEN",allPosts:"ALLE ARTIKEL",navComments:"Kommentare",commentsIndex:"DAS GÄSTEBUCH",commentsLabel:"DU BIST DRAN",commentsEyebrow:"GÄSTEKOMMENTARE",commentsTitle:"HINTERLASS EINE <em>SPUR.</em>",commentsIntro:"Sag, was du über den Kanal, einen Clip oder eine Idee für den nächsten denkst.",commentsNote:"Kein Konto nötig. Kommentare landen in einer privaten Tabelle, die nur der Kanalinhaber lesen kann."}
-};
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let activeFilter = "recent";
-let currentLang = "en";
-const $ = (s, root=document) => root.querySelector(s);
-const $$ = (s, root=document) => [...root.querySelectorAll(s)];
-function videoId(url=""){const m=url.match(/(?:youtu\.be\/|youtube\.com\/(?:shorts\/|watch\?v=|embed\/))([\w-]{6,})/);return m?m[1]:"";}
-function translate(lang){
-  currentLang=translations[lang]?lang:"en";
-  document.documentElement.lang=currentLang;
-  document.documentElement.dir=currentLang==="ar"?"rtl":"ltr";
-  document.body.dir=currentLang==="ar"?"rtl":"ltr";
-  $$("[data-i18n]").forEach(el=>{const key=el.dataset.i18n;if(translations[currentLang][key])el.innerHTML=translations[currentLang][key];});
-  $$("[data-i18n-placeholder]").forEach(el=>{const key=el.dataset.i18nPlaceholder;if(translations[currentLang][key])el.placeholder=translations[currentLang][key];});
-  localStorage.setItem("zayro-language",currentLang);
-  renderAbout();
-}
-function renderClips(){
-  const q=($("#clipSearch").value||"").trim().toLowerCase();
-  const recentCount=3;
-  let pool=videos;
-  if(q){
-    pool=videos;
-  }else if(activeFilter==="recent"){
-    pool=videos.slice(0,recentCount);
-  }else{
-    pool=videos.filter(v=>{
-      const game=(v.game||"Other").toLowerCase();
-      return activeFilter==="all"||(activeFilter==="Other"?!["gta vi","fortnite"].includes(game):game===activeFilter.toLowerCase());
+(() => {
+  "use strict";
+  const cfg = window.ZAYRO_CONFIG || {};
+  const channel = cfg.channel || {};
+  const $ = (s, root=document) => root.querySelector(s);
+  const $$ = (s, root=document) => [...root.querySelectorAll(s)];
+  const safe = value => String(value ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+  const langs = {
+    en:{navFeatured:"Featured",navClips:"Clips",navBlog:"Blog",navGames:"Games",navCommunity:"Community",navAbout:"About",kicker:"THE NEXT LEVEL OF GAMING MOMENTS",welcome:"WELCOME TO THE ZAYRO UNIVERSE",heroA:"PLAY LOUD.",heroB:"LIVE WILD.",heroCopy:"The wildest missions, funniest fails and insane clutch moments — all in one place.",explore:"EXPLORE THE CLIPS ↘"},
+    ar:{navFeatured:"المميز",navClips:"المقاطع",navBlog:"المدونة",navGames:"الألعاب",navCommunity:"المجتمع",navAbout:"عن القناة",kicker:"المستوى التالي من لحظات الألعاب",welcome:"أهلاً بك في عالم ZAYRO",heroA:"العب بقوة.",heroB:"وعِش اللحظة.",heroCopy:"أقوى المهمات وأطرف المواقف واللقطات الحاسمة — كلها في مكان واحد.",explore:"اكتشف المقاطع ↘"},
+    es:{navFeatured:"Destacado",navClips:"Clips",navBlog:"Blog",navGames:"Juegos",navCommunity:"Comunidad",navAbout:"Acerca de",kicker:"EL SIGUIENTE NIVEL DE MOMENTOS GAMING",welcome:"BIENVENIDO AL UNIVERSO ZAYRO",heroA:"JUEGA FUERTE.",heroB:"VIVE SALVAJE.",heroCopy:"Misiones increíbles, fails divertidos y jugadas épicas — todo en un solo lugar.",explore:"EXPLORAR CLIPS ↘"},
+    pt:{navFeatured:"Destaque",navClips:"Clipes",navBlog:"Blog",navGames:"Jogos",navCommunity:"Comunidade",navAbout:"Sobre",kicker:"O PRÓXIMO NÍVEL DOS MOMENTOS GAMING",welcome:"BEM-VINDO AO UNIVERSO ZAYRO",heroA:"JOGUE FORTE.",heroB:"VIVA INTENSO.",heroCopy:"Missões insanas, fails engraçados e jogadas épicas — tudo em um só lugar.",explore:"EXPLORAR CLIPES ↘"},
+    de:{navFeatured:"Highlight",navClips:"Clips",navBlog:"Blog",navGames:"Spiele",navCommunity:"Community",navAbout:"Über uns",kicker:"DAS NÄCHSTE LEVEL DER GAMING-MOMENTE",welcome:"WILLKOMMEN IM ZAYRO-UNIVERSUM",heroA:"SPIEL LAUT.",heroB:"LEB WILD.",heroCopy:"Die wildesten Missionen, lustigsten Fails und verrücktesten Momente – alles an einem Ort.",explore:"CLIPS ENTDECKEN ↘"}
+  };
+
+  const extraLangs = {
+    hi:{navFeatured:"मुख्य",navClips:"क्लिप्स",navBlog:"ब्लॉग",navGames:"गेम",navCommunity:"समुदाय",navAbout:"हमारे बारे में",kicker:"गेमिंग पलों का अगला स्तर",welcome:"ZAYRO की दुनिया में आपका स्वागत है",heroA:"खेलो ज़ोर से।",heroB:"जियो खुलकर।",heroCopy:"रोमांचक मिशन, मज़ेदार गलतियाँ और शानदार पल — सब एक जगह।",explore:"क्लिप्स देखें ↘"},
+    id:{navFeatured:"Unggulan",navClips:"Klip",navBlog:"Blog",navGames:"Game",navCommunity:"Komunitas",navAbout:"Tentang",kicker:"LEVEL BERIKUTNYA DARI MOMEN GAMING",welcome:"SELAMAT DATANG DI DUNIA ZAYRO",heroA:"BERMAIN TOTAL.",heroB:"HIDUPKAN MOMEN.",heroCopy:"Misi seru, kegagalan lucu, dan momen clutch luar biasa — semuanya di satu tempat.",explore:"JELAJAHI KLIP ↘"},
+    ja:{navFeatured:"注目",navClips:"クリップ",navBlog:"ブログ",navGames:"ゲーム",navCommunity:"コミュニティ",navAbout:"概要",kicker:"ゲームの瞬間を次のレベルへ",welcome:"ZAYROの世界へようこそ",heroA:"思いきり遊べ。",heroB:"最高の瞬間を。",heroCopy:"熱いミッション、笑える失敗、驚きの逆転劇をすべてここで。",explore:"クリップを見る ↘"},
+    fr:{navFeatured:"À la une",navClips:"Clips",navBlog:"Blog",navGames:"Jeux",navCommunity:"Communauté",navAbout:"À propos",kicker:"LE NIVEAU SUPÉRIEUR DES MOMENTS GAMING",welcome:"BIENVENUE DANS L’UNIVERS ZAYRO",heroA:"JOUE À FOND.",heroB:"VIS INTENSÉMENT.",heroCopy:"Missions folles, échecs hilarants et actions décisives — tout au même endroit.",explore:"DÉCOUVRIR LES CLIPS ↘"},
+    it:{navFeatured:"In evidenza",navClips:"Clip",navBlog:"Blog",navGames:"Giochi",navCommunity:"Community",navAbout:"Info",kicker:"IL PROSSIMO LIVELLO DEI MOMENTI GAMING",welcome:"BENVENUTO NELL’UNIVERSO ZAYRO",heroA:"GIOCA AL MASSIMO.",heroB:"VIVI SENZA LIMITI.",heroCopy:"Missioni folli, fail esilaranti e momenti decisivi — tutto in un unico posto.",explore:"SCOPRI LE CLIP ↘"}
+  };
+
+  let lang = localStorage.getItem("zayro-language") || "en";
+  const allLangs = {...langs, ...extraLangs};
+  let filter = "recent";
+  let allVideos = Array.isArray(cfg.videos) ? cfg.videos.slice() : [];
+  let installPrompt = null;
+
+  function setLanguage(next) {
+    lang = (allLangs[next] || (window.ZAYRO_I18N && window.ZAYRO_I18N[next])) ? next : "en";
+    localStorage.setItem("zayro-language", lang);
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+    $("#languageSelect").value = lang;
+    $$("[data-i18n]").forEach(el => { const val = allLangs[lang]?.[el.dataset.i18n]; if (val) el.textContent = val; });
+    renderPosts();
+  }
+
+  function getVideoId(url="") {
+    const m = String(url).match(/(?:youtu\.be\/|youtube\.com\/(?:shorts\/|watch\?v=|embed\/))([\w-]{6,})/);
+    return m ? m[1] : "";
+  }
+  function gameGroup(game="") {
+    const g = game.toLowerCase();
+    if (g.includes("gta")) return "GTA VI";
+    if (g.includes("fortnite")) return "Fortnite";
+    return "Other";
+  }
+  function renderClips() {
+    const query = ($("#clipSearch").value || "").trim().toLowerCase();
+    let items = allVideos.slice();
+    if (query) items = items.filter(v => `${v.title} ${v.game} ${v.type || ""}`.toLowerCase().includes(query));
+    else if (filter === "recent") items = items.slice(0, 3);
+    else if (filter !== "all") items = items.filter(v => gameGroup(v.game || "") === filter);
+    $("#clipGrid").innerHTML = items.map(v => {
+      const id = getVideoId(v.url || "");
+      const thumb = v.thumbnail || (id ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : "");
+      return `<button class="clip-card" type="button" data-video="${safe(id)}" data-url="${safe(v.url || "")}">
+        <span class="clip-thumb">${thumb ? `<img loading="lazy" src="${safe(thumb)}" alt="" onerror="this.style.opacity='.15'">` : ""}<i class="play">▶</i><small>${safe(v.type || "CLIP")}</small></span>
+        <span class="clip-info"><small>${safe(v.game || "GAMING")}</small><strong>${safe(v.title || "Gaming moment")}</strong><span>WATCH MOMENT ↗</span></span>
+      </button>`;
+    }).join("");
+    $("#emptyState").hidden = items.length > 0;
+    $("#clipCount").textContent = `${String(items.length).padStart(2,"0")} CLIPS`;
+  }
+  function openVideo(id, url) {
+    if (!id) { if (url) window.open(url, "_blank", "noopener"); return; }
+    $("#modalFrame").innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0" title="ZAYRO CLIPS video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
+    $("#videoModal").classList.add("open");
+    $("#videoModal").setAttribute("aria-hidden","false");
+    document.body.classList.add("locked");
+  }
+  function closeVideo() {
+    $("#videoModal").classList.remove("open");
+    $("#videoModal").setAttribute("aria-hidden","true");
+    $("#modalFrame").innerHTML = "";
+    document.body.classList.remove("locked");
+  }
+
+  function renderPosts() {
+    const posts = Array.isArray(cfg.posts) ? cfg.posts : [];
+    $("#postGrid").innerHTML = posts.map((p,i) => {
+      const title = p.title?.[lang] || p.title?.en || "ZAYRO ARTICLE";
+      const excerpt = p.excerpt?.[lang] || p.excerpt?.en || "";
+      return `<button class="post-card" type="button" data-post="${i}"><small>${safe(p.tag || "ZAYRO BLOG")}</small><h3>${safe(title)}</h3><p>${safe(excerpt)}</p><span>READ ARTICLE ↗</span></button>`;
+    }).join("");
+  }
+  function openPost(i) {
+    const p = (cfg.posts || [])[i]; if (!p) return;
+    const title = p.title?.[lang] || p.title?.en || "";
+    const body = p.body?.[lang] || p.body?.en || [];
+    $("#readerContent").innerHTML = `<p class="eyebrow">${safe(p.tag || "ZAYRO BLOG")}</p><h2>${safe(title)}</h2>${body.map(t=>`<p>${safe(t)}</p>`).join("")}`;
+    $("#readerModal").classList.add("open");
+    $("#readerModal").setAttribute("aria-hidden","false");
+    document.body.classList.add("locked");
+  }
+  function closePost() {
+    $("#readerModal").classList.remove("open");
+    $("#readerModal").setAttribute("aria-hidden","true");
+    document.body.classList.remove("locked");
+  }
+
+  async function loadYouTube() {
+    if (!channel.apiKey) {
+      $("#feedStatus").textContent = (window.ZAYRO_I18N?.[lang]?.feedNote) || "Updated with every new upload.";
+      setStatsFallback();
+      return;
+    }
+    const base = "https://www.googleapis.com/youtube/v3";
+    const params = new URLSearchParams({part:"snippet,statistics,contentDetails",forHandle:channel.handle || "@zayroclips-w5o",key:channel.apiKey});
+    try {
+      const channelRes = await fetch(`${base}/channels?${params}`);
+      const channelData = await channelRes.json();
+      if (!channelRes.ok || !channelData.items?.length) throw new Error(channelData.error?.message || "Channel lookup failed. Check API key and handle.");
+      const ch = channelData.items[0];
+      const stats = ch.statistics || {};
+      setStat("subscribers", stats.hiddenSubscriberCount ? "Hidden" : stats.subscriberCount);
+      setStat("views", stats.viewCount);
+      setStat("videos", stats.videoCount);
+      $("#statsStatus").textContent = "Public channel statistics loaded from YouTube Data API.";
+      $("#updatedAt").textContent = new Date().toLocaleDateString();
+      const playlist = ch.contentDetails?.relatedPlaylists?.uploads;
+      if (playlist) {
+        const vp = new URLSearchParams({part:"snippet,contentDetails",playlistId:playlist,maxResults:String(Math.min(50,channel.maxVideos || 18)),key:channel.apiKey});
+        const vr = await fetch(`${base}/playlistItems?${vp}`);
+        const vd = await vr.json();
+        if (!vr.ok) throw new Error(vd.error?.message || "Video feed request failed.");
+        const live = (vd.items || []).map(item => {
+          const id = item.contentDetails?.videoId;
+          const title = item.snippet?.title || "Gaming video";
+          const desc = item.snippet?.description || "";
+          const tags = `${title} ${desc}`.toLowerCase();
+          const game = tags.includes("fortnite") ? "Fortnite" : tags.includes("gta") ? "GTA VI" : "Other";
+          return {title,game,url:`https://www.youtube.com/watch?v=${id}`,thumbnail:item.snippet?.thumbnails?.high?.url || item.snippet?.thumbnails?.medium?.url,type:"YOUTUBE"};
+        }).filter(v=>getVideoId(v.url));
+        if (live.length) allVideos = live;
+        $("#feedStatus").textContent = live.length ? `Live · ${live.length} recent uploads` : ((window.ZAYRO_I18N?.[lang]?.feedNote) || "Updated with every new upload.");
+      }
+      renderClips();
+    } catch (err) {
+      $("#feedStatus").textContent = (window.ZAYRO_I18N?.[lang]?.feedNote) || "Updated with every new upload.";
+      setStatsFallback();
+    }
+  }
+  function setStat(key,value) {
+    const el = $(`[data-stat="${key}"]`);
+    if (!el || value === undefined || value === null || value === "") return;
+    el.textContent = typeof value === "string" && !/^\d+$/.test(value) ? value : Number(value).toLocaleString();
+  }
+  function setStatsFallback() {
+    $("#statsStatus").textContent = "Live stats are not configured. No numbers are fabricated.";
+  }
+
+  function initCommunity() {
+    const options = cfg.pollOptions || ["GTA VI","Fortnite","Other Games"];
+    const saved = localStorage.getItem("zayro-vote");
+    $("#pollOptions").innerHTML = options.map(option => `<button type="button" class="poll-option ${saved===option?"selected":""}" data-vote="${safe(option)}"><span>${safe(option)}</span><b>${saved===option?"YOUR VOTE":"VOTE"}</b></button>`).join("");
+    $("#pollOptions").addEventListener("click", e => {
+      const btn = e.target.closest("[data-vote]"); if (!btn) return;
+      localStorage.setItem("zayro-vote", btn.dataset.vote);
+      $$(".poll-option").forEach(b => { b.classList.toggle("selected", b===btn); b.querySelector("b").textContent = b===btn ? "YOUR VOTE" : "VOTE"; });
+      $("#voteNote").textContent = `Saved on this device: ${btn.dataset.vote}. This is not a shared/global poll.`;
+    });
+    $("#ideaForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const idea = $("#ideaInput").value.trim(); if (!idea) return;
+      const list = JSON.parse(localStorage.getItem("zayro-ideas") || "[]");
+      list.unshift({idea,createdAt:new Date().toISOString()});
+      localStorage.setItem("zayro-ideas", JSON.stringify(list.slice(0,20)));
+      $("#ideaInput").value = "";
+      $("#ideaStatus").textContent = "Idea saved in this browser. To collect ideas from all visitors, connect a shared database or form endpoint.";
     });
   }
-  const list=pool.filter(v=>`${v.title} ${v.game} ${v.type}`.toLowerCase().includes(q));
-  $("#clipGrid").innerHTML=list.map((v)=>{
-    const id=videoId(v.url||"");
-    const thumb=v.thumbnail||(id?`https://img.youtube.com/vi/${id}/hqdefault.jpg`:"");
-    const safeTitle=(v.title||"Gaming highlight").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-    return `<article class="clip-card" tabindex="0" role="button" aria-label="${safeTitle}" data-video="${id}" data-url="${v.url||"#"}">
-      <div class="clip-thumb">${thumb?`<img loading="lazy" src="${thumb}" alt="" onerror="this.style.display='none'">`:""}<span class="clip-type">${v.type||"CLIP"}</span><span class="clip-play"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="clip-duration">${v.duration||"PLAY"}</span></div>
-      <div class="clip-info"><span class="clip-game">${(v.game||"GAMING").toUpperCase()}</span><h3>${safeTitle}</h3><div class="clip-card-bottom"><span>${currentLang==="ar"?"شاهد الآن":translations[currentLang].play}</span><b><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg></b></div></div>
-    </article>`;
-  }).join("");
-  $("#emptyState").hidden=list.length>0;
-  $("#clipCount").textContent=`${String(list.length).padStart(2,"0")} ${currentLang==="ar"?"مقاطع": "CLIPS"}`;
-}
-function openVideo(id,url){
-  if(id){$("#modalFrame").innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="Zayro Clips video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;$("#videoModal").classList.add("open");$("#videoModal").setAttribute("aria-hidden","false");document.body.style.overflow="hidden";}
-  else if(url&&url!=="#")window.open(url,"_blank","noopener");
-}
-function closeVideo(){$("#videoModal").classList.remove("open");$("#videoModal").setAttribute("aria-hidden","true");$("#modalFrame").innerHTML="";document.body.style.overflow="";}
-const LINK_ICONS={youtube:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.2s-.2-1.6-.9-2.3c-.9-.9-1.9-.9-2.4-1C16.6 3.5 12 3.5 12 3.5s-4.6 0-7.7.4c-.5.1-1.5.1-2.4 1-.7.7-.9 2.3-.9 2.3S.8 9.1.8 11v1.8c0 1.9.2 3.8.2 3.8s.2 1.6.9 2.3c.9.9 2.1.9 2.7 1 2 .2 7.4.4 7.4.4s4.6 0 7.7-.4c.5-.1 1.5-.1 2.4-1 .7-.7.9-2.3.9-2.3s.2-1.9.2-3.8V11c0-1.9-.2-3.8-.2-3.8zM9.8 15.1V8.4l6.2 3.4-6.2 3.3z"/></svg>',tiktok:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.6 5.8c-1.6-1.2-2.6-3-2.8-4.8h-3.4v13.6c0 1.8-1.5 3.3-3.3 3.3s-3.3-1.5-3.3-3.3 1.5-3.3 3.3-3.3c.3 0 .7 0 1 .1V7.9c-.3 0-.7-.1-1-.1-3.7 0-6.7 3-6.7 6.7s3 6.7 6.7 6.7 6.7-3 6.7-6.7V8.6c1.1.8 2.5 1.3 3.9 1.3v-3.4c-.4 0-.8-.2-1.1-.7z"/></svg>'};
-function renderLinks(){
-  const links=Array.isArray(config.links)?config.links:[];
-  const html=links.filter(l=>l&&l.url&&l.label).map(l=>{
-    const icon=LINK_ICONS[l.key]||"";
-    const handle=l.handle?`<small>${esc(l.handle)}</small>`:"";
-    return `<a class="social-btn ${esc(l.key||"")}" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(l.label)}">${icon}<span>${esc(l.label)}</span>${handle}</a>`;
-  }).join("");
-  const hero=$("#heroLinks");if(hero)hero.innerHTML=html;
-  const foot=$("#footerLinks");if(foot)foot.innerHTML=html;
-}
-function renderAbout(){
-  const el=$("#channelAbout");if(!el)return;
-  const about=(config.channel&&config.channel.about)||{};
-  const text=about[currentLang]||about.en||"";
-  el.textContent=text;
-  el.setAttribute("dir",currentLang==="ar"?"rtl":"ltr");
-}
-const posts=Array.isArray(config.posts)?config.posts:[];
-function postLang(p){return p.versions&&p.versions[currentLang]?currentLang:"en";}
-function renderPosts(){
-  const grid=$("#postGrid");if(!grid)return;
-  grid.innerHTML=posts.map((p,i)=>{
-    const lk=postLang(p);const v=(p.versions||{})[lk];if(!v)return"";
-    const rtl=lk==="ar"?' dir="rtl"':'';
-    return `<article class="post-card" tabindex="0" role="button" aria-label="${esc(v.title||"")}" data-post="${i}"${rtl}>
-      <span class="post-card-tag">${esc(p.tag||"ZAYRO BLOG")}</span>
-      <h3>${esc(v.title||"")}</h3>
-      <p>${esc(v.excerpt||"")}</p>
-      <span class="text-arrow post-read"><span>${translations[currentLang].readPost}</span><b><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg></b></span>
-    </article>`;
-  }).join("");
-}
-function openPost(i){
-  const p=posts[i];if(!p)return;
-  const lk=postLang(p);const v=(p.versions||{})[lk];if(!v)return;
-  const panel=$("#readerPanel");
-  panel.setAttribute("dir",lk==="ar"?"rtl":"ltr");
-  panel.setAttribute("lang",lk);
-  $("#readerTag").textContent=p.tag||"ZAYRO BLOG";
-  $("#readerTitle").textContent=v.title||"";
-  $("#readerBody").innerHTML=(Array.isArray(v.body)?v.body:[]).map(par=>`<p>${esc(par)}</p>`).join("");
-  $("#postReader").classList.add("open");
-  $("#postReader").setAttribute("aria-hidden","false");
-  $("#postReader").scrollTop=0;
-  document.body.style.overflow="hidden";
-}
-function closePost(){const r=$("#postReader");if(!r.classList.contains("open"))return;r.classList.remove("open");r.setAttribute("aria-hidden","true");document.body.style.overflow="";}
-function setStats(){
-  const stats=config.stats||{};
-  $$("[data-stat]").forEach(el=>{const value=stats[el.dataset.stat];el.textContent=value===null||value===undefined||value===""?"—":Number(value).toLocaleString();});
-}
-function init(){
-  $("#year").textContent=new Date().getFullYear();
-  const saved=localStorage.getItem("zayro-language")||"en";
-  $("#languageSelect").value=translations[saved]?saved:"en";translate($("#languageSelect").value);
-  $("#languageSelect").addEventListener("change",e=>{translate(e.target.value);renderClips();renderPosts();});
-  $$("#filterList [data-filter]").forEach(btn=>btn.addEventListener("click",()=>{activeFilter=btn.dataset.filter;$$("#filterList button").forEach(b=>b.classList.toggle("active",b===btn));renderClips();}));
-  $("#clipSearch").addEventListener("input",renderClips);
-  $("#clipGrid").addEventListener("click",e=>{const card=e.target.closest(".clip-card");if(card)openVideo(card.dataset.video,card.dataset.url);});
-  $("#clipGrid").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.classList.contains("clip-card")){e.preventDefault();openVideo(e.target.dataset.video,e.target.dataset.url);}});
-  $("#postGrid").addEventListener("click",e=>{const card=e.target.closest(".post-card");if(card)openPost(Number(card.dataset.post));});
-  $("#postGrid").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.classList.contains("post-card")){e.preventDefault();openPost(Number(e.target.dataset.post));}});
-  $("#readerClose").addEventListener("click",closePost);
-  $("#readerBack").addEventListener("click",closePost);
-  $("#postReader").addEventListener("click",e=>{if(e.target.id==="postReader")closePost();});
-  $("#modalClose").addEventListener("click",closeVideo);
-  $("#videoModal").addEventListener("click",e=>{if(e.target.id==="videoModal")closeVideo();});
-  document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeVideo();closePost();}});
-  $("#menuToggle").addEventListener("click",()=>{const open=$("#mainNav").classList.toggle("open");$("#menuToggle").setAttribute("aria-expanded",String(open));});
-  $$("#mainNav a").forEach(a=>a.addEventListener("click",()=>{$("#mainNav").classList.remove("open");$("#menuToggle").setAttribute("aria-expanded","false");}));
-  $$("[data-game-filter]").forEach(a=>a.addEventListener("click",()=>{activeFilter=a.dataset.gameFilter;$$("[data-filter]").forEach(b=>b.classList.toggle("active",b.dataset.filter===activeFilter));renderClips();}));
-  setStats();renderClips();renderPosts();renderLinks();
-}
-document.addEventListener("DOMContentLoaded",init);
+
+  function initPwa() {
+    if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+      window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(err => console.warn("Service worker:",err)));
+    }
+    window.addEventListener("beforeinstallprompt", e => {
+      e.preventDefault(); installPrompt = e; $("#installBanner").hidden = false;
+    });
+    $("#installButton").addEventListener("click", async () => {
+      if (!installPrompt) return;
+      installPrompt.prompt(); await installPrompt.userChoice; installPrompt = null; $("#installBanner").hidden = true;
+    });
+    $("#installDismiss").addEventListener("click", () => $("#installBanner").hidden = true);
+  }
+
+  function init() {
+    $("#year").textContent = new Date().getFullYear();
+    setLanguage(lang);
+    $("#languageSelect").addEventListener("change", e => setLanguage(e.target.value));
+    $("#menuToggle").addEventListener("click", () => {
+      const open = $("#mainNav").classList.toggle("open");
+      $("#menuToggle").setAttribute("aria-expanded", String(open));
+    });
+    $$("#mainNav a").forEach(a => a.addEventListener("click", () => $("#mainNav").classList.remove("open")));
+    $("#filterList").addEventListener("click", e => {
+      const b = e.target.closest("[data-filter]"); if (!b) return;
+      filter = b.dataset.filter;
+      $$(".filter-chip").forEach(x=>x.classList.toggle("active",x===b));
+      renderClips();
+    });
+    $("#clipSearch").addEventListener("input", renderClips);
+    $("#clipGrid").addEventListener("click", e => { const b=e.target.closest("[data-video]"); if(b) openVideo(b.dataset.video,b.dataset.url); });
+    $("#postGrid").addEventListener("click", e => { const b=e.target.closest("[data-post]"); if(b) openPost(Number(b.dataset.post)); });
+    $("#modalClose").addEventListener("click",closeVideo);
+    $("#readerClose").addEventListener("click",closePost);
+    $("#videoModal").addEventListener("click",e=>{if(e.target.id==="videoModal")closeVideo();});
+    $("#readerModal").addEventListener("click",e=>{if(e.target.id==="readerModal")closePost();});
+    document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeVideo();closePost();}});
+    $$("[data-game-filter]").forEach(b=>b.addEventListener("click",()=>{filter=b.dataset.gameFilter;$$(".filter-chip").forEach(x=>x.classList.toggle("active",x.dataset.filter===filter));$("#clipSearch").value="";renderClips();location.hash="#clips";}));
+    initCommunity(); initPwa(); renderClips(); renderPosts(); loadYouTube();
+  }
+  document.addEventListener("DOMContentLoaded", init);
+})();

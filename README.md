@@ -1,43 +1,32 @@
-# Zayro Clips 2.0
+# Zayro Clips — zayroclips.github.io
 
-A responsive, static gaming creator website designed for GitHub Pages. The visual direction uses an original neon Vice-City-inspired palette and cinematic city artwork drawn with CSS. It is not affiliated with Rockstar Games.
+Static site for the Zayro Clips gaming channel, served at https://zayroclips.github.io/ .
+Original neon Vice-City-inspired artwork and CSS. Not affiliated with Rockstar Games.
 
-## Files
-- `index.html` — page structure, metadata, sections, video modal.
-- `styles.css` — responsive visual system, desktop/tablet/mobile layouts, RTL support.
-- `script.js` — language switching, video filtering/search, YouTube modal, stats.
-- `config.js` — channel links, real clip list, and optional channel statistics.
-- `assets/favicon.svg` — site icon.
+## Files (site root)
+- `index.html` — page structure, sections, video modal, blog reader, comments form.
+- `styles.css`, `enhance.css` — visual system, responsive layouts, RTL support.
+- `script.js`, `enhance.js` — language switching, filters, YouTube modal, blog reader, theme.
+- `config.js` — channel links, clip list, blog articles (all 11 languages), stats.
+- `lang.js` — interface strings for the 11 languages.
+- `manifest.webmanifest`, `sw.js` — installable app + offline cache (scope `/`).
+- `assets/` — logo, favicons, banner, section bands, hero cover, OG image.
 
 ## Update clips
 Edit `config.js` and add objects to `videos`:
 ```js
 { title: "Your video title", game: "Fortnite", type: "SHORTS", url: "https://youtube.com/shorts/VIDEO_ID", duration: "SHORT" }
 ```
-Supported game filters: `GTA VI`, `Fortnite`, and any other value (shown under Other Games). YouTube thumbnails are loaded automatically from the video ID. You may set a custom `thumbnail` URL if needed.
 
-## Update statistics
-Set verified values only:
-```js
-stats: { subscribers: 1200, views: 45000, clips: 38 }
-```
-Leave a value as `null` to display an em dash. No fake counters are prefilled.
+## Update the blog
+Blog posts live in `config.js` (`blog` / per-language bodies). Each post needs a body for
+`ar, en, es, ru, pt, de, hi, id, ja, fr, it`; missing bodies fall back to English.
 
-## Change languages
-The language selector supports English, Arabic, Spanish and Portuguese. Translation strings are in `script.js`. Arabic automatically switches the page to RTL.
-
-## Publish on GitHub Pages
-1. Download and extract `zayro-clips-2.zip`.
-2. Open the repository: https://github.com/Ownershehata2030m/zayroclips-links
-3. Choose **Add file → Upload files**.
-4. Upload the contents of the extracted folder to the repository root (not the enclosing folder). Replace `index.html`, `styles.css`, `script.js`, and `config.js`; upload the `assets` folder.
-5. Scroll down and commit to the `main` branch.
-6. In **Settings → Pages**, confirm **Deploy from a branch**, branch `main`, folder `/(root)`.
-7. Wait for the Pages deployment, then hard-refresh the live site (Ctrl+F5).
+## Publish
+Commit to `main`. GitHub Pages serves the repository root.
+Bump the `CACHE` constant in `sw.js` whenever HTML, CSS or JS changes, so returning
+visitors are not served a stale copy.
 
 ## Notes
-- This is a static website; no server or paid hosting is required.
-- The YouTube player opens in a privacy-enhanced embed when a video card is clicked.
-- For accurate thumbnails, keep video URLs valid and public.
-- The subscriber/view counts are not fetched live. GitHub Pages cannot safely access YouTube private API credentials; update them manually or connect a suitable public data service later.
-- The GTA VI-inspired visual mood is original CSS artwork, not official game artwork or logos.
+- `backup/root-before-v3` branch holds the previous (pre-multilingual) root site.
+- `/v3/` now redirects to `/`; the site itself lives only at the root.
