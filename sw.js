@@ -1,4 +1,4 @@
-const CACHE = "zayro-clips-2026-12-06";
+const CACHE = "zayro-clips-2026-12-06-key";
 const CORE = ["./","./index.html","./styles.css","./config.js","./script.js","./enhance.js","./enhance.css","./manifest.webmanifest","./lang.js"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(CORE)).then(() => self.skipWaiting()));

@@ -6,7 +6,7 @@ window.ZAYRO_CONFIG = {
     handle: "@zayroclips-w5o",
     youtube: "https://youtube.com/@zayroclips-w5o",
     tiktok: "https://www.tiktok.com/@zayroclips3",
-    apiKey: "", // Add a referrer-restricted YouTube Data API v3 key to enable automatic feed + stats.
+    apiKey: "AIzaSyAmUZck4k7PO_m0ZukzGU_hexVyNT2wiuo", // Referrer-restricted YouTube Data API v3 key (https://zayroclips.github.io/*).
     statsFallback: { subscribers: 2, views: 2665, videos: 10, asOf: "2026-12-06" },
     maxVideos: 18
   },
