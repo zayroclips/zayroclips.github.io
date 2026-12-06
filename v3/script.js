@@ -28,7 +28,7 @@
   let installPrompt = null;
 
   function setLanguage(next) {
-    lang = allLangs[next] ? next : "en";
+    lang = (allLangs[next] || (window.ZAYRO_I18N && window.ZAYRO_I18N[next])) ? next : "en";
     localStorage.setItem("zayro-language", lang);
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
