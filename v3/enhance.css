@@ -102,3 +102,12 @@ html[data-theme="light"] #bootScreen{background:#f4f4f8;color:#14141f}
   .community-grid{grid-template-columns:1fr}
   .embed-shell iframe{min-height:700px}
 }
+
+/* keep the language control inside the phone header */
+@media (max-width:600px){
+  #soundToggle{display:none}
+  .language-control select{max-width:60px;min-width:0;padding-inline:4px;font-size:11px}
+  .header-tools{gap:4px}
+  .icon-btn{width:32px;height:32px}
+  .site-header{overflow:visible}
+}
