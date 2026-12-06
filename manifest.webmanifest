@@ -1,24 +1,23 @@
 {
-  "name": "ZAYRO CLIPS — Enter the Game",
+  "name": "ZAYRO CLIPS — Gaming Universe",
   "short_name": "ZAYRO CLIPS",
-  "description": "Gaming highlights, clips and stories from ZAYRO CLIPS.",
-  "start_url": "/",
-  "scope": "/",
+  "description": "GTA VI, Fortnite, AI video and Minecraft clips from ZAYRO CLIPS, in eleven languages.",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#09090d",
   "theme_color": "#09090d",
+  "lang": "en",
+  "dir": "auto",
+  "categories": ["games", "entertainment"],
   "icons": [
-    {
-      "src": "/assets/2-favicon.png",
-      "sizes": "any",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "/assets/3-apple-touch-icon.png",
-      "sizes": "180x180",
-      "type": "image/png",
-      "purpose": "any"
-    }
+    { "src": "assets/3-apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "assets/2-favicon.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ],
+  "shortcuts": [
+    { "name": "Clips", "url": "./videos.html" },
+    { "name": "Games", "url": "./games.html" },
+    { "name": "Community", "url": "./community.html" }
   ]
 }

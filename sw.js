@@ -1,41 +1,74 @@
-const CACHE = "zayro-clips-2026-12-06-live1";
-const CORE = ["./","./index.html","./styles.css","./config.js","./script.js","./enhance.js","./enhance.css","./manifest.webmanifest","./lang.js"];
-self.addEventListener("install", event => {
-  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(CORE)).then(() => self.skipWaiting()));
+/* ZAYRO CLIPS service worker.
+   Rules that matter for a site that changes often:
+   - pages, scripts, styles and data are network-first, so a returning visitor
+     can never be pinned to an old copy of app.js or config.js;
+   - images are cache-first (they never change under the same name);
+   - the cache name carries a version, and activation deletes every other cache. */
+const VERSION = "2026-12-06-v4-1";
+const CACHE = "zayro-clips-" + VERSION;
+const CORE = [
+  "./", "./index.html", "./videos.html", "./games.html", "./blog.html",
+  "./community.html", "./socials.html", "./about.html", "./contact.html",
+  "./styles.css", "./enhance.css", "./pages.css",
+  "./config.js", "./lang.js", "./lang-pages.js", "./app.js",
+  "./manifest.webmanifest", "./assets/1-logo.jpg"
+];
+
+self.addEventListener("install", (event) => {
+  event.waitUntil(
+    caches.open(CACHE)
+      .then((cache) => Promise.all(CORE.map((url) => cache.add(url).catch(() => null))))
+      .then(() => self.skipWaiting())
+  );
 });
-self.addEventListener("activate", event => {
-  event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+
+self.addEventListener("activate", (event) => {
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)));
+    await self.clients.claim();
+  })());
 });
-self.addEventListener("fetch", event => {
+
+self.addEventListener("fetch", (event) => {
   const req = event.request;
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
-  const isDoc = req.mode === "navigate" || (req.headers.get("accept") || "").includes("text/html") || /\.(html)$/.test(url.pathname);
-  const isConfig = /\/config\.js$/.test(url.pathname);
-  if (isConfig) {
-    // network first: a new API key or video list must reach visitors on the next load
-    event.respondWith(fetch(req).then(res => {
-      const copy = res.clone();
-      caches.open(CACHE).then(c => c.put(req, copy));
-      return res;
-    }).catch(() => caches.match(req)));
+
+  const isDoc = req.mode === "navigate" || (req.headers.get("accept") || "").includes("text/html");
+  const isCode = /\.(js|css|json|webmanifest)$/.test(url.pathname);
+
+  if (isDoc || isCode) {
+    event.respondWith((async () => {
+      try {
+        const fresh = await fetch(req);
+        if (fresh && fresh.ok) {
+          const copy = fresh.clone();
+          caches.open(CACHE).then((c) => c.put(req, copy));
+        }
+        return fresh;
+      } catch (err) {
+        const hit = await caches.match(req);
+        if (hit) return hit;
+        if (isDoc) {
+          const fallback = await caches.match("./index.html");
+          if (fallback) return fallback;
+        }
+        throw err;
+      }
+    })());
     return;
   }
-  if (isDoc) {
-    // network first: a returning visitor must never be stuck on an old page
-    event.respondWith(fetch(req).then(res => {
-      const copy = res.clone();
-      caches.open(CACHE).then(c => c.put(req, copy));
-      return res;
-    }).catch(() => caches.match(req).then(hit => hit || caches.match("./index.html"))));
-    return;
-  }
-  event.respondWith(caches.match(req).then(cached => {
-    const fresh = fetch(req).then(res => {
-      if (res && res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
-      return res;
-    }).catch(() => cached);
-    return cached || fresh;
-  }));
+
+  event.respondWith((async () => {
+    const cached = await caches.match(req);
+    if (cached) return cached;
+    const fresh = await fetch(req);
+    if (fresh && fresh.ok) {
+      const copy = fresh.clone();
+      caches.open(CACHE).then((c) => c.put(req, copy));
+    }
+    return fresh;
+  })());
 });

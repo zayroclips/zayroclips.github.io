@@ -4,44 +4,46 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#09090d">
-  <meta name="description" content="ZAYRO CLIPS — unforgettable gaming moments, GTA VI highlights, Fortnite plays and more.">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="ZAYRO CLIPS — Enter the Game">
-  <meta property="og:description" content="Big plays. Wild moments. One gaming universe.">
-  <meta property="og:url" content="https://zayroclips.github.io/">
-  <link rel="canonical" href="https://zayroclips.github.io/">
-  <meta name="twitter:card" content="summary_large_image">
   <title>ZAYRO CLIPS — Enter the Game</title>
+  <meta name="description" content="Gaming highlights, GTA VI guides, Fortnite moments and AI-made scenes from ZAYRO CLIPS. Watch every clip in the site and vote on what comes next." data-i18n-content="metaDescHome">
+  <link rel="canonical" href="https://zayroclips.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ZAYRO CLIPS — Enter the Game" data-i18n-content="metaTitleHome">
+  <meta property="og:description" content="Gaming highlights, GTA VI guides, Fortnite moments and AI-made scenes from ZAYRO CLIPS. Watch every clip in the site and vote on what comes next." data-i18n-content="metaDescHome">
+  <meta property="og:url" content="https://zayroclips.github.io/">
   <meta property="og:image" content="https://zayroclips.github.io/assets/og-cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://zayroclips.github.io/assets/og-cover.jpg">
-  <link rel="icon" href="/assets/2-favicon.png" type="image/png">
-  <link rel="apple-touch-icon" href="/assets/3-apple-touch-icon.png">
+  <link rel="icon" href="assets/2-favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/3-apple-touch-icon.png">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://i.ytimg.com">
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=401">
-  <link rel="stylesheet" href="enhance.css?v=401">
+  <link rel="stylesheet" href="styles.css?v=404">
+  <link rel="stylesheet" href="enhance.css?v=404">
+  <link rel="stylesheet" href="pages.css?v=404">
 </head>
-<body>
-  <div id="bootScreen" aria-hidden="true">
-    <div class="boot-mark">ZAYRO<span>CLIPS</span></div>
-    <div class="boot-bar"><i></i></div>
-  </div>
+<body data-page="home">
+  <div id="bootScreen" aria-hidden="true"><div class="boot-mark">ZAYRO<span>CLIPS</span></div><div class="boot-bar"><i></i></div></div>
   <div class="noise" aria-hidden="true"></div>
+
   <header class="site-header" id="top">
-    <a class="brand" href="#top" aria-label="Zayro Clips home">
-      <img class="brand-logo" src="/assets/1-logo.jpg" alt="" width="48" height="48">
+    <a class="brand" href="index.html" aria-label="Zayro Clips home">
+      <img class="brand-logo" src="assets/1-logo.jpg" alt="" width="48" height="48">
       <span class="brand-word">ZAYRO<span>CLIPS</span></span>
     </a>
     <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
-    <nav class="main-nav" id="mainNav">
-      <a href="#featured" data-i18n="navFeatured">Featured</a>
-      <a href="#clips" data-i18n="navClips">Clips</a>
-      <a href="#blog" data-i18n="navBlog">Blog</a>
-      <a href="#games" data-i18n="navGames">Games</a>
-      <a href="#community" data-i18n="navCommunity">Community</a>
-      <a href="#about" data-i18n="navAbout">About</a>
+    <nav class="main-nav" id="mainNav" aria-label="Main">
+        <a href="index.html" data-i18n="navHome" aria-current="page" class="is-current">Home</a>
+        <a href="videos.html" data-i18n="navClips">Clips</a>
+        <a href="games.html" data-i18n="navGames">Games</a>
+        <a href="blog.html" data-i18n="navBlog">Blog</a>
+        <a href="community.html" data-i18n="navCommunity">Community</a>
+        <a href="socials.html" data-i18n="navSocials">Socials</a>
+        <a href="about.html" data-i18n="navAbout">About</a>
+        <a href="contact.html" data-i18n="navContact">Contact</a>
     </nav>
     <div class="header-actions">
       <div class="header-tools">
@@ -49,158 +51,160 @@
         <button class="icon-btn muted" id="soundToggle" type="button" aria-label="Sound effects" data-i18n-label="soundLabel">♪̸</button>
       </div>
       <label class="language-control"><span class="sr-only">Language</span>
-        <select id="languageSelect" aria-label="Choose language">
-          <option value="en">EN</option><option value="ar">عربي</option><option value="es">ES</option><option value="pt">PT</option><option value="de">DE</option><option value="hi">हिन्दी</option><option value="id">ID</option><option value="ja">日本語</option><option value="fr">FR</option><option value="it">IT</option><option value="ru">РУС</option>
-        </select>
+        <select id="languageSelect" aria-label="Choose language"><option value="en">EN</option><option value="ar">عربي</option><option value="es">ES</option><option value="pt">PT</option><option value="de">DE</option><option value="hi">हिन्दी</option><option value="id">ID</option><option value="ja">日本語</option><option value="fr">FR</option><option value="it">IT</option><option value="ru">РУС</option></select>
       </label>
-      <a class="header-tiktok" href="https://www.tiktok.com/@zayroclips3" target="_blank" rel="noopener" aria-label="ZAYRO CLIPS on TikTok"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path fill="currentColor" d="M16.6 5.8a5.6 5.6 0 0 1-1.2-3.3h-3v11.9a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V8.8a5.7 5.7 0 1 0 4.8 5.6V9a8.5 8.5 0 0 0 4.2 1.2V7.2a5.5 5.5 0 0 1-3-1.4z"/></svg><span>TIKTOK</span></a>
       <a class="header-cta" href="https://youtube.com/@zayroclips-w5o" target="_blank" rel="noopener" data-i18n="subscribe">SUBSCRIBE ↗</a>
     </div>
   </header>
 
-  <main>
+  <div class="social-strip" aria-label="Social accounts">
+    <span class="strip-label" data-i18n="followEverywhere">FOLLOW EVERYWHERE</span>
+    <a href="https://youtube.com/@zayroclips-w5o" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M16.6 5.8a5.6 5.6 0 0 1-1.2-3.3h-3v11.9a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V8.8a5.7 5.7 0 1 0 4.8 5.6V9a8.5 8.5 0 0 0 4.2 1.2V7.2a5.5 5.5 0 0 1-3-1.4z"/></svg><span>YouTube</span></a>
+    <a href="https://www.tiktok.com/@zayroclips3" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M16.6 5.8a5.6 5.6 0 0 1-1.2-3.3h-3v11.9a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V8.8a5.7 5.7 0 1 0 4.8 5.6V9a8.5 8.5 0 0 0 4.2 1.2V7.2a5.5 5.5 0 0 1-3-1.4z"/></svg><span>TikTok</span></a>
+    <a href="https://www.instagram.com/zayroclips1/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.3 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.1.4.3 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.3 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.1-1 .3-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.8-.3-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.1-.4-.3-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c.1-1.2.3-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.1 1-.3 2.2-.4C8.4 2.2 8.8 2.2 12 2.2Zm0 4.9a4.9 4.9 0 1 1 0 9.8 4.9 4.9 0 0 1 0-9.8Zm0 8.1a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4Zm6.3-8.3a1.2 1.2 0 1 1-2.3 0 1.2 1.2 0 0 1 2.3 0Z"/></svg><span>Instagram</span></a>
+    <a class="strip-latest" id="stripLatest" href="https://youtube.com/@zayroclips-w5o" target="_blank" rel="noopener"><i></i><b data-i18n="latestDrop">LATEST DROP</b><span id="stripLatestTitle"></span></a>
+  </div>
+
+  <main id="main">
+
     <section class="hero" id="featured">
-      <div class="hero-bg"></div><div class="hero-grid"></div>
+      <div class="hero-bg"></div>
+      <div class="hero-grid-art" aria-hidden="true"></div>
+      <div class="hero-video" id="heroVideo" aria-hidden="true"></div>
       <div class="hero-content wrap">
         <p class="kicker"><i></i><span data-i18n="kicker">THE NEXT LEVEL OF GAMING MOMENTS</span></p>
         <p class="overline" data-i18n="welcome">WELCOME TO THE ZAYRO UNIVERSE</p>
         <h1><span data-i18n="heroA">PLAY LOUD.</span><em data-i18n="heroB">LIVE WILD.</em></h1>
         <p class="hero-copy" data-i18n="heroCopy">The wildest missions, funniest fails and insane clutch moments — all in one place.</p>
-        <div class="hero-actions"><a class="btn primary" href="#clips" data-i18n="explore">EXPLORE THE CLIPS ↘</a><a class="btn ghost" href="https://youtube.com/@zayroclips-w5o" target="_blank" rel="noopener" data-i18n="watchChannel">▶ WATCH CHANNEL</a></div>
-        <div class="hero-meta">GTA VI <b>•</b> FORTNITE <b>•</b> MORE GAMES</div>
+        <div class="hero-actions">
+          <button class="btn primary" type="button" id="watchLatest" data-i18n="watchLatest">▶ WATCH LATEST CLIP</button>
+          <a class="btn ghost" href="videos.html" data-i18n="explore">EXPLORE THE CLIPS ↘</a>
+          <a class="btn ghost" href="https://youtube.com/@zayroclips-w5o" target="_blank" rel="noopener" data-i18n="watchChannel">▶ WATCH CHANNEL</a>
+        </div>
+        <div class="hero-meta">GTA VI <b>•</b> FORTNITE <b>•</b> AI VIDEO <b>•</b> MINECRAFT</div>
         <a class="hero-tiktok" href="https://www.tiktok.com/@zayroclips3" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M16.6 5.8a5.6 5.6 0 0 1-1.2-3.3h-3v11.9a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V8.8a5.7 5.7 0 1 0 4.8 5.6V9a8.5 8.5 0 0 0 4.2 1.2V7.2a5.5 5.5 0 0 1-3-1.4z"/></svg><span>TIKTOK</span></a>
-        <a class="hero-art" href="https://youtube.com/@zayroclips-w5o" target="_blank" rel="noopener" aria-label="ZAYRO CLIPS on YouTube"><img src="assets/cover-hero.webp" srcset="assets/cover-hero-800.webp 800w, assets/cover-hero.webp 1600w" sizes="(max-width:900px) 92vw, 620px" alt="" width="1600" height="385" decoding="async"><span class="hero-art-badge">▶ YOUTUBE</span></a>
+        <a class="hero-art" href="https://youtube.com/@zayroclips-w5o" target="_blank" rel="noopener" aria-label="ZAYRO CLIPS on YouTube"><img class="hero-character" src="assets/zayro-character.png" alt="ZAYRO, the Zayro Clips character" width="720" height="900" onerror="this.remove()"><img class="hero-art-cover" src="assets/cover-hero.webp" srcset="assets/cover-hero-800.webp 800w, assets/cover-hero.webp 1600w" sizes="(max-width:900px) 92vw, 560px" alt="" width="1600" height="385" decoding="async"><span class="hero-art-badge">▶ YOUTUBE</span></a>
       </div>
       <div class="hero-index">01 / VICE CITY ENERGY</div>
-      <a class="scroll-cue" href="#clips">SCROLL TO DISCOVER ↓</a>
+      <a class="scroll-cue" href="#featuredClip">SCROLL TO DISCOVER ↓</a>
     </section>
 
-    <div class="ticker"><div>GTA VI　✦　NO REPLAY NEEDED　✦　FORTNITE　✦　PURE CHAOS　✦　GAMING HIGHLIGHTS　✦　GTA VI　✦　NO REPLAY NEEDED　✦　</div></div>
+    <div class="ticker"><div>GTA VI　✦　NO REPLAY NEEDED　✦　FORTNITE　✦　PURE CHAOS　✦　GAMING HIGHLIGHTS　✦　AI SCENES　✦　GTA VI　✦　NO REPLAY NEEDED　✦　</div></div>
 
     <section class="section wrap" id="featuredClip">
-      <div class="section-top"><span>01 / FEATURED</span><i></i><small>NEWEST FROM THE CHANNEL</small></div>
+      <div class="section-top"><span>01 / <b data-i18n="featuredEyebrow">FEATURED</b></span><i></i><small data-i18n="featuredLabel">NEWEST FROM THE CHANNEL</small></div>
       <div class="featured-panel" id="featuredCard"></div>
     </section>
 
     <section class="section wrap" id="clips">
-
-        <img class="band-art" src="assets/band-clips.webp" srcset="assets/band-clips-800.webp 800w, assets/band-clips.webp 1600w" sizes="(max-width:700px) 92vw, 1120px" alt="" width="1600" height="396" loading="lazy" decoding="async">      <div class="section-top"><span>01 / THE ARCHIVE</span><i></i><small>FRESH FROM THE CHANNEL</small></div>
+      <div class="section-top"><span>02 / <b data-i18n="clipsIndex">THE ARCHIVE</b></span><i></i><small data-i18n="clipsLabel">FRESH FROM THE CHANNEL</small></div>
       <div class="section-heading"><div><p class="eyebrow" data-i18n="clipsEyebrow">RECENT UPLOADS</p><h2><span data-i18n="clipsTitleA">LATEST</span> <em data-i18n="clipsTitleB">DROPS.</em></h2></div><p data-i18n="clipsIntro">Quick hits, big reactions and moments worth watching twice. Pick your next clip.</p></div>
       <div class="clip-toolbar">
         <div class="filters" id="filterList">
-          <button class="filter-chip active" data-filter="recent">RECENT</button>
+          <button class="filter-chip active" data-filter="recent" data-i18n="filterRecent">RECENT</button>
           <button class="filter-chip" data-filter="GTA VI">GTA VI</button>
           <button class="filter-chip" data-filter="Fortnite">FORTNITE</button>
-          <button class="filter-chip" data-filter="Other">OTHER GAMES</button>
-          <button class="filter-chip" data-filter="all">ALL</button>
+          <button class="filter-chip" data-filter="Other" data-i18n="filterOther">OTHER GAMES</button>
+          <button class="filter-chip" data-filter="all" data-i18n="filterAll">ALL</button>
         </div>
-        <input id="clipSearch" type="search" placeholder="⌕  Search clips..." aria-label="Search clips">
+        <input id="clipSearch" type="search" placeholder="⌕  Search clips..." aria-label="Search clips" data-i18n-ph="searchPlaceholder">
       </div>
-      <p class="feed-status" id="feedStatus" role="status">Loading channel videos…</p>
+      <p class="feed-status" id="feedStatus" role="status" data-i18n="loadingVideos">Loading channel videos…</p>
       <div class="clip-grid" id="clipGrid" aria-live="polite"></div>
-      <p class="empty-state" id="emptyState" hidden>No clips match your search.</p>
-      <div class="section-foot"><span id="clipCount">0 CLIPS</span><a href="https://youtube.com/@zayroclips-w5o" target="_blank" rel="noopener">VIEW ALL ON YOUTUBE ↗</a></div>
+      <p class="empty-state" id="emptyState" hidden data-i18n="noMatch">No clips match your search.</p>
+      <div class="section-foot"><span id="clipCount">0 CLIPS</span><a href="videos.html" data-i18n="allClips">ALL CLIPS IN THE LIBRARY ↗</a></div>
     </section>
 
     <section class="featured-band">
-      <img class="band-art" src="assets/band-featured.webp" srcset="assets/band-featured-800.webp 800w, assets/band-featured.webp 1600w" sizes="(max-width:700px) 92vw, 1120px" alt="" width="1600" height="394" loading="lazy" decoding="async">
-        <div class="wrap featured-inner">
-        <div><p class="eyebrow" data-i18n="featuredEyebrow">THE SPOTLIGHT / HAND-PICKED MOMENT</p><h2><span data-i18n="featuredTitleA">THE CITY</span><br><em data-i18n="featuredTitleB">NEVER SLEEPS.</em></h2><p data-i18n="featuredText">Step into the chaos. Catch the details. Stay for the moments that make every game unforgettable.</p><a class="text-link" href="#clips" data-i18n="browseLatest">BROWSE LATEST CLIPS ↗</a></div>
+      <div class="wrap featured-inner">
+        <div><p class="eyebrow" data-i18n="featuredEyebrow2">THE SPOTLIGHT / HAND-PICKED MOMENT</p><h2><span data-i18n="featuredTitleA">THE CITY</span><br><em data-i18n="featuredTitleB">NEVER SLEEPS.</em></h2><p data-i18n="featuredText">Step into the chaos. Catch the details. Stay for the moments that make every game unforgettable.</p><a class="text-link" href="videos.html" data-i18n="browseLatest">BROWSE LATEST CLIPS ↗</a></div>
         <div class="vice-card"><div class="sun"></div><div class="skyline"></div><span>ZAYRO<br><b>AFTER DARK</b></span><small>GAMING CULTURE / 2026</small></div>
       </div>
     </section>
 
     <section class="section wrap" id="blog">
-
-        <img class="band-art" src="assets/band-blog.webp" srcset="assets/band-blog-800.webp 800w, assets/band-blog.webp 1600w" sizes="(max-width:700px) 92vw, 1120px" alt="" width="1600" height="385" loading="lazy" decoding="async">      <div class="section-top"><span>02 / THE BLOG</span><i></i><small>READ IT ON THE PAGE</small></div>
-      <div class="section-heading"><div><p class="eyebrow" data-i18n="blogEyebrow">FROM THE BLOG</p><h2><span data-i18n="blogTitleA">GOOD READS.</span><br><em data-i18n="blogTitleB">RIGHT HERE.</em></h2></div><p>Short reads from the channel. Open one and read it without leaving the page.</p></div>
+      <div class="section-top"><span>03 / <b data-i18n="blogIndex">THE BLOG</b></span><i></i><small data-i18n="blogLabel">READ IT ON THE PAGE</small></div>
+      <div class="section-heading"><div><p class="eyebrow" data-i18n="blogEyebrow">FROM THE BLOG</p><h2><span data-i18n="blogTitleA">GOOD READS.</span><br><em data-i18n="blogTitleB">RIGHT HERE.</em></h2></div><p data-i18n="blogIntro">Short reads from the channel. Open one and read it without leaving the page.</p></div>
       <div class="post-grid" id="postGrid"></div>
+      <div class="section-foot"><span id="postCount"></span><a href="blog.html" data-i18n="allArticles">ALL ARTICLES ↗</a></div>
     </section>
 
     <section class="games-section" id="games">
       <div class="wrap">
-        <img class="band-art" src="assets/band-games.webp" srcset="assets/band-games-800.webp 800w, assets/band-games.webp 1600w" sizes="(max-width:700px) 92vw, 1120px" alt="" width="1600" height="448" loading="lazy" decoding="async">
-        <div class="section-top"><span>03 / THE PLAYGROUND</span><i></i><small>ONE CHANNEL / MANY WORLDS</small></div>
-        <div class="section-heading"><div><p class="eyebrow" data-i18n="gamesEyebrow">CHOOSE YOUR WORLD</p><h2><span data-i18n="gamesTitleA">MORE GAMES.</span><br><em data-i18n="gamesTitleB">MORE STORIES.</em></h2></div><p>From neon-soaked streets to last-player-standing chaos. The game changes, the energy doesn't.</p></div>
+        <div class="section-top"><span>04 / <b data-i18n="gamesIndex">THE PLAYGROUND</b></span><i></i><small data-i18n="gamesLabel">ONE CHANNEL / MANY WORLDS</small></div>
+        <div class="section-heading"><div><p class="eyebrow" data-i18n="gamesEyebrow">CHOOSE YOUR WORLD</p><h2><span data-i18n="gamesTitleA">MORE GAMES.</span><br><em data-i18n="gamesTitleB">MORE STORIES.</em></h2></div><p data-i18n="gamesIntro">From neon-soaked streets to last-player-standing chaos. The game changes, the energy doesn't.</p></div>
         <div class="game-grid">
-          <button class="game-card gta" data-game-filter="GTA VI"><small>GAME / 01</small><strong>GTA <em>VI</em></strong><span>THE CITY IS YOURS ↗</span></button>
-          <button class="game-card fortnite" data-game-filter="Fortnite"><small>GAME / 02</small><strong>FORTNITE</strong><span>DROP IN. STAND OUT. ↗</span></button>
-          <button class="game-card other" data-game-filter="Other"><small>GAME / 03+</small><strong>MORE<br>GAMES</strong><span>THE NEXT SURPRISE ↗</span></button>
+          <a class="game-card gta" href="games.html#gta"><small>GAME / 01</small><strong>GTA <em>VI</em></strong><span data-i18n="gameGtaSub">THE CITY IS YOURS ↗</span></a>
+          <a class="game-card fortnite" href="games.html#fortnite"><small>GAME / 02</small><strong>FORTNITE</strong><span data-i18n="gameFortniteSub">DROP IN. STAND OUT. ↗</span></a>
+          <a class="game-card ai" href="games.html#ai"><small>GAME / 03</small><strong>AI <em>VIDEO</em></strong><span data-i18n="gameAiSub">MADE BY MACHINE ↗</span></a>
+          <a class="game-card minecraft" href="games.html#minecraft"><small>GAME / 04+</small><strong>MINECRAFT</strong><span data-i18n="gameMinecraftSub">BUILD IT YOUR WAY ↗</span></a>
         </div>
       </div>
     </section>
 
     <section class="section community-section" id="community">
       <div class="wrap">
-        <img class="band-art" src="assets/band-community.webp" srcset="assets/band-community-800.webp 800w, assets/band-community.webp 1600w" sizes="(max-width:700px) 92vw, 1120px" alt="" width="1600" height="394" loading="lazy" decoding="async">
-        <div class="section-top"><span>04 / THE COMMUNITY</span><i></i><small>YOUR TURN TO PLAY</small></div>
-        <div class="section-heading"><div><p class="eyebrow" data-i18n="commEyebrow">ZAYRO COMMUNITY</p><h2><span data-i18n="commTitleA">MAKE YOUR</span><br><em data-i18n="commTitleB">MOVE.</em></h2></div><p>Choose the next game or send an idea for a future clip. Your vote is saved on this device. The channel owner reads the totals every week.</p></div>
+        <div class="section-top"><span>05 / <b data-i18n="commIndex">THE COMMUNITY</b></span><i></i><small data-i18n="commLabel">YOUR TURN TO PLAY</small></div>
+        <div class="section-heading"><div><p class="eyebrow" data-i18n="commEyebrow">ZAYRO COMMUNITY</p><h2><span data-i18n="commTitleA">MAKE YOUR</span><br><em data-i18n="commTitleB">MOVE.</em></h2></div><p data-i18n="commIntro">Choose the next game or send an idea for a future clip. Votes are collected for the channel owner.</p></div>
         <div class="community-grid">
           <div class="vote-panel">
             <h3 data-i18n="voteTitle">WHAT SHOULD WE PLAY NEXT?</h3>
             <div id="pollOptions" class="poll-options"></div>
-            <p class="local-note" id="voteNote">One vote per browser. The channel owner reads the totals every week.</p>
+            <p class="local-note" id="voteNote" data-i18n="voteNote">One vote per device. Totals reach the channel owner.</p>
           </div>
-          <form class="idea-panel" id="ideaForm">
-            <h3 data-i18n="ideaTitle">DROP YOUR IDEA</h3>
-            <label>Your idea<input id="ideaInput" maxlength="180" required placeholder="A game, challenge or video idea…"></label>
-            <button class="btn primary" type="submit" data-i18n="ideaButton">SAVE IDEA ON THIS DEVICE ↗</button>
-            <p class="local-note" id="ideaStatus">Saved on this device. Send it through the comment form below to reach the channel.</p>
-          </form>
-          <div class="community-card">
-            <h3 data-i18n="bestTitle">VOTE FOR THE BEST CLIP</h3>
-            <p data-i18n="bestNote">Pick the moment that deserves the spotlight. Your pick is saved on this device; the channel owner reads the totals weekly.</p>
-            <div id="bestClipOptions" class="poll-options"></div>
-          </div>
-          <div class="community-card">
-            <h3 data-i18n="rateTitle">RATE THE VIDEOS</h3>
-            <p data-i18n="rateNote">How are the clips landing? Tap a score from 1 to 5.</p>
-            <div class="rate-row" id="rateRow" role="group" aria-label="Rate the videos"></div>
-            <p class="local-note" id="rateStatus" data-i18n="rateIdle">No rating yet.</p>
-          </div>
-          <div class="community-card">
+          <div class="vote-panel">
             <h3 data-i18n="weeklyTitle">WEEKLY POLL</h3>
-            <p data-i18n="weeklyNote">A new question every week. Results are collected by the channel owner.</p>
+            <p class="local-note" data-i18n="weeklyNote">A new question every week.</p>
             <div id="weeklyOptions" class="poll-options"></div>
           </div>
         </div>
+        <div class="section-foot"><span></span><a href="community.html" data-i18n="openCommunity">OPEN THE FULL COMMUNITY ↗</a></div>
       </div>
     </section>
 
-    <section class="section wrap" id="comments">
-      <div class="section-top"><span>05 / YOUR SAY</span><i></i><small>OPEN TO EVERYONE</small></div>
-      <div class="section-heading"><div><p class="eyebrow" data-i18n="commentsEyebrow">THE COMMENT WALL</p><h2 data-i18n="commentsTitleA">TELL US WHAT<br><em data-i18n="commentsTitleB">YOU THINK.</em></h2></div><p data-i18n="commentsIntro">Say anything about a clip, a game or the channel. No account needed.</p></div>
-      <div class="embed-shell">
-        <iframe id="commentsFrame" title="ZAYRO CLIPS comments form" src="https://docs.google.com/forms/d/e/1FAIpQLScGnVnSrehPk0uhYrN1Oq81C-9L_eFA9Yg-odg3qja_08YJ-w/viewform?embedded=true" loading="lazy" referrerpolicy="no-referrer-when-downgrade">Loading…</iframe>
-      </div>
-      <p class="small-note" data-i18n="commentsNote">Your comment goes straight to the channel owner's sheet. Replies are posted on the channel.</p>
-    </section>
 
-    <section class="numbers-section" id="about">
-      <div class="wrap numbers-wrap">
-        <img class="band-art" src="assets/band-about.webp" srcset="assets/band-about-800.webp 800w, assets/band-about.webp 1600w" sizes="(max-width:700px) 92vw, 1120px" alt="" width="1600" height="448" loading="lazy" decoding="async">
-        <div><p class="eyebrow" data-i18n="aboutEyebrow">THE ZAYRO UNIVERSE</p><h2><span data-i18n="aboutTitleA">BUILT ON</span><br><em data-i18n="aboutTitleB">BIG MOMENTS.</em></h2><p data-i18n="aboutText">Every view, every comment and every new subscriber helps build the Zayro universe. Thanks for being part of it.</p><a class="btn primary" href="https://youtube.com/@zayroclips-w5o" target="_blank" rel="noopener" data-i18n="joinCommunity">JOIN THE COMMUNITY ↗</a></div>
-        <div class="stats-grid">
-          <div class="stat"><strong data-stat="subscribers">—</strong><span data-i18n="statSubs">SUBSCRIBERS</span></div>
-          <div class="stat"><strong data-stat="views">—</strong><span data-i18n="statViews">TOTAL VIEWS</span></div>
-          <div class="stat"><strong data-stat="videos">—</strong><span data-i18n="statVideos">PUBLISHED VIDEOS</span></div>
-          <div class="stat"><strong id="updatedAt">—</strong><span data-i18n="statUpdated">LAST UPDATED</span></div>
-          <p class="stats-note" id="statsStatus" data-i18n="feedNote">Channel numbers update with every new upload.</p>
+    <section class="social-band">
+      <div class="wrap social-band-inner">
+        <div>
+          <p class="eyebrow" data-i18n="socialsEyebrow">STAY CONNECTED</p>
+          <h2><span data-i18n="socialsTitleA">FOLLOW THE</span><br><em data-i18n="socialsTitleB">CHAOS.</em></h2>
+          <p class="muted-line" data-i18n="socialsLead">Every new clip, every world, every drop - in one place.</p>
         </div>
+        <div class="social-links" id="socialLinks"></div>
       </div>
     </section>
 
     <section class="final-cta wrap"><p class="eyebrow" data-i18n="ctaEyebrow">YOUR NEXT FAVORITE CLIP IS WAITING</p><h2><span data-i18n="ctaTitleA">THE GAME ISN'T OVER.</span><br><em data-i18n="ctaTitleB">STAY TILL THE LAST FRAME.</em></h2><a class="btn primary" href="https://youtube.com/@zayroclips-w5o" target="_blank" rel="noopener" data-i18n="ctaButton">SUBSCRIBE TO ZAYRO ↗</a></section>
   </main>
 
-  <footer class="site-footer"><div class="wrap footer-main"><a class="brand" href="#top"><img class="brand-logo" src="/assets/1-logo.jpg" alt=""><span class="brand-word">ZAYRO<span>CLIPS</span></span></a><p data-i18n="footerText">Gaming is better when the moment is shared.</p><div class="footer-links"><a href="https://youtube.com/@zayroclips-w5o" target="_blank" rel="noopener">YouTube</a><a href="https://www.tiktok.com/@zayroclips3" target="_blank" rel="noopener">TikTok</a><a href="#top" data-i18n="backTop">BACK TO TOP ↑</a></div></div><div class="footer-bottom">© <span id="year"></span> ZAYRO CLIPS · NOT AFFILIATED WITH ROCKSTAR GAMES.</div></footer>
+  <footer class="site-footer">
+    <div class="wrap footer-main">
+      <a class="brand" href="index.html"><img class="brand-logo" src="assets/1-logo.jpg" alt="" width="44" height="44"><span class="brand-word">ZAYRO<span>CLIPS</span></span></a>
+      <p data-i18n="footerText">Gaming is better when the moment is shared.</p>
+      <div class="footer-links">
+        <a href="videos.html" data-i18n="navClips">Clips</a>
+        <a href="games.html" data-i18n="navGames">Games</a>
+        <a href="blog.html" data-i18n="navBlog">Blog</a>
+        <a href="community.html" data-i18n="navCommunity">Community</a>
+        <a href="socials.html" data-i18n="navSocials">Socials</a>
+        <a href="about.html" data-i18n="navAbout">About</a>
+        <a href="contact.html" data-i18n="navContact">Contact</a>
+        <a href="privacy.html" data-i18n="footerPrivacy">Privacy</a>
+        <a href="terms.html" data-i18n="footerTerms">Terms</a>
+        <a href="copyright.html" data-i18n="footerCopyright">Copyright</a>
+      </div>
+    </div>
+    <div class="footer-bottom">© <span id="year"></span> ZAYRO CLIPS · <span data-i18n="footerNote">NOT AFFILIATED WITH ROCKSTAR GAMES.</span></div>
+  </footer>
 
   <div class="video-modal" id="videoModal" aria-hidden="true" role="dialog" aria-modal="true"><button id="modalClose" aria-label="Close">✕</button><div id="modalFrame"></div></div>
   <div class="reader-modal" id="readerModal" aria-hidden="true" role="dialog" aria-modal="true"><button id="readerClose" aria-label="Close">✕</button><article id="readerContent"></article></div>
-  <div class="install-banner" id="installBanner" hidden><span>INSTALL ZAYRO CLIPS</span><button id="installButton">INSTALL APP</button><button id="installDismiss" aria-label="Dismiss">×</button></div>
-  <script src="config.js?v=401"></script>
-  <script src="script.js?v=401"></script>
-  <script src="lang.js?v=401"></script>
-  <script src="enhance.js?v=401"></script>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="install-banner" id="installBanner" hidden><span data-i18n="installTitle">INSTALL ZAYRO CLIPS</span><button id="installButton" data-i18n="installButton">INSTALL APP</button><button id="installDismiss" aria-label="Dismiss">×</button></div>
+
+  <script src="config.js?v=404"></script>
+  <script src="lang.js?v=404"></script>
+  <script src="lang-pages.js?v=404"></script>
+  <script src="app.js?v=404" defer></script>
 </body>
 </html>

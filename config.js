@@ -3,14 +3,22 @@
    restrict them by HTTP referrer and YouTube Data API v3 in Google Cloud. */
 window.ZAYRO_CONFIG = {
   channel: {
+    id: "UCbkBJHqhKCcBPc6uUTTG1fA",
     handle: "@zayroclips-w5o",
     youtube: "https://youtube.com/@zayroclips-w5o",
     tiktok: "https://www.tiktok.com/@zayroclips3",
+    instagram: "https://www.instagram.com/zayroclips1/",
     apiKey: "AIzaSyAmUZck4k7PO_m0ZukzGU_hexVyNT2wiuo", // Referrer-restricted YouTube Data API v3 key (https://zayroclips.github.io/*).
     statsFallback: { subscribers: 2, views: 2665, videos: 10, asOf: "2026-12-06" },
     maxVideos: 18
   },
   /* These are your known uploads and remain visible if the API is not configured. */
+  socials: [
+    { id: "youtube", name: "YouTube", handle: "@zayroclips-w5o", url: "https://youtube.com/@zayroclips-w5o", label: "Watch the channel" },
+    { id: "tiktok", name: "TikTok", handle: "@zayroclips3", url: "https://www.tiktok.com/@zayroclips3", label: "Follow the clips" },
+    { id: "instagram", name: "Instagram", handle: "@zayroclips1", url: "https://www.instagram.com/zayroclips1/", label: "Behind the scenes" }
+  ],
+
   videos: [
     { title:"GTA 6 GUIDE #04 | Wanted System Explained: Every Star Level | GTA VI", game:"GTA VI", url:"https://youtube.com/shorts/_EUAIwdoa7U", type:"SHORTS" },
     { title:"GTA 6 GUIDE #03 | Best Settings to Change Immediately | GTA VI", game:"GTA VI", url:"https://youtube.com/shorts/hGjiKWguDUQ", type:"SHORTS" },
@@ -297,6 +305,8 @@ window.ZAYRO_CONFIG = {
   games: ["GTA VI","Fortnite","AI Video","Minecraft"],
   pollOptions:["GTA VI","Fortnite","AI Video","Other Games"],
   community: {
+    /* Google Apps Script web app bound to the owner's Sheet. Empty = not connected yet. */
+    endpoint: "",
     commentsForm: "https://docs.google.com/forms/d/e/1FAIpQLScGnVnSrehPk0uhYrN1Oq81C-9L_eFA9Yg-odg3qja_08YJ-w/viewform?embedded=true",
     commentsSheet: "https://docs.google.com/spreadsheets/d/1hf1j-RuEwbwEuqIGnEzsPAWzR4gbR_fpbDcBvQYvjWk/edit",
     suggestForm: "https://docs.google.com/forms/d/e/1FAIpQLScGnVnSrehPk0uhYrN1Oq81C-9L_eFA9Yg-odg3qja_08YJ-w/viewform?embedded=true",

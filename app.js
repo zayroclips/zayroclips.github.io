@@ -1,0 +1,699 @@
+/* ZAYRO CLIPS - one runtime for every page.
+   Replaces the old script.js + enhance.js pair: same behaviour, plus the video
+   library, the feed sync file, the community endpoint and the new pages.
+   Every lookup is guarded, so a page that lacks a section never breaks the rest. */
+(() => {
+  "use strict";
+
+  const cfg = window.ZAYRO_CONFIG || {};
+  const channel = cfg.channel || {};
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const esc = (v) => String(v == null ? "" : v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  /* ---------- storage that can never break the page ---------- */
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* blocked storage: keep rendering */ } }
+  };
+
+  const PAGE = document.body.dataset.page || "home";
+  const PAGE_META = {
+    home: ["metaTitleHome", "metaDescHome"], videos: ["metaTitleVideos", "metaDescVideos"],
+    games: ["metaTitleGames", "metaDescGames"], blog: ["metaTitleBlog", "metaDescBlog"],
+    community: ["metaTitleCommunity", "metaDescCommunity"], socials: ["metaTitleSocials", "metaDescSocials"],
+    about: ["metaTitleAbout", "metaDescAbout"], contact: ["metaTitleContact", "metaDescContact"],
+    legal: [null, null]
+  };
+  const state = {
+    lang: "en",
+    videos: [],
+    posts: [],
+    filter: PAGE === "videos" ? "all" : "recent",
+    query: "",
+    sort: "new",
+    views: {},
+    stats: null,
+    feedSource: ""
+  };
+
+  /* ---------- language ---------- */
+  const DICT = () => window.ZAYRO_I18N || {};
+  const t = (key, fallback) => {
+    const d = DICT();
+    return (d[state.lang] && d[state.lang][key]) || (d.en && d.en[key]) || fallback || key;
+  };
+
+  function setLanguage(next) {
+    const d = DICT();
+    state.lang = d[next] ? next : "en";
+    store.set("zayro-language", state.lang);
+    const html = document.documentElement;
+    html.lang = state.lang;
+    html.dir = state.lang === "ar" ? "rtl" : "ltr";
+    document.body.dir = state.lang === "ar" ? "rtl" : "ltr";
+    const sel = $("#languageSelect");
+    if (sel) sel.value = state.lang;
+
+    $$("[data-i18n]").forEach((el) => {
+      const v = t(el.dataset.i18n, el.textContent);
+      if (v) el.textContent = v;
+    });
+    $$("[data-i18n-ph]").forEach((el) => { const v = t(el.dataset.i18nPh, ""); if (v) el.setAttribute("placeholder", v); });
+    $$("[data-i18n-label]").forEach((el) => { const v = t(el.dataset.i18nLabel, ""); if (v) el.setAttribute("aria-label", v); });
+    $$("[data-i18n-content]").forEach((el) => { const v = t(el.dataset.i18nContent, ""); if (v) el.setAttribute("content", v); });
+
+    const meta = PAGE_META[PAGE];
+    if (meta) {
+      const title = t(meta[0], document.title);
+      if (title) document.title = title;
+      const desc = t(meta[1], "");
+      const tag = $('meta[name="description"]');
+      if (desc && tag) tag.setAttribute("content", desc);
+    }
+    renderClips();
+    renderPosts();
+    renderStats();
+    renderPoll();
+    renderBest();
+  }
+
+  /* ---------- theme + sound ---------- */
+  function initTheme() {
+    if (store.get("zayro-theme", "") === "light") document.documentElement.dataset.theme = "light";
+    const btn = $("#themeToggle");
+    if (!btn) return;
+    const paint = () => {
+      const light = document.documentElement.dataset.theme === "light";
+      btn.textContent = light ? "☀" : "☾";
+      btn.setAttribute("aria-pressed", String(light));
+    };
+    paint();
+    btn.addEventListener("click", () => {
+      const light = document.documentElement.dataset.theme === "light";
+      if (light) delete document.documentElement.dataset.theme;
+      else document.documentElement.dataset.theme = "light";
+      store.set("zayro-theme", light ? "dark" : "light");
+      paint();
+      blip(light ? 440 : 660);
+    });
+  }
+
+  let audioCtx = null;
+  function blip(freq) {
+    if (store.get("zayro-sound", "off") !== "on") return;
+    try {
+      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = "triangle"; o.frequency.value = freq || 520; g.gain.value = 0.045;
+      o.connect(g); g.connect(audioCtx.destination); o.start(); o.stop(audioCtx.currentTime + 0.09);
+    } catch (e) { /* audio is optional */ }
+  }
+  function initSound() {
+    const btn = $("#soundToggle");
+    if (!btn) return;
+    const paint = () => {
+      const on = store.get("zayro-sound", "off") === "on";
+      btn.textContent = on ? "♪" : "♪̸";
+      btn.setAttribute("aria-pressed", String(on));
+      btn.classList.toggle("muted", !on);
+    };
+    paint();
+    btn.addEventListener("click", () => {
+      store.set("zayro-sound", store.get("zayro-sound", "off") === "on" ? "off" : "on");
+      paint(); blip(720);
+    });
+    document.addEventListener("click", (e) => {
+      if (e.target.closest("button, a, .clip-card, .post-card")) blip(540);
+    }, true);
+  }
+
+  /* ---------- menu ---------- */
+  function initMenu() {
+    const btn = $("#menuToggle"), nav = $("#mainNav");
+    if (!btn || !nav) return;
+    btn.addEventListener("click", () => {
+      const open = nav.classList.toggle("open");
+      btn.setAttribute("aria-expanded", String(open));
+    });
+    $$("#mainNav a").forEach((a) => a.addEventListener("click", () => {
+      nav.classList.remove("open");
+      btn.setAttribute("aria-expanded", "false");
+    }));
+  }
+
+  /* ---------- boot screen ---------- */
+  function hideBoot() {
+    const el = $("#bootScreen");
+    if (!el) return;
+    el.classList.add("done");
+    setTimeout(() => el.remove(), 700);
+  }
+
+  /* ---------- formatting ---------- */
+  const locale = () => ({ ar: "ar-EG", hi: "hi-IN", ja: "ja-JP", ru: "ru-RU", id: "id-ID" }[state.lang] || state.lang);
+  function compact(n) {
+    if (n === null || n === undefined || n === "" || Number.isNaN(Number(n))) return "";
+    try { return new Intl.NumberFormat(locale(), { notation: "compact", maximumFractionDigits: 1 }).format(Number(n)); }
+    catch (e) { return String(n); }
+  }
+  function fullNum(n) {
+    try { return new Intl.NumberFormat(locale()).format(Number(n)); } catch (e) { return String(n); }
+  }
+  function dateLabel(iso) {
+    if (!iso) return "";
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return "";
+    try { return new Intl.DateTimeFormat(locale(), { year: "numeric", month: "short", day: "numeric" }).format(d); }
+    catch (e) { return d.toISOString().slice(0, 10); }
+  }
+  const thumb = (id) => (id ? "https://i.ytimg.com/vi/" + encodeURIComponent(id) + "/hqdefault.jpg" : "");
+  const bigThumb = (id) => (id ? "https://i.ytimg.com/vi/" + encodeURIComponent(id) + "/maxresdefault.jpg" : "");
+  const videoIdFrom = (url) => { const m = String(url || "").match(/(?:youtu\.be\/|youtube\.com\/(?:shorts\/|watch\?v=|embed\/))([\w-]{6,})/); return m ? m[1] : ""; };
+  function gameOf(v) {
+    const g = String(v.game || "").toLowerCase();
+    if (g.includes("gta")) return "GTA VI";
+    if (g.includes("fortnite")) return "Fortnite";
+    if (g.includes("minecraft")) return "Minecraft";
+    if (g.includes("ai")) return "AI Video";
+    const s = String(v.title || "").toLowerCase();
+    if (/gta|grand theft/.test(s)) return "GTA VI";
+    if (/fortnite/.test(s)) return "Fortnite";
+    if (/minecraft/.test(s)) return "Minecraft";
+    if (/\bai\b|generated|cinematic/.test(s)) return "AI Video";
+    return "Other";
+  }
+
+  /* ---------- video data ---------- */
+  function seedFromConfig() {
+    const list = (cfg.videos && cfg.videos.length ? cfg.videos : cfg.videosFallback) || [];
+    return list.map((v) => ({
+      videoId: v.videoId || videoIdFrom(v.url),
+      title: v.title || "",
+      game: v.game || "",
+      publishedAt: v.publishedAt || null,
+      thumbnail: v.thumbnail || "",
+      type: v.type || "SHORTS"
+    })).filter((v) => v.videoId);
+  }
+
+  async function loadFeed() {
+    state.videos = seedFromConfig();
+    state.feedSource = "config";
+    try {
+      const res = await fetch("data/videos.json", { cache: "no-store" });
+      if (!res.ok) throw new Error("feed");
+      const data = await res.json();
+      const list = (Array.isArray(data.videos) ? data.videos : []).filter((v) => v && v.videoId);
+      if (list.length) {
+        /* the synced feed wins for dates and new uploads; config keeps the titles we wrote */
+        const byId = {};
+        list.forEach((v) => { byId[v.videoId] = v; });
+        const merged = state.videos.map((v) => ({ ...v, ...(byId[v.videoId] || {}), title: v.title || (byId[v.videoId] || {}).title || "" }));
+        list.forEach((v) => { if (!merged.some((m) => m.videoId === v.videoId)) merged.push(v); });
+        state.videos = merged;
+        state.feedSource = "feed";
+        state.feedUpdated = data.updatedAt || null;
+      }
+    } catch (e) { /* the config list above is already on screen */ }
+    sortVideos();
+    renderClips();
+  }
+
+  function sortVideos() {
+    if (state.videos.filter((v) => v.publishedAt).length < 2) return;
+    state.videos.sort((a, b) => new Date(b.publishedAt || 0) - new Date(a.publishedAt || 0));
+  }
+
+  async function loadYouTube() {
+    const key = channel.apiKey;
+    if (!key || !channel.handle) { renderStats(); return; }
+    const base = "https://www.googleapis.com/youtube/v3";
+    try {
+      const chRes = await fetch(base + "/channels?part=snippet,statistics,contentDetails&forHandle=" + encodeURIComponent(channel.handle) + "&key=" + key);
+      const chData = await chRes.json();
+      if (!chRes.ok || !chData.items || !chData.items.length) throw new Error("channel");
+      const ch = chData.items[0];
+      const st = ch.statistics || {};
+      state.stats = {
+        subscribers: st.hiddenSubscriberCount ? null : Number(st.subscriberCount),
+        views: Number(st.viewCount),
+        videos: Number(st.videoCount),
+        live: true
+      };
+      renderStats();
+
+      const uploads = ch.contentDetails && ch.contentDetails.relatedPlaylists && ch.contentDetails.relatedPlaylists.uploads;
+      if (uploads) {
+        const plRes = await fetch(base + "/playlistItems?part=snippet,contentDetails&maxResults=" + Math.min(50, channel.maxVideos || 30) + "&playlistId=" + uploads + "&key=" + key);
+        const plData = await plRes.json();
+        const items = (plRes.ok && plData.items) || [];
+        const live = items.map((it) => ({
+          videoId: it.contentDetails && it.contentDetails.videoId,
+          title: (it.snippet && it.snippet.title) || "",
+          publishedAt: (it.snippet && it.snippet.publishedAt) || (it.contentDetails && it.contentDetails.videoPublishTime) || null,
+          thumbnail: (it.snippet && it.snippet.thumbnails && ((it.snippet.thumbnails.high || it.snippet.thumbnails.medium) || {}).url) || "",
+          game: ""
+        })).filter((v) => v.videoId);
+        if (live.length) {
+          const known = {};
+          state.videos.forEach((v) => { known[v.videoId] = v; });
+          state.videos = live.map((v) => ({ ...v, title: (known[v.videoId] && known[v.videoId].title) || v.title, game: (known[v.videoId] && known[v.videoId].game) || "" }));
+          state.feedSource = "api";
+          sortVideos();
+        }
+        await loadViews();
+      }
+    } catch (e) {
+      state.stats = state.stats || { ...(cfg.statsFallback || {}), live: false };
+      renderStats();
+    }
+    renderClips();
+  }
+
+  async function loadViews() {
+    const key = channel.apiKey;
+    const ids = state.videos.map((v) => v.videoId).filter(Boolean).slice(0, 50);
+    if (!key || !ids.length) return;
+    try {
+      const res = await fetch("https://www.googleapis.com/youtube/v3/videos?part=statistics&id=" + ids.join(",") + "&key=" + key);
+      const data = await res.json();
+      if (!res.ok || !data.items) return;
+      data.items.forEach((it) => { state.views[it.id] = Number((it.statistics || {}).viewCount || 0); });
+    } catch (e) { /* views are a bonus */ }
+  }
+
+  /* ---------- stats ---------- */
+  function renderStats() {
+    const s = state.stats || { ...(cfg.statsFallback || {}), live: false };
+    const set = (k, v) => { const el = $('[data-stat="' + k + '"]'); if (el) el.textContent = v; };
+    set("subscribers", s.subscribers === null || s.subscribers === undefined ? "—" : compact(s.subscribers));
+    set("views", s.views === undefined ? "—" : compact(s.views));
+    set("videos", s.videos === undefined ? "—" : fullNum(s.videos));
+    const up = $("#updatedAt");
+    if (up) up.textContent = s.asOf || dateLabel(new Date().toISOString());
+    const note = $("#statsStatus");
+    if (note) note.textContent = s.live
+      ? t("statLiveNote", "Live channel statistics loaded from the YouTube Data API.")
+      : t("statOfflineNote", "Showing the last saved numbers; YouTube could not be reached.");
+  }
+
+  /* ---------- clip cards ---------- */
+  function clipCard(v) {
+    const id = v.videoId;
+    const game = gameOf(v);
+    const views = state.views[id];
+    const when = dateLabel(v.publishedAt);
+    const title = v.title || t("untitledClip", "Gaming moment");
+    return '<article class="clip-card">' +
+      '<button class="clip-thumb" type="button" data-video="' + esc(id) + '" data-title="' + esc(title) + '" aria-label="' + esc(t("watchMoment", "Watch")) + '">' +
+        '<img loading="lazy" src="' + esc(v.thumbnail || thumb(id)) + '" alt="" onerror="this.src=\'' + esc(thumb(id)) + '\'">' +
+        '<i class="play" aria-hidden="true">▶</i><small>' + esc(v.type || "SHORT") + '</small>' +
+      '</button>' +
+      '<span class="clip-info"><small>' + esc(game) + (when ? " · " + esc(when) : "") + '</small>' +
+        '<strong>' + esc(title) + '</strong>' +
+        '<span class="clip-foot"><span class="clip-views">' + (views === undefined ? esc(t("watchMoment", "WATCH MOMENT")) : esc(compact(views)) + " " + esc(t("viewsLabel", "VIEWS"))) + '</span>' +
+        '<a href="https://www.youtube.com/watch?v=' + esc(id) + '" target="_blank" rel="noopener">YOUTUBE ↗</a></span>' +
+      '</span></article>';
+  }
+
+  function filteredVideos() {
+    const q = state.query.trim().toLowerCase();
+    let list = state.videos.slice();
+    if (q) list = list.filter((v) => (v.title + " " + gameOf(v)).toLowerCase().includes(q));
+    else if (state.filter === "recent") list = list.slice(0, 3);
+    else if (state.filter !== "all") list = list.filter((v) => gameOf(v) === state.filter);
+    if (state.sort === "views") list = list.slice().sort((a, b) => (state.views[b.videoId] || 0) - (state.views[a.videoId] || 0));
+    else if (state.sort === "old") list = list.slice().sort((a, b) => new Date(a.publishedAt || 0) - new Date(b.publishedAt || 0));
+    return list;
+  }
+
+  function renderClips() {
+    const grid = $("#clipGrid");
+    if (grid) {
+      const list = filteredVideos();
+      grid.innerHTML = list.map(clipCard).join("");
+      const empty = $("#emptyState");
+      if (empty) empty.hidden = list.length > 0;
+      const count = $("#clipCount");
+      if (count) count.textContent = String(list.length).padStart(2, "0") + " " + t("clipsWord", "CLIPS");
+      const status = $("#feedStatus");
+      if (status) {
+        status.textContent = state.videos.length
+          ? t("feedNote", "Updated with every new upload.") + (state.feedSource === "config" ? " " + t("feedConfigNote", "(saved list)") : "")
+          : t("feedEmpty", "The channel feed could not be read. Open the channel on YouTube for the latest uploads.");
+      }
+    }
+    /* games page: one grid per world */
+    const worlds = { gta: "GTA VI", fortnite: "Fortnite", ai: "AI Video", minecraft: "Minecraft" };
+    Object.keys(worlds).forEach((key) => {
+      const box = $("#gameGrid-" + key);
+      const badge = $("#gameCount-" + key);
+      const list = state.videos.filter((v) => gameOf(v) === worlds[key]);
+      if (badge) badge.textContent = list.length + " " + t("clipsWord", "CLIPS");
+      if (box) box.innerHTML = list.length ? list.slice(0, 3).map(clipCard).join("") : '<p class="feed-status">' + esc(t("gameNoClips", "No clips for this world yet - it is on the list.")) + '</p>';
+    });
+    /* socials page: newest three */
+    const social = $("#socialGrid");
+    if (social) social.innerHTML = state.videos.slice(0, 3).map(clipCard).join("");
+
+    /* featured = newest */
+    const featured = $("#featuredCard");
+    const top = state.videos[0];
+    if (featured) {
+      featured.innerHTML = top
+        ? '<a class="featured-shot" href="https://www.youtube.com/watch?v=' + esc(top.videoId) + '" target="_blank" rel="noopener">' +
+            '<img src="' + esc(bigThumb(top.videoId)) + '" alt="" onerror="this.src=\'' + esc(thumb(top.videoId)) + '\'">' +
+            '<span class="featured-play">▶</span><span class="featured-tag">' + esc(gameOf(top)) + '</span></a>' +
+          '<div class="featured-copy"><p class="featured-title">' + esc(top.title) + '</p>' +
+            '<p class="featured-meta">' + esc(dateLabel(top.publishedAt) || t("newDrop", "NEW")) +
+            (state.views[top.videoId] !== undefined ? " · " + esc(compact(state.views[top.videoId])) + " " + esc(t("viewsLabel", "VIEWS")) : "") + '</p>' +
+            '<div class="featured-actions"><button class="btn primary" type="button" data-video="' + esc(top.videoId) + '" data-title="' + esc(top.title) + '">▶ ' + esc(t("watchMoment", "WATCH MOMENT")) + '</button>' +
+            '<a class="btn ghost" href="https://www.youtube.com/watch?v=' + esc(top.videoId) + '" target="_blank" rel="noopener">YOUTUBE ↗</a></div></div>'
+        : '<p class="feed-status">' + esc(t("featuredEmpty", "The next drop is on its way.")) + '</p>';
+    }
+    const strip = $("#stripLatestTitle");
+    if (strip && top) strip.textContent = top.title;
+  }
+
+  /* ---------- blog ---------- */
+  function renderPosts() {
+    const grid = $("#postGrid");
+    const posts = Array.isArray(cfg.posts) ? cfg.posts : [];
+    state.posts = posts;
+    if (!grid) return;
+    grid.innerHTML = posts.map((p, i) => {
+      const title = (p.title && (p.title[state.lang] || p.title.en)) || "ZAYRO ARTICLE";
+      const excerpt = (p.excerpt && (p.excerpt[state.lang] || p.excerpt.en)) || "";
+      return '<button class="post-card" type="button" data-post="' + i + '"><small>' + esc(p.tag || "ZAYRO BLOG") + '</small><h3>' + esc(title) + '</h3><p>' + esc(excerpt) + '</p><span>' + esc(t("readArticle", "READ ARTICLE ↗")) + '</span></button>';
+    }).join("");
+    const count = $("#postCount");
+    if (count) count.textContent = posts.length + " " + t("articlesWord", "ARTICLES");
+    const status = $("#postStatus");
+    if (status) status.textContent = posts.length ? posts.length + " " + t("articlesWord", "ARTICLES") + " · " + t("allLanguages", "READABLE IN EVERY LANGUAGE") : t("articlesEmpty", "Articles could not be loaded.");
+  }
+
+  function openPost(i) {
+    const p = state.posts[i];
+    if (!p) return;
+    const title = (p.title && (p.title[state.lang] || p.title.en)) || "";
+    const body = (p.body && (p.body[state.lang] || p.body.en)) || [];
+    const box = $("#readerContent");
+    if (!box) return;
+    box.innerHTML = '<p class="eyebrow">' + esc(p.tag || "ZAYRO BLOG") + '</p><h2>' + esc(title) + '</h2>' +
+      (Array.isArray(body) ? body.map((x) => '<p>' + esc(x) + '</p>').join("") : '<p>' + esc(body) + '</p>');
+    const modal = $("#readerModal");
+    if (modal) { modal.classList.add("open"); modal.setAttribute("aria-hidden", "false"); document.body.classList.add("locked"); }
+  }
+  function closePost() {
+    const modal = $("#readerModal");
+    if (modal) { modal.classList.remove("open"); modal.setAttribute("aria-hidden", "true"); document.body.classList.remove("locked"); }
+  }
+
+  /* ---------- player ---------- */
+  function openVideo(id) {
+    if (!id) return;
+    const frame = $("#modalFrame");
+    const modal = $("#videoModal");
+    if (!frame || !modal) return;
+    frame.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0&playsinline=1" title="ZAYRO CLIPS video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>';
+    modal.classList.add("open");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.classList.add("locked");
+  }
+  function closeVideo() {
+    const modal = $("#videoModal");
+    const frame = $("#modalFrame");
+    if (modal) { modal.classList.remove("open"); modal.setAttribute("aria-hidden", "true"); }
+    if (frame) frame.innerHTML = "";
+    document.body.classList.remove("locked");
+  }
+
+  /* ---------- community ---------- */
+  const community = cfg.community || {};
+  const endpoint = community.endpoint || "";
+  const connected = () => !!endpoint;
+
+  async function post(payload) {
+    if (!connected()) return { ok: false, offline: true };
+    try {
+      const res = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+      return { ok: res.ok };
+    } catch (e) { return { ok: false, error: true }; }
+  }
+
+  function pollButtons(host, options, picked, onPick) {
+    host.innerHTML = options.map((o) => '<button type="button" class="poll-option' + (picked === o ? " selected" : "") + '" data-value="' + esc(o) + '"><span>' + esc(o) + '</span><span class="bar"><i></i></span><b>' + (picked === o ? "✓" : "+") + '</b></button>').join("");
+    host.onclick = (e) => {
+      const btn = e.target.closest("[data-value]");
+      if (!btn) return;
+      const value = btn.dataset.value;
+      Array.from(host.children).forEach((b) => {
+        const on = b.dataset.value === value;
+        b.classList.toggle("selected", on);
+        const strong = b.querySelector("b");
+        if (strong) strong.textContent = on ? "✓" : "+";
+      });
+      onPick(value);
+    };
+  }
+
+  function renderPoll() {
+    const host = $("#pollOptions");
+    if (!host) return;
+    const options = community.pollOptions || (community.poll && community.poll.options) || ["GTA VI", "Fortnite", "AI Video", "Other"];
+    pollButtons(host, options, store.get("zayro-vote", ""), async (value) => {
+      store.set("zayro-vote", value);
+      const note = $("#voteNote");
+      const r = await post({ type: "vote", poll: "next-game", value: value, lang: state.lang });
+      if (note) note.textContent = connected() && r.ok ? t("voteThanks", "Vote counted. Thanks.") : t("voteLocal", "Saved on this device. The shared counter is not connected yet.");
+      loadResults();
+    });
+    const weekly = $("#weeklyOptions");
+    if (weekly) {
+      const wk = community.weeklyOptions || (community.weeklyPoll && community.weeklyPoll.options) || [];
+      const key = "zayro-weekly-" + (community.weeklyPollId || (community.weeklyPoll && community.weeklyPoll.id) || "w1");
+      pollButtons(weekly, wk, store.get(key, ""), async (value) => {
+        store.set(key, value);
+        const note = $("#weeklyNote");
+        const r = await post({ type: "weekly", poll: community.weeklyPollId || (community.weeklyPoll && community.weeklyPoll.id) || "weekly", value: value, lang: state.lang });
+        if (note) note.textContent = connected() && r.ok ? t("voteThanks", "Vote counted. Thanks.") : t("voteLocal", "Saved on this device. The shared counter is not connected yet.");
+        loadResults();
+      });
+    }
+    if (connected()) loadResults();
+  }
+
+  function renderBest() {
+    const host = $("#bestClipOptions");
+    if (!host) return;
+    const top = state.videos.slice(0, 4);
+    if (!top.length) { host.innerHTML = '<p class="feed-status">' + esc(t("loadingVideos", "Loading channel videos…")) + '</p>'; return; }
+    pollButtons(host, top.map((v) => v.title), store.get("zayro-best", ""), async (value) => {
+      store.set("zayro-best", value);
+      const note = $("#bestNote");
+      const r = await post({ type: "best", poll: "best-clip", value: value, lang: state.lang });
+      if (note) note.textContent = connected() && r.ok ? t("voteThanks", "Vote counted. Thanks.") : t("voteLocal", "Saved on this device. The shared counter is not connected yet.");
+      loadResults();
+    });
+  }
+
+  async function loadResults() {
+    if (!connected()) return;
+    try {
+      const res = await fetch(endpoint + "?action=results&poll=" + encodeURIComponent(community.weeklyPollId || ""));
+      const data = await res.json();
+      const apply = (host, counts) => {
+        if (!host || !counts) return;
+        const total = Object.values(counts).reduce((a, b) => a + Number(b || 0), 0) || 1;
+        Array.from(host.children).forEach((b) => {
+          const n = Number(counts[b.dataset.value] || 0);
+          const bar = b.querySelector(".bar i");
+          if (bar) bar.style.width = Math.round((n / total) * 100) + "%";
+          const strong = b.querySelector("b");
+          if (strong && !b.classList.contains("selected")) strong.textContent = n ? String(n) : "+";
+        });
+      };
+      apply($("#pollOptions"), data.poll);
+      apply($("#weeklyOptions"), data.weekly);
+      apply($("#bestClipOptions"), data.best);
+    } catch (e) { /* results are a bonus */ }
+  }
+
+  function initCommunity() {
+    const rateRow = $("#rateRow");
+    if (rateRow) {
+      const saved = Number(store.get("zayro-rate", "0"));
+      rateRow.innerHTML = [1, 2, 3, 4, 5].map((n) => '<button type="button" data-rate="' + n + '" aria-label="' + n + '/5">★</button>').join("");
+      const paint = (n) => $$("button", rateRow).forEach((b, i) => b.classList.toggle("on", i < n));
+      paint(saved);
+      if (saved) { const s = $("#rateStatus"); if (s) s.textContent = saved + " / 5"; }
+      rateRow.onclick = async (e) => {
+        const b = e.target.closest("[data-rate]");
+        if (!b) return;
+        const n = Number(b.dataset.rate);
+        store.set("zayro-rate", String(n));
+        paint(n);
+        const s = $("#rateStatus");
+        const r = await post({ type: "rate", poll: "videos", value: n, lang: state.lang });
+        if (s) s.textContent = connected() && r.ok ? t("rateThanks", "Rating saved. Thanks.") : t("voteLocal", "Saved on this device. The shared counter is not connected yet.");
+      };
+    }
+
+    const idea = $("#ideaForm");
+    if (idea) {
+      idea.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const input = $("#ideaInput"), note = $("#ideaStatus");
+        const value = (input.value || "").trim();
+        if (!value) return;
+        const r = await post({ type: "idea", value: value, lang: state.lang });
+        if (note) note.textContent = connected() && r.ok ? t("ideaSent", "Idea sent to the channel. Thanks.") : t("ideaLocal", "Saved on this device. The shared inbox is not connected yet.");
+        input.value = "";
+        blip(700);
+      });
+    }
+
+    const form = $("#contactForm");
+    if (form) {
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const note = $("#contactStatus");
+        const payload = {
+          type: "contact",
+          name: ($("#contactName") || {}).value || "",
+          email: ($("#contactEmail") || {}).value || "",
+          message: ($("#contactMessage") || {}).value || "",
+          lang: state.lang
+        };
+        payload.name = payload.name.trim(); payload.email = payload.email.trim(); payload.message = payload.message.trim();
+        if (!payload.name || !payload.message) return;
+        const r = await post(payload);
+        if (note) note.textContent = connected() && r.ok ? t("messageSent", "Message sent. Thanks.") : t("messageLocal", "The shared inbox is not connected yet, so this message was not sent. Use the direct links meanwhile.");
+        if (connected() && r.ok) form.reset();
+      });
+    }
+  }
+
+  /* ---------- socials ---------- */
+  function renderSocials() {
+    const host = $("#socialLinks");
+    if (!host) return;
+    const list = cfg.socials || [];
+    host.innerHTML = list.map((s) =>
+      '<a class="social-link-card" href="' + esc(s.url) + '" target="_blank" rel="noopener">' +
+      '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="' +
+      (s.id === "youtube" ? "M16.6 5.8a5.6 5.6 0 0 1-1.2-3.3h-3v11.9a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V8.8a5.7 5.7 0 1 0 4.8 5.6V9a8.5 8.5 0 0 0 4.2 1.2V7.2a5.5 5.5 0 0 1-3-1.4z"
+        : s.id === "tiktok" ? "M16.6 5.8a5.6 5.6 0 0 1-1.2-3.3h-3v11.9a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V8.8a5.7 5.7 0 1 0 4.8 5.6V9a8.5 8.5 0 0 0 4.2 1.2V7.2a5.5 5.5 0 0 1-3-1.4z"
+        : "M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.3 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.1.4.3 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.3 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.1-1 .3-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.8-.3-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.1-.4-.3-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c.1-1.2.3-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.1 1-.3 2.2-.4C8.4 2.2 8.8 2.2 12 2.2Zm0 4.9a4.9 4.9 0 1 1 0 9.8 4.9 4.9 0 0 1 0-9.8Zm0 8.1a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4Zm6.3-8.3a1.2 1.2 0 1 1-2.3 0 1.2 1.2 0 0 1 2.3 0Z") +
+      '"/></svg><b>' + esc(s.name) + '</b><small>' + esc(s.handle) + '</small><small>' + esc(t("follow", "FOLLOW")) + ' ↗</small></a>').join("");
+  }
+
+  /* ---------- hero video ---------- */
+  function initHeroVideo() {
+    const host = $("#heroVideo");
+    if (!host || !state.videos.length) return;
+    if (host.dataset.done) return;
+    const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const saveData = navigator.connection && navigator.connection.saveData;
+    if (reduce || saveData) return;
+    const id = encodeURIComponent(state.videos[0].videoId);
+    host.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&mute=1&controls=0&loop=1&playlist=' + id + '&modestbranding=1&playsinline=1&rel=0&iv_load_policy=3" title="" tabindex="-1" aria-hidden="true" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+    host.dataset.done = "1";
+    setTimeout(() => host.classList.add("ready"), 1200);
+  }
+
+  /* ---------- filters ---------- */
+  function initFilters() {
+    const bar = $("#filterList");
+    if (bar) {
+      bar.addEventListener("click", (e) => {
+        const b = e.target.closest("[data-filter]");
+        if (!b) return;
+        state.filter = b.dataset.filter;
+        $$(".filter-chip", bar).forEach((x) => x.classList.toggle("active", x === b));
+        state.query = "";
+        const search = $("#clipSearch");
+        if (search) search.value = "";
+        renderClips();
+      });
+    }
+    const search = $("#clipSearch");
+    if (search) search.addEventListener("input", () => { state.query = search.value; renderClips(); });
+    const sort = $("#sortSelect");
+    if (sort) sort.addEventListener("change", () => { state.sort = sort.value; renderClips(); });
+    $$("[data-game-filter]").forEach((b) => b.addEventListener("click", () => {
+      state.filter = b.dataset.gameFilter;
+      $$(".filter-chip").forEach((x) => x.classList.toggle("active", x.dataset.filter === state.filter));
+      renderClips();
+      const target = $("#clips");
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }));
+  }
+
+  /* ---------- global click wiring ---------- */
+  function initClicks() {
+    document.addEventListener("click", (e) => {
+      const play = e.target.closest("[data-video]");
+      if (play) { e.preventDefault(); openVideo(play.dataset.video); return; }
+      const latest = e.target.closest("#watchLatest");
+      if (latest) { e.preventDefault(); if (state.videos[0]) openVideo(state.videos[0].videoId); return; }
+      const post = e.target.closest("[data-post]");
+      if (post) { e.preventDefault(); openPost(Number(post.dataset.post)); }
+    });
+    const mc = $("#modalClose"); if (mc) mc.addEventListener("click", closeVideo);
+    const rc = $("#readerClose"); if (rc) rc.addEventListener("click", closePost);
+    const vm = $("#videoModal"); if (vm) vm.addEventListener("click", (e) => { if (e.target === vm) closeVideo(); });
+    const rm = $("#readerModal"); if (rm) rm.addEventListener("click", (e) => { if (e.target === rm) closePost(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeVideo(); closePost(); } });
+  }
+
+  /* ---------- PWA ---------- */
+  function initPwa() {
+    let prompt = null;
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault(); prompt = e;
+      const banner = $("#installBanner");
+      if (banner) banner.hidden = false;
+    });
+    const btn = $("#installButton");
+    if (btn) btn.addEventListener("click", async () => {
+      if (!prompt) return;
+      prompt.prompt();
+      try { await prompt.userChoice; } catch (e) { /* dismissed */ }
+      prompt = null;
+      const banner = $("#installBanner");
+      if (banner) banner.hidden = true;
+    });
+    const dismiss = $("#installDismiss");
+    if (dismiss) dismiss.addEventListener("click", () => { const b = $("#installBanner"); if (b) b.hidden = true; });
+    if ("serviceWorker" in navigator && location.protocol.indexOf("http") === 0) {
+      window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+    }
+  }
+
+  /* ---------- boot ---------- */
+  async function boot() {
+    const year = $("#year");
+    if (year) year.textContent = new Date().getFullYear();
+    initTheme(); initSound(); initMenu(); initFilters(); initClicks(); initCommunity(); initPwa();
+    setLanguage(store.get("zayro-language", "en"));
+    const sel = $("#languageSelect");
+    if (sel) sel.addEventListener("change", () => { setLanguage(sel.value); });
+    renderStats();
+    await loadFeed();
+    renderSocials();
+    renderBest();
+    initHeroVideo();
+    hideBoot();
+    loadYouTube();
+    window.ZAYRO_TEST_API = { esc, gameOf, compact, videoIdFrom };
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
