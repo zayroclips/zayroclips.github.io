@@ -116,7 +116,7 @@
     if (!btn) return;
     const paint = () => {
       const on = store.get("zayro-sound", "off") === "on";
-      btn.textContent = on ? "♪" : "♪̸";
+      btn.dataset.state = on ? "on" : "off";
       btn.setAttribute("aria-pressed", String(on));
       btn.classList.toggle("muted", !on);
     };
