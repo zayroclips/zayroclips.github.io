@@ -112,14 +112,19 @@ html[data-theme="light"] #bootScreen{background:#f4f4f8;color:#14141f}
 .hero-content{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,44%);column-gap:40px;align-items:center;padding-top:10px;padding-bottom:30px}
 .hero-content > *{grid-column:1;min-width:0}
 .hero-content > .hero-art{grid-column:2;grid-row:1 / span 8;align-self:center;justify-self:end;width:100%}
-.hero-art img{display:block;width:100%;height:auto;border-radius:22px;border:1px solid rgba(255,255,255,.16);box-shadow:0 28px 60px rgba(0,0,0,.6)}
-.hero-tiktok{justify-self:start;display:inline-flex;align-items:center;gap:6px;margin-top:18px;padding:9px 16px;border:1px solid rgba(255,255,255,.3);border-radius:999px;color:#fff;font-size:11px;font-weight:900;letter-spacing:1.4px;text-decoration:none;background:rgba(255,255,255,.06)}
-.hero-tiktok:hover{border-color:#22d3ee}
-.header-tiktok{padding:0 12px;color:#fff;font-size:11px;font-weight:900;letter-spacing:1.3px;text-decoration:none;opacity:.85}
-.header-tiktok:hover{opacity:1;color:#22d3ee}
+.hero-art{position:relative}
+.hero-art:before{content:"";position:absolute;inset:-14% -8%;background:radial-gradient(ellipse at 50% 50%,rgba(139,92,246,.38),rgba(34,211,238,.14) 45%,transparent 72%);filter:blur(6px);z-index:0}
+.hero-art img{position:relative;z-index:1;display:block;width:100%;height:auto;border-radius:22px;border:1px solid rgba(255,255,255,.22);box-shadow:0 30px 70px rgba(0,0,0,.7)}
+.hero-tiktok{justify-self:start;display:inline-flex;align-items:center;gap:8px;margin-top:20px;padding:12px 20px;border:1px solid rgba(255,255,255,.3);border-radius:999px;color:#fff;font-size:11px;font-weight:900;letter-spacing:1.4px;text-decoration:none;background:rgba(255,255,255,.06)}
+.hero-tiktok:hover{border-color:#22d3ee;color:#22d3ee}
+.hero-tiktok svg{color:#22d3ee}
+.header-tiktok{display:inline-flex;align-items:center;gap:6px;padding:9px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.07);color:#fff;font-size:11px;font-weight:900;letter-spacing:1.2px;text-decoration:none}
+.header-tiktok svg{color:#22d3ee}
+.header-tiktok:hover{border-color:#22d3ee;color:#22d3ee}
 @media (max-width:900px){
   .hero-content{grid-template-columns:1fr;row-gap:18px}
   .hero-content > .hero-art{grid-column:1;grid-row:auto;order:10;justify-self:stretch;margin-top:6px}
   .hero h1{font-size:clamp(46px,12vw,76px)}
 }
-@media (max-width:600px){ .header-tiktok{padding:0 6px;font-size:10px} }
+@media (max-width:900px){ .header-tiktok{padding:8px 10px;font-size:10px} }
+@media (max-width:600px){ .header-tiktok span{display:none} .header-tiktok{padding:8px 9px} }
