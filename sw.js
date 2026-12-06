@@ -1,8 +1,4 @@
-<<<<<<< HEAD
-const CACHE = "zayro-clips-2026-12-06-key2";
-=======
-const CACHE = "zayro-clips-2026-12-06-key2";
->>>>>>> 295e8c1 (RTL phones: move the vertical section index off the Arabic hero copy)
+const CACHE = "zayro-clips-2026-12-06-key3";
 const CORE = ["./","./index.html","./styles.css","./config.js","./script.js","./enhance.js","./enhance.css","./manifest.webmanifest","./lang.js"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(CORE)).then(() => self.skipWaiting()));
