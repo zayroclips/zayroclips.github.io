@@ -6,7 +6,7 @@ window.ZAYRO_CONFIG = {
     id: "UCbkBJHqhKCcBPc6uUTTG1fA",
     handle: "@zayroclips-w5o",
     youtube: "https://youtube.com/@zayroclips-w5o",
-    tiktok: "https://www.tiktok.com/@zayroclips3",
+    tiktok: "https://www.tiktok.com/@zayro.clips1",
     instagram: "https://www.instagram.com/zayroclips1/",
     apiKey: "AIzaSyAmUZck4k7PO_m0ZukzGU_hexVyNT2wiuo", // Referrer-restricted YouTube Data API v3 key (https://zayroclips.github.io/*).
     statsFallback: { subscribers: 2, views: 2665, videos: 10, asOf: "2026-12-06" },
@@ -15,7 +15,7 @@ window.ZAYRO_CONFIG = {
   /* These are your known uploads and remain visible if the API is not configured. */
   socials: [
     { id: "youtube", name: "YouTube", handle: "@zayroclips-w5o", url: "https://youtube.com/@zayroclips-w5o", label: "Watch the channel" },
-    { id: "tiktok", name: "TikTok", handle: "@zayroclips3", url: "https://www.tiktok.com/@zayroclips3", label: "Follow the clips" },
+    { id: "tiktok", name: "TikTok", handle: "@zayro.clips1", url: "https://www.tiktok.com/@zayro.clips1", label: "Follow the clips" },
     { id: "instagram", name: "Instagram", handle: "@zayroclips1", url: "https://www.instagram.com/zayroclips1/", label: "Behind the scenes" }
   ],
 

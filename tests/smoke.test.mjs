@@ -59,7 +59,7 @@ test("channel identity and real social links are configured", async () => {
   const cfg = await read("config.js");
   assert.match(cfg, /UCbkBJHqhKCcBPc6uUTTG1fA/);
   assert.match(cfg, /youtube\.com\/@zayroclips-w5o/);
-  assert.match(cfg, /tiktok\.com\/@zayroclips3/);
+  assert.match(cfg, /tiktok\.com\/@zayro.clips1/);
   assert.match(cfg, /instagram\.com\/zayroclips1/);
   assert.ok(!/YOUR_[A-Z_]+/.test(cfg), "no placeholder handles may ship");
 });

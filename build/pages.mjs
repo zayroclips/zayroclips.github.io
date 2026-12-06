@@ -96,7 +96,7 @@ function shell({ page, title, desc, titleKey, descKey, path, body }) {
   <div class="social-strip" aria-label="Social accounts">
     <span class="strip-label" data-i18n="followEverywhere">FOLLOW EVERYWHERE</span>
     <a href="https://youtube.com/@zayroclips-w5o" target="_blank" rel="noopener">${icon("youtube")}<span>YouTube</span></a>
-    <a href="https://www.tiktok.com/@zayroclips3" target="_blank" rel="noopener">${icon("tiktok")}<span>TikTok</span></a>
+    <a href="https://www.tiktok.com/@zayro.clips1" target="_blank" rel="noopener">${icon("tiktok")}<span>TikTok</span></a>
     <a href="https://www.instagram.com/zayroclips1/" target="_blank" rel="noopener">${icon("instagram")}<span>Instagram</span></a>
     <a class="strip-latest" id="stripLatest" href="https://youtube.com/@zayroclips-w5o" target="_blank" rel="noopener"><i></i><b data-i18n="latestDrop">LATEST DROP</b><span id="stripLatestTitle"></span></a>
   </div>
@@ -205,7 +205,7 @@ pages.push({
           <a class="btn ghost" href="https://youtube.com/@zayroclips-w5o" target="_blank" rel="noopener" data-i18n="watchChannel">▶ WATCH CHANNEL</a>
         </div>
         <div class="hero-meta">GTA VI <b>•</b> FORTNITE <b>•</b> AI VIDEO <b>•</b> MINECRAFT</div>
-        <a class="hero-tiktok" href="https://www.tiktok.com/@zayroclips3" target="_blank" rel="noopener">${icon("tiktok")}<span>TIKTOK</span></a>
+        <a class="hero-tiktok" href="https://www.tiktok.com/@zayro.clips1" target="_blank" rel="noopener">${icon("tiktok")}<span>TIKTOK</span></a>
         <a class="hero-art" href="https://youtube.com/@zayroclips-w5o" target="_blank" rel="noopener" aria-label="ZAYRO CLIPS on YouTube"><img class="hero-character" src="assets/zayro-character.png" alt="ZAYRO, the Zayro Clips character" width="720" height="900" onerror="this.remove()"><img class="hero-art-cover" src="assets/cover-hero.webp" srcset="assets/cover-hero-800.webp 800w, assets/cover-hero.webp 1600w" sizes="(max-width:900px) 92vw, 560px" alt="" width="1600" height="385" decoding="async"><span class="hero-art-badge">▶ YOUTUBE</span></a>
       </div>
       <div class="hero-index">01 / VICE CITY ENERGY</div>
@@ -445,8 +445,8 @@ pages.push({
           <span class="account-icon">${icon("youtube", 26)}</span><h3>YouTube</h3><p class="account-handle">@zayroclips-w5o</p>
           <p data-i18n="accountYoutube">Every full clip, every guide and every short. The main channel.</p><span class="account-cta" data-i18n="subscribe">SUBSCRIBE ↗</span>
         </a>
-        <a class="account-card tiktok" href="https://www.tiktok.com/@zayroclips3" target="_blank" rel="noopener">
-          <span class="account-icon">${icon("tiktok", 26)}</span><h3>TikTok</h3><p class="account-handle">@zayroclips3</p>
+        <a class="account-card tiktok" href="https://www.tiktok.com/@zayro.clips1" target="_blank" rel="noopener">
+          <span class="account-icon">${icon("tiktok", 26)}</span><h3>TikTok</h3><p class="account-handle">@zayro.clips1</p>
           <p data-i18n="accountTiktok">Fast cuts, vertical chaos and the moments that work best on a loop.</p><span class="account-cta" data-i18n="follow">FOLLOW ↗</span>
         </a>
         <a class="account-card instagram" href="https://www.instagram.com/zayroclips1/" target="_blank" rel="noopener">
@@ -503,7 +503,7 @@ pages.push({
         <p class="local-note" id="contactStatus"></p>
       </form>
       <div class="contact-aside">
-        <div class="vote-panel"><h3 data-i18n="contactDirectTitle">DIRECT LINKS</h3><ul class="link-list"><li><a href="https://youtube.com/@zayroclips-w5o" target="_blank" rel="noopener">YouTube · @zayroclips-w5o ↗</a></li><li><a href="https://www.tiktok.com/@zayroclips3" target="_blank" rel="noopener">TikTok · @zayroclips3 ↗</a></li><li><a href="https://www.instagram.com/zayroclips1/" target="_blank" rel="noopener">Instagram · @zayroclips1 ↗</a></li></ul></div>
+        <div class="vote-panel"><h3 data-i18n="contactDirectTitle">DIRECT LINKS</h3><ul class="link-list"><li><a href="https://youtube.com/@zayroclips-w5o" target="_blank" rel="noopener">YouTube · @zayroclips-w5o ↗</a></li><li><a href="https://www.tiktok.com/@zayro.clips1" target="_blank" rel="noopener">TikTok · @zayro.clips1 ↗</a></li><li><a href="https://www.instagram.com/zayroclips1/" target="_blank" rel="noopener">Instagram · @zayroclips1 ↗</a></li></ul></div>
         <div class="vote-panel"><h3 data-i18n="contactFasterTitle">FASTER OPTIONS</h3><p class="local-note" data-i18n="contactFasterBody">For votes and ratings use the community page, and for comments on a specific clip use the comment form there.</p><a class="text-link" href="community.html" data-i18n="openCommunity">OPEN THE COMMUNITY ↗</a></div>
       </div>
     </section>`
