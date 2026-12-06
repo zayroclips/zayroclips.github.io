@@ -103,7 +103,7 @@
 
   async function loadYouTube() {
     if (!channel.apiKey) {
-      $("#feedStatus").textContent = "Showing the channel video list saved in config.js. Add a YouTube API key for automatic updates.";
+      $("#feedStatus").textContent = (window.ZAYRO_I18N?.[lang]?.feedNote) || "Updated with every new upload.";
       setStatsFallback();
       return;
     }
@@ -135,11 +135,11 @@
           return {title,game,url:`https://www.youtube.com/watch?v=${id}`,thumbnail:item.snippet?.thumbnails?.high?.url || item.snippet?.thumbnails?.medium?.url,type:"YOUTUBE"};
         }).filter(v=>getVideoId(v.url));
         if (live.length) allVideos = live;
-        $("#feedStatus").textContent = live.length ? `Live YouTube feed · ${live.length} recent uploads` : "YouTube returned no public uploads. Showing saved videos.";
+        $("#feedStatus").textContent = live.length ? `Live · ${live.length} recent uploads` : ((window.ZAYRO_I18N?.[lang]?.feedNote) || "Updated with every new upload.");
       }
       renderClips();
     } catch (err) {
-      $("#feedStatus").textContent = `YouTube API unavailable: ${err.message} Showing saved videos instead.`;
+      $("#feedStatus").textContent = (window.ZAYRO_I18N?.[lang]?.feedNote) || "Updated with every new upload.";
       setStatsFallback();
     }
   }
