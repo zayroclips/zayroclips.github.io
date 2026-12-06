@@ -417,13 +417,8 @@
   /* ---------- player ---------- */
   function openVideo(id) {
     if (!id) return;
-    const frame = $("#modalFrame");
-    const modal = $("#videoModal");
-    if (!frame || !modal) return;
-    frame.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0&playsinline=1" title="ZAYRO CLIPS video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>';
-    modal.classList.add("open");
-    modal.setAttribute("aria-hidden", "false");
-    document.body.classList.add("locked");
+    /* Clips open on YouTube itself: no third-party iframe on this site. */
+    window.open("https://www.youtube.com/watch?v=" + encodeURIComponent(id), "_blank", "noopener");
   }
   function closeVideo() {
     const modal = $("#videoModal");
@@ -610,18 +605,21 @@
       '"/></svg><b>' + esc(s.name) + '</b><small>' + esc(s.handle) + '</small><small>' + esc(t("follow", "FOLLOW")) + ' ↗</small></a>').join("");
   }
 
-  /* ---------- hero video ---------- */
-  function initHeroVideo() {
-    const host = $("#heroVideo");
-    if (!host || !state.videos.length) return;
-    if (host.dataset.done) return;
+  /* ---------- hero background loop (self-hosted, no third-party frame) ---------- */
+  function initHeroLoop() {
+    const host = document.querySelector(".hero-video");
+    const video = host && host.querySelector("video");
+    if (!video) return;
     const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const saveData = navigator.connection && navigator.connection.saveData;
-    if (reduce || saveData) return;
-    const id = encodeURIComponent(state.videos[0].videoId);
-    host.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&mute=1&controls=0&loop=1&playlist=' + id + '&modestbranding=1&playsinline=1&rel=0&iv_load_policy=3" title="" tabindex="-1" aria-hidden="true" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>';
-    host.dataset.done = "1";
-    setTimeout(() => host.classList.add("ready"), 1200);
+    if (reduce || saveData) {
+      video.remove();
+      host.classList.add("poster-only");
+      return;
+    }
+    const play = () => { const p = video.play(); if (p && p.catch) p.catch(() => {}); };
+    play();
+    video.addEventListener("canplay", play, { once: true });
   }
 
   /* ---------- filters ---------- */
@@ -709,7 +707,7 @@
     await loadFeed();
     renderSocials();
     renderBest();
-    initHeroVideo();
+    initHeroLoop();
     hideBoot();
     loadYouTube();
     window.ZAYRO_TEST_API = { esc, gameOf, compact, videoIdFrom };

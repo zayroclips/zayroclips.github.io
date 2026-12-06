@@ -193,7 +193,7 @@ pages.push({
     <section class="hero" id="featured">
       <div class="hero-bg"></div>
       <div class="hero-grid-art" aria-hidden="true"></div>
-      <div class="hero-video" id="heroVideo" aria-hidden="true"></div>
+      <div class="hero-video" aria-hidden="true"><video class="hero-loop" autoplay muted loop playsinline preload="auto" poster="assets/hero-loop-poster.webp"><source src="assets/hero-loop.mp4" type="video/mp4"></video></div>
       <div class="hero-content wrap">
         <p class="kicker"><i></i><span data-i18n="kicker">THE NEXT LEVEL OF GAMING MOMENTS</span></p>
         <p class="overline" data-i18n="welcome">WELCOME TO THE ZAYRO UNIVERSE</p>
