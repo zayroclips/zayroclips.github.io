@@ -1,4 +1,4 @@
-const CACHE = "zayro-clips-v3-1";
+const CACHE = "zayro-clips-v3-3";
 const CORE = ["./","./index.html","./styles.css","./config.js","./script.js","./enhance.js","./enhance.css","./manifest.webmanifest","./lang.js"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(CORE)).then(() => self.skipWaiting()));
@@ -8,12 +8,24 @@ self.addEventListener("activate", event => {
 });
 self.addEventListener("fetch", event => {
   const req = event.request;
-  if (req.method !== "GET" || new URL(req.url).origin !== self.location.origin) return;
-  event.respondWith(caches.match(req).then(cached => cached || fetch(req).then(response => {
-    if (response.ok) {
-      const copy = response.clone();
-      caches.open(CACHE).then(cache => cache.put(req, copy));
-    }
-    return response;
-  }).catch(() => caches.match("./index.html"))));
+  if (req.method !== "GET") return;
+  const url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;
+  const isDoc = req.mode === "navigate" || (req.headers.get("accept") || "").includes("text/html") || /\.(html)$/.test(url.pathname);
+  if (isDoc) {
+    // network first: a returning visitor must never be stuck on an old page
+    event.respondWith(fetch(req).then(res => {
+      const copy = res.clone();
+      caches.open(CACHE).then(c => c.put(req, copy));
+      return res;
+    }).catch(() => caches.match(req).then(hit => hit || caches.match("./index.html"))));
+    return;
+  }
+  event.respondWith(caches.match(req).then(cached => {
+    const fresh = fetch(req).then(res => {
+      if (res && res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
+      return res;
+    }).catch(() => cached);
+    return cached || fresh;
+  }));
 });
