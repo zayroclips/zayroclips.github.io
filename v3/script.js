@@ -51,7 +51,7 @@
     const query = ($("#clipSearch").value || "").trim().toLowerCase();
     let items = allVideos.slice();
     if (query) items = items.filter(v => `${v.title} ${v.game} ${v.type || ""}`.toLowerCase().includes(query));
-    else if (filter === "recent") items = items.slice(0, 6);
+    else if (filter === "recent") items = items.slice(0, 3);
     else if (filter !== "all") items = items.filter(v => gameGroup(v.game || "") === filter);
     $("#clipGrid").innerHTML = items.map(v => {
       const id = getVideoId(v.url || "");
