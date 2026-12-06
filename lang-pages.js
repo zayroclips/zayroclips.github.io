@@ -2508,3 +2508,38 @@ Object.assign(window.ZAYRO_I18N.ja = window.ZAYRO_I18N.ja || {}, {
 Object.assign(window.ZAYRO_I18N.de = window.ZAYRO_I18N.de || {}, {
   kicker: "DIE NÄCHSTE STUFE DES GAMINGS"
 });
+
+/* Clip count plurals: "1 CLIP", "0 CLIPS", and the right form in every language. */
+Object.assign(window.ZAYRO_I18N.en = window.ZAYRO_I18N.en || {}, {
+  clipsWordOne: "CLIP"
+});
+Object.assign(window.ZAYRO_I18N.de = window.ZAYRO_I18N.de || {}, {
+  clipsWordOne: "CLIP"
+});
+Object.assign(window.ZAYRO_I18N.es = window.ZAYRO_I18N.es || {}, {
+  clipsWordOne: "CLIP"
+});
+Object.assign(window.ZAYRO_I18N.fr = window.ZAYRO_I18N.fr || {}, {
+  clipsWordOne: "CLIP"
+});
+Object.assign(window.ZAYRO_I18N.it = window.ZAYRO_I18N.it || {}, {
+  clipsWordOne: "CLIP"
+});
+Object.assign(window.ZAYRO_I18N.pt = window.ZAYRO_I18N.pt || {}, {
+  clipsWordZero: "CLIPES",
+  clipsWordOne: "CLIPE"
+});
+Object.assign(window.ZAYRO_I18N.ru = window.ZAYRO_I18N.ru || {}, {
+  clipsWordOne: "КЛИП",
+  clipsWordFew: "КЛИПА",
+  clipsWordMany: "КЛИПОВ",
+  clipsWordOther: "КЛИПА"
+});
+Object.assign(window.ZAYRO_I18N.ar = window.ZAYRO_I18N.ar || {}, {
+  clipsWordZero: "مقاطع",
+  clipsWordOne: "مقطع",
+  clipsWordTwo: "مقطعان",
+  clipsWordFew: "مقاطع",
+  clipsWordMany: "مقطعًا",
+  clipsWordOther: "مقطع"
+});

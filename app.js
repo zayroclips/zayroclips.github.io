@@ -332,6 +332,15 @@
     return list;
   }
 
+  /* Clip counts follow each language's plural rule, so a badge never says "1 CLIPS". */
+  function clipsCount(n, pad) {
+    let cat = "other";
+    try { cat = new Intl.PluralRules(state.lang || "en").select(n); } catch (e) { /* keep the plural form */ }
+    const key = "clipsWord" + cat.charAt(0).toUpperCase() + cat.slice(1);
+    const word = t(key, "") || t("clipsWord", "CLIPS");
+    return (pad ? String(n).padStart(2, "0") : String(n)) + " " + word;
+  }
+
   function renderClips() {
     const grid = $("#clipGrid");
     if (grid) {
@@ -340,7 +349,7 @@
       const empty = $("#emptyState");
       if (empty) empty.hidden = list.length > 0;
       const count = $("#clipCount");
-      if (count) count.textContent = String(list.length).padStart(2, "0") + " " + t("clipsWord", "CLIPS");
+      if (count) count.textContent = clipsCount(list.length, true);
       const status = $("#feedStatus");
       if (status) {
         status.textContent = state.videos.length
@@ -354,7 +363,7 @@
       const box = $("#gameGrid-" + key);
       const badge = $("#gameCount-" + key);
       const list = state.videos.filter((v) => gameOf(v) === worlds[key]);
-      if (badge) badge.textContent = list.length + " " + t("clipsWord", "CLIPS");
+      if (badge) badge.textContent = clipsCount(list.length);
       if (box) box.innerHTML = list.length ? list.slice(0, 3).map(clipCard).join("") : '<p class="feed-status">' + esc(t("gameNoClips", "No clips for this world yet - it is on the list.")) + '</p>';
     });
     /* socials page: newest three */
