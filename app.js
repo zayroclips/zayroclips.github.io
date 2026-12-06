@@ -338,8 +338,9 @@
     const mine = d[state.lang] || {};
     let cat = "other";
     try { cat = new Intl.PluralRules(state.lang || "en").select(n); } catch (e) { /* keep the plural form */ }
+    if (n === 0 && mine.clipsWordZero) cat = "zero";
     const key = "clipsWord" + cat.charAt(0).toUpperCase() + cat.slice(1);
-    const word = mine[key] || (d.en && d.en[key]) || mine.clipsWord || (d.en && d.en.clipsWord) || "CLIPS";
+    const word = mine[key] || mine.clipsWord || (d.en && d.en[key]) || (d.en && d.en.clipsWord) || "CLIPS";
     return (pad ? String(n).padStart(2, "0") : String(n)) + " " + word;
   }
 
