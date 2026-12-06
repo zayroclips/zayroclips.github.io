@@ -84,3 +84,21 @@ html[data-theme="light"] #bootScreen{background:#f4f4f8;color:#14141f}
 .rate-row button:hover{transform:translateY(-2px)}
 .rate-row button.on{color:#fbbf24;border-color:rgba(251,191,36,.6)}
 @media (max-width:760px){.featured-panel{grid-template-columns:1fr}}
+
+/* narrow-phone header fit */
+@media (max-width:600px){
+  .header-cta{display:none}
+  .site-header{flex-wrap:nowrap;gap:6px;padding-inline:10px}
+  .header-actions{margin-inline-start:auto;gap:6px}
+  .language-control select{max-width:74px;padding-inline:6px;font-size:12px}
+  .brand-word{font-size:15px}
+  .brand-logo{width:38px;height:38px}
+  .menu-toggle{order:0}
+  .hero h1{font-size:clamp(44px,13vw,64px)}
+  .hero-copy{font-size:14px}
+  .hero-actions{gap:10px}
+  .btn{min-height:46px;padding:0 16px;font-size:10.5px}
+  .featured-panel{grid-template-columns:1fr}
+  .community-grid{grid-template-columns:1fr}
+  .embed-shell iframe{min-height:700px}
+}
