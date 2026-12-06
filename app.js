@@ -29,7 +29,8 @@
     lang: "en",
     videos: [],
     posts: [],
-    filter: PAGE === "videos" ? "all" : "recent",
+    filter: "recent",
+    limit: PAGE === "videos" ? 12 : 4,
     query: "",
     sort: "new",
     views: {},
@@ -325,7 +326,7 @@
     const q = state.query.trim().toLowerCase();
     let list = state.videos.slice();
     if (q) list = list.filter((v) => (v.title + " " + gameOf(v)).toLowerCase().includes(q));
-    else if (state.filter === "recent") list = list.slice(0, 4);
+    else if (state.filter === "recent") list = list.slice(0, state.limit);
     else if (state.filter !== "all") list = list.filter((v) => gameOf(v) === state.filter);
     if (state.sort === "views") list = list.slice().sort((a, b) => (state.views[b.videoId] || 0) - (state.views[a.videoId] || 0));
     else if (state.sort === "old") list = list.slice().sort((a, b) => new Date(a.publishedAt || 0) - new Date(b.publishedAt || 0));
@@ -353,6 +354,8 @@
       if (empty) empty.hidden = list.length > 0;
       const count = $("#clipCount");
       if (count) count.textContent = clipsCount(list.length, true);
+      const more = $("#seeMoreBtn");
+      if (more) more.hidden = !(state.filter === "recent" && !state.query.trim() && state.videos.length > list.length);
       const status = $("#feedStatus");
       if (status) {
         status.textContent = state.videos.length
@@ -644,7 +647,9 @@
         state.filter = b.dataset.filter;
         $$(".filter-chip", bar).forEach((x) => x.classList.toggle("active", x === b));
         state.query = "";
-        const search = $("#clipSearch");
+        const moreBtn = $("#seeMoreBtn");
+    if (moreBtn) moreBtn.addEventListener("click", () => { state.limit += 12; renderClips(); });
+    const search = $("#clipSearch");
         if (search) search.value = "";
         renderClips();
       });

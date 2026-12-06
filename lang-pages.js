@@ -2543,3 +2543,38 @@ Object.assign(window.ZAYRO_I18N.ar = window.ZAYRO_I18N.ar || {}, {
   clipsWordMany: "مقطعًا",
   clipsWordOther: "مقطع"
 });
+
+/* Videos page: the inline control that loads the next batch of clips. */
+Object.assign(window.ZAYRO_I18N.en = window.ZAYRO_I18N.en || {}, {
+  loadMore: "SEE MORE"
+});
+Object.assign(window.ZAYRO_I18N.ar = window.ZAYRO_I18N.ar || {}, {
+  loadMore: "شاهد المزيد"
+});
+Object.assign(window.ZAYRO_I18N.de = window.ZAYRO_I18N.de || {}, {
+  loadMore: "MEHR ANSEHEN"
+});
+Object.assign(window.ZAYRO_I18N.es = window.ZAYRO_I18N.es || {}, {
+  loadMore: "VER MÁS"
+});
+Object.assign(window.ZAYRO_I18N.fr = window.ZAYRO_I18N.fr || {}, {
+  loadMore: "VOIR PLUS"
+});
+Object.assign(window.ZAYRO_I18N.it = window.ZAYRO_I18N.it || {}, {
+  loadMore: "VEDI ALTRO"
+});
+Object.assign(window.ZAYRO_I18N.pt = window.ZAYRO_I18N.pt || {}, {
+  loadMore: "VER MAIS"
+});
+Object.assign(window.ZAYRO_I18N.ru = window.ZAYRO_I18N.ru || {}, {
+  loadMore: "СМОТРЕТЬ ЕЩЁ"
+});
+Object.assign(window.ZAYRO_I18N.id = window.ZAYRO_I18N.id || {}, {
+  loadMore: "LIHAT SELENGKAPNYA"
+});
+Object.assign(window.ZAYRO_I18N.hi = window.ZAYRO_I18N.hi || {}, {
+  loadMore: "और देखें"
+});
+Object.assign(window.ZAYRO_I18N.ja = window.ZAYRO_I18N.ja || {}, {
+  loadMore: "もっと見る"
+});
