@@ -54,7 +54,7 @@ html[data-theme="light"] .social-strip a,html[data-theme="light"] .social-strip 
 .hero-art .hero-character{position:absolute;z-index:2;right:-2%;bottom:-14%;height:230%;width:auto;border:0!important;border-radius:0!important;box-shadow:none!important;filter:drop-shadow(0 26px 46px rgba(0,0,0,.6));pointer-events:none}
 .hero-art .hero-art-cover{position:relative;z-index:1}
 @media(max-width:900px){
-  .hero-art .hero-character{right:-4%;bottom:-10%;top:auto;height:180%}
+  .hero-art .hero-character{right:-6%;bottom:-6%;top:auto;height:265%}
   .hero-video{display:none}
 }
 html[data-theme="light"] .hero-video:after{background:linear-gradient(90deg,#f7f6fa 0%,#f7f6fae0 40%,#f7f6fa66 100%)}
