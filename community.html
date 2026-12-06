@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#09090d">
   <title>Community — ZAYRO CLIPS</title>
-  <meta name="description" content="Vote on the next game, rate the clips, answer the weekly poll and send ideas. Every answer reaches the channel owner." data-i18n-content="metaDescCommunity">
+  <meta name="description" content="Vote on the next game, rate the clips, answer the weekly poll and send ideas. Votes stay on your device for now." data-i18n-content="metaDescCommunity">
   <link rel="canonical" href="https://zayroclips.github.io/community.html">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Community — ZAYRO CLIPS" data-i18n-content="metaTitleCommunity">
-  <meta property="og:description" content="Vote on the next game, rate the clips, answer the weekly poll and send ideas. Every answer reaches the channel owner." data-i18n-content="metaDescCommunity">
+  <meta property="og:description" content="Vote on the next game, rate the clips, answer the weekly poll and send ideas. Votes stay on your device for now." data-i18n-content="metaDescCommunity">
   <meta property="og:url" content="https://zayroclips.github.io/community.html">
   <meta property="og:image" content="https://zayroclips.github.io/assets/og-cover.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -21,9 +21,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://i.ytimg.com">
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=202612061209">
-  <link rel="stylesheet" href="enhance.css?v=202612061209">
-  <link rel="stylesheet" href="pages.css?v=202612061209">
+  <link rel="stylesheet" href="styles.css?v=202612061218">
+  <link rel="stylesheet" href="enhance.css?v=202612061218">
+  <link rel="stylesheet" href="pages.css?v=202612061218">
 </head>
 <body data-page="community">
   <div id="bootScreen" aria-hidden="true"><div class="boot-mark">ZAYRO<span>CLIPS</span></div><div class="boot-bar"><i></i></div></div>
@@ -70,25 +70,25 @@
     <section class="page-head wrap">
       <p class="eyebrow" data-i18n="commIndex">THE COMMUNITY</p>
       <h1 class="page-title"><span data-i18n="commTitleA">MAKE YOUR</span> <em data-i18n="commTitleB">MOVE.</em></h1>
-      <p class="page-lead" data-i18n="communityLead">Vote, rate and send ideas. Every answer is saved for the channel owner, not just on your device.</p>
+      <p class="page-lead" data-i18n="communityLead" data-i18n-shared="communityLeadShared">Vote, rate and send ideas. Votes, ratings and ideas are saved on this device only for now.</p>
     </section>
     <section class="section wrap">
       <div class="community-grid community-full">
         <div class="vote-panel">
           <h3 data-i18n="voteTitle">WHAT SHOULD WE PLAY NEXT?</h3>
-          <p class="local-note" data-i18n="voteNote">One vote per device. Totals reach the channel owner.</p>
+          <p class="local-note" data-i18n="voteNote" data-i18n-shared="voteNoteShared">One vote per device. Your vote is saved on this device only for now.</p>
           <div id="pollOptions" class="poll-options"></div>
           <p class="local-note" id="voteNote"></p>
         </div>
         <div class="vote-panel">
           <h3 data-i18n="weeklyTitle">WEEKLY POLL</h3>
-          <p class="local-note" data-i18n="weeklyNote">A new question every week.</p>
+          <p class="local-note" data-i18n="weeklyNote" data-i18n-shared="weeklyNoteShared">A new question every week. Your answer is saved on this device only for now.</p>
           <div id="weeklyOptions" class="poll-options"></div>
           <p class="local-note" id="weeklyNote"></p>
         </div>
         <div class="vote-panel">
           <h3 data-i18n="bestTitle">VOTE FOR THE BEST CLIP</h3>
-          <p class="local-note" data-i18n="bestNote">Pick the moment that deserves the spotlight this week.</p>
+          <p class="local-note" data-i18n="bestNote" data-i18n-shared="bestNoteShared">Pick the moment that deserves the spotlight. Your pick is saved on this device only for now.</p>
           <div id="bestClipOptions" class="poll-options"></div>
           <p class="local-note" id="bestNote"></p>
         </div>
@@ -100,7 +100,7 @@
         </div>
         <div class="vote-panel panel-wide">
           <h3 data-i18n="ideaTitle">DROP YOUR IDEA</h3>
-          <p class="local-note" data-i18n="ideaNote">A game, a challenge or a clip idea. It goes to the channel owner.</p>
+          <p class="local-note" data-i18n="ideaNote" data-i18n-shared="ideaNoteShared">A game, a challenge or a clip idea. Saved on this device only for now.</p>
           <form id="ideaForm">
             <label><span data-i18n="ideaLabel">YOUR IDEA</span><input id="ideaInput" maxlength="180" required placeholder="A game, challenge or video idea…" data-i18n-ph="ideaPlaceholder"></label>
             <button class="btn primary" type="submit" data-i18n="ideaButton">SEND IDEA ↗</button>
@@ -143,9 +143,9 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <div class="install-banner" id="installBanner" hidden><span data-i18n="installTitle">INSTALL ZAYRO CLIPS</span><button id="installButton" data-i18n="installButton">INSTALL APP</button><button id="installDismiss" aria-label="Dismiss">×</button></div>
 
-  <script src="config.js?v=202612061209"></script>
-  <script src="lang.js?v=202612061209"></script>
-  <script src="lang-pages.js?v=202612061209"></script>
-  <script src="app.js?v=202612061209" defer></script>
+  <script src="config.js?v=202612061218"></script>
+  <script src="lang.js?v=202612061218"></script>
+  <script src="lang-pages.js?v=202612061218"></script>
+  <script src="app.js?v=202612061218" defer></script>
 </body>
 </html>

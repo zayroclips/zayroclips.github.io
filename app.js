@@ -57,13 +57,15 @@
     const sel = $("#languageSelect");
     if (sel) sel.value = state.lang;
 
+    const shared = !!(cfg.community && cfg.community.endpoint);
     $$("[data-i18n]").forEach((el) => {
-      const v = t(el.dataset.i18n, el.textContent);
+      const key = (shared && el.dataset.i18nShared) ? el.dataset.i18nShared : el.dataset.i18n;
+      const v = t(key, el.textContent);
       if (v) el.textContent = v;
     });
     $$("[data-i18n-ph]").forEach((el) => { const v = t(el.dataset.i18nPh, ""); if (v) el.setAttribute("placeholder", v); });
     $$("[data-i18n-label]").forEach((el) => { const v = t(el.dataset.i18nLabel, ""); if (v) el.setAttribute("aria-label", v); });
-    $$("[data-i18n-content]").forEach((el) => { const v = t(el.dataset.i18nContent, ""); if (v) el.setAttribute("content", v); });
+    $$("[data-i18n-content]").forEach((el) => { const key = (shared && el.dataset.i18nContentShared) ? el.dataset.i18nContentShared : el.dataset.i18nContent; const v = t(key, ""); if (v) el.setAttribute("content", v); });
 
     const meta = PAGE_META[PAGE];
     if (meta) {

@@ -140,11 +140,11 @@ ${body}
 }
 
 /* ---------- shared section fragments ---------- */
-const pageHead = (eyebrowKey, eyebrow, titleAKey, titleA, titleBKey, titleB, leadKey, lead) => `
+const pageHead = (eyebrowKey, eyebrow, titleAKey, titleA, titleBKey, titleB, leadKey, lead, leadShared) => `
     <section class="page-head wrap">
       <p class="eyebrow" data-i18n="${eyebrowKey}">${eyebrow}</p>
       <h1 class="page-title"><span data-i18n="${titleAKey}">${titleA}</span> <em data-i18n="${titleBKey}">${titleB}</em></h1>
-      <p class="page-lead" data-i18n="${leadKey}">${lead}</p>
+      <p class="page-lead" data-i18n="${leadKey}"${leadShared ? ` data-i18n-shared="${leadShared}"` : ""}>${lead}</p>
     </section>`;
 
 const statsSection = (extraClass = "") => `
@@ -267,16 +267,16 @@ pages.push({
     <section class="section community-section" id="community">
       <div class="wrap">
         <div class="section-top"><span>05 / <b data-i18n="commIndex">THE COMMUNITY</b></span><i></i><small data-i18n="commLabel">YOUR TURN TO PLAY</small></div>
-        <div class="section-heading"><div><p class="eyebrow" data-i18n="commEyebrow">ZAYRO COMMUNITY</p><h2><span data-i18n="commTitleA">MAKE YOUR</span><br><em data-i18n="commTitleB">MOVE.</em></h2></div><p data-i18n="commIntro">Choose the next game or send an idea for a future clip. Votes are collected for the channel owner.</p></div>
+        <div class="section-heading"><div><p class="eyebrow" data-i18n="commEyebrow">ZAYRO COMMUNITY</p><h2><span data-i18n="commTitleA">MAKE YOUR</span><br><em data-i18n="commTitleB">MOVE.</em></h2></div><p data-i18n="commIntro" data-i18n-shared="commIntroShared">Choose the next game or send an idea for a future clip. Votes stay on this device for now.</p></div>
         <div class="community-grid">
           <div class="vote-panel">
             <h3 data-i18n="voteTitle">WHAT SHOULD WE PLAY NEXT?</h3>
             <div id="pollOptions" class="poll-options"></div>
-            <p class="local-note" id="voteNote" data-i18n="voteNote">One vote per device. Totals reach the channel owner.</p>
+            <p class="local-note" id="voteNote" data-i18n="voteNote" data-i18n-shared="voteNoteShared">One vote per device. Your vote is saved on this device only for now.</p>
           </div>
           <div class="vote-panel">
             <h3 data-i18n="weeklyTitle">WEEKLY POLL</h3>
-            <p class="local-note" data-i18n="weeklyNote">A new question every week.</p>
+            <p class="local-note" data-i18n="weeklyNote" data-i18n-shared="weeklyNoteShared">A new question every week. Your answer is saved on this device only for now.</p>
             <div id="weeklyOptions" class="poll-options"></div>
           </div>
         </div>
@@ -384,26 +384,26 @@ pages.push({
 /* COMMUNITY */
 pages.push({
   file: "community.html", page: "community", path: "community.html",
-  title: "Community — ZAYRO CLIPS", desc: "Vote on the next game, rate the clips, answer the weekly poll and send ideas. Every answer reaches the channel owner.",
+  title: "Community — ZAYRO CLIPS", desc: "Vote on the next game, rate the clips, answer the weekly poll and send ideas. Votes stay on your device for now.",
   titleKey: "metaTitleCommunity", descKey: "metaDescCommunity",
-  body: `${pageHead("commIndex", "THE COMMUNITY", "commTitleA", "MAKE YOUR", "commTitleB", "MOVE.", "communityLead", "Vote, rate and send ideas. Every answer is saved for the channel owner, not just on your device.")}
+  body: `${pageHead("commIndex", "THE COMMUNITY", "commTitleA", "MAKE YOUR", "commTitleB", "MOVE.", "communityLead", "Vote, rate and send ideas. Votes, ratings and ideas are saved on this device only for now.", "communityLeadShared")}
     <section class="section wrap">
       <div class="community-grid community-full">
         <div class="vote-panel">
           <h3 data-i18n="voteTitle">WHAT SHOULD WE PLAY NEXT?</h3>
-          <p class="local-note" data-i18n="voteNote">One vote per device. Totals reach the channel owner.</p>
+          <p class="local-note" data-i18n="voteNote" data-i18n-shared="voteNoteShared">One vote per device. Your vote is saved on this device only for now.</p>
           <div id="pollOptions" class="poll-options"></div>
           <p class="local-note" id="voteNote"></p>
         </div>
         <div class="vote-panel">
           <h3 data-i18n="weeklyTitle">WEEKLY POLL</h3>
-          <p class="local-note" data-i18n="weeklyNote">A new question every week.</p>
+          <p class="local-note" data-i18n="weeklyNote" data-i18n-shared="weeklyNoteShared">A new question every week. Your answer is saved on this device only for now.</p>
           <div id="weeklyOptions" class="poll-options"></div>
           <p class="local-note" id="weeklyNote"></p>
         </div>
         <div class="vote-panel">
           <h3 data-i18n="bestTitle">VOTE FOR THE BEST CLIP</h3>
-          <p class="local-note" data-i18n="bestNote">Pick the moment that deserves the spotlight this week.</p>
+          <p class="local-note" data-i18n="bestNote" data-i18n-shared="bestNoteShared">Pick the moment that deserves the spotlight. Your pick is saved on this device only for now.</p>
           <div id="bestClipOptions" class="poll-options"></div>
           <p class="local-note" id="bestNote"></p>
         </div>
@@ -415,7 +415,7 @@ pages.push({
         </div>
         <div class="vote-panel panel-wide">
           <h3 data-i18n="ideaTitle">DROP YOUR IDEA</h3>
-          <p class="local-note" data-i18n="ideaNote">A game, a challenge or a clip idea. It goes to the channel owner.</p>
+          <p class="local-note" data-i18n="ideaNote" data-i18n-shared="ideaNoteShared">A game, a challenge or a clip idea. Saved on this device only for now.</p>
           <form id="ideaForm">
             <label><span data-i18n="ideaLabel">YOUR IDEA</span><input id="ideaInput" maxlength="180" required placeholder="A game, challenge or video idea…" data-i18n-ph="ideaPlaceholder"></label>
             <button class="btn primary" type="submit" data-i18n="ideaButton">SEND IDEA ↗</button>
