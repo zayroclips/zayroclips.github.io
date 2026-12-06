@@ -58,7 +58,8 @@ html[data-theme="light"] .social-strip a,html[data-theme="light"] .social-strip 
   .hero-art .hero-character{right:-6%;bottom:-6%;top:auto;height:265%}
   .hero-video{opacity:.34}
 }
-html[data-theme="light"] .hero-video:after{background:linear-gradient(90deg,#f7f6fa 0%,#f7f6fae0 40%,#f7f6fa66 100%)}
+html[data-theme="light"] .hero-video{opacity:.12}
+html[data-theme="light"] .hero-video:after{background:linear-gradient(90deg,#f7f6fa 0%,#f7f6fae6 45%,#f7f6faa8 100%)}
 
 /* ---------- library toolbar ---------- */
 .library-toolbar{align-items:flex-start}
