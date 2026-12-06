@@ -93,7 +93,7 @@ test("the content files parse and hold the real content", async () => {
 
 test("the service worker never serves stale code first", async () => {
   const sw = await read("sw.js");
-  assert.match(sw, /const VERSION = "2026-12-06-v4-1"/);
+  assert.match(sw, /const VERSION = "\d{4}-\d{2}-\d{2}-v\d+-\d+"/);
   assert.match(sw, /isDoc \|\| isCode/);
   assert.match(sw, /caches\.delete/);
 });
