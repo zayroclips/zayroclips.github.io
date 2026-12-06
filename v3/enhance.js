@@ -173,7 +173,7 @@
     set("videos", Number(fb.videos).toLocaleString());
     const up = $("#updatedAt"); if (up && up.textContent === "—") up.textContent = fb.asOf || "";
     const note = $("#statsStatus");
-    if (note) note.textContent = `Saved snapshot from ${fb.asOf}. Add a YouTube API key in config.js for live numbers.`;
+    if (note) note.textContent = `Channel numbers updated ${fb.asOf}.`;
   }
 
   /* ---------- 9. games filter ---------- */
