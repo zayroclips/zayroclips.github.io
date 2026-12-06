@@ -334,10 +334,12 @@
 
   /* Clip counts follow each language's plural rule, so a badge never says "1 CLIPS". */
   function clipsCount(n, pad) {
+    const d = DICT();
+    const mine = d[state.lang] || {};
     let cat = "other";
     try { cat = new Intl.PluralRules(state.lang || "en").select(n); } catch (e) { /* keep the plural form */ }
     const key = "clipsWord" + cat.charAt(0).toUpperCase() + cat.slice(1);
-    const word = t(key, "") || t("clipsWord", "CLIPS");
+    const word = mine[key] || (d.en && d.en[key]) || mine.clipsWord || (d.en && d.en.clipsWord) || "CLIPS";
     return (pad ? String(n).padStart(2, "0") : String(n)) + " " + word;
   }
 
