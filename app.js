@@ -30,7 +30,7 @@
     videos: [],
     posts: [],
     filter: "recent",
-    limit: PAGE === "videos" ? 12 : 4,
+    limit: PAGE === "videos" ? 5 : 4,
     query: "",
     sort: "new",
     views: {},
@@ -322,15 +322,16 @@
       '</span></article>';
   }
 
-  function filteredVideos() {
+  /* The page shows a short batch, not the whole library. Search always shows every match. */
+  function filteredVideos(capped) {
     const q = state.query.trim().toLowerCase();
     let list = state.videos.slice();
     if (q) list = list.filter((v) => (v.title + " " + gameOf(v)).toLowerCase().includes(q));
-    else if (state.filter === "recent") list = list.slice(0, state.limit);
-    else if (state.filter !== "all") list = list.filter((v) => gameOf(v) === state.filter);
+    else if (state.filter !== "all" && state.filter !== "recent") list = list.filter((v) => gameOf(v) === state.filter);
     if (state.sort === "views") list = list.slice().sort((a, b) => (state.views[b.videoId] || 0) - (state.views[a.videoId] || 0));
     else if (state.sort === "old") list = list.slice().sort((a, b) => new Date(a.publishedAt || 0) - new Date(b.publishedAt || 0));
-    return list;
+    const cap = capped !== false && !q && state.filter !== "all";
+    return cap ? list.slice(0, state.limit) : list;
   }
 
   /* Clip counts follow each language's plural rule, so a badge never says "1 CLIPS". */
@@ -355,7 +356,7 @@
       const count = $("#clipCount");
       if (count) count.textContent = clipsCount(list.length, true);
       const more = $("#seeMoreBtn");
-      if (more) more.hidden = !(state.filter === "recent" && !state.query.trim() && state.videos.length > list.length);
+      if (more) more.hidden = filteredVideos(false).length <= list.length;
       const status = $("#feedStatus");
       if (status) {
         status.textContent = state.videos.length
@@ -645,14 +646,14 @@
   function initFilters() {
     /* Load-more: one press shows the next batch of clips. Attached once, at the top level. */
     const moreBtn = $("#seeMoreBtn");
-    if (moreBtn) moreBtn.addEventListener("click", () => { state.limit += 12; renderClips(); });
+    if (moreBtn) moreBtn.addEventListener("click", () => { state.limit += 5; renderClips(); });
     const bar = $("#filterList");
     if (bar) {
       bar.addEventListener("click", (e) => {
         const b = e.target.closest("[data-filter]");
         if (!b) return;
         state.filter = b.dataset.filter;
-        state.limit = PAGE === "videos" ? 12 : 4;
+        state.limit = PAGE === "videos" ? 5 : 4;
         $$(".filter-chip", bar).forEach((x) => x.classList.toggle("active", x === b));
         state.query = "";
         const search = $("#clipSearch");
