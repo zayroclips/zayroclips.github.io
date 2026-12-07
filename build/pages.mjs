@@ -6,6 +6,7 @@
    Run: node build/pages.mjs
 */
 import { writeFile } from "node:fs/promises";
+import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
@@ -26,12 +27,12 @@ const NAV = [
 
 const LANGS = [["en", "EN"], ["ar", "عربي"], ["es", "ES"], ["pt", "PT"], ["de", "DE"], ["hi", "हिन्दी"], ["id", "ID"], ["ja", "日本語"], ["fr", "FR"], ["it", "IT"], ["ru", "РУС"]];
 
-const ICON = {
-  youtube: '<path fill="#FF0000" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8Z"/><path fill="#fff" d="M9.6 15.6 15.8 12 9.6 8.4v7.2Z"/>',
-  tiktok: '<path fill="#25F4EE" transform="translate(-1 0)" d="M12.9 2.2h3.2c.2 1.5.9 2.8 2 3.7 1 .9 2.3 1.4 3.6 1.5v3.3c-1.4 0-2.8-.4-4-1.2v6.3c0 1.5-.5 3-1.4 4.1-.9 1.1-2.2 1.8-3.6 2-1.4.2-2.8-.1-4-.9-1.2-.8-2-2-2.3-3.4-.3-1.4 0-2.9.8-4.1.8-1.2 2-2 3.4-2.3 1-.2 2-.2 3 .1v3.4c-.4-.1-.9-.2-1.3-.1-.7.1-1.3.5-1.7 1.1-.4.6-.5 1.3-.3 2 .2.7.7 1.2 1.3 1.5.6.3 1.3.3 1.9 0 .6-.3 1-.8 1.2-1.4.1-.3.1-.6.1-.9V2.2Z"/><path fill="#FE2C55" transform="translate(1 0)" d="M12.9 2.2h3.2c.2 1.5.9 2.8 2 3.7 1 .9 2.3 1.4 3.6 1.5v3.3c-1.4 0-2.8-.4-4-1.2v6.3c0 1.5-.5 3-1.4 4.1-.9 1.1-2.2 1.8-3.6 2-1.4.2-2.8-.1-4-.9-1.2-.8-2-2-2.3-3.4-.3-1.4 0-2.9.8-4.1.8-1.2 2-2 3.4-2.3 1-.2 2-.2 3 .1v3.4c-.4-.1-.9-.2-1.3-.1-.7.1-1.3.5-1.7 1.1-.4.6-.5 1.3-.3 2 .2.7.7 1.2 1.3 1.5.6.3 1.3.3 1.9 0 .6-.3 1-.8 1.2-1.4.1-.3.1-.6.1-.9V2.2Z"/><path fill="var(--brand-ink,#fff)" d="M12.9 2.2h3.2c.2 1.5.9 2.8 2 3.7 1 .9 2.3 1.4 3.6 1.5v3.3c-1.4 0-2.8-.4-4-1.2v6.3c0 1.5-.5 3-1.4 4.1-.9 1.1-2.2 1.8-3.6 2-1.4.2-2.8-.1-4-.9-1.2-.8-2-2-2.3-3.4-.3-1.4 0-2.9.8-4.1.8-1.2 2-2 3.4-2.3 1-.2 2-.2 3 .1v3.4c-.4-.1-.9-.2-1.3-.1-.7.1-1.3.5-1.7 1.1-.4.6-.5 1.3-.3 2 .2.7.7 1.2 1.3 1.5.6.3 1.3.3 1.9 0 .6-.3 1-.8 1.2-1.4.1-.3.1-.6.1-.9V2.2Z"/>',
-  instagram: '<defs><linearGradient id="igGrad" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".28" stop-color="#FA7E1E"/><stop offset=".55" stop-color="#D62976"/><stop offset=".78" stop-color="#962FBF"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><rect x="2.2" y="2.2" width="19.6" height="19.6" rx="5.6" fill="none" stroke="url(#igGrad)" stroke-width="2.1"/><circle cx="12" cy="12" r="4.5" fill="none" stroke="url(#igGrad)" stroke-width="2.1"/><circle cx="17.3" cy="6.7" r="1.35" fill="url(#igGrad)"/>'
-};
-const icon = (id, size = 16) => `<svg viewBox="0 0 24 24" width="${size}" height="${size}" aria-hidden="true" focusable="false">${ICON[id] || ""}</svg>`;
+/* Platform identity (name, handle, link, icon, follow-label key) lives in
+   config.js so the generated markup and the runtime cards can never disagree. */
+const CFG = (() => { const win = {}; new Function("window", readFileSync(join(ROOT, "config.js"), "utf8"))(win); return win.ZAYRO_CONFIG || {}; })();
+const PLATFORMS = CFG.platforms || {};
+const SOCIALS = (CFG.socials || []).map((id) => Object.assign({ id }, PLATFORMS[id] || {})).filter((p) => p.url);
+const icon = (id, size = 16) => `<svg viewBox="0 0 24 24" width="${size}" height="${size}" aria-hidden="true" focusable="false">${(PLATFORMS[id] || {}).icon || ""}</svg>`;
 
 function head({ page, title, desc, titleKey, descKey, path }) {
   return `<!doctype html>
@@ -95,9 +96,7 @@ function shell({ page, title, desc, titleKey, descKey, path, body }) {
 
   <div class="social-strip" aria-label="Social accounts">
     <span class="strip-label" data-i18n="followEverywhere">FOLLOW EVERYWHERE</span>
-    <a href="https://youtube.com/@zayroclips-w5o" target="_blank" rel="noopener">${icon("youtube")}<span>YouTube</span></a>
-    <a href="https://www.tiktok.com/@zayro.clips1" target="_blank" rel="noopener">${icon("tiktok")}<span>TikTok</span></a>
-    <a href="https://www.instagram.com/zayroclips1/" target="_blank" rel="noopener">${icon("instagram")}<span>Instagram</span></a>
+${SOCIALS.map((p) => `    <a href="${p.url}" target="_blank" rel="noopener">${icon(p.id)}<span>${p.name}</span><span class="strip-handle" dir="ltr">${p.handle}</span></a>`).join("\n")}
     <a class="strip-latest" id="stripLatest" href="https://youtube.com/@zayroclips-w5o" target="_blank" rel="noopener"><i></i><b data-i18n="latestDrop">LATEST DROP</b><span id="stripLatestTitle"></span></a>
   </div>
 
@@ -298,7 +297,7 @@ pages.push({
     <section class="section wrap">
       <div class="clip-toolbar library-toolbar">
         <div class="filters" id="filterList">
-          <button class="filter-chip active" data-filter="all" data-i18n="filterAll">ALL</button>
+          <button class="filter-chip active" data-filter="recent" data-i18n="filterRecent">RECENT</button>
           <button class="filter-chip" data-filter="GTA VI">GTA VI</button>
           <button class="filter-chip" data-filter="Fortnite">FORTNITE</button>
           <button class="filter-chip" data-filter="AI Video">AI VIDEO</button>
@@ -317,7 +316,7 @@ pages.push({
       <p class="feed-status" id="feedStatus" role="status" data-i18n="loadingVideos">Loading channel videos…</p>
       <div class="clip-grid" id="clipGrid" aria-live="polite"></div>
       <p class="empty-state" id="emptyState" hidden data-i18n="noMatch">No clips match your search.</p>
-      <div class="section-foot"><span id="clipCount">0 CLIPS</span><a href="https://youtube.com/@zayroclips-w5o" target="_blank" rel="noopener" data-i18n="viewAllYt">VIEW ALL ON YOUTUBE ↗</a></div>
+      <div class="section-foot"><span id="clipCount">0 CLIPS</span><a class="btn ghost yt-more" href="https://youtube.com/@zayroclips-w5o" target="_blank" rel="noopener" data-i18n="viewAllYt">VIEW ALL ON YOUTUBE ↗</a></div>
     </section>`
 });
 
@@ -441,18 +440,10 @@ pages.push({
   body: `${pageHead("socialsEyebrow", "STAY CONNECTED", "socialsPageTitleA", "EVERY ACCOUNT.", "socialsPageTitleB", "ONE PLACE.", "socialsPageLead", "Follow the channel where you already spend your time. Same clips, same energy.")}
     <section class="section wrap">
       <div class="account-grid">
-        <a class="account-card youtube" href="https://youtube.com/@zayroclips-w5o" target="_blank" rel="noopener">
-          <span class="account-icon">${icon("youtube", 26)}</span><h3>YouTube</h3><p class="account-handle">@zayroclips-w5o</p>
-          <p data-i18n="accountYoutube">Every full clip, every guide and every short. The main channel.</p><span class="account-cta" data-i18n="subscribe">SUBSCRIBE ↗</span>
-        </a>
-        <a class="account-card tiktok" href="https://www.tiktok.com/@zayro.clips1" target="_blank" rel="noopener">
-          <span class="account-icon">${icon("tiktok", 26)}</span><h3>TikTok</h3><p class="account-handle">@zayro.clips1</p>
-          <p data-i18n="accountTiktok">Fast cuts, vertical chaos and the moments that work best on a loop.</p><span class="account-cta" data-i18n="follow">FOLLOW ↗</span>
-        </a>
-        <a class="account-card instagram" href="https://www.instagram.com/zayroclips1/" target="_blank" rel="noopener">
-          <span class="account-icon">${icon("instagram", 26)}</span><h3>Instagram</h3><p class="account-handle">@zayroclips1</p>
-          <p data-i18n="accountInstagram">Behind the scenes, new drops and the odd screenshot from the edit.</p><span class="account-cta" data-i18n="follow">FOLLOW ↗</span>
-        </a>
+${SOCIALS.map((p) => `        <a class="account-card ${p.id}" href="${p.url}" target="_blank" rel="noopener">
+          <span class="account-icon">${icon(p.id, 26)}</span><h3>${p.name}</h3><p class="account-handle">${p.handle}</p>
+          <p data-i18n="${p.descKey || "accountYoutube"}">${p.desc || ""}</p><span class="account-cta" data-i18n="${p.labelKey || "follow"}">${(p.labelKey === "subscribe" ? "SUBSCRIBE" : "FOLLOW")} ↗</span>
+        </a>`).join("\n")}
       </div>
     </section>
     <section class="section wrap">
@@ -503,7 +494,7 @@ pages.push({
         <p class="local-note" id="contactStatus"></p>
       </form>
       <div class="contact-aside">
-        <div class="vote-panel"><h3 data-i18n="contactDirectTitle">DIRECT LINKS</h3><ul class="link-list"><li><a href="https://youtube.com/@zayroclips-w5o" target="_blank" rel="noopener">YouTube · @zayroclips-w5o ↗</a></li><li><a href="https://www.tiktok.com/@zayro.clips1" target="_blank" rel="noopener">TikTok · @zayro.clips1 ↗</a></li><li><a href="https://www.instagram.com/zayroclips1/" target="_blank" rel="noopener">Instagram · @zayroclips1 ↗</a></li></ul></div>
+        <div class="vote-panel"><h3 data-i18n="contactDirectTitle">DIRECT LINKS</h3><ul class="link-list">${SOCIALS.map((p) => `<li><a href="${p.url}" target="_blank" rel="noopener">${p.name} · ${p.handle} ↗</a></li>`).join("")}</ul></div>
         <div class="vote-panel"><h3 data-i18n="contactFasterTitle">FASTER OPTIONS</h3><p class="local-note" data-i18n="contactFasterBody">For votes and ratings use the community page, and for comments on a specific clip use the comment form there.</p><a class="text-link" href="community.html" data-i18n="openCommunity">OPEN THE COMMUNITY ↗</a></div>
       </div>
     </section>`

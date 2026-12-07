@@ -14,12 +14,43 @@ window.ZAYRO_CONFIG = {
     maxVideos: 50
   },
   /* These are your known uploads and remain visible if the API is not configured. */
-  socials: [
-    { id: "youtube", name: "YouTube", handle: "@zayroclips-w5o", url: "https://youtube.com/@zayroclips-w5o", label: "Watch the channel" },
-    { id: "tiktok", name: "TikTok", handle: "@zayro.clips1", url: "https://www.tiktok.com/@zayro.clips1", label: "Follow the clips" },
-    { id: "instagram", name: "Instagram", handle: "@zayroclips1", url: "https://www.instagram.com/zayroclips1/", label: "Behind the scenes" },
-    { id: "x", name: "X", handle: "@ZayroClips1", url: "https://x.com/ZayroClips1", label: "Short takes and replies" }
-  ],
+  /* One source for every platform: its name, handle, link, icons and the
+     translation key for its follow label. The header strip, the social cards,
+     the accounts page and the contact page all read this map, so a platform's
+     icon and label are defined once and never guessed per list. */
+  platforms: {
+    youtube: {
+      name: "YouTube", handle: "@zayroclips-w5o", url: "https://youtube.com/@zayroclips-w5o",
+      labelKey: "subscribe", descKey: "accountYoutube",
+      desc: "Every full clip, every guide and every short. The main channel.",
+      icon: '<path fill="#FF0000" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8Z"/><path fill="#fff" d="M9.6 15.6 15.8 12 9.6 8.4v7.2Z"/>',
+      mono: '<path fill="currentColor" fill-rule="evenodd" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8ZM9.6 15.6V8.4l6.2 3.6-6.2 3.6Z"/>'
+    },
+    tiktok: {
+      name: "TikTok", handle: "@zayro.clips1", url: "https://www.tiktok.com/@zayro.clips1",
+      labelKey: "follow", descKey: "accountTiktok",
+      desc: "Fast cuts, vertical chaos and the moments that work best on a loop.",
+      icon: '<path fill="#25F4EE" transform="translate(-1 0)" d="M12.9 2.2h3.2c.2 1.5.9 2.8 2 3.7 1 .9 2.3 1.4 3.6 1.5v3.3c-1.4 0-2.8-.4-4-1.2v6.3c0 1.5-.5 3-1.4 4.1-.9 1.1-2.2 1.8-3.6 2-1.4.2-2.8-.1-4-.9-1.2-.8-2-2-2.3-3.4-.3-1.4 0-2.9.8-4.1.8-1.2 2-2 3.4-2.3 1-.2 2-.2 3 .1v3.4c-.4-.1-.9-.2-1.3-.1-.7.1-1.3.5-1.7 1.1-.4.6-.5 1.3-.3 2 .2.7.7 1.2 1.3 1.5.6.3 1.3.3 1.9 0 .6-.3 1-.8 1.2-1.4.1-.3.1-.6.1-.9V2.2Z"/><path fill="#FE2C55" transform="translate(1 0)" d="M12.9 2.2h3.2c.2 1.5.9 2.8 2 3.7 1 .9 2.3 1.4 3.6 1.5v3.3c-1.4 0-2.8-.4-4-1.2v6.3c0 1.5-.5 3-1.4 4.1-.9 1.1-2.2 1.8-3.6 2-1.4.2-2.8-.1-4-.9-1.2-.8-2-2-2.3-3.4-.3-1.4 0-2.9.8-4.1.8-1.2 2-2 3.4-2.3 1-.2 2-.2 3 .1v3.4c-.4-.1-.9-.2-1.3-.1-.7.1-1.3.5-1.7 1.1-.4.6-.5 1.3-.3 2 .2.7.7 1.2 1.3 1.5.6.3 1.3.3 1.9 0 .6-.3 1-.8 1.2-1.4.1-.3.1-.6.1-.9V2.2Z"/><path fill="var(--brand-ink,#fff)" d="M12.9 2.2h3.2c.2 1.5.9 2.8 2 3.7 1 .9 2.3 1.4 3.6 1.5v3.3c-1.4 0-2.8-.4-4-1.2v6.3c0 1.5-.5 3-1.4 4.1-.9 1.1-2.2 1.8-3.6 2-1.4.2-2.8-.1-4-.9-1.2-.8-2-2-2.3-3.4-.3-1.4 0-2.9.8-4.1.8-1.2 2-2 3.4-2.3 1-.2 2-.2 3 .1v3.4c-.4-.1-.9-.2-1.3-.1-.7.1-1.3.5-1.7 1.1-.4.6-.5 1.3-.3 2 .2.7.7 1.2 1.3 1.5.6.3 1.3.3 1.9 0 .6-.3 1-.8 1.2-1.4.1-.3.1-.6.1-.9V2.2Z"/>',
+      mono: '<path fill="currentColor" d="M12.9 2.2h3.2c.2 1.5.9 2.8 2 3.7 1 .9 2.3 1.4 3.6 1.5v3.3c-1.4 0-2.8-.4-4-1.2v6.3c0 1.5-.5 3-1.4 4.1-.9 1.1-2.2 1.8-3.6 2-1.4.2-2.8-.1-4-.9-1.2-.8-2-2-2.3-3.4-.3-1.4 0-2.9.8-4.1.8-1.2 2-2 3.4-2.3 1-.2 2-.2 3 .1v3.4c-.4-.1-.9-.2-1.3-.1-.7.1-1.3.5-1.7 1.1-.4.6-.5 1.3-.3 2 .2.7.7 1.2 1.3 1.5.6.3 1.3.3 1.9 0 .6-.3 1-.8 1.2-1.4.1-.3.1-.6.1-.9V2.2Z"/>'
+    },
+    instagram: {
+      name: "Instagram", handle: "@zayroclips1", url: "https://www.instagram.com/zayroclips1/",
+      labelKey: "follow", descKey: "accountInstagram",
+      desc: "Behind the scenes, new drops and the odd screenshot from the edit.",
+      icon: '<defs><linearGradient id="igGrad" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".28" stop-color="#FA7E1E"/><stop offset=".55" stop-color="#D62976"/><stop offset=".78" stop-color="#962FBF"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><rect x="2.2" y="2.2" width="19.6" height="19.6" rx="5.6" fill="none" stroke="url(#igGrad)" stroke-width="2.1"/><circle cx="12" cy="12" r="4.5" fill="none" stroke="url(#igGrad)" stroke-width="2.1"/><circle cx="17.3" cy="6.7" r="1.35" fill="url(#igGrad)"/>',
+      mono: '<rect x="2.6" y="2.6" width="18.8" height="18.8" rx="5.4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/>'
+    },
+    x: {
+      name: "X", handle: "@ZayroClips1", url: "https://x.com/ZayroClips1",
+      labelKey: "follow", descKey: "accountX",
+      desc: "Quick takes, replies and the posts that don't fit a clip.",
+      icon: '<path fill="var(--brand-ink,#fff)" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/>',
+      mono: '<path fill="currentColor" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/>'
+    }
+  },
+
+  /* Display order for every list of accounts on the site. */
+  socials: ["youtube", "tiktok", "instagram", "x"],
 
   videos: [
     { title:"GTA 6 GUIDE #04 | Wanted System Explained: Every Star Level | GTA VI", game:"GTA VI", url:"https://youtube.com/shorts/_EUAIwdoa7U", type:"SHORTS" },
