@@ -23,7 +23,10 @@
     games: ["metaTitleGames", "metaDescGames"], blog: ["metaTitleBlog", "metaDescBlog"],
     community: ["metaTitleCommunity", "metaDescCommunity"], socials: ["metaTitleSocials", "metaDescSocials"],
     about: ["metaTitleAbout", "metaDescAbout"], contact: ["metaTitleContact", "metaDescContact"],
-    legal: [null, null]
+    legal: [null, null],
+    privacy: ["metaTitlePrivacy", "metaDescPrivacy"],
+    terms: ["metaTitleTerms", "metaDescTerms"],
+    copyright: ["metaTitleCopyright", "metaDescCopyright"]
   };
   const state = {
     lang: "en",
@@ -68,7 +71,9 @@
     $$("[data-i18n-label]").forEach((el) => { const v = t(el.dataset.i18nLabel, ""); if (v) el.setAttribute("aria-label", v); });
     $$("[data-i18n-content]").forEach((el) => { const key = (shared && el.dataset.i18nContentShared) ? el.dataset.i18nContentShared : el.dataset.i18nContent; const v = t(key, ""); if (v) el.setAttribute("content", v); });
 
-    const meta = PAGE_META[PAGE];
+    /* The three legal pages share data-page="legal", so pick their meta by file name. */
+    const legalPage = PAGE === "legal" ? (location.pathname.split("/").pop() || "").replace(/\.html$/, "") : "";
+    const meta = PAGE_META[legalPage] || PAGE_META[PAGE];
     if (meta) {
       const title = t(meta[0], document.title);
       if (title) document.title = title;
