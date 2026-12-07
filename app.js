@@ -628,10 +628,13 @@
     host.innerHTML = order.map((id) => {
       const p = plats[id];
       if (!p) return "";
+      const label = t(p.labelKey || "follow", "FOLLOW");
+      /* Some dictionaries already carry the arrow; never print two. */
+      const arrowed = /[\u2190-\u2199]/.test(label) ? label : label + ' ' + arrow;
       return '<a class="social-link-card" data-platform="' + esc(id) + '" href="' + esc(p.url) + '" target="_blank" rel="noopener">' +
         '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">' + (p.mono || p.icon || "") + '</svg>' +
         '<b>' + esc(p.name) + '</b><small dir="ltr">' + esc(p.handle) + '</small>' +
-        '<small>' + esc(t(p.labelKey || "follow", "FOLLOW")) + ' ' + arrow + '</small></a>';
+        '<small>' + esc(arrowed) + '</small></a>';
     }).join("");
   }
 
