@@ -7,6 +7,7 @@
 window.ZAYRO_I18N = window.ZAYRO_I18N || {};
 
 Object.assign(window.ZAYRO_I18N.en = window.ZAYRO_I18N.en || {}, {
+  accountTelegram: "The channel feed: new clips, drops and quick updates between uploads.",
   seeMore: "SEE MORE ↗",
   navHome: "Home",
   navSocials: "Socials",
@@ -163,6 +164,7 @@ Object.assign(window.ZAYRO_I18N.en = window.ZAYRO_I18N.en || {}, {
 });
 
 Object.assign(window.ZAYRO_I18N.de = window.ZAYRO_I18N.de || {}, {
+  accountTelegram: "Der Telegram-Kanal: jeder neue Clip und kurze Updates zwischen den Uploads.",
   heroMeta: "GTA VI • FORTNITE • MEHR SPIELE",
   scrollCue: "SCROLLEN UND ENTDECKEN ↓",
   clipsIndex: "DAS ARCHIV",
@@ -366,6 +368,7 @@ Object.assign(window.ZAYRO_I18N.de = window.ZAYRO_I18N.de || {}, {
 });
 
 Object.assign(window.ZAYRO_I18N.es = window.ZAYRO_I18N.es || {}, {
+  accountTelegram: "El canal de Telegram: cada clip nuevo y avisos rápidos entre subidas.",
   heroMeta: "GTA VI • FORTNITE • MÁS JUEGOS",
   scrollCue: "DESLIZA PARA DESCUBRIR ↓",
   clipsIndex: "EL ARCHIVO",
@@ -569,6 +572,7 @@ Object.assign(window.ZAYRO_I18N.es = window.ZAYRO_I18N.es || {}, {
 });
 
 Object.assign(window.ZAYRO_I18N.fr = window.ZAYRO_I18N.fr || {}, {
+  accountTelegram: "Le canal Telegram : chaque nouveau clip et les annonces rapides entre deux vidéos.",
   heroMeta: "GTA VI • FORTNITE • PLUS DE JEUX",
   scrollCue: "FAIS DÉFILER POUR DÉCOUVRIR ↓",
   clipsIndex: "LES ARCHIVES",
@@ -772,6 +776,7 @@ Object.assign(window.ZAYRO_I18N.fr = window.ZAYRO_I18N.fr || {}, {
 });
 
 Object.assign(window.ZAYRO_I18N.it = window.ZAYRO_I18N.it || {}, {
+  accountTelegram: "Il canale Telegram: ogni nuovo clip e aggiornamenti rapidi tra un video e l'altro.",
   heroMeta: "GTA VI • FORTNITE • ALTRI GIOCHI",
   scrollCue: "SCORRI PER SCOPRIRE ↓",
   clipsIndex: "L'ARCHIVIO",
@@ -975,6 +980,7 @@ Object.assign(window.ZAYRO_I18N.it = window.ZAYRO_I18N.it || {}, {
 });
 
 Object.assign(window.ZAYRO_I18N.pt = window.ZAYRO_I18N.pt || {}, {
+  accountTelegram: "O canal do Telegram: cada clipe novo e avisos rápidos entre os envios.",
   heroMeta: "GTA VI • FORTNITE • MAIS JOGOS",
   scrollCue: "ROLE PARA DESCOBRIR ↓",
   clipsIndex: "O ARQUIVO",
@@ -1178,6 +1184,7 @@ Object.assign(window.ZAYRO_I18N.pt = window.ZAYRO_I18N.pt || {}, {
 });
 
 Object.assign(window.ZAYRO_I18N.ru = window.ZAYRO_I18N.ru || {}, {
+  accountTelegram: "Канал в Telegram: каждый новый клип и быстрые новости между видео.",
   heroMeta: "GTA VI • FORTNITE • ДРУГИЕ ИГРЫ",
   scrollCue: "ЛИСТАЙ ВНИЗ ↓",
   clipsIndex: "АРХИВ",
@@ -1381,6 +1388,7 @@ Object.assign(window.ZAYRO_I18N.ru = window.ZAYRO_I18N.ru || {}, {
 });
 
 Object.assign(window.ZAYRO_I18N.id = window.ZAYRO_I18N.id || {}, {
+  accountTelegram: "Kanal Telegram: setiap klip baru dan kabar cepat di antara unggahan.",
   clipsWordOne: "KLIP",
   heroMeta: "GTA VI • FORTNITE • GAME LAIN",
   scrollCue: "GESER UNTUK MENJELAJAH ↓",
@@ -1585,6 +1593,7 @@ Object.assign(window.ZAYRO_I18N.id = window.ZAYRO_I18N.id || {}, {
 });
 
 Object.assign(window.ZAYRO_I18N.hi = window.ZAYRO_I18N.hi || {}, {
+  accountTelegram: "टेलीग्राम चैनल: हर नया क्लिप और अपलोड के बीच तेज़ अपडेट।",
   clipsWordOne: "क्लिप",
   heroMeta: "GTA VI • FORTNITE • और गेम",
   scrollCue: "स्क्रॉल करके देखें ↓",
@@ -1789,6 +1798,7 @@ Object.assign(window.ZAYRO_I18N.hi = window.ZAYRO_I18N.hi || {}, {
 });
 
 Object.assign(window.ZAYRO_I18N.ja = window.ZAYRO_I18N.ja || {}, {
+  accountTelegram: "Telegramチャンネル：新しいクリップと、投稿の合間の短いお知らせ。",
   clipsWordOne: "クリップ",
   heroMeta: "GTA VI • FORTNITE • その他のゲーム",
   scrollCue: "スクロールして見る ↓",
@@ -1993,6 +2003,7 @@ Object.assign(window.ZAYRO_I18N.ja = window.ZAYRO_I18N.ja || {}, {
 });
 
 Object.assign(window.ZAYRO_I18N.ar = window.ZAYRO_I18N.ar || {}, {
+  accountTelegram: "قناة تيليجرام: كل شورت جديد وأي تحديث سريع بين الفيديوهات.",
   seeMore: "شاهد المزيد ↗",
   navHome: "الرئيسية",
   navSocials: "حساباتنا",
