@@ -2657,3 +2657,37 @@ Object.assign(window.ZAYRO_I18N.ja = window.ZAYRO_I18N.ja || {}, {
   notFoundText: "開いたリンクはこのサイトのどこにもつながっていません。クリップは全部ここにあります。",
   backHome: "ホームに戻る ↗"
 });
+
+Object.assign(window.ZAYRO_I18N.en = window.ZAYRO_I18N.en || {}, {
+  accountX: `Quick takes, replies and the posts that don't fit a clip.`
+});
+Object.assign(window.ZAYRO_I18N.de = window.ZAYRO_I18N.de || {}, {
+  accountX: `Kurze Takes, Antworten und die Posts, die in keinen Clip passen.`
+});
+Object.assign(window.ZAYRO_I18N.es = window.ZAYRO_I18N.es || {}, {
+  accountX: `Opiniones rápidas, respuestas y lo que no cabe en un clip.`
+});
+Object.assign(window.ZAYRO_I18N.fr = window.ZAYRO_I18N.fr || {}, {
+  accountX: `Avis rapides, réponses et ce qui ne rentre pas dans un clip.`
+});
+Object.assign(window.ZAYRO_I18N.it = window.ZAYRO_I18N.it || {}, {
+  accountX: `Pareri veloci, risposte e quello che non entra in un clip.`
+});
+Object.assign(window.ZAYRO_I18N.pt = window.ZAYRO_I18N.pt || {}, {
+  accountX: `Opiniões rápidas, respostas e o que não cabe num clipe.`
+});
+Object.assign(window.ZAYRO_I18N.ru = window.ZAYRO_I18N.ru || {}, {
+  accountX: `Короткие мысли, ответы и то, что не влезает в клип.`
+});
+Object.assign(window.ZAYRO_I18N.id = window.ZAYRO_I18N.id || {}, {
+  accountX: `Pendapat singkat, balasan, dan hal yang tidak muat jadi klip.`
+});
+Object.assign(window.ZAYRO_I18N.hi = window.ZAYRO_I18N.hi || {}, {
+  accountX: `छोटी राय, जवाब और वो बातें जो किसी क्लिप में नहीं आतीं।`
+});
+Object.assign(window.ZAYRO_I18N.ja = window.ZAYRO_I18N.ja || {}, {
+  accountX: `短い感想、リプライ、クリップに収まらない話。`
+});
+Object.assign(window.ZAYRO_I18N.ar = window.ZAYRO_I18N.ar || {}, {
+  accountX: `كلام سريع وردود وحاجات مش بتدخل في مقطع.`
+});

@@ -8,6 +8,7 @@ window.ZAYRO_CONFIG = {
     youtube: "https://youtube.com/@zayroclips-w5o",
     tiktok: "https://www.tiktok.com/@zayro.clips1",
     instagram: "https://www.instagram.com/zayroclips1/",
+    x: "https://x.com/ZayroClips1",
     apiKey: "AIzaSyAmUZck4k7PO_m0ZukzGU_hexVyNT2wiuo", // Referrer-restricted YouTube Data API v3 key (https://zayroclips.github.io/*).
     statsFallback: { subscribers: 4, views: 3303, videos: 11, asOf: "2026-12-06" },
     maxVideos: 50
@@ -16,7 +17,8 @@ window.ZAYRO_CONFIG = {
   socials: [
     { id: "youtube", name: "YouTube", handle: "@zayroclips-w5o", url: "https://youtube.com/@zayroclips-w5o", label: "Watch the channel" },
     { id: "tiktok", name: "TikTok", handle: "@zayro.clips1", url: "https://www.tiktok.com/@zayro.clips1", label: "Follow the clips" },
-    { id: "instagram", name: "Instagram", handle: "@zayroclips1", url: "https://www.instagram.com/zayroclips1/", label: "Behind the scenes" }
+    { id: "instagram", name: "Instagram", handle: "@zayroclips1", url: "https://www.instagram.com/zayroclips1/", label: "Behind the scenes" },
+    { id: "x", name: "X", handle: "@ZayroClips1", url: "https://x.com/ZayroClips1", label: "Short takes and replies" }
   ],
 
   videos: [

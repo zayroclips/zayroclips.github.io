@@ -129,6 +129,7 @@ html[data-theme="light"] .rate-row button{color:#00000026}
 .account-card.youtube .account-icon{border-color:#ff000040}
 .account-card.tiktok .account-icon{border-color:#25f4ee40}
 .account-card.instagram .account-icon{border-color:#d6297640}
+.account-card.x .account-icon{border-color:#ffffff40}
 .account-card h3{font:900 34px/.9 var(--display);margin:0}
 .account-handle{font-size:12px;font-weight:900;letter-spacing:1px;color:#ffc85a}
 .account-card p:not(.account-handle){color:var(--muted);font-size:13px;line-height:1.7}
