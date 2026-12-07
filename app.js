@@ -330,7 +330,7 @@
     else if (state.filter !== "all" && state.filter !== "recent") list = list.filter((v) => gameOf(v) === state.filter);
     if (state.sort === "views") list = list.slice().sort((a, b) => (state.views[b.videoId] || 0) - (state.views[a.videoId] || 0));
     else if (state.sort === "old") list = list.slice().sort((a, b) => new Date(a.publishedAt || 0) - new Date(b.publishedAt || 0));
-    const cap = capped !== false && !q && state.filter !== "all";
+    const cap = capped !== false && !q && state.filter === "recent";
     return cap ? list.slice(0, state.limit) : list;
   }
 
@@ -355,8 +355,6 @@
       if (empty) empty.hidden = list.length > 0;
       const count = $("#clipCount");
       if (count) count.textContent = clipsCount(list.length, true);
-      const more = $("#seeMoreBtn");
-      if (more) more.hidden = filteredVideos(false).length <= list.length;
       const status = $("#feedStatus");
       if (status) {
         status.textContent = state.videos.length
@@ -644,9 +642,6 @@
 
   /* ---------- filters ---------- */
   function initFilters() {
-    /* Load-more: one press shows the next batch of clips. Attached once, at the top level. */
-    const moreBtn = $("#seeMoreBtn");
-    if (moreBtn) moreBtn.addEventListener("click", () => { state.limit += 5; renderClips(); });
     const bar = $("#filterList");
     if (bar) {
       bar.addEventListener("click", (e) => {
