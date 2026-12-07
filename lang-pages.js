@@ -1381,6 +1381,7 @@ Object.assign(window.ZAYRO_I18N.ru = window.ZAYRO_I18N.ru || {}, {
 });
 
 Object.assign(window.ZAYRO_I18N.id = window.ZAYRO_I18N.id || {}, {
+  clipsWordOne: "KLIP",
   heroMeta: "GTA VI • FORTNITE • GAME LAIN",
   scrollCue: "GESER UNTUK MENJELAJAH ↓",
   clipsIndex: "ARSIP",
@@ -1584,6 +1585,7 @@ Object.assign(window.ZAYRO_I18N.id = window.ZAYRO_I18N.id || {}, {
 });
 
 Object.assign(window.ZAYRO_I18N.hi = window.ZAYRO_I18N.hi || {}, {
+  clipsWordOne: "क्लिप",
   heroMeta: "GTA VI • FORTNITE • और गेम",
   scrollCue: "स्क्रॉल करके देखें ↓",
   clipsIndex: "आर्काइव",
@@ -1787,6 +1789,7 @@ Object.assign(window.ZAYRO_I18N.hi = window.ZAYRO_I18N.hi || {}, {
 });
 
 Object.assign(window.ZAYRO_I18N.ja = window.ZAYRO_I18N.ja || {}, {
+  clipsWordOne: "クリップ",
   heroMeta: "GTA VI • FORTNITE • その他のゲーム",
   scrollCue: "スクロールして見る ↓",
   clipsIndex: "アーカイブ",
