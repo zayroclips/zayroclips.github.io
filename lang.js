@@ -36,3 +36,16 @@ window.ZAYRO_I18N.ja=Object.assign(window.ZAYRO_I18N.ja||{},{"playlistVideoOne":
 window.ZAYRO_I18N.fr=Object.assign(window.ZAYRO_I18N.fr||{},{"playlistVideoOne": "VIDÉO"});
 window.ZAYRO_I18N.it=Object.assign(window.ZAYRO_I18N.it||{},{"playlistVideoOne": "VIDEO"});
 window.ZAYRO_I18N.ru=Object.assign(window.ZAYRO_I18N.ru||{},{"playlistVideoOne": "ВИДЕО"});
+
+/* Playlist descriptions say featured, so the card count and the channel total never disagree. */
+window.ZAYRO_I18N.en=Object.assign(window.ZAYRO_I18N.en||{},{"plDescGta": "Featured GTA VI clips from the channel: missions, secrets and the moments in between.", "plDescFortnite": "Featured Fortnite clips and guides, from the drop to the win."});
+window.ZAYRO_I18N.ar=Object.assign(window.ZAYRO_I18N.ar||{},{"plDescGta": "مختارات GTA VI من القناة: مهمات وأسرار واللحظات اللي بينهم.", "plDescFortnite": "مختارات Fortnite من القناة: كليبات وأدلة، من النزول لحد الفوز."});
+window.ZAYRO_I18N.es=Object.assign(window.ZAYRO_I18N.es||{},{"plDescGta": "Una selección de clips de GTA VI del canal: misiones, secretos y los momentos entre ellos.", "plDescFortnite": "Una selección de clips y guías de Fortnite, del salto a la victoria."});
+window.ZAYRO_I18N.pt=Object.assign(window.ZAYRO_I18N.pt||{},{"plDescGta": "Uma seleção de clipes de GTA VI do canal: missões, segredos e os momentos entre eles.", "plDescFortnite": "Uma seleção de clipes e guias de Fortnite, do salto à vitória."});
+window.ZAYRO_I18N.de=Object.assign(window.ZAYRO_I18N.de||{},{"plDescGta": "Ausgewählte GTA VI-Clips vom Kanal: Missionen, Geheimnisse und die Momente dazwischen.", "plDescFortnite": "Ausgewählte Fortnite-Clips und Guides, vom Absprung bis zum Sieg."});
+window.ZAYRO_I18N.hi=Object.assign(window.ZAYRO_I18N.hi||{},{"plDescGta": "चैनल से चुनिंदा GTA VI क्लिप: मिशन, राज़ और बीच के पल।", "plDescFortnite": "चैनल से चुनिंदा Fortnite क्लिप और गाइड, कूद से जीत तक।"});
+window.ZAYRO_I18N.id=Object.assign(window.ZAYRO_I18N.id||{},{"plDescGta": "Pilihan klip GTA VI dari channel: misi, rahasia, dan momen di antaranya.", "plDescFortnite": "Pilihan klip dan panduan Fortnite, dari lompat sampai menang."});
+window.ZAYRO_I18N.ja=Object.assign(window.ZAYRO_I18N.ja||{},{"plDescGta": "チャンネルから選んだ GTA VI クリップ: ミッション、秘密、その間の瞬間。", "plDescFortnite": "チャンネルから選んだ Fortnite のクリップとガイド、降下から勝利まで。"});
+window.ZAYRO_I18N.fr=Object.assign(window.ZAYRO_I18N.fr||{},{"plDescGta": "Une sélection de clips GTA VI de la chaîne : missions, secrets et les moments entre les deux.", "plDescFortnite": "Une sélection de clips et guides Fortnite, du saut à la victoire."});
+window.ZAYRO_I18N.it=Object.assign(window.ZAYRO_I18N.it||{},{"plDescGta": "Una selezione di clip GTA VI dal canale: missioni, segreti e i momenti in mezzo.", "plDescFortnite": "Una selezione di clip e guide Fortnite, dal lancio alla vittoria."});
+window.ZAYRO_I18N.ru=Object.assign(window.ZAYRO_I18N.ru||{},{"plDescGta": "Избранные клипы GTA VI с канала: миссии, секреты и моменты между ними.", "plDescFortnite": "Избранные клипы и гайды Fortnite: от прыжка до победы."});
