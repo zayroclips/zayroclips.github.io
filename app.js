@@ -20,6 +20,7 @@
   const PAGE = document.body.dataset.page || "home";
   const PAGE_META = {
     home: ["metaTitleHome", "metaDescHome"], videos: ["metaTitleVideos", "metaDescVideos"],
+    playlists: ["metaTitlePlaylists", "metaDescPlaylists"],
     games: ["metaTitleGames", "metaDescGames"], blog: ["metaTitleBlog", "metaDescBlog"],
     community: ["metaTitleCommunity", "metaDescCommunity"], socials: ["metaTitleSocials", "metaDescSocials"],
     about: ["metaTitleAbout", "metaDescAbout"], contact: ["metaTitleContact", "metaDescContact"],
@@ -38,6 +39,7 @@
     sort: "new",
     views: {},
     stats: null,
+    playlists: [],
     feedSource: ""
   };
 
@@ -87,6 +89,7 @@
     renderPoll();
     renderBest();
     renderSocials();
+    renderPlaylists();
   }
 
   /* ---------- theme + sound ---------- */
@@ -751,12 +754,19 @@
         }
       } catch (e) { /* keep the saved numbers */ }
     }
-    grid.innerHTML = items.map(playlistCard).join("");
+    state.playlists = items;
+    renderPlaylists();
     if (status) status.textContent = live
       ? t("playlistsLiveNote", "Counts and covers load live from the channel.")
       : t("statOfflineNote", "Showing the last saved numbers; YouTube could not be reached.");
+  }
+
+  function renderPlaylists() {
+    const grid = $("#playlistGrid");
+    if (!grid || !state.playlists.length) return;
+    grid.innerHTML = state.playlists.map(playlistCard).join("");
     const total = $("#playlistCount");
-    if (total) total.textContent = fullNum(items.length) + " " + t("playlistsLabel", "PLAYLISTS");
+    if (total) total.textContent = fullNum(state.playlists.length) + " " + t("playlistsLabel", "PLAYLISTS");
   }
 
   /* ---------- PWA ---------- */
