@@ -438,6 +438,20 @@
     if (el && state.stripTitle) fitStripTitle(el, state.stripTitle);
   });
 
+
+  /* Article titles and bodies are the heaviest file on the site: the home page
+     fetches them once it has painted instead of blocking the first view. */
+  function loadPostStrings() {
+    if (window.ZAYRO_POSTS_I18N) return Promise.resolve();
+    return new Promise((res) => {
+      const s = document.createElement("script");
+      s.src = "data/posts-i18n.js?v=202612081640";
+      s.onload = () => { window.ZAYRO_POSTS_I18N = true; renderPosts(); res(); };
+      s.onerror = () => res();
+      document.head.appendChild(s);
+    });
+  }
+
   /* The header strip has one line for the latest drop: show the whole title when it
      fits, otherwise drop whole words so a title never breaks mid-word. */
   function fitStripTitle(el, text) {
@@ -882,4 +896,9 @@
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
+  if (!document.querySelector('script[src^="data/posts-i18n"]') && $("#postGrid")) {
+    const kick = () => setTimeout(loadPostStrings, 600);
+    if (document.readyState === "complete") kick();
+    else window.addEventListener("load", kick);
+  }
 })();
