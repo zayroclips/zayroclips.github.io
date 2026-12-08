@@ -36,7 +36,7 @@ test("every page carries the full navigation", async () => {
 });
 
 test("every translation key used by a page exists in English", async () => {
-  const dict = loadDict([await read("lang.js"), await read("lang-pages.js")]);
+  const dict = loadDict([await read("lang.js"), ...(await Promise.all(["en","ar","es","pt","de","hi","id","ja","fr","it","ru"].map((l) => read("lang-pages." + l + ".js"))))]);
   const en = dict.en;
   const used = new Set();
   for (const f of [...PAGES, "app.js"]) {
@@ -49,7 +49,7 @@ test("every translation key used by a page exists in English", async () => {
 });
 
 test("the eleven languages are all registered", async () => {
-  const dict = loadDict([await read("lang.js"), await read("lang-pages.js")]);
+  const dict = loadDict([await read("lang.js"), ...(await Promise.all(["en","ar","es","pt","de","hi","id","ja","fr","it","ru"].map((l) => read("lang-pages." + l + ".js"))))]);
   for (const lang of ["en", "ar", "es", "pt", "de", "hi", "id", "ja", "fr", "it", "ru"]) {
     assert.ok(dict[lang] && Object.keys(dict[lang]).length > 50, `${lang} dictionary is too small`);
   }
@@ -81,6 +81,7 @@ test("the content files parse and hold the real content", async () => {
   const ctx = { window: {}, document: {}, console };
   vm.createContext(ctx);
   vm.runInContext(await read("config.js"), ctx);
+  vm.runInContext(await read("data/posts-i18n.js"), ctx);
   const posts = ctx.window.ZAYRO_CONFIG.posts;
   assert.ok(posts.length >= 4, "the blog keeps its articles");
   for (const p of posts) {

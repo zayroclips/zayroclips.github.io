@@ -54,6 +54,21 @@
     return state.lang === "ar" ? String(v).replace(/\u2197/g, "\u2196").replace(/\u2198/g, "\u2199").replace(/\u2192/g, "\u2190") : v;
   };
 
+  /* Page strings ship one file per language: English with the page, the rest on
+     first use. Nothing here changes what a visitor sees, only how much they fetch. */
+  const PAGE_STRINGS = { en: true };
+  function loadPageStrings(lang) {
+    if (lang === "en" || PAGE_STRINGS[lang]) return Promise.resolve();
+    PAGE_STRINGS[lang] = true;
+    return new Promise((resolve) => {
+      const s = document.createElement("script");
+      s.src = "lang-pages." + lang + ".js";
+      s.onload = () => resolve();
+      s.onerror = () => resolve();
+      document.head.appendChild(s);
+    });
+  }
+
   function setLanguage(next) {
     const d = DICT();
     state.lang = d[next] ? next : "en";
@@ -92,6 +107,10 @@
     renderBest();
     renderSocials();
     renderPlaylists();
+    if (state.lang !== "en" && !PAGE_STRINGS[state.lang]) {
+      const wanted = state.lang;
+      loadPageStrings(wanted).then(() => { if (state.lang === wanted) setLanguage(wanted); });
+    }
   }
 
   /* ---------- theme + sound ---------- */
