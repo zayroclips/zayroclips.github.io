@@ -704,7 +704,7 @@
   /* ---------- playlists ---------- */
   function playlistCard(p) {
     const url = "https://www.youtube.com/playlist?list=" + encodeURIComponent(p.id);
-    const countLabel = (p.count === undefined || p.count === null) ? "" : fullNum(p.count) + " " + t("playlistVideos", "VIDEOS");
+    const countLabel = (p.count === undefined || p.count === null) ? "" : fullNum(p.count) + " " + (p.count === 1 ? t("playlistVideoOne", "VIDEO") : t("playlistVideos", "VIDEOS"));
     return '<article class="playlist-card">' +
       '<a class="playlist-thumb" href="' + esc(url) + '" target="_blank" rel="noopener" aria-label="' + esc(p.name) + '">' +
         '<img loading="lazy" src="' + esc(p.thumb || "") + '" alt="">' +
