@@ -294,3 +294,8 @@ html[lang="ja"] .vice-card h2{line-height:1.18;letter-spacing:0}
 /* ---------- light mode: view counts need 4.5:1 on white ---------- */
 html[data-theme="light"] .clip-card .clip-views,
 html[data-theme="light"] .clip-card .clip-meta{color:#5c5568}
+
+/* ---------- header strip: room for the drop title on wide screens ---------- */
+@media(min-width:1200px){
+  .social-strip{padding-inline:120px;gap:16px}
+}
