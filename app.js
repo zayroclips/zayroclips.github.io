@@ -34,7 +34,7 @@
     videos: [],
     posts: [],
     filter: "recent",
-    limit: PAGE === "videos" ? 5 : 4,
+    limit: PAGE === "videos" ? 200 : 4,
     query: "",
     sort: "new",
     views: {},
@@ -192,7 +192,7 @@
     if (g.includes("minecraft")) return "Minecraft";
     if (g.includes("ai")) return "AI Video";
     const s = String(v.title || "").toLowerCase();
-    if (/gta|grand theft/.test(s)) return "GTA VI";
+    if (/gta|grand theft|lucia/.test(s)) return "GTA VI";
     if (/fortnite/.test(s)) return "Fortnite";
     if (/minecraft/.test(s)) return "Minecraft";
     if (/\bai\b|generated|cinematic/.test(s)) return "AI Video";

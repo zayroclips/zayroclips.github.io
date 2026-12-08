@@ -70,18 +70,9 @@ window.ZAYRO_CONFIG = {
   /* Display order for every list of accounts on the site. */
   socials: ["youtube", "tiktok", "instagram", "x", "telegram"],
 
-  videos: [
-    { title:"GTA 6 GUIDE #04 | Wanted System Explained: Every Star Level | GTA VI", game:"GTA VI", url:"https://youtube.com/shorts/_EUAIwdoa7U", type:"SHORTS" },
-    { title:"GTA 6 GUIDE #03 | Best Settings to Change Immediately | GTA VI", game:"GTA VI", url:"https://youtube.com/shorts/hGjiKWguDUQ", type:"SHORTS" },
-    { title:"GTA 6 GUIDE #02 | Mistakes to Avoid: 10 Beginner Errors | GTA VI", game:"GTA VI", url:"https://youtube.com/shorts/7o-TfIRgQVc", type:"SHORTS" },
-    { title:"GTA 6 GUIDE #01 | Everything You Need to Know Before You Play GTA 6", game:"GTA VI", url:"https://youtube.com/shorts/I1neQoJojNc", type:"SHORTS" },
-    { title:"GTA VI A Dog On A Jet Ski ?", game:"GTA VI", url:"https://youtube.com/shorts/31yw2T4itno", type:"SHORTS" },
-    { title:"AI-Generated Scenes. Which One Looks Best?", game:"Other", url:"https://youtube.com/shorts/cKNuy3MdQqQ", type:"SHORTS" },
-    { title:"Fortnite's Finale Gives Everyone a Gold Skin (Sort Of)", game:"Fortnite", url:"https://youtube.com/shorts/LD427o0Z5Ag", type:"SHORTS" },
-    { title:"Meeting Raymond Inside The GTA VI Drug Lab", game:"GTA VI", url:"https://youtube.com/shorts/N6yPW3U8_bs", type:"SHORTS" },
-    { title:"GTA VI Escaping Cops Through Grandma's Apartment", game:"GTA VI", url:"https://youtube.com/shorts/I1MnlcFPgrA", type:"SHORTS" },
-    { title:"Why Does Lucia Look Like A Real 2026 Girl", game:"GTA VI", url:"https://youtube.com/shorts/B_pl2Zw1cZQ", type:"SHORTS" }
-  ],
+  /* Videos come from data/videos.json, which is generated from the channel;
+     nothing is hand-written here any more. */
+  videos: [],
   posts: [
     {
       tag:"GTA VI",
