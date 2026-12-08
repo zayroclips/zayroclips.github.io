@@ -238,7 +238,7 @@
       const res = await fetch("data/videos.json", { cache: "no-store" });
       if (!res.ok) throw new Error("feed");
       const data = await res.json();
-      const list = (Array.isArray(data.videos) ? data.videos : []).filter((v) => v && v.videoId);
+      const list = (Array.isArray(data.videos) ? data.videos : []).filter((v) => v && v.videoId && (!v.publishedAt || new Date(v.publishedAt).getTime() <= Date.now()));
       if (list.length) {
         /* the synced feed wins for dates and new uploads; config keeps the titles we wrote */
         const byId = {};
@@ -295,7 +295,7 @@
           publishedAt: (it.snippet && it.snippet.publishedAt) || (it.contentDetails && it.contentDetails.videoPublishTime) || null,
           thumbnail: (it.snippet && it.snippet.thumbnails && ((it.snippet.thumbnails.high || it.snippet.thumbnails.medium) || {}).url) || "",
           game: ""
-        })).filter((v) => v.videoId);
+        })).filter((v) => v.videoId && (!v.publishedAt || new Date(v.publishedAt).getTime() <= Date.now()));
         if (live.length) {
           const known = {};
           state.videos.forEach((v) => { known[v.videoId] = v; });
@@ -782,6 +782,35 @@
       '</div></article>';
   }
 
+  /* A playlist's itemCount also counts videos the owner has scheduled or kept
+     private. The public API lists only what anyone can watch, so the count and
+     the cover come from those items, never from itemCount. */
+  function isPublishedVideo(v) {
+    const when = v && v.snippet && v.snippet.publishedAt ? new Date(v.snippet.publishedAt).getTime() : 0;
+    const privacy = (v && v.status && v.status.privacyStatus) || "public";
+    return when > 0 && when <= Date.now() && privacy !== "private";
+  }
+
+  async function publishedPlaylistItems(playlistId, key) {
+    const base = "https://www.googleapis.com/youtube/v3";
+    const plRes = await fetch(base + "/playlistItems?part=snippet,contentDetails&maxResults=50&playlistId=" + encodeURIComponent(playlistId) + "&key=" + key, { cache: "no-store" });
+    const plData = await plRes.json();
+    const items = (plData && plData.items) || [];
+    const ids = items.map((it) => it.contentDetails && it.contentDetails.videoId).filter(Boolean);
+    if (!ids.length) return { count: 0, thumb: "" };
+    let videos = [];
+    for (let i = 0; i < ids.length; i += 50) {
+      const res = await fetch(base + "/videos?part=snippet,status&id=" + ids.slice(i, i + 50).join(",") + "&key=" + key, { cache: "no-store" });
+      const data = await res.json();
+      videos = videos.concat((data && data.items) || []);
+    }
+    const live = videos.filter(isPublishedVideo);
+    live.sort((x, y) => new Date(y.snippet.publishedAt) - new Date(x.snippet.publishedAt));
+    const first = live[0];
+    const thumbs = (first && first.snippet && first.snippet.thumbnails) || {};
+    return { count: live.length, thumb: ((thumbs.maxres || thumbs.high || thumbs.medium || thumbs.default || {}).url) || "" };
+  }
+
   /* Playlists: the list of playlist IDs is ours, the count and the cover are
      read from the channel on every load so nothing here goes stale. */
   async function loadPlaylists() {
@@ -805,12 +834,11 @@
         (data.items || []).forEach((p) => { byId[p.id] = p; });
         if (Object.keys(byId).length) {
           live = true;
-          items = items.map((p) => {
-            const l = byId[p.id];
-            if (!l) return p;
-            const th = (l.snippet && l.snippet.thumbnails) || {};
-            const thumb = (th.maxres || th.high || th.medium || th.default || {}).url;
-            return { id: p.id, name: p.name, descKey: p.descKey, desc: p.desc, count: (l.contentDetails || {}).itemCount, thumb: thumb || p.thumb };
+          const counted = await Promise.all(items.map((p) => publishedPlaylistItems(p.id, channel.apiKey).catch(() => null)));
+          items = items.map((p, i) => {
+            const c = counted[i];
+            if (!c) return p;
+            return { id: p.id, name: p.name, descKey: p.descKey, desc: p.desc, count: c.count, thumb: c.thumb || p.thumb };
           });
         }
       } catch (e) { /* keep the saved numbers */ }
