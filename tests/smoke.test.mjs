@@ -8,7 +8,7 @@ import vm from "node:vm";
 const root = new URL("../", import.meta.url);
 const read = (f) => readFile(new URL(f, root), "utf8");
 
-const PAGES = ["index.html", "videos.html", "games.html", "blog.html", "community.html", "socials.html", "about.html", "contact.html", "privacy.html", "terms.html", "copyright.html"];
+const PAGES = ["index.html", "videos.html", "playlists.html", "games.html", "blog.html", "community.html", "socials.html", "about.html", "contact.html", "privacy.html", "terms.html", "copyright.html"];
 
 function loadDict(files) {
   const ctx = { window: {}, document: {}, console };
