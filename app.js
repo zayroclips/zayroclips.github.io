@@ -785,11 +785,26 @@
   /* ---------- PWA ---------- */
   function initPwa() {
     let prompt = null;
-    window.addEventListener("beforeinstallprompt", (e) => {
-      e.preventDefault(); prompt = e;
+    let hideTimer = null;
+    const hideBanner = () => {
+      const b = $("#installBanner");
+      if (b) b.hidden = true;
+      document.body.classList.remove("has-install-bar");
+      if (hideTimer) { clearTimeout(hideTimer); hideTimer = null; }
+    };
+    /* The banner is an offer, not furniture: it goes away by itself and on the
+       first sign of use, so it can never sit on top of a button or a link. */
+    const showBanner = () => {
       const banner = $("#installBanner");
-      if (banner) { banner.hidden = false; document.body.classList.add("has-install-bar"); }
-    });
+      if (!banner) return;
+      banner.hidden = false;
+      document.body.classList.add("has-install-bar");
+      if (hideTimer) clearTimeout(hideTimer);
+      hideTimer = setTimeout(hideBanner, 6000);
+      ["scroll", "click", "touchstart", "keydown"].forEach((ev) =>
+        window.addEventListener(ev, hideBanner, { once: true, passive: true }));
+    };
+    window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); prompt = e; showBanner(); });
     const btn = $("#installButton");
     if (btn) btn.addEventListener("click", async () => {
       if (!prompt) return;
