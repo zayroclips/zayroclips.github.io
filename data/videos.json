@@ -1,86 +1,159 @@
 {
- "updatedAt": null,
- "source": "seed",
+ "updatedAt": "2026-12-08T14:14:12Z",
+ "source": "youtube-data-api",
  "videos": [
+  {
+   "videoId": "GUHhLx_bqjM",
+   "title": "FORTNITE GUIDE #01 | 5 Mistakes That Get You Eliminated | FORTNITE",
+   "game": "Fortnite",
+   "publishedAt": "2026-12-08T14:00:14Z",
+   "thumbnail": "https://i.ytimg.com/vi/GUHhLx_bqjM/maxresdefault.jpg",
+   "type": "SHORTS",
+   "views": 24
+  },
+  {
+   "videoId": "YdzRuWqBk20",
+   "title": "GTA 6 GUIDE #10 | Snap Gun: How to Unlock It and Use It | GTA VI",
+   "game": "GTA VI",
+   "publishedAt": "2026-12-07T20:00:15Z",
+   "thumbnail": "https://i.ytimg.com/vi/YdzRuWqBk20/maxresdefault.jpg",
+   "type": "SHORTS",
+   "views": 138
+  },
+  {
+   "videoId": "lbblPYKiaIM",
+   "title": "GTA 6 GUIDE #09 | Mission 3 Walkthrough: Gear Up (Step by Step) | GTA VI",
+   "game": "GTA VI",
+   "publishedAt": "2026-12-07T18:00:39Z",
+   "thumbnail": "https://i.ytimg.com/vi/lbblPYKiaIM/maxresdefault.jpg",
+   "type": "SHORTS",
+   "views": 58
+  },
+  {
+   "videoId": "9IUN8EY_S1M",
+   "title": "GTA 6 GUIDE #08 | Mission 2 Walkthrough: Gone Fishing (Step by Step) | GTA VI",
+   "game": "GTA VI",
+   "publishedAt": "2026-12-07T16:00:35Z",
+   "thumbnail": "https://i.ytimg.com/vi/9IUN8EY_S1M/maxresdefault.jpg",
+   "type": "SHORTS",
+   "views": 20
+  },
+  {
+   "videoId": "gpMgOVJZsqo",
+   "title": "GTA 6 GUIDE #07 | Mission 1 Walkthrough: Prologue (Step by Step) | GTA VI",
+   "game": "GTA VI",
+   "publishedAt": "2026-12-06T20:00:32Z",
+   "thumbnail": "https://i.ytimg.com/vi/gpMgOVJZsqo/maxresdefault.jpg",
+   "type": "SHORTS",
+   "views": 842
+  },
+  {
+   "videoId": "FIBE9PU2rwA",
+   "title": "GTA 6 GUIDE #06 | Map Explained: Every Region of Leonida | GTA VI",
+   "game": "GTA VI",
+   "publishedAt": "2026-12-06T18:00:33Z",
+   "thumbnail": "https://i.ytimg.com/vi/FIBE9PU2rwA/maxresdefault.jpg",
+   "type": "SHORTS",
+   "views": 28
+  },
+  {
+   "videoId": "_FZhZ2BNdmk",
+   "title": "GTA 6 GUIDE #05 | How to Make Money Fast (Early Game) | GTA VI",
+   "game": "GTA VI",
+   "publishedAt": "2026-12-06T16:00:30Z",
+   "thumbnail": "https://i.ytimg.com/vi/_FZhZ2BNdmk/maxresdefault.jpg",
+   "type": "SHORTS",
+   "views": 634
+  },
   {
    "videoId": "_EUAIwdoa7U",
    "title": "GTA 6 GUIDE #04 | Wanted System Explained: Every Star Level | GTA VI",
    "game": "GTA VI",
-   "publishedAt": null,
-   "thumbnail": "",
-   "type": "SHORTS"
+   "publishedAt": "2026-12-05T20:00:04Z",
+   "thumbnail": "https://i.ytimg.com/vi/_EUAIwdoa7U/maxresdefault.jpg",
+   "type": "SHORTS",
+   "views": 544
   },
   {
    "videoId": "hGjiKWguDUQ",
    "title": "GTA 6 GUIDE #03 | Best Settings to Change Immediately | GTA VI",
    "game": "GTA VI",
-   "publishedAt": null,
-   "thumbnail": "",
-   "type": "SHORTS"
+   "publishedAt": "2026-12-05T18:00:28Z",
+   "thumbnail": "https://i.ytimg.com/vi/hGjiKWguDUQ/maxresdefault.jpg",
+   "type": "SHORTS",
+   "views": 962
   },
   {
    "videoId": "7o-TfIRgQVc",
    "title": "GTA 6 GUIDE #02 | Mistakes to Avoid: 10 Beginner Errors | GTA VI",
    "game": "GTA VI",
-   "publishedAt": null,
-   "thumbnail": "",
-   "type": "SHORTS"
+   "publishedAt": "2026-12-05T15:00:37Z",
+   "thumbnail": "https://i.ytimg.com/vi/7o-TfIRgQVc/maxresdefault.jpg",
+   "type": "SHORTS",
+   "views": 1256
   },
   {
    "videoId": "I1neQoJojNc",
    "title": "GTA 6 GUIDE #01 | Everything You Need to Know Before You Play GTA 6",
    "game": "GTA VI",
-   "publishedAt": null,
-   "thumbnail": "",
-   "type": "SHORTS"
+   "publishedAt": "2026-12-05T07:34:56Z",
+   "thumbnail": "https://i.ytimg.com/vi/I1neQoJojNc/maxresdefault.jpg",
+   "type": "SHORTS",
+   "views": 480
   },
   {
    "videoId": "31yw2T4itno",
    "title": "GTA VI A Dog On A Jet Ski ?",
    "game": "GTA VI",
-   "publishedAt": null,
-   "thumbnail": "",
-   "type": "SHORTS"
+   "publishedAt": "2026-12-04T08:30:39Z",
+   "thumbnail": "https://i.ytimg.com/vi/31yw2T4itno/maxresdefault.jpg",
+   "type": "SHORTS",
+   "views": 8
   },
   {
    "videoId": "cKNuy3MdQqQ",
    "title": "AI-Generated Scenes. Which One Looks Best?",
-   "game": "Other",
-   "publishedAt": null,
-   "thumbnail": "",
-   "type": "SHORTS"
+   "game": "AI Video",
+   "publishedAt": "2026-12-03T16:15:31Z",
+   "thumbnail": "https://i.ytimg.com/vi/cKNuy3MdQqQ/maxresdefault.jpg",
+   "type": "SHORTS",
+   "views": 58
   },
   {
    "videoId": "LD427o0Z5Ag",
    "title": "Fortnite's Finale Gives Everyone a Gold Skin (Sort Of)",
    "game": "Fortnite",
-   "publishedAt": null,
-   "thumbnail": "",
-   "type": "SHORTS"
+   "publishedAt": "2026-12-03T15:45:27Z",
+   "thumbnail": "https://i.ytimg.com/vi/LD427o0Z5Ag/maxresdefault.jpg",
+   "type": "SHORTS",
+   "views": 41
   },
   {
    "videoId": "N6yPW3U8_bs",
    "title": "Meeting Raymond Inside The GTA VI Drug Lab",
    "game": "GTA VI",
-   "publishedAt": null,
-   "thumbnail": "",
-   "type": "SHORTS"
+   "publishedAt": "2026-12-03T14:00:31Z",
+   "thumbnail": "https://i.ytimg.com/vi/N6yPW3U8_bs/maxresdefault.jpg",
+   "type": "SHORTS",
+   "views": 7
   },
   {
    "videoId": "I1MnlcFPgrA",
    "title": "GTA VI Escaping Cops Through Grandma's Apartment",
    "game": "GTA VI",
-   "publishedAt": null,
-   "thumbnail": "",
-   "type": "SHORTS"
+   "publishedAt": "2026-12-03T12:15:38Z",
+   "thumbnail": "https://i.ytimg.com/vi/I1MnlcFPgrA/maxresdefault.jpg",
+   "type": "SHORTS",
+   "views": 587
   },
   {
    "videoId": "B_pl2Zw1cZQ",
    "title": "Why Does Lucia Look Like A Real 2026 Girl",
    "game": "GTA VI",
-   "publishedAt": null,
-   "thumbnail": "",
-   "type": "SHORTS"
+   "publishedAt": "2026-12-03T11:45:22Z",
+   "thumbnail": "https://i.ytimg.com/vi/B_pl2Zw1cZQ/maxresdefault.jpg",
+   "type": "SHORTS",
+   "views": 29
   }
  ]
 }
