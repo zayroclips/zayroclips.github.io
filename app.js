@@ -41,6 +41,7 @@
     stats: null,
     playlists: [],
     playlistsLive: null,
+    feedSettled: false,
     feedSource: ""
   };
 
@@ -213,8 +214,7 @@
   }
 
   async function loadFeed() {
-    state.videos = seedFromConfig();
-    state.feedSource = "config";
+    if (!state.videos.length) { state.videos = seedFromConfig(); state.feedSource = "config"; }
     try {
       const res = await fetch("data/videos.json", { cache: "no-store" });
       if (!res.ok) throw new Error("feed");
@@ -232,6 +232,7 @@
       }
     } catch (e) { /* the config list above is already on screen */ }
     sortVideos();
+    state.feedSettled = true;
     renderClips();
   }
 
@@ -260,9 +261,15 @@
 
       const uploads = ch.contentDetails && ch.contentDetails.relatedPlaylists && ch.contentDetails.relatedPlaylists.uploads;
       if (uploads) {
-        const plRes = await fetch(base + "/playlistItems?part=snippet,contentDetails&maxResults=" + Math.min(50, channel.maxVideos || 30) + "&playlistId=" + uploads + "&key=" + key);
-        const plData = await plRes.json();
-        const items = (plRes.ok && plData.items) || [];
+        const uploadUrl = base + "/playlistItems?part=snippet,contentDetails&maxResults=" + Math.min(50, channel.maxVideos || 30) + "&playlistId=" + uploads + "&key=" + key;
+        /* a cold start can lose the first call; one retry is enough */
+        let plRes = await fetch(uploadUrl).catch(() => null);
+        if (!plRes || !plRes.ok) {
+          await new Promise((r) => setTimeout(r, 900));
+          plRes = await fetch(uploadUrl).catch(() => null);
+        }
+        const plData = (plRes && await plRes.json().catch(() => ({}))) || {};
+        const items = (plRes && plRes.ok && plData.items) || [];
         const live = items.map((it) => ({
           videoId: it.contentDetails && it.contentDetails.videoId,
           title: (it.snippet && it.snippet.title) || "",
@@ -283,6 +290,7 @@
       state.stats = state.stats || { ...(cfg.statsFallback || {}), live: false };
       renderStats();
     }
+    state.feedSettled = true;
     renderClips();
   }
 
@@ -362,14 +370,16 @@
       const list = filteredVideos();
       grid.innerHTML = list.map(clipCard).join("");
       const empty = $("#emptyState");
-      if (empty) empty.hidden = list.length > 0;
+      if (empty) empty.hidden = list.length > 0 || !state.videos.length;
       const count = $("#clipCount");
       if (count) count.textContent = clipsCount(list.length, true);
       const status = $("#feedStatus");
       if (status) {
         status.textContent = state.videos.length
           ? t("feedNote", "Updated with every new upload.") + (state.feedSource === "config" ? " " + t("feedConfigNote", "(saved list)") : "")
-          : t("feedEmpty", "The channel feed could not be read. Open the channel on YouTube for the latest uploads.");
+          : (state.feedSettled
+            ? t("feedEmpty", "The channel feed could not be read. Open the channel on YouTube for the latest uploads.")
+            : t("loadingVideos", "Loading channel videos…"));
       }
     }
     /* games page: one grid per world */
@@ -809,12 +819,12 @@
     const sel = $("#languageSelect");
     if (sel) sel.addEventListener("change", () => { setLanguage(sel.value); });
     renderStats();
-    await loadFeed();
+    await loadYouTube();
+    if (!state.videos.length) await loadFeed();
     renderSocials();
     renderBest();
     initHeroLoop();
     hideBoot();
-    loadYouTube();
     loadPlaylists();
     window.ZAYRO_TEST_API = { esc, gameOf, compact, videoIdFrom };
   }
