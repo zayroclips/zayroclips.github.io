@@ -430,10 +430,18 @@
         : '<p class="feed-status">' + esc(t("featuredEmpty", "The next drop is on its way.")) + '</p>';
     }
     const strip = $("#stripLatestTitle");
-    if (strip && top) {
-      /* long titles cut at a word, never mid-word */
-      const full = String(top.title || "");
-      strip.textContent = full.length > 78 ? full.slice(0, full.lastIndexOf(" ", 78)) + "…" : full;
+    if (strip && top) fitStripTitle(strip, String(top.title || ""));
+  }
+
+  /* The header strip has one line for the latest drop: show the whole title when it
+     fits, otherwise drop whole words so a title never breaks mid-word. */
+  function fitStripTitle(el, text) {
+    el.textContent = text;
+    if (!el.clientWidth || el.scrollWidth <= el.clientWidth + 1) return;
+    const words = text.split(/\s+/);
+    while (words.length > 1 && el.scrollWidth > el.clientWidth + 1) {
+      words.pop();
+      el.textContent = words.join(" ") + "…";
     }
   }
 
