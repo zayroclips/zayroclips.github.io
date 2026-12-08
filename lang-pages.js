@@ -2705,3 +2705,129 @@ Object.assign(window.ZAYRO_I18N.ja = window.ZAYRO_I18N.ja || {}, {
 Object.assign(window.ZAYRO_I18N.ar = window.ZAYRO_I18N.ar || {}, {
   accountX: `كلام سريع وردود وحاجات مش بتدخل في مقطع.`
 });
+
+/* Legal wording update, 8 Dec 2026: Epic Games in the footer note, AI-generated
+   illustrative scenes on the copyright page, and a no products / no ads section. */
+
+Object.assign(window.ZAYRO_I18N.en = window.ZAYRO_I18N.en || {}, {
+  footerNote: "NOT AFFILIATED WITH ROCKSTAR GAMES OR EPIC GAMES.",
+  copy2p: "GTA, Grand Theft Auto, Vice City and Rockstar Games are trademarks of Take-Two Interactive. Fortnite is a trademark of Epic Games. Minecraft is a trademark of Mojang Studios. The clips on this channel are AI-generated illustrative scenes inspired by games - they are not captured game footage and not official material. ZAYRO CLIPS is not affiliated with, sponsored by or endorsed by any game publisher.",
+  term6h: "No products or advertising",
+  term6p: "This site sells nothing. There are no paid products, no sales, no subscriptions and no advertising on these pages; any support for the channel happens on other platforms, under their own terms."
+});
+
+Object.assign(window.ZAYRO_I18N.ar = window.ZAYRO_I18N.ar || {}, {
+  footerNote: "مش تابع لشركة روكستار جيمز ولا إيبك جيمز.",
+  copy2p: "GTA وGrand Theft Auto وVice City وRockstar Games علامات تجارية لشركة Take-Two Interactive. Fortnite علامة تجارية لشركة Epic Games. Minecraft علامة تجارية لشركة Mojang Studios. المقاطع على القناة دي مشاهد توضيحية معمولة بالـ AI ومستوحاة من الألعاب — مش لقطات مسجلة من اللعبة ولا مواد رسمية. ZAYRO CLIPS مش تابع ولا برعاية ولا بتأييد أي ناشر ألعاب.",
+  term6h: "مفيش منتجات ولا إعلانات",
+  term6p: "الموقع مش بيبيع أي حاجة: مفيش منتجات مدفوعة ولا بيع ولا اشتراكات ولا إعلانات على الصفحات دي. أي دعم للقناة بيحصل على منصات تانية ووفق شروطها."
+});
+
+Object.assign(window.ZAYRO_I18N.de = window.ZAYRO_I18N.de || {}, {
+  footerNote: "NICHT MIT ROCKSTAR GAMES ODER EPIC GAMES VERBUNDEN.",
+  copy2p: "GTA, Grand Theft Auto, Vice City und Rockstar Games sind Marken von Take-Two Interactive. Fortnite ist eine Marke von Epic Games. Minecraft ist eine Marke von Mojang Studios. Die Clips auf diesem Kanal sind KI-generierte, illustrative Szenen nach Motiven aus Spielen - kein aufgezeichnetes Spielmaterial und kein offizielles Material. ZAYRO CLIPS ist mit keinem Spiele-Publisher verbunden, wird von keinem gesponsert oder unterstützt.",
+  term6h: "Keine Produkte und keine Werbung",
+  term6p: "Diese Seite verkauft nichts. Es gibt keine bezahlten Produkte, keine Verkäufe, keine Abos und keine Werbung auf diesen Seiten; Unterstützung für den Kanal findet auf anderen Plattformen nach deren Bedingungen statt."
+});
+
+Object.assign(window.ZAYRO_I18N.es = window.ZAYRO_I18N.es || {}, {
+  footerNote: "NO ESTÁ AFILIADO A ROCKSTAR GAMES NI A EPIC GAMES.",
+  copy2p: "GTA, Grand Theft Auto, Vice City y Rockstar Games son marcas de Take-Two Interactive. Fortnite es una marca de Epic Games. Minecraft es una marca de Mojang Studios. Los clips de este canal son escenas ilustrativas generadas con IA e inspiradas en juegos: no son imágenes capturadas del juego ni material oficial. ZAYRO CLIPS no está afiliado, patrocinado ni respaldado por ningún editor de juegos.",
+  term6h: "Sin productos ni publicidad",
+  term6p: "Este sitio no vende nada. No hay productos de pago, ventas, suscripciones ni publicidad en estas páginas; cualquier apoyo al canal ocurre en otras plataformas, bajo sus propias condiciones."
+});
+
+Object.assign(window.ZAYRO_I18N.fr = window.ZAYRO_I18N.fr || {}, {
+  footerNote: "NON AFFILIÉ À ROCKSTAR GAMES NI À EPIC GAMES.",
+  copy2p: "GTA, Grand Theft Auto, Vice City et Rockstar Games sont des marques de Take-Two Interactive. Fortnite est une marque d'Epic Games. Minecraft est une marque de Mojang Studios. Les clips de cette chaîne sont des scènes illustratives générées par IA et inspirées de jeux : ce ne sont pas des images capturées du jeu ni du matériel officiel. ZAYRO CLIPS n'est affilié, sponsorisé ni approuvé par aucun éditeur de jeux.",
+  term6h: "Aucun produit, aucune publicité",
+  term6p: "Ce site ne vend rien. Il n'y a ni produits payants, ni ventes, ni abonnements, ni publicité sur ces pages ; tout soutien à la chaîne se fait sur d'autres plateformes, selon leurs propres conditions."
+});
+
+Object.assign(window.ZAYRO_I18N.hi = window.ZAYRO_I18N.hi || {}, {
+  footerNote: "रॉकस्टार गेम्स या एपिक गेम्स से संबद्ध नहीं।",
+  copy2p: "GTA, Grand Theft Auto, Vice City और Rockstar Games, Take-Two Interactive के ट्रेडमार्क हैं। Fortnite, Epic Games का ट्रेडमार्क है। Minecraft, Mojang Studios का ट्रेडमार्क है। इस चैनल की क्लिप्स गेम से प्रेरित AI-निर्मित उदाहरणात्मक दृश्य हैं - ये गेम की रिकॉर्डेड फुटेज या आधिकारिक सामग्री नहीं हैं। ZAYRO CLIPS किसी भी गेम पब्लिशर से संबद्ध, प्रायोजित या समर्थित नहीं है।",
+  term6h: "कोई उत्पाद या विज्ञापन नहीं",
+  term6p: "यह साइट कुछ नहीं बेचती। इन पेजों पर कोई सशुल्क उत्पाद, बिक्री, सदस्यता या विज्ञापन नहीं है; चैनल का कोई भी समर्थन अन्य प्लेटफ़ॉर्म पर उनकी शर्तों के अनुसार होता है।"
+});
+
+Object.assign(window.ZAYRO_I18N.id = window.ZAYRO_I18N.id || {}, {
+  footerNote: "TIDAK BERAFILIASI DENGAN ROCKSTAR GAMES ATAU EPIC GAMES.",
+  copy2p: "GTA, Grand Theft Auto, Vice City, dan Rockstar Games adalah merek dagang Take-Two Interactive. Fortnite adalah merek dagang Epic Games. Minecraft adalah merek dagang Mojang Studios. Klip di kanal ini adalah adegan ilustratif buatan AI yang terinspirasi dari game - bukan rekaman gameplay dan bukan materi resmi. ZAYRO CLIPS tidak berafiliasi, disponsori, atau didukung oleh penerbit game mana pun.",
+  term6h: "Tanpa produk atau iklan",
+  term6p: "Situs ini tidak menjual apa pun. Tidak ada produk berbayar, penjualan, langganan, atau iklan di halaman ini; dukungan untuk kanal terjadi di platform lain sesuai ketentuannya."
+});
+
+Object.assign(window.ZAYRO_I18N.it = window.ZAYRO_I18N.it || {}, {
+  footerNote: "NON AFFILIATO A ROCKSTAR GAMES O A EPIC GAMES.",
+  copy2p: "GTA, Grand Theft Auto, Vice City e Rockstar Games sono marchi di Take-Two Interactive. Fortnite è un marchio di Epic Games. Minecraft è un marchio di Mojang Studios. I clip di questo canale sono scene illustrative generate con l'IA e ispirate ai giochi: non sono filmati catturati dal gioco né materiale ufficiale. ZAYRO CLIPS non è affiliato, sponsorizzato né approvato da alcun editore di videogiochi.",
+  term6h: "Nessun prodotto e nessuna pubblicità",
+  term6p: "Questo sito non vende nulla. Non ci sono prodotti a pagamento, vendite, abbonamenti o pubblicità in queste pagine; qualsiasi sostegno al canale avviene su altre piattaforme, secondo i loro termini."
+});
+
+Object.assign(window.ZAYRO_I18N.ja = window.ZAYRO_I18N.ja || {}, {
+  footerNote: "ROCKSTAR GAMESおよびEPIC GAMESとは提携していません。",
+  copy2p: "GTA、Grand Theft Auto、Vice City、Rockstar GamesはTake-Two Interactiveの商標です。FortniteはEpic Gamesの商標です。MinecraftはMojang Studiosの商標です。このチャンネルのクリップはゲームに着想を得たAI生成のイメージシーンであり、ゲームの録画映像でも公式素材でもありません。ZAYRO CLIPSはどのゲームパブリッシャーとも提携・スポンサー・承認関係にありません。",
+  term6h: "製品・広告はありません",
+  term6p: "このサイトは何も販売していません。有料製品、販売、サブスクリプション、広告はこれらのページにありません。チャンネルへの支援は他のプラットフォームで、その規約に従って行われます。"
+});
+
+Object.assign(window.ZAYRO_I18N.pt = window.ZAYRO_I18N.pt || {}, {
+  footerNote: "NÃO AFILIADO À ROCKSTAR GAMES NEM À EPIC GAMES.",
+  copy2p: "GTA, Grand Theft Auto, Vice City e Rockstar Games são marcas da Take-Two Interactive. Fortnite é uma marca da Epic Games. Minecraft é uma marca da Mojang Studios. Os clipes deste canal são cenas ilustrativas geradas por IA e inspiradas em jogos: não são capturas de jogo nem material oficial. A ZAYRO CLIPS não é afiliada, patrocinada nem endossada por qualquer publicadora de jogos.",
+  term6h: "Sem produtos nem publicidade",
+  term6p: "Este site não vende nada. Não há produtos pagos, vendas, assinaturas nem publicidade nestas páginas; qualquer apoio ao canal acontece em outras plataformas, sob os seus próprios termos."
+});
+
+Object.assign(window.ZAYRO_I18N.ru = window.ZAYRO_I18N.ru || {}, {
+  footerNote: "НЕ СВЯЗАНО С ROCKSTAR GAMES ИЛИ EPIC GAMES.",
+  copy2p: "GTA, Grand Theft Auto, Vice City и Rockstar Games — товарные знаки Take-Two Interactive. Fortnite — товарный знак Epic Games. Minecraft — товарный знак Mojang Studios. Клипы на этом канале — иллюстративные сцены, созданные ИИ по мотивам игр; это не запись игрового процесса и не официальные материалы. ZAYRO CLIPS не связан ни с одним издателем игр, не спонсируется и не поддерживается ими.",
+  term6h: "Без товаров и рекламы",
+  term6p: "Этот сайт ничего не продаёт. На этих страницах нет платных продуктов, продаж, подписок и рекламы; поддержка канала происходит на других платформах по их правилам."
+});
+
+/* Legal wording update 2, 8 Dec 2026: no captured-footage claim on the terms page. */
+
+Object.assign(window.ZAYRO_I18N.en = window.ZAYRO_I18N.en || {}, {
+  term2p: "Clips, artwork, the ZAYRO character and the text on this site belong to ZAYRO CLIPS unless stated otherwise. Game names and trademarks belong to their publishers."
+});
+
+Object.assign(window.ZAYRO_I18N.ar = window.ZAYRO_I18N.ar || {}, {
+  term2p: "المقاطع والرسومات وشخصية ZAYRO والنصوص على الموقع دي ملك ZAYRO CLIPS إلا لو مكتوب غير كده. أسماء الألعاب والعلامات التجارية ملك ناشريها."
+});
+
+Object.assign(window.ZAYRO_I18N.de = window.ZAYRO_I18N.de || {}, {
+  term2p: "Clips, Grafiken, die ZAYRO-Figur und die Texte auf dieser Seite gehören ZAYRO CLIPS, sofern nicht anders angegeben. Spielnamen und Marken gehören ihren Publishern."
+});
+
+Object.assign(window.ZAYRO_I18N.es = window.ZAYRO_I18N.es || {}, {
+  term2p: "Los clips, las ilustraciones, el personaje ZAYRO y los textos de este sitio pertenecen a ZAYRO CLIPS salvo que se indique lo contrario. Los nombres de juegos y las marcas pertenecen a sus editores."
+});
+
+Object.assign(window.ZAYRO_I18N.fr = window.ZAYRO_I18N.fr || {}, {
+  term2p: "Les clips, les visuels, le personnage ZAYRO et les textes de ce site appartiennent à ZAYRO CLIPS sauf mention contraire. Les noms de jeux et les marques appartiennent à leurs éditeurs."
+});
+
+Object.assign(window.ZAYRO_I18N.hi = window.ZAYRO_I18N.hi || {}, {
+  term2p: "इस साइट की क्लिप्स, आर्टवर्क, ZAYRO चरित्र और टेक्स्ट ZAYRO CLIPS के हैं, जब तक कुछ और न कहा जाए। गेम के नाम और ट्रेडमार्क उनके पब्लिशर्स के हैं।"
+});
+
+Object.assign(window.ZAYRO_I18N.id = window.ZAYRO_I18N.id || {}, {
+  term2p: "Klip, karya seni, karakter ZAYRO, dan teks di situs ini milik ZAYRO CLIPS kecuali dinyatakan lain. Nama game dan merek dagang milik penerbitnya."
+});
+
+Object.assign(window.ZAYRO_I18N.it = window.ZAYRO_I18N.it || {}, {
+  term2p: "I clip, le grafiche, il personaggio ZAYRO e i testi di questo sito appartengono a ZAYRO CLIPS salvo diversa indicazione. I nomi dei giochi e i marchi appartengono ai loro editori."
+});
+
+Object.assign(window.ZAYRO_I18N.ja = window.ZAYRO_I18N.ja || {}, {
+  term2p: "このサイトのクリップ、アートワーク、ZAYROキャラクター、テキストは、特に記載がない限りZAYRO CLIPSに帰属します。ゲーム名および商標は各パブリッシャーに帰属します。"
+});
+
+Object.assign(window.ZAYRO_I18N.pt = window.ZAYRO_I18N.pt || {}, {
+  term2p: "Os clipes, as artes, o personagem ZAYRO e os textos deste site pertencem à ZAYRO CLIPS, salvo indicação em contrário. Nomes de jogos e marcas pertencem às suas publicadoras."
+});
+
+Object.assign(window.ZAYRO_I18N.ru = window.ZAYRO_I18N.ru || {}, {
+  term2p: "Клипы, графика, персонаж ZAYRO и тексты на этом сайте принадлежат ZAYRO CLIPS, если не указано иное. Названия игр и товарные знаки принадлежат их издателям."
+});
