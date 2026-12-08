@@ -701,6 +701,64 @@
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeVideo(); closePost(); } });
   }
 
+  /* ---------- playlists ---------- */
+  function playlistCard(p) {
+    const url = "https://www.youtube.com/playlist?list=" + encodeURIComponent(p.id);
+    const countLabel = (p.count === undefined || p.count === null) ? "" : fullNum(p.count) + " " + t("playlistVideos", "VIDEOS");
+    return '<article class="playlist-card">' +
+      '<a class="playlist-thumb" href="' + esc(url) + '" target="_blank" rel="noopener" aria-label="' + esc(p.name) + '">' +
+        '<img loading="lazy" src="' + esc(p.thumb || "") + '" alt="">' +
+        (countLabel ? '<i>' + esc(countLabel) + '</i>' : '') +
+      '</a>' +
+      '<div class="playlist-info">' +
+        '<h3>' + esc(p.name) + '</h3>' +
+        '<p>' + esc(t(p.descKey, p.desc)) + '</p>' +
+        '<div class="playlist-foot"><span class="pl-meta">' + esc(countLabel || t("playlistVideos", "VIDEOS")) + '</span>' +
+          '<a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(t("playlistOpen", "OPEN ON YOUTUBE ↗")) + '</a></div>' +
+      '</div></article>';
+  }
+
+  /* Playlists: the list of playlist IDs is ours, the count and the cover are
+     read from the channel on every load so nothing here goes stale. */
+  async function loadPlaylists() {
+    const grid = $("#playlistGrid");
+    if (!grid) return;
+    const cfg = window.ZAYRO_CONFIG || {};
+    const channel = cfg.channel || {};
+    const status = $("#playlistStatus");
+    let items = (cfg.playlists || []).map((p) => ({
+      id: p.id, name: p.name, descKey: p.descKey, desc: p.desc,
+      count: p.fallback ? p.fallback.count : null,
+      thumb: p.fallback ? p.fallback.thumb : ""
+    }));
+    if (!items.length) { if (status) status.hidden = true; return; }
+    let live = false;
+    if (channel.apiKey && channel.id) {
+      try {
+        const res = await fetch("https://www.googleapis.com/youtube/v3/playlists?part=snippet,contentDetails&maxResults=50&channelId=" + encodeURIComponent(channel.id) + "&key=" + channel.apiKey, { cache: "no-store" });
+        const data = await res.json();
+        const byId = {};
+        (data.items || []).forEach((p) => { byId[p.id] = p; });
+        if (Object.keys(byId).length) {
+          live = true;
+          items = items.map((p) => {
+            const l = byId[p.id];
+            if (!l) return p;
+            const th = (l.snippet && l.snippet.thumbnails) || {};
+            const thumb = (th.maxres || th.high || th.medium || th.default || {}).url;
+            return { id: p.id, name: p.name, descKey: p.descKey, desc: p.desc, count: (l.contentDetails || {}).itemCount, thumb: thumb || p.thumb };
+          });
+        }
+      } catch (e) { /* keep the saved numbers */ }
+    }
+    grid.innerHTML = items.map(playlistCard).join("");
+    if (status) status.textContent = live
+      ? t("playlistsLiveNote", "Counts and covers load live from the channel.")
+      : t("statOfflineNote", "Showing the last saved numbers; YouTube could not be reached.");
+    const total = $("#playlistCount");
+    if (total) total.textContent = fullNum(items.length) + " " + t("playlistsLabel", "PLAYLISTS");
+  }
+
   /* ---------- PWA ---------- */
   function initPwa() {
     let prompt = null;
@@ -744,6 +802,7 @@
     initHeroLoop();
     hideBoot();
     loadYouTube();
+    loadPlaylists();
     window.ZAYRO_TEST_API = { esc, gameOf, compact, videoIdFrom };
   }
 

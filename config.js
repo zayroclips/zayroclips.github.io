@@ -13,6 +13,17 @@ window.ZAYRO_CONFIG = {
     statsFallback: { subscribers: 4, views: 3303, videos: 11, asOf: "2026-12-06" },
     maxVideos: 50
   },
+
+  /* Playlists on the channel, in the order they are shown on the site.
+     Counts and covers are read live from the YouTube Data API on every page
+     load; these numbers are only the fallback for when the API cannot be reached. */
+  playlists: [
+    { id: "PLJQUALycfenc", name: "GTA VI", descKey: "plDescGta", desc: "Every GTA VI clip on the channel: missions, secrets and the moments in between.", fallback: { count: 4, thumb: "https://i.ytimg.com/vi/31yw2T4itno/maxresdefault.jpg" } },
+    { id: "PLBSUxIbWbE28", name: "Fortnite", descKey: "plDescFortnite", desc: "Fortnite clips and guides, from the drop to the win.", fallback: { count: 1, thumb: "https://i.ytimg.com/vi/LD427o0Z5Ag/maxresdefault.jpg" } },
+    { id: "PLAIJytfvoeQg", name: "AI Scenes", descKey: "plDescAi", desc: "AI-generated illustrative scenes inspired by the games, not captured footage.", fallback: { count: 1, thumb: "https://i.ytimg.com/vi/cKNuy3MdQqQ/maxresdefault.jpg" } },
+    { id: "PLUS6CCyV-k2o", name: "GTA 6 – The Ultimate Guide", descKey: "plDescGtaGuide", desc: "The full GTA VI walkthrough, mission by mission.", fallback: { count: 30, thumb: "https://i.ytimg.com/vi/I1neQoJojNc/maxresdefault.jpg" } },
+    { id: "PLMeJ5HhOiWdY", name: "Fortnite – The Ultimate Guide", descKey: "plDescFortniteGuide", desc: "Fortnite guides: the mistakes to avoid and the tips that keep you alive.", fallback: { count: 10, thumb: "https://i.ytimg.com/vi/GUHhLx_bqjM/maxresdefault.jpg" } }
+  ],
   /* These are your known uploads and remain visible if the API is not configured. */
   /* One source for every platform: its name, handle, link, icons and the
      translation key for its follow label. The header strip, the social cards,
