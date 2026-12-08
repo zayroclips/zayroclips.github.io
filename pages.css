@@ -296,6 +296,6 @@ html[data-theme="light"] .clip-card .clip-views,
 html[data-theme="light"] .clip-card .clip-meta{color:#5c5568}
 
 /* ---------- header strip: room for the drop title on wide screens ---------- */
-@media(min-width:1200px){
+@media(min-width:1400px){
   .social-strip{padding-inline:120px;gap:16px}
 }
