@@ -28,7 +28,7 @@
 .social-strip a:hover .strip-handle{color:var(--pink)}
 .social-strip .strip-latest{margin-inline-start:auto;color:#8b8492;min-width:0}
 .social-strip .strip-latest b{color:var(--pink);letter-spacing:1.4px}
-.social-strip .strip-latest span{max-width:min(52ch,44vw);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;letter-spacing:0;font-weight:700;color:#cfc8d4;text-transform:none}
+.social-strip .strip-latest span{max-width:min(560px,44vw);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;letter-spacing:0;font-weight:700;color:#cfc8d4;text-transform:none}
 .social-strip .strip-latest i{width:7px;height:7px;border-radius:50%;background:#ff2d6f;box-shadow:0 0 10px #ff2d6f;flex:0 0 auto}
 html[data-theme="light"] .social-strip{background:#ffffffee;border-color:var(--line)}
 html[data-theme="light"]{--brand-ink:#111}

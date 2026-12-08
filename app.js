@@ -430,7 +430,11 @@
         : '<p class="feed-status">' + esc(t("featuredEmpty", "The next drop is on its way.")) + '</p>';
     }
     const strip = $("#stripLatestTitle");
-    if (strip && top) strip.textContent = top.title;
+    if (strip && top) {
+      /* long titles cut at a word, never mid-word */
+      const full = String(top.title || "");
+      strip.textContent = full.length > 78 ? full.slice(0, full.lastIndexOf(" ", 78)) + "…" : full;
+    }
   }
 
   /* ---------- blog ---------- */
