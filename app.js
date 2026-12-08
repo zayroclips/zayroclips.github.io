@@ -40,6 +40,7 @@
     views: {},
     stats: null,
     playlists: [],
+    playlistsLive: null,
     feedSource: ""
   };
 
@@ -755,10 +756,8 @@
       } catch (e) { /* keep the saved numbers */ }
     }
     state.playlists = items;
+    state.playlistsLive = live;
     renderPlaylists();
-    if (status) status.textContent = live
-      ? t("playlistsLiveNote", "Counts and covers load live from the channel.")
-      : t("statOfflineNote", "Showing the last saved numbers; YouTube could not be reached.");
   }
 
   function renderPlaylists() {
@@ -767,6 +766,10 @@
     grid.innerHTML = state.playlists.map(playlistCard).join("");
     const total = $("#playlistCount");
     if (total) total.textContent = fullNum(state.playlists.length) + " " + t("playlistsLabel", "PLAYLISTS");
+    const status = $("#playlistStatus");
+    if (status) status.textContent = state.playlistsLive
+      ? t("playlistsLiveNote", "Counts and covers load live from the channel.")
+      : t("statOfflineNote", "Showing the last saved numbers; YouTube could not be reached.");
   }
 
   /* ---------- PWA ---------- */
