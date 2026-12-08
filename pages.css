@@ -284,12 +284,19 @@ body.has-install-bar{padding-bottom:0}
 /* ---------- nothing may push the page sideways ---------- */
 html,body{overflow-x:clip}
 .ticker,.hero,.marquee{overflow-x:clip}
+/* the tilted ticker is wider than the page: this band clips it, so nothing scrolls sideways */
+.ticker-band{overflow:clip;padding-block:14px;margin-block:-14px}
 
 /* ---------- CJK titles: lines must be taller than the glyphs ---------- */
 html[lang="ja"] .hero h1,
+html[lang="ja"] .page-title,
 html[lang="ja"] .section-heading h2,
 html[lang="ja"] .featured-inner h2,
-html[lang="ja"] .vice-card h2{line-height:1.18;letter-spacing:0}
+html[lang="ja"] .vice-card h2,
+html[lang="zh"] .hero h1,
+html[lang="zh"] .page-title,
+html[lang="ko"] .hero h1,
+html[lang="ko"] .page-title{line-height:1.18;letter-spacing:0;padding-bottom:.08em}
 
 /* ---------- light mode: view counts need 4.5:1 on white ---------- */
 html[data-theme="light"] .clip-card .clip-views,
@@ -297,5 +304,6 @@ html[data-theme="light"] .clip-card .clip-meta{color:#5c5568}
 
 /* ---------- header strip: room for the drop title on wide screens ---------- */
 @media(min-width:1400px){
-  .social-strip{padding-inline:120px;gap:16px}
+  .social-strip{padding-inline:88px;gap:12px}
+  .social-strip .strip-latest span{font-size:10.5px}
 }
