@@ -430,8 +430,13 @@
         : '<p class="feed-status">' + esc(t("featuredEmpty", "The next drop is on its way.")) + '</p>';
     }
     const strip = $("#stripLatestTitle");
-    if (strip && top) fitStripTitle(strip, String(top.title || ""));
+    if (strip && top) { state.stripTitle = String(top.title || ""); fitStripTitle(strip, state.stripTitle); }
   }
+
+  window.addEventListener("resize", () => {
+    const el = $("#stripLatestTitle");
+    if (el && state.stripTitle) fitStripTitle(el, state.stripTitle);
+  });
 
   /* The header strip has one line for the latest drop: show the whole title when it
      fits, otherwise drop whole words so a title never breaks mid-word. */
