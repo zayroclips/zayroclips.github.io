@@ -300,7 +300,7 @@ html[lang="ko"] .page-title{line-height:1.18;letter-spacing:0;padding-bottom:.08
 /* CJK titles are wider per character: a smaller display size keeps them on two clean lines */
 html[lang="ja"] .hero h1,
 html[lang="zh"] .hero h1,
-html[lang="ko"] .hero h1{font-size:clamp(40px,5.2vw,80px);letter-spacing:0}
+html[lang="ko"] .hero h1{font-size:clamp(32px,4.6vw,76px);letter-spacing:0}
 html[lang="ja"] .hero h1 em,
 html[lang="zh"] .hero h1 em,
 html[lang="ko"] .hero h1 em{text-shadow:3px 3px 0 #51213f}
