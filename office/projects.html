@@ -47,6 +47,10 @@ h1 em{font-style:normal;color:var(--dim);font-size:15px;font-weight:400}
 .meta{color:#7d7686;font-size:11px}
 footer{margin-top:26px;color:#6f6979;font-size:11.5px;text-align:center}
 @media(max-width:760px){.grid{grid-template-columns:1fr}.wrap{padding:18px 13px 50px}h1{font-size:21px}}
+.subnav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.subnav a{color:#a29cab;text-decoration:none;font-size:12.5px;border:1px solid #22222f;border-radius:999px;padding:7px 14px;background:rgba(255,255,255,.02);min-height:38px;display:inline-flex;align-items:center}
+.subnav a:hover{color:#fff;border-color:#3a3a4d}
+.subnav a.on{color:#190a13;background:#ff4d9d;border-color:#ff4d9d;font-weight:900}
 </style>
 </head>
 <body>
@@ -55,6 +59,8 @@ footer{margin-top:26px;color:#6f6979;font-size:11.5px;text-align:center}
     <div class="brand"><img src="../assets/1-logo.jpg" alt="ZAYRO CLIPS" onerror="this.style.display='none'"><div><b>ZAYRO CLIPS</b><span>مكتب الإدارة / Management Office</span></div></div>
     <a class="back" href="./">رجوع للمقر / Back to office</a>
   </div>
+
+  <nav class="subnav" aria-label="مكتب الإدارة"><a href="admin.html">نظرة عامة</a><a href="projects.html" class="on">المشاريع</a><a href="departments.html">هيكل الأقسام</a><a href="tasks.html">توزيع المهام</a><a href="permissions.html">الصلاحيات</a></nav>
 
   <section class="hero">
     <span class="eyebrow">PROJECTS · LIVE LINKS</span>
