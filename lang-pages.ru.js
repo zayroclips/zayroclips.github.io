@@ -45,7 +45,7 @@ Object.assign(window.ZAYRO_I18N.ru = window.ZAYRO_I18N.ru || {}, {
   joinCommunity: "ВСТУПИТЬ В СООБЩЕСТВО ↗",
   statsNote: "Добавь ключ YouTube Data API в config.js, чтобы подгружать публичную статистику канала.",
   footerText: "Играть лучше, когда момент есть с кем разделить.",
-  footerNote: "НЕ СВЯЗАНО С ROCKSTAR GAMES.",
+  footerNote: "ZAYRO CLIPS не связан, не спонсируется и не одобряется ни одним издателем игр.",
   installTitle: "УСТАНОВИТЬ ZAYRO CLIPS",
   installButton: "УСТАНОВИТЬ ПРИЛОЖЕНИЕ",
   shareLabel: "Поделиться клипом",
@@ -254,7 +254,7 @@ Object.assign(window.ZAYRO_I18N.ru = window.ZAYRO_I18N.ru || {}, {
   accountX: `Короткие мысли, ответы и то, что не влезает в клип.`
 });
 Object.assign(window.ZAYRO_I18N.ru = window.ZAYRO_I18N.ru || {}, {
-  footerNote: "НЕ СВЯЗАНО С ROCKSTAR GAMES ИЛИ EPIC GAMES.",
+  footerNote: "ZAYRO CLIPS не связан, не спонсируется и не одобряется ни одним издателем игр.",
   copy2p: "GTA, Grand Theft Auto, Vice City и Rockstar Games — товарные знаки Take-Two Interactive. Fortnite — товарный знак Epic Games. Minecraft — товарный знак Mojang Studios. Клипы на этом канале — иллюстративные сцены, созданные ИИ по мотивам игр; это не запись игрового процесса и не официальные материалы. ZAYRO CLIPS не связан ни с одним издателем игр, не спонсируется и не поддерживается ими.",
   term6h: "Без товаров и рекламы",
   term6p: "Этот сайт ничего не продаёт. На этих страницах нет платных продуктов, продаж, подписок и рекламы; поддержка канала происходит на других платформах по их правилам."
