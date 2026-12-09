@@ -21,7 +21,7 @@
         '<small>' + n + ' عضو · ' + open + ' مهمة</small></button>';
     });
     S().people.forEach(function (p) {
-      html += '<button class="qn-item qn-person" data-kind="person" data-id="' + esc(p.id) + '">' +
+      html += '<button class="qn-item qn-person" data-person="' + esc(p.id) + '" data-kind="person" data-id="' + esc(p.id) + '">' +
         '<span class="qn-avatar" style="background:' + esc(C.deptColor(p.dept)) + '">' + esc(C.initials(p.name)) + '</span>' +
         '<span>' + esc(p.name) + '</span>' +
         '<small>' + esc(C.AVAIL[p.availability] ? C.AVAIL[p.availability].ar : '') + '</small></button>';
