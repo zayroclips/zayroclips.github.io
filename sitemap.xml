@@ -1,15 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://zayroclips.github.io/</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq></url>
-  <url><loc>https://zayroclips.github.io/videos.html</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://zayroclips.github.io/</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://zayroclips.github.io/videos.html</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq></url>
   <url><loc>https://zayroclips.github.io/playlists.html</loc><lastmod>2026-12-08</lastmod><changefreq>weekly</changefreq></url>
-  <url><loc>https://zayroclips.github.io/games.html</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq></url>
-  <url><loc>https://zayroclips.github.io/blog.html</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq></url>
-  <url><loc>https://zayroclips.github.io/community.html</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq></url>
-  <url><loc>https://zayroclips.github.io/socials.html</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq></url>
-  <url><loc>https://zayroclips.github.io/about.html</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq></url>
-  <url><loc>https://zayroclips.github.io/contact.html</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq></url>
-  <url><loc>https://zayroclips.github.io/privacy.html</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq></url>
-  <url><loc>https://zayroclips.github.io/terms.html</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq></url>
-  <url><loc>https://zayroclips.github.io/copyright.html</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://zayroclips.github.io/games.html</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://zayroclips.github.io/blog.html</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://zayroclips.github.io/community.html</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://zayroclips.github.io/socials.html</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://zayroclips.github.io/about.html</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://zayroclips.github.io/contact.html</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://zayroclips.github.io/privacy.html</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://zayroclips.github.io/terms.html</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://zayroclips.github.io/copyright.html</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://zayroclips.github.io/office/</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://zayroclips.github.io/office/projects.html</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://zayroclips.github.io/office/permissions.html</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
 </urlset>

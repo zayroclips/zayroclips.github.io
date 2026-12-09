@@ -266,3 +266,23 @@ html[data-theme="light"] .band-art{border-color:rgba(20,20,45,.10);box-shadow:0 
 
 /* RTL phones: the vertical section index sat on the right, on top of the Arabic copy. */
 @media (max-width:720px){ html[dir="rtl"] .hero-index{right:auto;left:13px} }
+
+/* ---------- 2026-12-09 · a11y + motion + touch pass ---------- */
+.skip-link{position:absolute;inset-inline-start:12px;top:-70px;z-index:9999;background:#ff4d9d;color:#190a13;font-weight:900;font-size:12px;letter-spacing:1px;padding:13px 18px;border-radius:10px;text-decoration:none;transition:top .18s ease}
+.skip-link:focus{top:12px}
+:focus-visible{outline:2px solid #68e4ed;outline-offset:3px}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #68e4ed;outline-offset:3px;border-radius:6px}
+@media (max-width:760px){
+  .icon-btn,.menu-toggle{min-width:44px;min-height:44px}
+  .header-actions select{min-height:44px}
+  .main-nav a{min-height:44px;display:flex;align-items:center}
+  .footer-nav a,.social-row a,.socials-list a{min-height:44px;display:inline-flex;align-items:center}
+  .hero-actions .btn,.cta-row .btn{min-height:48px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+  .ticker,.marquee,.hero-grid{animation:none!important}
+}
+@media (prefers-contrast:more){
+  :root{--muted:#cfc7d4}
+}

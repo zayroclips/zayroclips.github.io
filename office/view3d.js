@@ -3,6 +3,7 @@
   'use strict';
   var C = window.OfficeCore;
   var THREE = null, renderer = null, scene = null, camera = null, root = null;
+  var REDUCE_MOTION = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var walkers = [], zoneMap = {}, lastFrame = 0;
   var pickables = [], hovered = null, raf = null, ready = false, disposed = false;
   var stageEl = null, canvasEl = null;
@@ -358,7 +359,7 @@
 
   /* ---------- camera ---------- */
   function updateCamera(force) {
-    var sway = cam.userZoom ? 0 : Math.sin(performance.now() / 11000) * 0.07;
+    var sway = (cam.userZoom || REDUCE_MOTION) ? 0 : Math.sin(performance.now() / 11000) * 0.07;
     cam.az += ((cam.dAz + sway) - cam.az) * (force ? 1 : 0.075);
     cam.pol += (cam.dPol - cam.pol) * (force ? 1 : 0.12);
     cam.dist += (cam.dDist - cam.dist) * (force ? 1 : 0.12);
@@ -475,9 +476,26 @@
   }
 
   /* ---------- lifecycle ---------- */
+  /* adaptive quality: لو الفريمات ضعيفة، ننزّل دقة الرسم مرة واحدة */
+  var fpsWin = { n: 0, t0: 0, done: false };
+  function watchFps(now) {
+    if (fpsWin.done || !renderer) return;
+    if (!fpsWin.t0) { fpsWin.t0 = now; return; }
+    fpsWin.n++;
+    if (now - fpsWin.t0 > 2500) {
+      var fps = fpsWin.n / ((now - fpsWin.t0) / 1000);
+      fpsWin.done = true;
+      if (fps < 26 && renderer.getPixelRatio() > 1) {
+        renderer.setPixelRatio(1);
+        renderer.setSize(stageEl.clientWidth, stageEl.clientHeight, false);
+      }
+    }
+  }
   function animate() {
     if (disposed) return;
     raf = requestAnimationFrame(animate);
+    if (document.hidden) return;
+    watchFps(performance.now());
     updateCamera(false);
     var now = performance.now();
     var t = now / 1000;
@@ -703,8 +721,9 @@
     return import(THREE_URL).then(function (mod) {
       THREE = mod;
       if (disposed) return;
-      renderer = new THREE.WebGLRenderer({ canvas: canvasEl, antialias: true, alpha: false });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer = new THREE.WebGLRenderer({ canvas: canvasEl, antialias: window.devicePixelRatio < 1.5, alpha: false, powerPreference: 'high-performance' });
+      var MAXDPR = (window.innerWidth < 760) ? 1.25 : 1.6;
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, MAXDPR));
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
       renderer.toneMappingExposure = 1.05;
       renderer.setClearColor(0x05060a, 1);
@@ -715,16 +734,10 @@
       ray = new THREE.Raycaster();
       pointer = new THREE.Vector2();
 
-      scene.add(new THREE.AmbientLight(0x93a4c8, 1.7));
-      var dir = new THREE.DirectionalLight(0xffffff, 2.3);
+      scene.add(new THREE.AmbientLight(0x9aa9cc, 2.0));
+      var dir = new THREE.DirectionalLight(0xffffff, 2.6);
       dir.position.set(10, 18, 12);
       scene.add(dir);
-      var p1 = new THREE.PointLight(0xff4d9d, 130, 34, 2);
-      p1.position.set(-12, 5.5, -7);
-      scene.add(p1);
-      var p2 = new THREE.PointLight(0x68e4ed, 100, 30, 2);
-      p2.position.set(12, 5, 7);
-      scene.add(p2);
 
       buildScene();
       wire();
