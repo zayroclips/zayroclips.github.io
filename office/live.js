@@ -83,7 +83,7 @@
     if (!latest) { ticker.textContent = state.ok === false ? 'الأنشطة الحية غير متاحة دلوقتي' : 'لسه مفيش أنشطة…'; return; }
     ticker.innerHTML = '<span class="live-actor">' + esc(latest.actor || '') + '</span> ' +
       '<span class="live-kind">' + esc(KINDS[latest.kind] || latest.kind || '') + '</span> ' +
-      esc(latest.text || '') + ' <span class="live-ago">' + esc(timeAgo(latest.ts)) + '</span>';
+      esc(latest.text || '') + ' <span class="live-ago">' + esc(C.fmtTime ? (C.fmtTime(latest.ts) + ' · ' + timeAgo(latest.ts)) : timeAgo(latest.ts)) + '</span>';
   }
   function showAll() {
     var rows = state.events.slice(0, MAX_EVENTS).map(function (e) {
