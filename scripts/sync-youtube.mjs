@@ -1,15 +1,17 @@
-/* Pull the channel's public uploads from the YouTube RSS feed into data/videos.json.
-   No API key and no quota: the feed is public and updated by YouTube itself.
-   Runs in GitHub Actions every six hours. */
-import { writeFile, mkdir } from "node:fs/promises";
+/* Keep data/videos.json in step with the channel.
+   Reads YouTube's public uploads feed (no key, no quota, updated by YouTube),
+   merges it into the file we already have so older videos are never dropped,
+   and keeps the fields the site already shows (views, type, big thumbnails).
+   Run it on a schedule; it is safe to run as often as you like. */
+import { readFile, writeFile, mkdir } from "node:fs/promises";
 
 const channelId = process.env.YOUTUBE_CHANNEL_ID || "UCbkBJHqhKCcBPc6uUTTG1fA";
 const feedUrl = `https://www.youtube.com/feeds/videos.xml?channel_id=${encodeURIComponent(channelId)}`;
-const output = new URL("../data/videos.json", import.meta.url);
+const file = new URL("../data/videos.json", import.meta.url);
 
 const decode = (s) => String(s || "")
   .replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">")
-  .replace(/&quot;/g, '"').replace(/&#39;/g, "'");
+  .replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&#(\d+);/g, (_, n) => String.fromCharCode(+n));
 
 function gameFor(text) {
   const s = String(text || "").toLowerCase();
@@ -20,13 +22,19 @@ function gameFor(text) {
   return "Other";
 }
 
+let existing = { videos: [] };
+try {
+  existing = JSON.parse(await readFile(file, "utf8"));
+} catch (e) { /* first run: no file yet */ }
+const previous = new Map((existing.videos || []).map((v) => [v.videoId, v]));
+
 const res = await fetch(feedUrl, { headers: { "user-agent": "ZayroClipsFeedBot/1.0 (+https://zayroclips.github.io/)" } });
 const xml = await res.text();
 if (!res.ok || !xml.includes("<feed") || !xml.includes("youtube.com")) {
-  throw new Error(`YouTube RSS feed response was not valid (status ${res.status}).`);
+  throw new Error(`YouTube feed was not valid (status ${res.status}); keeping the existing file.`);
 }
 
-const entries = [...xml.matchAll(/<entry>([\s\S]*?)<\/entry>/g)].map(([, entry]) => {
+const fresh = [...xml.matchAll(/<entry>([\s\S]*?)<\/entry>/g)].map(([, entry]) => {
   const tag = (name) => {
     const m = entry.match(new RegExp(`<${name}[^>]*>([\\s\\S]*?)</${name}>`));
     return m ? decode(m[1]) : "";
@@ -34,18 +42,39 @@ const entries = [...xml.matchAll(/<entry>([\s\S]*?)<\/entry>/g)].map(([, entry])
   const videoId = (entry.match(/<yt:videoId>([^<]+)<\/yt:videoId>/) || [])[1] || "";
   const title = tag("title");
   const description = tag("media:description");
-  const publishedAt = tag("published");
+  const publishedAt = tag("published") || null;
+  const old = previous.get(videoId) || {};
   return {
     videoId,
     title,
-    publishedAt: publishedAt || null,
-    thumbnail: videoId ? `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg` : "",
-    game: gameFor(`${title} ${description}`)
+    game: old.game || gameFor(`${title} ${description}`),
+    publishedAt,
+    thumbnail: `https://i.ytimg.com/vi/${videoId}/maxresdefault.jpg`,
+    type: old.type || "SHORTS",
+    views: typeof old.views === "number" ? old.views : null
   };
-}).filter((v) => v.videoId).slice(0, 40);
+}).filter((v) => v.videoId);
 
-if (!entries.length) throw new Error("The feed parsed but contained no videos; keeping the existing file.");
+if (!fresh.length) throw new Error("The feed parsed but held no videos; keeping the existing file.");
+
+const merged = [...fresh];
+for (const old of existing.videos || []) {
+  if (!merged.some((v) => v.videoId === old.videoId)) merged.push(old);
+}
+merged.sort((a, b) => String(b.publishedAt || "").localeCompare(String(a.publishedAt || "")));
+
+const before = (existing.videos || []).map((v) => v.videoId).join(",");
+const after = merged.map((v) => v.videoId).join(",");
+if (before === after && existing.updatedAt) {
+  console.log(`No change: ${merged.length} videos already current.`);
+  process.exit(0);
+}
 
 await mkdir(new URL("../data/", import.meta.url), { recursive: true });
-await writeFile(output, JSON.stringify({ updatedAt: new Date().toISOString(), source: "youtube-rss", channelId, videos: entries }, null, 1) + "\n");
-console.log(`Synced ${entries.length} videos for ${channelId}`);
+await writeFile(file, JSON.stringify({
+  updatedAt: new Date().toISOString(),
+  source: "youtube-rss+merge",
+  channelId,
+  videos: merged
+}, null, 1) + "\n");
+console.log(`Synced ${merged.length} videos (${fresh.length} from the feed) for ${channelId}`);

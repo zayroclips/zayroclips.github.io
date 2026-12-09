@@ -149,7 +149,7 @@ window.ZAYRO_CONFIG = {
           "وهنا تأتي أهمية تسجيل هذه اللحظات ومشاركتها مع مجتمع اللاعبين، فقد تكون ثانية واحدة من موقف عشوائي أكثر متعة من مهمة كاملة.",
           "الخلاصة",
           "لا تتسرع في إنهاء المهام عندما تدخل عالم Vice City. استكشف الشوارع، راقب الشخصيات، وابحث عن التفاصيل التي قد لا ينتبه إليها الآخرون.",
-          "ولا تنسَ متابعة مقاطع Replays على Zayro Clips لمشاهدة أغرب اللحظات وأكثرها إثارة في عالم الألعاب!"
+          "ولا تنسَ متابعة مقاطع Replays على ZAYRO CLIPS لمشاهدة أغرب اللحظات وأكثرها إثارة في عالم الألعاب!"
         ],
         "en": [
           "GTA VI is not just a big city full of buildings, cars and streets. It is a virtual world packed with small details that make every moment inside it different. The long-awaited Vice City promises a rich, detailed experience, where the fun is not only in finishing missions or driving, but in exploring daily life and watching how the characters around you behave.",
@@ -166,7 +166,7 @@ window.ZAYRO_CONFIG = {
           "That is where recording these moments and sharing them with the gaming community comes in. One second of a random situation can be more fun than a whole mission.",
           "The takeaway",
           "Do not rush through missions when you enter Vice City. Explore the streets, watch the characters, and look for the details other people might miss.",
-          "And do not forget to follow the Replays on Zayro Clips to see the strangest and most exciting moments in gaming!"
+          "And do not forget to follow the Replays on ZAYRO CLIPS to see the strangest and most exciting moments in gaming!"
         ]
       }
     },
@@ -201,7 +201,7 @@ window.ZAYRO_CONFIG = {
           "- النهاية: لقطة قوية تجعل المشاهد يتذكر الفيديو.",
           "الخلاصة",
           "صناعة محتوى Chaos ممتع لا تحتاج دائماً إلى مهارات احترافية، بل تحتاج إلى عين تلاحظ اللحظات المميزة وقدرة على تقديمها بشكل جذاب.",
-          "في Zayro Clips نؤمن أن أكثر اللحظات إثارة قد تحدث في ثانية واحدة، ولهذا نبحث دائماً عن أفضل اللقطات التي تستحق المشاهدة!"
+          "في ZAYRO CLIPS نؤمن أن أكثر اللحظات إثارة قد تحدث في ثانية واحدة، ولهذا نبحث دائماً عن أفضل اللقطات التي تستحق المشاهدة!"
         ],
         "en": [
           "Chaos clips are one of the most popular kinds of content among open-world fans, especially when an ordinary moment inside the game turns into unexpected chaos full of chases, explosions and comedy.",
@@ -223,7 +223,7 @@ window.ZAYRO_CONFIG = {
           "- Ending: a strong final shot that makes the viewer remember the video.",
           "The takeaway",
           "Making fun Chaos content does not always need pro skills. It needs an eye for the moments that stand out and the ability to present them in a way that pulls people in.",
-          "At Zayro Clips we believe the most exciting moments can happen in a single second, which is why we are always looking for the best clips worth watching!"
+          "At ZAYRO CLIPS we believe the most exciting moments can happen in a single second, which is why we are always looking for the best clips worth watching!"
         ]
       }
     },
@@ -257,7 +257,7 @@ window.ZAYRO_CONFIG = {
           "كما أن لحظات Clutch تثبت أن نتيجة المباراة لا تكون محسومة حتى اللحظة الأخيرة.",
           "الخلاصة",
           "سواء كنت لاعب Fortnite محترفاً أو مجرد شخص يحب مشاهدة اللحظات الحماسية، فإن لقطات Clutch تقدم تجربة مليئة بالإثارة.",
-          "تابع Zayro Clips لمشاهدة أقوى اللحظات الحاسمة، والانتصارات المستحيلة، واللقطات التي تقلب مجرى اللعب في ثوانٍ!"
+          "تابع ZAYRO CLIPS لمشاهدة أقوى اللحظات الحاسمة، والانتصارات المستحيلة، واللقطات التي تقلب مجرى اللعب في ثوانٍ!"
         ],
         "en": [
           "In competitive gaming there are unforgettable moments, moments when a win is close to slipping away and then something unexpected flips the whole match.",
@@ -278,7 +278,7 @@ window.ZAYRO_CONFIG = {
           "Clutch moments also prove that a match is never decided until the last moment.",
           "The takeaway",
           "Whether you are a pro Fortnite player or someone who just loves watching big moments, clutch clips are a thrilling experience.",
-          "Follow Zayro Clips for the strongest decisive moments, impossible wins, and the clips that flip a game in seconds!"
+          "Follow ZAYRO CLIPS for the strongest decisive moments, impossible wins, and the clips that flip a game in seconds!"
         ]
       }
     },
@@ -315,7 +315,7 @@ window.ZAYRO_CONFIG = {
           "الخلاصة",
           "في المرة القادمة التي تخطئ فيها أثناء البناء أو تسقط بسبب قفزة غير محسوبة، لا تتسرع في إغلاق اللعبة!",
           "ربما تكون قد صنعت للتو أفضل لقطة كوميدية تستحق المشاركة.",
-          "تابع Zayro Clips لأفضل لحظات الألعاب، من الانتصارات المستحيلة إلى أكثر الأخطاء والمواقف المضحكة التي لا يمكن توقعها!"
+          "تابع ZAYRO CLIPS لأفضل لحظات الألعاب، من الانتصارات المستحيلة إلى أكثر الأخطاء والمواقف المضحكة التي لا يمكن توقعها!"
         ],
         "en": [
           "In gaming, winning is not always the thing we enjoy most. Sometimes the moments we remember are the accidental mistakes and funny situations nobody planned.",
@@ -339,7 +339,7 @@ window.ZAYRO_CONFIG = {
           "The takeaway",
           "Next time you mess up a build or fall from a jump you did not plan, do not rush to close the game!",
           "You may have just made the funniest clip worth sharing.",
-          "Follow Zayro Clips for the best gaming moments, from impossible wins to the funniest fails you cannot predict!"
+          "Follow ZAYRO CLIPS for the best gaming moments, from impossible wins to the funniest fails you cannot predict!"
         ]
       }
     }
