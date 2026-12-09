@@ -55,19 +55,19 @@
   /* ---------- room ---------- */
   function buildRoom() {
     var floor = new THREE.Mesh(
-      new THREE.PlaneGeometry(26, 18),
+      new THREE.PlaneGeometry(34, 24),
       new THREE.MeshStandardMaterial({ color: 0x0c0c15, roughness: 0.92, metalness: 0.05 })
     );
     floor.rotation.x = -Math.PI / 2;
     floor.receiveShadow = true;
     root.add(floor);
 
-    var base = new THREE.Mesh(new THREE.BoxGeometry(26.6, 0.4, 18.6),
+    var base = new THREE.Mesh(new THREE.BoxGeometry(34.6, 0.4, 24.6),
       new THREE.MeshStandardMaterial({ color: 0x090910, roughness: 1 }));
     base.position.y = -0.21;
     root.add(base);
 
-    var grid = new THREE.GridHelper(26, 26, 0x68e4ed, 0x1a2331);
+    var grid = new THREE.GridHelper(34, 34, 0x68e4ed, 0x1a2331);
     grid.material.transparent = true;
     grid.material.opacity = 0.16;
     grid.position.y = 0.012;
@@ -200,7 +200,7 @@
   /* ---------- reception ---------- */
   function buildReception() {
     var g = new THREE.Group();
-    g.position.set(7.6, 0, 6.4);
+    g.position.set(12.4, 0, 8.2);
     var desk = new THREE.Mesh(new THREE.BoxGeometry(4.2, 1.0, 1.1),
       new THREE.MeshStandardMaterial({ color: 0x1d1d29, roughness: 0.6, metalness: 0.2 }));
     desk.position.y = 0.5;
@@ -226,7 +226,7 @@
   /* ---------- meeting room ---------- */
   function buildMeetingRoom() {
     var g = new THREE.Group();
-    g.position.set(9.3, 0, -5.2);
+    g.position.set(12.4, 0, -7.4);
     var glassMat = new THREE.MeshStandardMaterial({ color: 0x68e4ed, transparent: true, opacity: 0.13, roughness: 0.1, metalness: 0.4 });
     var w = 6.0, dpt = 5.0;
     [[0, -dpt / 2, w, 0.1], [0, dpt / 2, w, 0.1]].forEach(function (b) {
@@ -303,7 +303,7 @@
   }
   function buildBoard() {
     var g = new THREE.Group();
-    g.position.set(-4.4, 3.05, -8.86);
+    g.position.set(-6.2, 3.05, -11.86);
     var panel = new THREE.Mesh(new THREE.BoxGeometry(8.6, 4.5, 0.14),
       new THREE.MeshStandardMaterial({ color: 0x15151f, roughness: 0.8 }));
     g.add(panel);
@@ -317,7 +317,7 @@
   /* ---------- build all ---------- */
   /* grid يتولّد تلقائيًا: 4 أعمدة × 3 صفوف = 12 إدارة، وبيزيد لو زادت الإدارات */
   var PODS = (function () {
-    var cols = 4, out = [], x0 = -9.4, dx = 4.25, z0 = -3.2, dz = 4.3;
+    var cols = 4, out = [], x0 = -13.2, dx = 6.0, z0 = -6.6, dz = 5.4;
     for (var r = 0; r < 3; r++) for (var c = 0; c < cols; c++) out.push([x0 + c * dx, z0 + r * dz]);
     return out;
   })();
@@ -514,8 +514,8 @@
       p.x = best[0] + Math.cos(ang) * r;
       p.z = best[1] + Math.sin(ang) * r;
     }
-    p.x = Math.max(-11.5, Math.min(11.5, p.x));
-    p.z = Math.max(-7.6, Math.min(7.6, p.z));
+    p.x = Math.max(-15.6, Math.min(15.6, p.x));
+    p.z = Math.max(-11.0, Math.min(11.0, p.z));
     return p;
   }
   function walkTo(w, target, speed) {
@@ -561,8 +561,13 @@
   function pickTarget(w, Z) {
     var av = w.person.availability;
     if (av === 'busy' || av === 'away') { walkTo(w, w.home, 0.9); return; }
-    var opts = [w.home, w.home, Z.reception, Z.meeting, Z.board];
-    walkTo(w, opts[Math.floor(Math.random() * opts.length)], 0.9 + Math.random() * 0.7);
+    var r = Math.random();
+    var opts;
+    if (r < 0.34) opts = [w.home, w.home];
+    else if (r < 0.5) opts = [Z.board];                 /* يقف يقرا لوحة المهام */
+    else if (r < 0.66) opts = [Z.meeting, Z.reception];
+    else opts = [w.home, Z.reception, Z.meeting, Z.board];
+    walkTo(w, opts[Math.floor(Math.random() * opts.length)], 0.85 + Math.random() * 0.8);
   }
   function updateWalkers(t, dt) {
     if (document.hidden) return;
@@ -617,6 +622,17 @@
         return;
       }
       av.position.y = Math.sin(t * 1.4 + i * 0.7) * 0.02;
+      if (w.gatherFace && t < w.gatherUntil) {
+        var gx = w.gatherFace.x - av.position.x, gz = w.gatherFace.z - av.position.z;
+        if (gx * gx + gz * gz > 0.04) {
+          var gang = Math.atan2(gx, gz);
+          var gcur = av.rotation.y;
+          var gdiff = ((gang - gcur + Math.PI) % (Math.PI * 2)) - Math.PI;
+          av.rotation.y = gcur + gdiff * Math.min(1, dt * 3);
+        }
+        if (t > w.waitUntil) w.waitUntil = t + 1.2;
+        return;
+      }
       if (t > w.waitUntil) pickTarget(w, Z);
     });
     for (var a = 0; a < walkers.length; a++) {
@@ -650,6 +666,21 @@
     walkTo(w, target, 1.7);
     w.waitUntil = 0;
     say(w, text);
+    /* تفاعل حقيقي مبني على الحدث: الزملاء القريبين بيتجمعوا حوالين صاحب الحدث ويبصّوا عليه */
+    var now = performance.now() / 1000;
+    w.gatherUntil = now + 11;
+    w.gatherCenter = { x: target.x, z: target.z };
+    walkers.forEach(function (o) {
+      if (o === w) return;
+      var dx = o.g.position.x - target.x, dz = o.g.position.z - target.z;
+      var d = Math.sqrt(dx * dx + dz * dz);
+      if (d > 9) return;
+      var ang = Math.atan2(dz, dx) + (Math.random() - 0.5) * 0.7;
+      var r = 1.5 + Math.random() * 0.9;
+      walkTo(o, { x: target.x + Math.cos(ang) * r, z: target.z + Math.sin(ang) * r }, 1.05 + Math.random() * 0.5);
+      o.gatherFace = { x: target.x, z: target.z };
+      o.gatherUntil = now + 11;
+    });
   }
 
   function resize() {
@@ -660,7 +691,7 @@
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
     if (!cam.userZoom) {
-      var fit = 27 * Math.max(1, 1.12 / Math.max(camera.aspect, 0.35));
+      var fit = 36 * Math.max(1, 1.15 / Math.max(camera.aspect, 0.35));
       cam.dDist = fit;
       if (!ready) cam.dist = fit;
     }
@@ -679,7 +710,7 @@
       renderer.setClearColor(0x05060a, 1);
 
       scene = new THREE.Scene();
-      scene.fog = new THREE.Fog(0x05060a, 46, 78);
+      scene.fog = new THREE.Fog(0x05060a, 62, 108);
       camera = new THREE.PerspectiveCamera(46, 1, 0.1, 200);
       ray = new THREE.Raycaster();
       pointer = new THREE.Vector2();
@@ -689,10 +720,10 @@
       dir.position.set(10, 18, 12);
       scene.add(dir);
       var p1 = new THREE.PointLight(0xff4d9d, 130, 34, 2);
-      p1.position.set(-9, 5, -5);
+      p1.position.set(-12, 5.5, -7);
       scene.add(p1);
       var p2 = new THREE.PointLight(0x68e4ed, 100, 30, 2);
-      p2.position.set(9, 4.5, 5);
+      p2.position.set(12, 5, 7);
       scene.add(p2);
 
       buildScene();

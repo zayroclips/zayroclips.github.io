@@ -1,0 +1,69 @@
+/* ZAYRO OFFICE — نظام تصميم موحّد (طبقة أخيرة فوق office.css + enterprise.css)
+   خط عربي واحد: Cairo (400/700/900) + Barlow Condensed للعناوين اللاتينية.
+   مقياس أحجام ثابت، ونفس الحواف والمسافات وحدود الكروت في كل التابات. */
+:root{
+  --fs-page: clamp(19px, 1.6vw, 23px);
+  --fs-section: 15px;
+  --fs-card-title: 14px;
+  --fs-body: 13px;
+  --fs-small: 11.5px;
+  --fs-tiny: 10.5px;
+  --lh-body: 1.75;
+  --r-card: 14px;
+  --r-chip: 99px;
+  --card-bg: #0f0f17;
+  --card-bg2: #12121b;
+  --card-line: rgba(255,255,255,.10);
+  --card-pad: 14px;
+  --gap-card: 12px;
+  --font-ar: "Cairo", "DM Sans", Arial, sans-serif;
+  --font-num: "Cairo", "DM Sans", Arial, sans-serif;
+}
+
+/* ---------- الخط والمقياس ---------- */
+body{font-family:var(--font-ar);font-size:var(--fs-body);line-height:var(--lh-body);font-variant-numeric:tabular-nums;letter-spacing:0}
+h1,h2,h3,h4,h5,.zo-page-head h1,.zo-page-head h2,.view-head h2{font-family:var(--font-ar);letter-spacing:0}
+.zo-page-head h1,.zo-page-head h2,.view-head h2,#pageTitle{font-size:var(--fs-page)!important;font-weight:900;line-height:1.35;margin:0}
+.zo-page-head p,.view-sub,.zo-sub,.ent-sub{font-size:var(--fs-small)!important;color:var(--muted);line-height:1.8;margin:6px 0 0}
+h3,.zo-panel-head h3,.ent-card h3,.card h3,.kcol-head{font-size:var(--fs-section)!important;font-weight:800;line-height:1.5}
+h4{font-size:var(--fs-card-title);font-weight:800}
+small,.zo-eyebrow,.chip,.rep-who small,.chat-time{font-size:var(--fs-tiny)!important;letter-spacing:0}
+.zo-eyebrow{font-weight:700;color:var(--muted)}
+
+/* ---------- الكروت: نفس الخلفية والحدود والحواف ---------- */
+.card,.ent-card,.person-card,.kcard,.rep-card,.zo-business-card,.zo-panel,.zo-decision,.tl-item,.lead-card{
+  background:var(--card-bg)!important;
+  border:1px solid var(--card-line)!important;
+  border-radius:var(--r-card)!important;
+  padding:var(--card-pad)!important;
+  box-shadow:none!important;
+}
+.card + .card,.ent-card + .ent-card{margin-top:var(--gap-card)}
+.zo-business-card-head,.zo-panel-head,.rep-head,.d-head{margin-bottom:8px!important}
+.zo-panel-head h3,.ent-card h3,.card h3{margin:0 0 2px}
+
+/* ---------- الجداول ---------- */
+.ent-table,.lead-table{border-collapse:separate;border-spacing:0;width:100%;font-size:var(--fs-small)}
+.ent-table th,.lead-table th{font-size:var(--fs-tiny);font-weight:800;color:var(--muted);text-align:right;padding:8px 10px;border-bottom:1px solid var(--card-line)}
+.ent-table td,.lead-table td{padding:9px 10px;border-bottom:1px solid rgba(255,255,255,.06);vertical-align:top}
+.ent-table tr:last-child td,.lead-table tr:last-child td{border-bottom:0}
+
+/* ---------- الأزرار والشرائح ---------- */
+.chip,.rep-status,.zo-decision-status{border-radius:var(--r-chip);font-size:var(--fs-tiny);font-weight:800;padding:2px 9px;line-height:1.7}
+.btn,.zo-btn,button.primary,button.ghost{border-radius:10px;font-size:var(--fs-small);font-weight:800;padding:7px 12px}
+.tab{font-size:var(--fs-small);font-weight:800}
+
+/* ---------- اتجاه: العربي RTL والأرقام/اللاتيني جواه مضبوطين ---------- */
+[dir="rtl"] .num,[dir="rtl"] .ltr,[dir="rtl"] code,[dir="rtl"] .mono{direction:ltr;unicode-bidi:isolate;display:inline-block;text-align:left}
+.ent-table td b,[dir="rtl"] .zo-money,[dir="rtl"] .money{direction:ltr;unicode-bidi:isolate;display:inline-block}
+/* منع أي نص متداخل أو مقطوع */
+.ent-card,.card,.zo-panel{overflow-wrap:anywhere}
+.ent-table td,.ent-table th{word-break:break-word}
+
+/* ---------- موبايل 390 ---------- */
+@media(max-width:760px){
+  :root{--fs-page:18px;--fs-section:14px;--fs-body:12.5px;--fs-small:11px;--card-pad:12px;--gap-card:10px}
+  .zo-page-head h1,.zo-page-head h2,.view-head h2{font-size:18px!important}
+  .ent-table{font-size:11px}
+  .ent-table th,.ent-table td{padding:7px 6px}
+}
