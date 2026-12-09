@@ -204,6 +204,7 @@
       '<div class="field"><label>اسم الشركة / المشروع</label><input id="setCompany" value="' + esc(S().meta.company) + '"></div>' +
       '<div class="field"><label>الشعار النصي / Tagline</label><input id="setTagline" value="' + esc(S().meta.tagline) + '"></div>' +
       '<div class="field"><label>اسم المالك</label><input id="setOwnerName" value="' + esc(S().meta.ownerName) + '"></div>' +
+      '<div class="note-box" id="brandPreview">الظاهر على الموقع دلوقتي: <b>' + esc(S().meta.company) + '</b> — في الهيدر فوق، عنوان التاب، لافتة الـ3D، ومركز القيادة.<br>الشعار النصي: <b>' + esc(S().meta.tagline || '—') + '</b> · المالك: <b>' + esc(S().meta.ownerName || '—') + '</b></div>' +
       '<div class="note-box">المجال: قناة جيمنج (يوتيوب/تيك توك/إنستجرام) + لعبة Cairo Taxi + كتب أطفال على أمازون + خدمة Upwork.<br>اللغة عربي RTL، والهوية من الموقع: #08080d / #ff4d9d / #68e4ed.</div>' +
       '<div style="margin-top:10px"><button class="btn btn-primary" id="saveBusiness">حفظ / Save</button></div></div>';
 
@@ -308,7 +309,19 @@
     });
   }
 
+  /* ---------- brand: settings drive the visible identity ---------- */
+  function applyBrand() {
+    var m = S().meta || {};
+    var name = (m.company || '').trim() || 'Zayro Clips';
+    var b = document.getElementById('brandName');
+    if (b) b.textContent = name;
+    var logo = document.querySelector('.brand-logo');
+    if (logo) logo.setAttribute('alt', name);
+    document.title = 'مكتب إدارة ' + name + ' — المقر الافتراضي 3D / Management Office';
+  }
+
   function renderAll() {
+    applyBrand();
     renderQuickNav();
     renderTodayMini();
     renderKanban();
@@ -320,5 +333,5 @@
     renderTabs();
   }
 
-  window.OfficeRender = { renderAll: renderAll, renderTabs: renderTabs, renderKanban: renderKanban, renderToday: renderToday, renderTodayMini: renderTodayMini, renderQuickNav: renderQuickNav, renderTeam: renderTeam, renderLeads: renderLeads, renderSettings: renderSettings, renderRoleSelect: renderRoleSelect };
+  window.OfficeRender = { renderAll: renderAll, applyBrand: applyBrand, renderTabs: renderTabs, renderKanban: renderKanban, renderToday: renderToday, renderTodayMini: renderTodayMini, renderQuickNav: renderQuickNav, renderTeam: renderTeam, renderLeads: renderLeads, renderSettings: renderSettings, renderRoleSelect: renderRoleSelect };
 })();
