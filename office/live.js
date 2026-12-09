@@ -172,18 +172,42 @@
       });
   }
 
-  function ensureTeamMember() {
+  function ensureOrg() {
     var s = C.state;
     if (!s || !Array.isArray(s.people)) return;
-    var has = s.people.some(function (p) { return p.name === 'عبده'; });
-    if (has) return;
-    s.people.push({
-      id: 'p-abdou', name: 'عبده', title: 'تطوير وبناء / Build & Dev', dept: 'dev',
-      type: 'ai', availability: 'available', sample: false, color: '#8b7bff',
-      resp: ['بناء وتطوير الموقع والمقر', 'النشر والاختبارات بعد كل تعديل', 'تحديث الأنشطة الحية والتقارير'],
-      delivers: { to: 'الوكيل — الإدارة', what: 'نسخة لايف + تقرير اللي اتعمل' },
-      lastUpdate: 'شغال على المقر 2.0 (9 ديسمبر)'
-    });
+    var changed = false;
+    if (!Array.isArray(s.departments)) s.departments = [];
+    var hasIt = s.departments.some(function (d) { return d.id === 'it'; });
+    if (!hasIt) {
+      s.departments.push({ id: 'it', name: 'تكنولوجيا المعلومات', nameEn: 'IT', color: '#68e4ed' });
+      changed = true;
+    }
+    var me = s.people.filter(function (p) { return p.name === 'عبده'; })[0];
+    if (!me) {
+      s.people.push({
+        id: 'p-abdou', name: 'عبده', title: 'مدير تكنولوجيا المعلومات / IT Manager', dept: 'it',
+        type: 'ai', availability: 'available', sample: false, color: '#68e4ed',
+        resp: ['مراجعة وتنظيم كل الشغل التفاعلي واللايف بين الأقسام والمواقع والأدوات', 'النشر والاختبار بعد كل تعديل', 'تحديث الأنشطة الحية والتقارير'],
+        delivers: { to: 'الوكيل — الإدارة', what: 'نسخة لايف + تقرير اللي اتعمل واللي مكسور' },
+        lastUpdate: 'شغال على المقر 2.0 (9 ديسمبر)'
+      });
+      changed = true;
+    } else {
+      if (me.title !== 'مدير تكنولوجيا المعلومات / IT Manager') { me.title = 'مدير تكنولوجيا المعلومات / IT Manager'; changed = true; }
+      if (me.dept !== 'it') { me.dept = 'it'; changed = true; }
+    }
+    var sup = s.people.filter(function (p) { return p.name === 'مساعد الدعم الفني'; })[0];
+    if (!sup) {
+      s.people.push({
+        id: 'p-support', name: 'مساعد الدعم الفني', title: 'دعم فني / Technical Support', dept: 'it',
+        type: 'ai', availability: 'available', sample: false, color: '#68e4ed',
+        resp: ['متابعة الأعطال والشكاوى التقنية', 'اختبار الصفحات والأدوات بعد كل نشر', 'تنفيذ طلبات الدعم من باقي الأقسام'],
+        delivers: { to: 'عبده — IT', what: 'تقرير أعطال + حالة كل أداة' },
+        lastUpdate: 'اتضاف 9 ديسمبر'
+      });
+      changed = true;
+    }
+    if (!changed) return;
     C.save(true);
     if (window.OfficeRender) window.OfficeRender.renderAll();
     if (window.OfficeHooks && window.OfficeHooks.afterSave) window.OfficeHooks.afterSave();
@@ -193,7 +217,7 @@
   }
   function init() {
     injectStyle();
-    ensureTeamMember();
+    ensureOrg();
     ensureStrip();
     renderStrip();
     poll();
