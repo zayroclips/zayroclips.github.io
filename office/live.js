@@ -125,7 +125,10 @@
       if (applyTaskUpdate(e)) changed = true;
       var p = personByName(e.actor);
       if (p) {
-        state.lastByPerson[p.id] = { at: e.ts, text: e.text, kind: e.kind };
+        var prev = state.lastByPerson[p.id];
+        if (!prev || String(e.ts) >= String(prev.at)) {
+          state.lastByPerson[p.id] = { at: e.ts, text: e.text, kind: e.kind };
+        }
         if (window.Office3D && window.Office3D.react) {
           try { window.Office3D.react(p.name, e.kind, e.text); } catch (err) {}
         }
