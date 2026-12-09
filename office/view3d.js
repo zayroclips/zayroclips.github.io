@@ -304,10 +304,12 @@
   }
 
   /* ---------- build all ---------- */
-  var PODS = [
-    [-9.4, -3.4], [-4.8, -3.4], [-0.2, -3.4], [4.2, -3.4],
-    [-9.4, 1.7], [-4.8, 1.7], [-0.2, 1.7], [4.2, 1.7]
-  ];
+  /* grid يتولّد تلقائيًا: 4 أعمدة × 3 صفوف = 12 إدارة، وبيزيد لو زادت الإدارات */
+  var PODS = (function () {
+    var cols = 4, out = [], x0 = -9.8, dx = 4.4, z0 = -5.6, dz = 4.6;
+    for (var r = 0; r < 3; r++) for (var c = 0; c < cols; c++) out.push([x0 + c * dx, z0 + r * dz]);
+    return out;
+  })();
   function visibleDepts() {
     var role = S().settings.role;
     if (role === 'client') {
