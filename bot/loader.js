@@ -7,14 +7,15 @@
     var css = document.createElement("link");
     css.rel = "stylesheet"; css.href = "bot/bot.css";
     document.head.appendChild(css);
-    var kb = document.createElement("script");
-    kb.src = "bot/kb.js";
-    kb.onload = function () {
+    var chain = ["bot/kb.js", "bot/engine.js", "bot/bot.js"];
+    (function next() {
+      var src = chain.shift();
+      if (!src) return;
       var s = document.createElement("script");
-      s.src = "bot/bot.js";
+      s.src = src;
+      s.onload = next;
       document.body.appendChild(s);
-    };
-    document.body.appendChild(kb);
+    })();
   }
   function idle() {
     if ("requestIdleCallback" in window) requestIdleCallback(boot, { timeout: 2500 });
