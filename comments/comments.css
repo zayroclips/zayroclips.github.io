@@ -1,10 +1,50 @@
-/* Comments block — same cards, fonts and colours as the rest of the site. */
+/* Visitor comments — same cards, fonts and colours as the rest of the site. */
 .comments-section{max-width:1100px;margin:0 auto;padding:64px 24px 80px}
 .comments-section .comments-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:8px}
 .comments-section h2{font-family:var(--display,"Barlow Condensed",Impact,sans-serif);font-size:clamp(28px,4vw,44px);letter-spacing:.02em;text-transform:uppercase;margin:0}
-.comments-section .comments-note{color:var(--muted,#aaa4b2);font-size:13px;line-height:1.5;margin:0 0 22px;max-width:60ch}
-.comments-frame{border:1px solid var(--line,rgba(255,255,255,.13));border-radius:16px;padding:10px;background:var(--panel,#12121b);overflow:hidden;min-height:180px}
-.comments-frame .giscus,.comments-frame .giscus-frame{width:100%;border:0;color-scheme:normal}
-html[data-theme="light"] .comments-frame{background:#fff}
-html[dir="rtl"] .comments-section h2{font-family:"Cairo","DM Sans",Arial,sans-serif;letter-spacing:0}
-@media(max-width:600px){.comments-section{padding:44px 14px 56px}.comments-frame{padding:4px;border-radius:12px}}
+.comments-section .comments-note{color:var(--muted,#aaa4b2);font-size:13px;line-height:1.5;margin:0 0 22px;max-width:62ch}
+
+.comments-form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:14px;background:var(--panel,#12121b);border:1px solid var(--line,rgba(255,255,255,.13));border-radius:16px;padding:18px}
+.comments-field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.comments-field-wide{grid-column:2}
+.comments-label{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted,#aaa4b2)}
+.comments-input{width:100%;box-sizing:border-box;background:rgba(255,255,255,.04);border:1px solid var(--line,rgba(255,255,255,.13));border-radius:10px;color:var(--text,#f5f3f7);font:inherit;font-size:15px;line-height:1.45;padding:11px 12px;outline:none;transition:border-color .18s,background .18s}
+.comments-input::placeholder{color:var(--muted,#8b8697)}
+.comments-input:focus{border-color:var(--cyan,#4de3ff);background:rgba(77,227,255,.06)}
+.comments-textarea{resize:vertical;min-height:96px}
+.comments-honey{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0;pointer-events:none}
+.comments-actions{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.comments-counter{font-size:12px;color:var(--muted,#8b8697);font-variant-numeric:tabular-nums}
+.comments-send{appearance:none;border:0;border-radius:999px;padding:11px 22px;font:inherit;font-size:14px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:var(--cyan,#4de3ff);color:#07121a;cursor:pointer;transition:transform .15s,opacity .15s}
+.comments-send:hover{transform:translateY(-1px)}
+.comments-send:disabled{opacity:.6;cursor:progress}
+.comments-status{grid-column:1/-1;margin:0;font-size:13px;line-height:1.5;color:var(--muted,#aaa4b2);min-height:18px}
+.comments-status.is-ok{color:var(--cyan,#4de3ff)}
+.comments-status.is-error{color:var(--orange,#ff8a3d)}
+
+.comments-list-title{margin:26px 0 12px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted,#aaa4b2)}
+.comments-list{display:grid;gap:12px}
+.comment-card{background:var(--panel,#12121b);border:1px solid var(--line,rgba(255,255,255,.13));border-radius:14px;padding:14px 16px}
+.comment-meta{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.comment-name{font-weight:700;font-size:14px}
+.comment-date{font-size:11px;color:var(--muted,#8b8697);font-variant-numeric:tabular-nums}
+.comment-text{margin:0;font-size:15px;line-height:1.55;color:var(--text,#f5f3f7);white-space:pre-wrap;word-break:break-word}
+.comments-empty{margin:0;font-size:13px;color:var(--muted,#8b8697)}
+
+html[data-theme="light"] .comments-form,html[data-theme="light"] .comment-card{background:#fff}
+html[data-theme="light"] .comments-input{background:#f7f7fa;color:#16131c}
+html[data-theme="light"] .comments-input::placeholder{color:#6f6a7c}
+
+html[dir="rtl"] .comments-section h2,html[dir="rtl"] .comments-label,html[dir="rtl"] .comments-send,html[dir="rtl"] .comments-list-title{font-family:"Cairo","DM Sans",Arial,sans-serif;letter-spacing:0}
+html[dir="rtl"] .comments-send{text-transform:none;font-size:15px}
+
+@media(max-width:760px){
+  .comments-form{grid-template-columns:1fr}
+  .comments-field-wide{grid-column:1}
+}
+@media(max-width:600px){
+  .comments-section{padding:44px 14px 56px}
+  .comments-form{padding:14px;border-radius:12px}
+  .comments-send{width:100%}
+  .comments-actions{gap:8px}
+}
