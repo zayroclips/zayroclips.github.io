@@ -6,7 +6,7 @@
   var walkers = [], zoneMap = {}, lastFrame = 0;
   var pickables = [], hovered = null, raf = null, ready = false, disposed = false;
   var stageEl = null, canvasEl = null;
-  var cam = { az: -0.78, pol: 0.74, dist: 25, tx: 0.6, ty: 0.6, tz: -0.6, dAz: -0.78, dPol: 0.74, dDist: 25, dtx: 0.6, dty: 0.6, dtz: -0.6, userZoom: false };
+  var cam = { az: -0.62, pol: 0.62, dist: 23, tx: 2.0, ty: 0.6, tz: -1.0, dAz: -0.62, dPol: 0.62, dDist: 23, dtx: 2.0, dty: 0.6, dtz: -1.0, userZoom: false };
   var drag = null, pinch = null;
   var THREE_URL = 'https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js';
 
@@ -132,8 +132,8 @@
     monitor.position.set(0, 1.0, -0.72);
     g.add(monitor);
 
-    var label = labelSprite(d.name, { w: 700, h: 150, size: 66, color: '#ffffff', bg: 'rgba(9,9,14,0.82)', border: d.color, scale: 3.05 });
-    label.position.set(0, 2.95, 0.15);
+    var label = labelSprite(d.name, { w: 700, h: 150, size: 66, color: '#ffffff', bg: 'rgba(9,9,14,0.82)', border: d.color, scale: 2.45 });
+    label.position.set(0, 3.55, 0.15);
     g.add(label);
 
     people.forEach(function (p, i) {
@@ -691,7 +691,7 @@
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
     if (!cam.userZoom) {
-      var fit = 33 * Math.max(1, 1.15 / Math.max(camera.aspect, 0.35));
+      var fit = 31 * Math.max(1, 1.15 / Math.max(camera.aspect, 0.35));
       cam.dDist = fit;
       if (!ready) cam.dist = fit;
     }
