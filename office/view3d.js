@@ -3,6 +3,7 @@
   'use strict';
   var C = window.OfficeCore;
   var THREE = null, renderer = null, scene = null, camera = null, root = null;
+  var walkers = [], zoneMap = {}, lastFrame = 0;
   var pickables = [], hovered = null, raf = null, ready = false, disposed = false;
   var stageEl = null, canvasEl = null;
   var cam = { az: -0.78, pol: 0.74, dist: 27, tx: 0.8, ty: 0.6, tz: -1.6, dAz: -0.78, dPol: 0.74, dDist: 27, dtx: 0.8, dty: 0.6, dtz: -1.6, userZoom: false };
@@ -138,9 +139,19 @@
     people.forEach(function (p, i) {
       var av = buildAvatar(p, i);
       var n = people.length;
-      av.position.set(n === 1 ? 0 : (-1.25 + (2.5 * i / (n - 1))), 0, 0.95);
-      g.add(av);
+      var ox = (n === 1 ? 0 : (-1.25 + (2.5 * i / (n - 1))));
+      var hx = x + ox, hz = z + 0.95;
+      av.position.set(hx, 0, hz);
+      var w = {
+        person: p, home: { x: hx, z: hz }, g: av, state: 'idle',
+        waitUntil: 0, speed: 1.0 + Math.random() * 0.5, talkUntil: 0,
+        bubble: null, bubbleUntil: 0, target: { x: hx, z: hz }
+      };
+      av.userData.walker = w;
+      walkers.push(w);
+      root.add(av);
     });
+    zoneMap[d.id] = { x: x, z: z };
 
     root.add(addPick(g, 'dept', d.id));
     return g;
@@ -334,6 +345,8 @@
     scene.add(root);
     pickables = [];
     hovered = null;
+    walkers = [];
+    zoneMap = {};
     buildRoom();
     buildReception();
     buildMeetingRoom();
@@ -465,12 +478,119 @@
     if (disposed) return;
     raf = requestAnimationFrame(animate);
     updateCamera(false);
-    /* subtle idle bob for avatars */
-    var t = performance.now() / 1000;
-    pickables.forEach(function (g, gi) {
-      if (g.userData.pick && g.userData.pick.kind === 'person') g.position.y = Math.sin(t * 1.4 + gi * 0.7) * 0.02;
-    });
+    var now = performance.now();
+    var t = now / 1000;
+    var dt = lastFrame ? Math.min(0.08, (now - lastFrame) / 1000) : 0.016;
+    lastFrame = now;
+    updateWalkers(t, dt);
     renderer.render(scene, camera);
+  }
+
+  /* ---------- walking & interaction ---------- */
+  var CHAT = ['تمام، شفت الملاحظات', 'هبعتلك النسخة بعد شوية', 'المراجعة محتاجة تعديل صغير', 'الملف جاهز عندي', 'نبدأ بكرة الصبح؟', 'اتفقنا'];
+  function zones() {
+    return {
+      reception: { x: 6.2, z: 2.6 },
+      meeting: { x: 9.3, z: -5.2 },
+      board: { x: -4.4, z: -7.6 }
+    };
+  }
+  function deskOf(deptId, Z) {
+    var z = zoneMap[deptId];
+    return z ? { x: z.x, z: z.z + 1.6 } : Z.board;
+  }
+  function walkTo(w, target, speed) {
+    w.target = { x: target.x, z: target.z };
+    w.state = 'walk';
+    if (speed) w.speed = speed;
+  }
+  function dropBubble(w) {
+    if (!w || !w.bubble) return;
+    try {
+      w.g.remove(w.bubble);
+      if (w.bubble.material) { if (w.bubble.material.map) w.bubble.material.map.dispose(); w.bubble.material.dispose(); }
+    } catch (e) {}
+    w.bubble = null;
+  }
+  function say(w, text) {
+    if (!w || !w.g || !labelSprite) return;
+    try {
+      dropBubble(w);
+      var short = String(text || '').slice(0, 46);
+      var sp = labelSprite(short, { w: 640, h: 120, size: 46, color: '#ffffff', bg: 'rgba(9,9,14,0.92)', border: '#68e4ed', scale: 2.0 });
+      sp.position.set(0, 2.35, 0);
+      w.g.add(sp);
+      w.bubble = sp;
+      w.bubbleUntil = performance.now() / 1000 + 3;
+    } catch (e) {}
+  }
+  function pickTarget(w, Z) {
+    var av = w.person.availability;
+    if (av === 'busy' || av === 'away') { walkTo(w, w.home, 0.9); return; }
+    var opts = [w.home, w.home, Z.reception, Z.meeting, Z.board];
+    walkTo(w, opts[Math.floor(Math.random() * opts.length)], 0.9 + Math.random() * 0.7);
+  }
+  function updateWalkers(t, dt) {
+    if (document.hidden) return;
+    var Z = zones();
+    walkers.forEach(function (w, i) {
+      var av = w.g;
+      if (w.bubble && t > w.bubbleUntil) dropBubble(w);
+      if (w.state === 'talk') {
+        if (t > w.talkUntil) { w.state = 'idle'; w.waitUntil = t + 0.8; }
+        return;
+      }
+      if (w.state === 'walk') {
+        var dx = w.target.x - av.position.x, dz = w.target.z - av.position.z;
+        var d = Math.sqrt(dx * dx + dz * dz);
+        if (d < 0.2) {
+          w.state = 'idle'; w.waitUntil = t + 2 + Math.random() * 4;
+          av.position.y = 0; av.rotation.z = 0;
+        } else {
+          var step = Math.min(d, w.speed * dt);
+          av.position.x += dx / d * step;
+          av.position.z += dz / d * step;
+          var ang = Math.atan2(dx, dz);
+          var cur = av.rotation.y;
+          var diff = ((ang - cur + Math.PI) % (Math.PI * 2)) - Math.PI;
+          av.rotation.y = cur + diff * Math.min(1, dt * 6);
+          av.position.y = Math.abs(Math.sin(t * 7 + i)) * 0.05;
+          av.rotation.z = Math.sin(t * 7 + i) * 0.035;
+        }
+        return;
+      }
+      av.position.y = Math.sin(t * 1.4 + i * 0.7) * 0.02;
+      if (t > w.waitUntil) pickTarget(w, Z);
+    });
+    for (var a = 0; a < walkers.length; a++) {
+      for (var b = a + 1; b < walkers.length; b++) {
+        var A = walkers[a], B = walkers[b];
+        if (A.state === 'talk' || B.state === 'talk') continue;
+        var ddx = A.g.position.x - B.g.position.x, ddz = A.g.position.z - B.g.position.z;
+        if (ddx * ddx + ddz * ddz < 1.0) {
+          A.state = 'talk'; B.state = 'talk';
+          A.talkUntil = B.talkUntil = t + 2;
+          A.g.rotation.y = Math.atan2(-ddx, -ddz);
+          B.g.rotation.y = Math.atan2(ddx, ddz);
+          if (Math.random() < 0.55) say(A, CHAT[Math.floor(Math.random() * CHAT.length)]);
+        }
+      }
+    }
+  }
+  function react(actorName, kind, text) {
+    if (!ready || !walkers.length) return;
+    var Z = zones();
+    var w = walkers.filter(function (x) { return x.person.name === actorName; })[0];
+    if (!w) return;
+    var target;
+    if (kind === 'task') target = Z.board;
+    else if (kind === 'handoff') target = deskOf('quality', Z);
+    else if (kind === 'approval') target = deskOf('mgmt', Z);
+    else if (kind === 'build') target = deskOf('dev', Z);
+    else target = Z.reception;
+    walkTo(w, target, 1.7);
+    w.waitUntil = 0;
+    say(w, text);
   }
 
   function resize() {
@@ -542,7 +662,7 @@
   }
 
   window.Office3D = {
-    init: init, sync: sync, show: show, dispose: dispose, ready: false,
+    init: init, sync: sync, show: show, dispose: dispose, ready: false, react: react, walkers: function () { return walkers; },
     focus: focusOn, reset: resetCam,
     zoom: function (dir) { cam.userZoom = true; cam.dDist = Math.max(13, Math.min(70, cam.dDist + dir)); }
   };
