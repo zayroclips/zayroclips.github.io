@@ -148,7 +148,11 @@
         S().meta.company = (document.getElementById('setCompany').value || '').trim() || 'Zayro Clips';
         S().meta.tagline = (document.getElementById('setTagline').value || '').trim();
         S().meta.ownerName = (document.getElementById('setOwnerName').value || '').trim();
-        C.save(); C.toast('بيانات النشاط اتحفظت'); break;
+        C.log('اتغيّر اسم النشاط لـ ' + S().meta.company);
+        C.save(true);
+        window.OfficeRender.renderAll();
+        if (window.Office3D && UI.mode === '3d') { try { window.Office3D.sync(); } catch (err) {} }
+        C.toast('اتحفظ: الاسم بقى «' + S().meta.company + '» — شوفه فوق في الهيدر'); break;
       case 'addPerson2': window.OfficeForms.person(); break;
       case 'addDept2': window.OfficeForms.dept(); break;
       case 'addProject2': window.OfficeForms.project(); break;

@@ -95,7 +95,7 @@
     root.add(neonCyan);
 
     /* title on back wall */
-    var t = labelSprite('ZAYRO CLIPS — المقر', { w: 1024, h: 160, size: 76, color: '#ffffff', bg: 'rgba(10,10,16,0.75)', border: 'rgba(255,77,157,0.8)', scale: 9 });
+    var t = labelSprite(((S().meta && S().meta.company) || 'ZAYRO CLIPS') + ' — المقر', { w: 1024, h: 160, size: 76, color: '#ffffff', bg: 'rgba(10,10,16,0.75)', border: 'rgba(255,77,157,0.8)', scale: 9 });
     t.position.set(2.5, 4.6, -11.4);
     root.add(t);
   }

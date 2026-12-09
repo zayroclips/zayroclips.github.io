@@ -148,7 +148,7 @@
       return '<li><span></span><div>' + esc(a.text) + '<small>' + esc(C.fmtDateTime(a.at)) + '</small></div></li>';
     }).join('') || '<li class="zo-empty">لا توجد أنشطة مسجلة بعد.</li>';
     host.innerHTML =
-      '<div class="zo-page-head"><div><span class="zo-eyebrow">ZAYRO GROUP · CENTRAL CONTROL</span><h1>مركز القيادة <em>/ Executive Overview</em></h1><p>نظرة موحدة على المشاريع والمهام والقرارات والموارد.</p></div><div class="zo-head-actions"><button class="btn" data-zo-go="office">فتح المقر 3D / 2D</button><button class="btn btn-primary" data-zo-add="task">+ مهمة جديدة</button></div></div>' +
+      '<div class="zo-page-head"><div><span class="zo-eyebrow">' + esc(((S().meta.company || 'Zayro Clips') + ' · CENTRAL CONTROL').toUpperCase()) + '</span><h1>مركز القيادة <em>/ Executive Overview</em></h1><p>' + esc(S().meta.tagline || 'نظرة موحدة على المشاريع والمهام والقرارات والموارد.') + '</p></div><div class="zo-head-actions"><button class="btn" data-zo-go="office">فتح المقر 3D / 2D</button><button class="btn btn-primary" data-zo-add="task">+ مهمة جديدة</button></div></div>' +
       '<div class="zo-stats">' +
       statCard('المشاريع / PROJECTS', projects.length, 'مشاريع مسجلة', '#68e4ed') +
       statCard('المهام المفتوحة / OPEN TASKS', c.open, c.total + ' إجمالي المهام', '#ffd166') +
