@@ -37,7 +37,7 @@
     return values.length ? values.join(' · ') : money(0, currencyFallback);
   }
   function today() { return C.todayISO(); }
-  function ensureData() {
+  function ensureShape() {
     var s = S();
     if (!Array.isArray(s.businessUnits)) {
       s.businessUnits = [
@@ -55,8 +55,8 @@
     s.meta.productName = 'ZAYRO OFFICE';
     s.meta.productVersion = '2.0.0';
     s.settings.role = 'owner';
-    C.save(true);
   }
+  function ensureData() { ensureShape(); C.save(true); }
   function statCard(label, value, note, accent) {
     return '<article class="zo-stat" style="--zo-accent:' + accent + '"><span>' + label + '</span><strong>' + value + '</strong><small>' + note + '</small></article>';
   }
@@ -200,6 +200,7 @@
     host.innerHTML = '<div class="zo-page-head"><div><span class="zo-eyebrow">CEO APPROVAL GATE</span><h1>مركز القرارات <em>/ Approvals</em></h1><p>القرارات التي تحتاج اعتماد المالك تُحفظ في سجل مركزي.</p></div><button class="btn btn-primary" data-zo-add="decision">+ طلب قرار</button></div><section class="zo-panel"><div class="zo-panel-head"><h2>سجل القرارات / Decision Register</h2><span>' + S().decisions.filter(function (d) { return d.status === 'pending'; }).length + ' بانتظار الاعتماد</span></div><div class="zo-decision-list">' + (rows || '<p class="zo-empty">لا توجد قرارات مسجلة حتى الآن.</p>') + '</div></section>';
   }
   function render(view) {
+    ensureShape();
     if (view === 'dashboard') renderDashboard();
     if (view === 'business') renderBusiness();
     if (view === 'finance') renderFinance();
