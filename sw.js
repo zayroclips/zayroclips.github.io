@@ -4,13 +4,14 @@
      can never be pinned to an old copy of app.js or config.js;
    - images are cache-first (they never change under the same name);
    - the cache name carries a version, and activation deletes every other cache. */
-const VERSION = "2026-12-08-v8-2";
+const VERSION = "2026-12-09-v9-1";
 const CACHE = "zayro-clips-" + VERSION;
 const CORE = [
   "./", "./index.html", "./videos.html", "./playlists.html", "./games.html", "./blog.html",
   "./community.html", "./socials.html", "./about.html", "./contact.html",
   "./styles.css", "./enhance.css", "./pages.css",
   "./config.js", "./lang.js", "./lang-pages.en.js", "./app.js",
+  "./bot/loader.js", "./bot/bot.css", "./bot/kb.js", "./bot/engine.js", "./bot/bot.js",
   "./manifest.webmanifest", "./assets/1-logo.jpg"
 ];
 
