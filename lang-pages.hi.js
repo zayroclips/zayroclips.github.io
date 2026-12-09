@@ -46,7 +46,7 @@ Object.assign(window.ZAYRO_I18N.hi = window.ZAYRO_I18N.hi || {}, {
   joinCommunity: "कम्युनिटी जॉइन करें ↗",
   statsNote: "लाइव सार्वजनिक चैनल आँकड़े लोड करने के लिए config.js में YouTube Data API कुंजी डालें।",
   footerText: "गेमिंग तब बेहतर है जब पल साझा हो।",
-  footerNote: "ROCKSTAR GAMES से जुड़ा नहीं।",
+  footerNote: "ZAYRO CLIPS किसी गेम पब्लिशर से जुड़ा, स्पॉन्सर्ड या समर्थित नहीं है।",
   installTitle: "ZAYRO CLIPS इंस्टॉल करें",
   installButton: "ऐप इंस्टॉल करें",
   shareLabel: "यह क्लिप शेयर करें",
@@ -249,7 +249,7 @@ Object.assign(window.ZAYRO_I18N.hi = window.ZAYRO_I18N.hi || {}, {
   accountX: `छोटी राय, जवाब और वो बातें जो किसी क्लिप में नहीं आतीं।`
 });
 Object.assign(window.ZAYRO_I18N.hi = window.ZAYRO_I18N.hi || {}, {
-  footerNote: "रॉकस्टार गेम्स या एपिक गेम्स से संबद्ध नहीं।",
+  footerNote: "ZAYRO CLIPS किसी गेम पब्लिशर से जुड़ा, स्पॉन्सर्ड या समर्थित नहीं है।",
   copy2p: "GTA, Grand Theft Auto, Vice City और Rockstar Games, Take-Two Interactive के ट्रेडमार्क हैं। Fortnite, Epic Games का ट्रेडमार्क है। Minecraft, Mojang Studios का ट्रेडमार्क है। इस चैनल की क्लिप्स गेम से प्रेरित AI-निर्मित उदाहरणात्मक दृश्य हैं - ये गेम की रिकॉर्डेड फुटेज या आधिकारिक सामग्री नहीं हैं। ZAYRO CLIPS किसी भी गेम पब्लिशर से संबद्ध, प्रायोजित या समर्थित नहीं है।",
   term6h: "कोई उत्पाद या विज्ञापन नहीं",
   term6p: "यह साइट कुछ नहीं बेचती। इन पेजों पर कोई सशुल्क उत्पाद, बिक्री, सदस्यता या विज्ञापन नहीं है; चैनल का कोई भी समर्थन अन्य प्लेटफ़ॉर्म पर उनकी शर्तों के अनुसार होता है।"
