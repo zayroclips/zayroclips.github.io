@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="office.css?v=3">
-<link rel="stylesheet" href="enterprise.css?v=3">
+<link rel="stylesheet" href="enterprise.css?v=2.0.0">
 </head>
 <body>
 <div class="app" id="app">
@@ -27,13 +27,10 @@
     </div>
 
     <nav class="tabs" id="tabs" aria-label="أقسام التطبيق / Sections">
-      <button class="tab" data-view="overview">نظرة عامة <em>/ Overview</em></button>
       <button class="tab is-active" data-view="office">المكتب <em>/ Office</em></button>
       <button class="tab" data-view="tasks">المهام <em>/ Tasks</em></button>
       <button class="tab" data-view="today">اليوم <em>/ Today</em></button>
       <button class="tab" data-view="team">الفريق <em>/ Team</em></button>
-      <button class="tab" data-view="business">الأعمال <em>/ Business</em></button>
-      <button class="tab" data-view="approvals">الموافقات <em>/ Approvals</em></button>
       <button class="tab" data-view="clients" id="tabClients">العملاء <em>/ Clients</em></button>
       <button class="tab" data-view="settings">الإعدادات <em>/ Settings</em></button>
     </nav>
@@ -127,28 +124,6 @@
       <div class="leads-wrap" id="leadsWrap"></div>
     </section>
 
-    <section class="view" id="view-overview">
-      <div class="view-head">
-        <h2>لوحة الإدارة العليا <em>/ Executive overview</em></h2>
-        <div class="view-tools"><span class="muted" id="entEdition">ZAYRO OFFICE 2.0</span></div>
-      </div>
-      <div class="ent-wrap" id="enterpriseOverview"></div>
-    </section>
-
-    <section class="view" id="view-business">
-      <div class="view-head">
-        <h2>وحدات الأعمال <em>/ Business units</em></h2>
-      </div>
-      <div class="ent-wrap" id="enterpriseBusiness"></div>
-    </section>
-
-    <section class="view" id="view-approvals">
-      <div class="view-head">
-        <h2>الموافقات والقرارات <em>/ Approvals</em></h2>
-      </div>
-      <div class="ent-wrap" id="enterpriseApprovals"></div>
-    </section>
-
     <section class="view" id="view-settings">
       <div class="view-head"><h2>الإعدادات <em>/ Settings</em></h2></div>
       <div id="settingsBody"></div>
@@ -157,13 +132,10 @@
   </main>
 
   <nav class="mobilenav" id="mobileNav" aria-label="تنقل الموبايل">
-    <button data-view="overview">نظرة</button>
     <button data-view="office" class="is-active">المكتب</button>
     <button data-view="tasks">المهام</button>
     <button data-view="today">اليوم</button>
     <button data-view="team">الفريق</button>
-    <button data-view="business">الأعمال</button>
-    <button data-view="approvals">الموافقات</button>
     <button data-view="settings">الإعدادات</button>
   </nav>
 
@@ -197,6 +169,6 @@
 <script src="view2d.js?v=3"></script>
 <script src="view3d.js?v=3"></script>
 <script src="boot.js?v=3"></script>
-<script src="enterprise.js?v=3"></script>
+<script src="enterprise.js?v=2.0.0"></script>
 </body>
 </html>
