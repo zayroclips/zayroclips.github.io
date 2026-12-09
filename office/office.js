@@ -27,13 +27,24 @@
     if (!iso) return '—';
     var parts = String(iso).slice(0, 10).split('-');
     if (parts.length !== 3) return iso;
-    return parts[2] + '/' + parts[1];
+    return parts[2] + '/' + parts[1] + '/' + parts[0];
+  }
+  function fmtTime(iso) {
+    if (!iso) return '';
+    var d = new Date(iso);
+    if (isNaN(d)) return '';
+    var h = d.getHours(), m = d.getMinutes();
+    var ap = h < 12 ? 'ص' : 'م';
+    var h12 = h % 12; if (h12 === 0) h12 = 12;
+    return h12 + ':' + pad(m) + ' ' + ap;
   }
   function fmtDateTime(iso) {
     if (!iso) return '—';
-    var d = new Date(iso);
-    if (isNaN(d)) return iso;
-    return pad(d.getDate()) + '/' + pad(d.getMonth() + 1) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+    var s = String(iso);
+    var d = new Date(s);
+    if (isNaN(d)) return s;
+    if (s.length <= 10) return fmtDate(s);
+    return fmtDate(s) + ' · ' + fmtTime(s);
   }
   function daysDiff(iso) {
     if (!iso) return null;
@@ -214,7 +225,7 @@
     toast: toast, openModal: openModal, closeModal: closeModal, confirmAction: confirmAction,
     deptOptions: deptOptions, personOptions: personOptions, projectOptions: projectOptions,
     statusOptions: statusOptions, todayISO: todayISO, daysDiff: daysDiff, fmtDate: fmtDate,
-    fmtDateTime: fmtDateTime, esc: esc, initials: initials, log: log,
+    fmtDateTime: fmtDateTime, fmtTime: fmtTime, esc: esc, initials: initials, log: log,
     ui: ui, setSaveState: setSaveState,
     render: function () { if (window.OfficeHooks && window.OfficeHooks.afterSave) window.OfficeHooks.afterSave(); }
   };

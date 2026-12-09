@@ -110,7 +110,7 @@
     var dt = document.getElementById('todayDate');
     if (dt) {
       var now = new Date();
-      dt.textContent = now.toLocaleDateString('ar-EG', { weekday: 'long', day: 'numeric', month: 'long' }) + ' · ' + S().meta.company;
+      dt.textContent = C.fmtDate(C.todayISO()) + ' · ' + now.toLocaleDateString('ar-EG', { weekday: 'long' }) + ' · ' + S().meta.company;
     }
   }
 

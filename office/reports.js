@@ -64,7 +64,7 @@
       '</section>';
   }
   function card(item, kind) {
-    var head = kind === 'daily' ? esc(item.date || '') : esc(item.week || '');
+    var head = kind === 'daily' ? esc(C.fmtDate ? C.fmtDate(item.date || '') : (item.date || '')) : esc(item.week || '');
     return '<article class="rep-card"><div class="rep-head"><b>' + esc(item.title || '') + '</b><span class="chip">' + head + '</span></div>' +
       '<div class="rep-body">' + esc(item.body || '') + '</div></article>';
   }
