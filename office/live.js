@@ -197,7 +197,7 @@
     var msg = String((cm.message || '')).split('\n')[0].slice(0, 90);
     var when = (cm.author && cm.author.date) || (cm.committer && cm.committer.date) || null;
     if (!when || !msg) return null;
-    return { ts: when, actor: null, kind: 'build', text: 'رفع تحديث: ' + msg, source: 'commit', sha: String(c.sha || '').slice(0, 7) };
+    return { ts: when, actor: 'عبده', kind: 'build', text: 'رفع تحديث: ' + msg, source: 'commit', sha: String(c.sha || '').slice(0, 7) };
   }
   function pollCommits() {
     if (document.hidden) return;
