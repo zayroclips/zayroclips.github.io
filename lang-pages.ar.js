@@ -228,7 +228,7 @@ Object.assign(window.ZAYRO_I18N.ar = window.ZAYRO_I18N.ar || {}, {
   accountX: `كلام سريع وردود وحاجات مش بتدخل في مقطع.`
 });
 Object.assign(window.ZAYRO_I18N.ar = window.ZAYRO_I18N.ar || {}, {
-  footerNote: "مش تابع لشركة روكستار جيمز ولا إيبك جيمز.",
+  footerNote: "ZAYRO CLIPS مش تابع ولا مدعوم ولا معتمد من أي ناشر ألعاب.",
   copy2p: "GTA وGrand Theft Auto وVice City وRockstar Games علامات تجارية لشركة Take-Two Interactive. Fortnite علامة تجارية لشركة Epic Games. Minecraft علامة تجارية لشركة Mojang Studios. المقاطع على القناة دي مشاهد توضيحية معمولة بالـ AI ومستوحاة من الألعاب — مش لقطات مسجلة من اللعبة ولا مواد رسمية. ZAYRO CLIPS مش تابع ولا برعاية ولا بتأييد أي ناشر ألعاب.",
   term6h: "مفيش منتجات ولا إعلانات",
   term6p: "الموقع مش بيبيع أي حاجة: مفيش منتجات مدفوعة ولا بيع ولا اشتراكات ولا إعلانات على الصفحات دي. أي دعم للقناة بيحصل على منصات تانية ووفق شروطها."
