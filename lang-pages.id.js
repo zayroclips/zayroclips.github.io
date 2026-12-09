@@ -46,7 +46,7 @@ Object.assign(window.ZAYRO_I18N.id = window.ZAYRO_I18N.id || {}, {
   joinCommunity: "GABUNG KOMUNITAS ↗",
   statsNote: "Tambahkan kunci YouTube Data API di config.js untuk memuat statistik publik kanal secara langsung.",
   footerText: "Gaming lebih seru kalau momennya dibagi.",
-  footerNote: "TIDAK BERAFILIASI DENGAN ROCKSTAR GAMES.",
+  footerNote: "ZAYRO CLIPS tidak berafiliasi, disponsori, atau didukung penerbit game mana pun.",
   installTitle: "PASANG ZAYRO CLIPS",
   installButton: "PASANG APLIKASI",
   shareLabel: "Bagikan klip ini",
@@ -249,7 +249,7 @@ Object.assign(window.ZAYRO_I18N.id = window.ZAYRO_I18N.id || {}, {
   accountX: `Pendapat singkat, balasan, dan hal yang tidak muat jadi klip.`
 });
 Object.assign(window.ZAYRO_I18N.id = window.ZAYRO_I18N.id || {}, {
-  footerNote: "TIDAK BERAFILIASI DENGAN ROCKSTAR GAMES ATAU EPIC GAMES.",
+  footerNote: "ZAYRO CLIPS tidak berafiliasi, disponsori, atau didukung penerbit game mana pun.",
   copy2p: "GTA, Grand Theft Auto, Vice City, dan Rockstar Games adalah merek dagang Take-Two Interactive. Fortnite adalah merek dagang Epic Games. Minecraft adalah merek dagang Mojang Studios. Klip di kanal ini adalah adegan ilustratif buatan AI yang terinspirasi dari game - bukan rekaman gameplay dan bukan materi resmi. ZAYRO CLIPS tidak berafiliasi, disponsori, atau didukung oleh penerbit game mana pun.",
   term6h: "Tanpa produk atau iklan",
   term6p: "Situs ini tidak menjual apa pun. Tidak ada produk berbayar, penjualan, langganan, atau iklan di halaman ini; dukungan untuk kanal terjadi di platform lain sesuai ketentuannya."
