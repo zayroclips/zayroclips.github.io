@@ -273,6 +273,20 @@
 
   window.OfficeLive = {
     refresh: poll,
+    /* لما الـ3D يبقى جاهز: تفاعل مع أحدث حدث لايف لسه طازة (آخر 4 دقايق) */
+    replayLatest: function () {
+      var evs = (state.events || []).slice().sort(function (a, b) { return String(b.ts).localeCompare(String(a.ts)); });
+      var now = Date.now();
+      for (var i = 0; i < evs.length; i++) {
+        var e = evs[i], t = Date.parse(e.ts);
+        if (!isFinite(t) || now - t > 4 * 60 * 1000) continue;
+        var p = personByName(e.actor);
+        if (p && window.Office3D && window.Office3D.react) {
+          try { window.Office3D.react(p.name, e.kind, e.text); return true; } catch (err) {}
+        }
+      }
+      return false;
+    },
     events: function () { return state.events; },
     lastFor: function (personId) { return state.lastByPerson[personId] || null; },
     status: function () { return { ok: state.ok, updatedAt: state.updatedAt, count: state.events.length, commits: (state.commitEvents || []).length }; }
