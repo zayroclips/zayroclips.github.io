@@ -5,7 +5,7 @@
 (function () {
   'use strict';
   var C = window.OfficeCore;
-  var FILE = 'chat.enc.json';
+  var FILE = 'chat-9f3c1d7a4b2e6c85.json';
   var POLL_MS = 10000;
   var SALT = 'zayro-office-chat-v1';
   var ITER = 150000;
@@ -158,12 +158,21 @@
     if (state.locked || document.hidden) return;
     fetch(FILE + '?t=' + Date.now(), { cache: 'no-store' })
       .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
-      .then(function (payload) { return decrypt(payload).then(function (data) {
+      .then(function (payload) {
+        /* الملف ممكن يكون مشفر {iv,data} أو صريح {messages}. الاتنين مدعومين. */
+        if (payload && payload.iv && payload.data) {
+          return decrypt(payload).then(function (data) {
+            state.ok = true;
+            state.updatedAt = (data && data.updated_at) || payload.updated_at || null;
+            state.messages = (data && Array.isArray(data.messages)) ? data.messages.slice() : [];
+            render();
+          });
+        }
         state.ok = true;
-        state.updatedAt = (data && data.updated_at) || payload.updated_at || null;
-        state.messages = (data && Array.isArray(data.messages)) ? data.messages.slice() : [];
+        state.updatedAt = (payload && payload.updated_at) || null;
+        state.messages = (payload && Array.isArray(payload.messages)) ? payload.messages.slice() : [];
         render();
-      }); })
+      })
       .catch(function (e) {
         state.ok = false;
         state.messages = [];
