@@ -6,7 +6,7 @@
   var walkers = [], zoneMap = {}, lastFrame = 0;
   var pickables = [], hovered = null, raf = null, ready = false, disposed = false;
   var stageEl = null, canvasEl = null;
-  var cam = { az: -0.78, pol: 0.74, dist: 27, tx: 0.8, ty: 0.6, tz: -1.6, dAz: -0.78, dPol: 0.74, dDist: 27, dtx: 0.8, dty: 0.6, dtz: -1.6, userZoom: false };
+  var cam = { az: -0.78, pol: 0.74, dist: 25, tx: 0.6, ty: 0.6, tz: -0.6, dAz: -0.78, dPol: 0.74, dDist: 25, dtx: 0.6, dty: 0.6, dtz: -0.6, userZoom: false };
   var drag = null, pinch = null;
   var THREE_URL = 'https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js';
 
@@ -74,28 +74,28 @@
     root.add(grid);
 
     var wallMat = new THREE.MeshStandardMaterial({ color: 0x12121c, roughness: 0.85, metalness: 0.1 });
-    var back = new THREE.Mesh(new THREE.BoxGeometry(26, 6, 0.25), wallMat);
-    back.position.set(0, 3, -9.1);
+    var back = new THREE.Mesh(new THREE.BoxGeometry(33, 6, 0.25), wallMat);
+    back.position.set(0, 3, -11.6);
     root.add(back);
-    var left = new THREE.Mesh(new THREE.BoxGeometry(0.25, 6, 18), wallMat);
-    left.position.set(-13.1, 3, 0);
+    var left = new THREE.Mesh(new THREE.BoxGeometry(0.25, 6, 23.4), wallMat);
+    left.position.set(-16.4, 3, 0);
     root.add(left);
-    var right = new THREE.Mesh(new THREE.BoxGeometry(0.25, 6, 18), wallMat);
-    right.position.set(13.1, 3, 0);
+    var right = new THREE.Mesh(new THREE.BoxGeometry(0.25, 6, 23.4), wallMat);
+    right.position.set(16.4, 3, 0);
     root.add(right);
 
-    var neonPink = new THREE.Mesh(new THREE.BoxGeometry(26, 0.09, 0.09),
+    var neonPink = new THREE.Mesh(new THREE.BoxGeometry(33, 0.09, 0.09),
       new THREE.MeshStandardMaterial({ color: 0xff4d9d, emissive: 0xff4d9d, emissiveIntensity: 2.2 }));
-    neonPink.position.set(0, 0.1, -8.95);
+    neonPink.position.set(0, 0.1, -11.45);
     root.add(neonPink);
-    var neonCyan = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.09, 18),
+    var neonCyan = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.09, 23.4),
       new THREE.MeshStandardMaterial({ color: 0x68e4ed, emissive: 0x68e4ed, emissiveIntensity: 2 }));
-    neonCyan.position.set(-12.95, 0.1, 0);
+    neonCyan.position.set(-16.25, 0.1, 0);
     root.add(neonCyan);
 
     /* title on back wall */
     var t = labelSprite('ZAYRO CLIPS — المقر', { w: 1024, h: 160, size: 76, color: '#ffffff', bg: 'rgba(10,10,16,0.75)', border: 'rgba(255,77,157,0.8)', scale: 9 });
-    t.position.set(2.5, 4.6, -8.9);
+    t.position.set(2.5, 4.6, -11.4);
     root.add(t);
   }
 
@@ -200,7 +200,7 @@
   /* ---------- reception ---------- */
   function buildReception() {
     var g = new THREE.Group();
-    g.position.set(12.4, 0, 8.2);
+    g.position.set(12.8, 0, 6.6);
     var desk = new THREE.Mesh(new THREE.BoxGeometry(4.2, 1.0, 1.1),
       new THREE.MeshStandardMaterial({ color: 0x1d1d29, roughness: 0.6, metalness: 0.2 }));
     desk.position.y = 0.5;
@@ -226,9 +226,9 @@
   /* ---------- meeting room ---------- */
   function buildMeetingRoom() {
     var g = new THREE.Group();
-    g.position.set(12.4, 0, -7.4);
+    g.position.set(12.8, 0, -6.2);
     var glassMat = new THREE.MeshStandardMaterial({ color: 0x68e4ed, transparent: true, opacity: 0.13, roughness: 0.1, metalness: 0.4 });
-    var w = 6.0, dpt = 5.0;
+    var w = 5.2, dpt = 5.0;
     [[0, -dpt / 2, w, 0.1], [0, dpt / 2, w, 0.1]].forEach(function (b) {
       var m = new THREE.Mesh(new THREE.BoxGeometry(b[2], 2.2, 0.08), glassMat);
       m.position.set(b[0], 1.1, b[1]);
@@ -303,7 +303,7 @@
   }
   function buildBoard() {
     var g = new THREE.Group();
-    g.position.set(-6.2, 3.05, -11.86);
+    g.position.set(-5.0, 3.05, -11.25);
     var panel = new THREE.Mesh(new THREE.BoxGeometry(8.6, 4.5, 0.14),
       new THREE.MeshStandardMaterial({ color: 0x15151f, roughness: 0.8 }));
     g.add(panel);
@@ -317,8 +317,8 @@
   /* ---------- build all ---------- */
   /* grid يتولّد تلقائيًا: 4 أعمدة × 3 صفوف = 12 إدارة، وبيزيد لو زادت الإدارات */
   var PODS = (function () {
-    var cols = 4, out = [], x0 = -13.2, dx = 6.0, z0 = -6.6, dz = 5.4;
-    for (var r = 0; r < 3; r++) for (var c = 0; c < cols; c++) out.push([x0 + c * dx, z0 + r * dz]);
+    var cols = 3, rows = 4, out = [], x0 = -7.2, dx = 7.2, z0 = -8.4, dz = 5.6;
+    for (var r = 0; r < rows; r++) for (var c = 0; c < cols; c++) out.push([x0 + c * dx, z0 + r * dz]);
     return out;
   })();
   function visibleDepts() {
@@ -514,8 +514,8 @@
       p.x = best[0] + Math.cos(ang) * r;
       p.z = best[1] + Math.sin(ang) * r;
     }
-    p.x = Math.max(-15.6, Math.min(15.6, p.x));
-    p.z = Math.max(-11.0, Math.min(11.0, p.z));
+    p.x = Math.max(-16.0, Math.min(16.0, p.x));
+    p.z = Math.max(-11.2, Math.min(11.4, p.z));
     return p;
   }
   function walkTo(w, target, speed) {
@@ -691,7 +691,7 @@
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
     if (!cam.userZoom) {
-      var fit = 36 * Math.max(1, 1.15 / Math.max(camera.aspect, 0.35));
+      var fit = 33 * Math.max(1, 1.15 / Math.max(camera.aspect, 0.35));
       cam.dDist = fit;
       if (!ready) cam.dist = fit;
     }
