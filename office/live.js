@@ -145,7 +145,7 @@
     var now = Date.now();
     list.forEach(function (p) {
       var last = state.lastByPerson[p.id];
-      var fresh = last && (now - new Date(last.at).getTime() < 5 * 60 * 1000);
+      var fresh = last && (now - new Date(last.at).getTime() < 30 * 60 * 1000);
       document.querySelectorAll('[data-person="' + p.id + '"]').forEach(function (el) {
         el.classList.toggle('has-live', !!fresh);
       });
@@ -172,8 +172,28 @@
       });
   }
 
+  function ensureTeamMember() {
+    var s = C.state;
+    if (!s || !Array.isArray(s.people)) return;
+    var has = s.people.some(function (p) { return p.name === 'عبده'; });
+    if (has) return;
+    s.people.push({
+      id: 'p-abdou', name: 'عبده', title: 'تطوير وبناء / Build & Dev', dept: 'dev',
+      type: 'ai', availability: 'available', sample: false, color: '#8b7bff',
+      resp: ['بناء وتطوير الموقع والمقر', 'النشر والاختبارات بعد كل تعديل', 'تحديث الأنشطة الحية والتقارير'],
+      delivers: { to: 'الوكيل — الإدارة', what: 'نسخة لايف + تقرير اللي اتعمل' },
+      lastUpdate: 'شغال على المقر 2.0 (9 ديسمبر)'
+    });
+    C.save(true);
+    if (window.OfficeRender) window.OfficeRender.renderAll();
+    if (window.OfficeHooks && window.OfficeHooks.afterSave) window.OfficeHooks.afterSave();
+    if (window.Office3D && window.Office3D.ready && window.OfficeUI && window.OfficeUI.mode === '3d') {
+      try { window.Office3D.sync(); } catch (e) {}
+    }
+  }
   function init() {
     injectStyle();
+    ensureTeamMember();
     ensureStrip();
     renderStrip();
     poll();
