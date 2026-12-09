@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "alg": "AES-GCM",
+  "salt": "zayro-office-chat-v1",
+  "iter": 150000,
+  "updated_at": "2026-12-09T16:57:19+00:00",
+  "iv": "2cP7G1iasFr+LYe8",
+  "data": "bBVtJmI2uaf01f3Hq9G+QZ1vSP8T3YcjnKx7AUCwXXe5ZrK71hifnnHsom5KJe5FSl4+e9hPtiPfkpUuoyfEs/Z8M9Aucw7YrIa5l3Q7GB3Ez54CbyoQpuXYuia+gegrCbOP16VFBFEhBJX249PianRmvo/Rg80wcwTalokt9+krsC1u5/9RLuakzE7iD68cMJWT1W2kp9APNrha4JOP6m8allgF8RlvR/K9/PvvdrPHdDND6Wt3T6L8ID87DUagB0KqAEYDoQAa4NWJUsG7wO3Jvu7HxdbGkoY2PeBmgf6Mw5b/luClZDncb0MP/mrFI8w9"
+}
