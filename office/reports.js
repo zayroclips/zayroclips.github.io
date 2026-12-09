@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   var C = window.OfficeCore;
-  var state = { daily: [], weekly: [], interactive: [], broken: [], events: [], ok: null, loaded: false };
+  var state = { daily: [], weekly: [], ok: null, loaded: false };
   function esc(s) { return C.esc(s == null ? '' : s); }
   function ensureView() {
     var main = document.querySelector('.main');
@@ -46,7 +46,7 @@
         '<td>' + esc(a.note || '') + '</td>' +
         '<td>' + esc(a.by || '') + (a.checked_at ? ' · ' + esc(a.checked_at) : '') + '</td></tr>';
     }).join('');
-    var who = (state.events || []).slice(0, 12).filter(function (e) {
+    var who = state.events.slice(0, 12).filter(function (e) {
       return ['build', 'task', 'note', 'handoff', 'approval'].indexOf(e.kind) !== -1;
     }).map(function (e) {
       return '<div class="rep-who"><b>' + esc(e.actor || '') + '</b> <span class="chip">' + esc(e.kind) + '</span> ' + esc(e.text || '') +
@@ -115,10 +115,10 @@
     document.head.appendChild(st);
   }
   function init() {
-    injectStyle();
-    ensureView();
-    render();
     load();
+    try { injectStyle(); } catch (e) {}
+    try { ensureView(); } catch (e) {}
+    try { render(); } catch (e) {}
     var oldGo = window.OfficeUI && window.OfficeUI.go;
     if (window.OfficeUI && !window.OfficeUI.__reportsWrapped) {
       window.OfficeUI.go = function (v) {
