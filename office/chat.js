@@ -142,7 +142,7 @@
     } else {
       feed = '<div class="chat-feed" id="chatFeed">' + msgs.map(function (m) {
         var me = m.from === 'user';
-        return '<div class="chat-row ' + (me ? 'them' : 'me') + '">' +
+        return '<div class="chat-row ' + (me ? 'me' : 'them') + '">' +
           '<div class="chat-name">' + esc(m.name || (me ? 'جرجس' : 'الإدارة')) + '</div>' +
           '<div class="chat-bubble">' + esc(m.text || '') + '</div>' +
           '<div class="chat-time">' + esc(fmtStamp(m.ts)) + '</div></div>';

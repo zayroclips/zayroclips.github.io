@@ -358,7 +358,8 @@
 
   /* ---------- camera ---------- */
   function updateCamera(force) {
-    cam.az += (cam.dAz - cam.az) * (force ? 1 : 0.12);
+    var sway = cam.userZoom ? 0 : Math.sin(performance.now() / 11000) * 0.07;
+    cam.az += ((cam.dAz + sway) - cam.az) * (force ? 1 : 0.075);
     cam.pol += (cam.dPol - cam.pol) * (force ? 1 : 0.12);
     cam.dist += (cam.dDist - cam.dist) * (force ? 1 : 0.12);
     cam.tx += (cam.dtx - cam.tx) * (force ? 1 : 0.12);
@@ -499,9 +500,42 @@
     var z = zoneMap[deptId];
     return z ? { x: z.x, z: z.z + 1.6 } : Z.board;
   }
+  function podClear(p) {
+    /* يبعد نقطة المسار عن بودات الأقسام عشان محدش يعدي فوق مكتب */
+    var best = null, bestD = 1e9;
+    PODS.forEach(function (pp) {
+      var dx = p.x - pp[0], dz = p.z - pp[1];
+      var d = Math.sqrt(dx * dx + dz * dz);
+      if (d < bestD) { bestD = d; best = pp; }
+    });
+    if (best && bestD < 2.9) {
+      var ang = Math.atan2(p.z - best[1], p.x - best[0]) || Math.random() * 6.28;
+      var r = 2.9 + Math.random() * 0.8;
+      p.x = best[0] + Math.cos(ang) * r;
+      p.z = best[1] + Math.sin(ang) * r;
+    }
+    p.x = Math.max(-11.5, Math.min(11.5, p.x));
+    p.z = Math.max(-7.6, Math.min(7.6, p.z));
+    return p;
+  }
   function walkTo(w, target, speed) {
+    var from = { x: w.g.position.x, z: w.g.position.z };
     w.target = { x: target.x, z: target.z };
+    var dx = target.x - from.x, dz = target.z - from.z;
+    var d = Math.sqrt(dx * dx + dz * dz);
+    w.path = [];
+    if (d > 2.2) {
+      /* مسار منحني: نقطة في النص بإزاحة عمودية عشوائية */
+      var bend = (Math.random() < 0.5 ? -1 : 1) * (0.5 + Math.random() * 1.5);
+      var mx = from.x + dx * (0.35 + Math.random() * 0.3);
+      var mz = from.z + dz * (0.35 + Math.random() * 0.3);
+      var len = Math.max(d, 0.001);
+      mx += (-dz / len) * bend;
+      mz += (dx / len) * bend;
+      w.path.push(podClear({ x: mx, z: mz }));
+    }
     w.state = 'walk';
+    w.nextPause = 0;
     if (speed) w.speed = speed;
   }
   function dropBubble(w) {
@@ -548,19 +582,35 @@
         return;
       }
       if (w.state === 'walk') {
-        var dx = w.target.x - av.position.x, dz = w.target.z - av.position.z;
+        if (w.pauseUntil && t < w.pauseUntil) {
+          av.position.y = Math.sin(t * 2 + i) * 0.015;
+          av.rotation.z *= 0.9;
+          return;
+        }
+        if (!w.nextPause) w.nextPause = t + 1.5 + Math.random() * 3;
+        if (t > w.nextPause && Math.random() < 0.25) {
+          w.pauseUntil = t + 0.35 + Math.random() * 0.8;
+          w.nextPause = 0;
+          return;
+        }
+        var wp = (w.path && w.path.length) ? w.path[0] : w.target;
+        var dx = wp.x - av.position.x, dz = wp.z - av.position.z;
         var d = Math.sqrt(dx * dx + dz * dz);
-        if (d < 0.2) {
-          w.state = 'idle'; w.waitUntil = t + 2 + Math.random() * 4;
+        if (d < 0.28) {
+          if (w.path && w.path.length > 1) { w.path.shift(); return; }
+          w.state = 'idle';
+          w.waitUntil = t + 1.6 + Math.random() * 5;
+          w.path = [];
           av.position.y = 0; av.rotation.z = 0;
         } else {
-          var step = Math.min(d, w.speed * dt);
+          var near = (w.path && w.path.length > 1) ? 0.75 : 1;
+          var step = Math.min(d, w.speed * near * dt);
           av.position.x += dx / d * step;
           av.position.z += dz / d * step;
           var ang = Math.atan2(dx, dz);
           var cur = av.rotation.y;
           var diff = ((ang - cur + Math.PI) % (Math.PI * 2)) - Math.PI;
-          av.rotation.y = cur + diff * Math.min(1, dt * 6);
+          av.rotation.y = cur + diff * Math.min(1, dt * 5);
           av.position.y = Math.abs(Math.sin(t * 7 + i)) * 0.05;
           av.rotation.z = Math.sin(t * 7 + i) * 0.035;
         }
@@ -575,12 +625,13 @@
         if (A.state === 'talk' || B.state === 'talk') continue;
         if ((A.noTalk && t < A.noTalk) || (B.noTalk && t < B.noTalk)) continue;
         var ddx = A.g.position.x - B.g.position.x, ddz = A.g.position.z - B.g.position.z;
-        if (ddx * ddx + ddz * ddz < 0.75) {
+        if (ddx * ddx + ddz * ddz < 1.05) {
           A.state = 'talk'; B.state = 'talk';
-          A.talkUntil = B.talkUntil = t + 2;
+          A.talkUntil = B.talkUntil = t + 2.2 + Math.random() * 1.6;
           A.g.rotation.y = Math.atan2(-ddx, -ddz);
           B.g.rotation.y = Math.atan2(ddx, ddz);
-          if (Math.random() < 0.55) say(A, CHAT[Math.floor(Math.random() * CHAT.length)]);
+          if (Math.random() < 0.6) say(A, CHAT[Math.floor(Math.random() * CHAT.length)]);
+          if (Math.random() < 0.35) { B.talkUntil += 0.6; setTimeout(function () { if (B && B.state === 'talk') say(B, CHAT[Math.floor(Math.random() * CHAT.length)]); }, 900); }
         }
       }
     }
