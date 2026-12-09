@@ -46,7 +46,7 @@ Object.assign(window.ZAYRO_I18N.ja = window.ZAYRO_I18N.ja || {}, {
   joinCommunity: "コミュニティに参加 ↗",
   statsNote: "config.jsにYouTube Data APIキーを入れると、チャンネルの公開統計をライブで読み込めます。",
   footerText: "瞬間を共有するとゲームはもっと楽しくなる。",
-  footerNote: "ROCKSTAR GAMESとは無関係です。",
+  footerNote: "ZAYRO CLIPSはいかなるゲームパブリッシャーとも提携、スポンサー、承認関係にありません。",
   installTitle: "ZAYRO CLIPSをインストール",
   installButton: "アプリをインストール",
   shareLabel: "このクリップを共有",
@@ -249,7 +249,7 @@ Object.assign(window.ZAYRO_I18N.ja = window.ZAYRO_I18N.ja || {}, {
   accountX: `短い感想、リプライ、クリップに収まらない話。`
 });
 Object.assign(window.ZAYRO_I18N.ja = window.ZAYRO_I18N.ja || {}, {
-  footerNote: "ROCKSTAR GAMESおよびEPIC GAMESとは提携していません。",
+  footerNote: "ZAYRO CLIPSはいかなるゲームパブリッシャーとも提携、スポンサー、承認関係にありません。",
   copy2p: "GTA、Grand Theft Auto、Vice City、Rockstar GamesはTake-Two Interactiveの商標です。FortniteはEpic Gamesの商標です。MinecraftはMojang Studiosの商標です。このチャンネルのクリップはゲームに着想を得たAI生成のイメージシーンであり、ゲームの録画映像でも公式素材でもありません。ZAYRO CLIPSはどのゲームパブリッシャーとも提携・スポンサー・承認関係にありません。",
   term6h: "製品・広告はありません",
   term6p: "このサイトは何も販売していません。有料製品、販売、サブスクリプション、広告はこれらのページにありません。チャンネルへの支援は他のプラットフォームで、その規約に従って行われます。"
