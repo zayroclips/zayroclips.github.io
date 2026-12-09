@@ -45,7 +45,7 @@ Object.assign(window.ZAYRO_I18N.es = window.ZAYRO_I18N.es || {}, {
   joinCommunity: "ÚNETE A LA COMUNIDAD ↗",
   statsNote: "Añade una clave de la API de datos de YouTube en config.js para cargar las estadísticas públicas del canal en vivo.",
   footerText: "Jugar es mejor cuando el momento se comparte.",
-  footerNote: "NO AFILIADO A ROCKSTAR GAMES.",
+  footerNote: "ZAYRO CLIPS no está afiliado, patrocinado ni respaldado por ningún editor de juegos.",
   installTitle: "INSTALAR ZAYRO CLIPS",
   installButton: "INSTALAR APP",
   shareLabel: "Compartir este clip",
@@ -251,7 +251,7 @@ Object.assign(window.ZAYRO_I18N.es = window.ZAYRO_I18N.es || {}, {
   accountX: `Opiniones rápidas, respuestas y lo que no cabe en un clip.`
 });
 Object.assign(window.ZAYRO_I18N.es = window.ZAYRO_I18N.es || {}, {
-  footerNote: "NO ESTÁ AFILIADO A ROCKSTAR GAMES NI A EPIC GAMES.",
+  footerNote: "ZAYRO CLIPS no está afiliado, patrocinado ni respaldado por ningún editor de juegos.",
   copy2p: "GTA, Grand Theft Auto, Vice City y Rockstar Games son marcas de Take-Two Interactive. Fortnite es una marca de Epic Games. Minecraft es una marca de Mojang Studios. Los clips de este canal son escenas ilustrativas generadas con IA e inspiradas en juegos: no son imágenes capturadas del juego ni material oficial. ZAYRO CLIPS no está afiliado, patrocinado ni respaldado por ningún editor de juegos.",
   term6h: "Sin productos ni publicidad",
   term6p: "Este sitio no vende nada. No hay productos de pago, ventas, suscripciones ni publicidad en estas páginas; cualquier apoyo al canal ocurre en otras plataformas, bajo sus propias condiciones."
