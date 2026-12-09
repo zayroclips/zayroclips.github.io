@@ -85,11 +85,26 @@
     return { id: "guide-" + num, text: line };
   }
 
+  /* "When do new videos come out?" must beat the generic clips answer. */
+  var SCHED_WORDS = ["upload", "schedule", "how often", "post time", "مواعيد", "امتى", "إمتى", "بينزل", "تنزل", "موعد", "wann", "wie oft", "cuándo", "cada cuánto", "quand", "quando", "ogni quanto", "когда", "как часто", "いつ", "投稿", "कब", "kapan", "berapa sering"];
+  function scheduleAnswer(text, lang) {
+    var n = norm(text);
+    var hit = false;
+    for (var i = 0; i < SCHED_WORDS.length; i++) {
+      if (n.indexOf(norm(SCHED_WORDS[i])) >= 0) { hit = true; break; }
+    }
+    if (!hit) return null;
+    var e = KB.filter(function (x) { return x.id === "schedule"; })[0];
+    return e ? { id: "schedule", text: e.a[lang] || e.a.en } : null;
+  }
+
   function answer(text, lang) {
     lang = LANGS.indexOf(lang) >= 0 ? lang : "en";
     if (!norm(text)) return { id: "empty", text: UNKNOWN[lang] };
     var g = guideAnswer(text, lang);
     if (g) return g;
+    var sch = scheduleAnswer(text, lang);
+    if (sch) return sch;
     /* "Is this real gameplay or AI?" is a legal question, not a video one. */
     if (REAL_WORDS.test(norm(text)) && CLIP_WORDS.test(norm(text))) {
       var legal = KB.filter(function (e) { return e.id === "legal"; })[0];

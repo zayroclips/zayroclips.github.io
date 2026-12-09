@@ -71,6 +71,22 @@
   /* One entry per topic. kw = trigger words in every supported language;
      a = the answer, written per language. */
   var KB = [
+    { id: "schedule",
+      kw: ["upload", "schedule", "when do you", "new videos", "post time", "how often", "مواعيد", "امتى", "إمتى", "بينزل", "تنزل", "موعد", "وقت النزول", "كل قد ايه", "wann", "wie oft", "cuándo", "cada cuánto", "quand", "à quelle heure", "quando", "ogni quanto", "когда", "как часто", "いつ", "投稿時間", "कब", "कितनी बार", "kapan", "berapa sering", "quando sai", "com que frequência"],
+      a: {
+        ar: "الفيديوهات بتنزل كل يوم تقريبًا، من حوالي 4 العصر لحد 11 بالليل بتوقيت القاهرة. أحدث فيديو دايمًا في أول الصفحة الرئيسية: " + SITE,
+        en: "New videos land most days, roughly between 4 PM and 11 PM Cairo time. The newest one is always at the top of the home page: " + SITE,
+        de: "Neue Videos kommen fast täglich, etwa zwischen 16 und 23 Uhr Kairoer Zeit. Das neueste steht immer oben auf der Startseite: " + SITE,
+        es: "Los vídeos nuevos salen casi todos los días, más o menos entre las 4 de la tarde y las 11 de la noche, hora de El Cairo. El más reciente siempre está arriba en la portada: " + SITE,
+        fr: "Les nouvelles vidéos sortent presque tous les jours, entre 16 h et 23 h, heure du Caire. La plus récente est toujours en haut de la page d'accueil : " + SITE,
+        hi: "नई वीडियो लगभग हर दिन आती हैं, काहिरा समय से शाम 4 से रात 11 बजे के बीच। सबसे नई वीडियो होम पेज पर सबसे ऊपर रहती है: " + SITE,
+        id: "Video baru muncul hampir setiap hari, sekitar pukul 16.00 sampai 23.00 waktu Kairo. Yang terbaru selalu di paling atas halaman utama: " + SITE,
+        it: "I nuovi video escono quasi ogni giorno, più o meno tra le 16 e le 23, ora del Cairo. Il più recente è sempre in cima alla home: " + SITE,
+        ja: "新しい動画はほぼ毎日、カイロ時間の16時から23時ごろに公開されます。最新の動画はいつもホームの一番上にあります: " + SITE,
+        pt: "Vídeos novos saem quase todos os dias, mais ou menos entre 16h e 23h no horário do Cairo. O mais recente fica sempre no topo da home: " + SITE,
+        ru: "Новые видео выходят почти каждый день, примерно с 16:00 до 23:00 по каирскому времени. Самое свежее всегда сверху на главной: " + SITE
+      } },
+
     { id: "greet",
       kw: ["hello", "hi", "hey", "salam", "سلام", "أهلا", "اهلا", "مرحبا", "hallo", "hola", "bonjour", "salut", "ciao", "olá", "ola", "привет", "здравствуйте", "こんにちは", "はじめまして", "नमस्ते", "halo", "hai"],
       a: {
@@ -277,7 +293,7 @@
         ja: "このサイト専門なので、それはお答えできません。ZAYRO CLIPS について聞いてください: チャンネル、GTA 6 ガイド、フォートナイト、記事、連絡方法。",
         pt: "Eu só cuido deste site, então não consigo ajudar nisso. Pergunte sobre o ZAYRO CLIPS: o canal, os guias de GTA 6, Fortnite, os artigos ou como falar com a gente.",
         ru: "Я отвечаю только за этот сайт и тут не помогу. Спросите о ZAYRO CLIPS: канал, гайды по GTA 6, Fortnite, статьи или как с нами связаться."
-      } }
+      } },
   ];
 
   var UNKNOWN = {
