@@ -24,7 +24,8 @@ window.OFFICE_SEED = {
     { id: 'publish', name: 'النشر والتوزيع',     nameEn: 'Publishing',       color: '#ff936d' },
     { id: 'qa',      name: 'الجودة والمراجعة',   nameEn: 'QA & Review',      color: '#ffd166' },
     { id: 'legal',   name: 'المخاطر والقانوني',  nameEn: 'Risk & Legal',     color: '#7ee787' },
-    { id: 'sales',   name: 'المبيعات والعملاء',  nameEn: 'Sales & Clients',  color: '#4dd0e1' }
+    { id: 'sales',   name: 'المبيعات والعملاء',  nameEn: 'Sales & Clients',  color: '#4dd0e1' },
+    { id: 'language', name: 'التدقيق اللغوي والعلاقات العامة', nameEn: 'Language & PR', color: '#ff9ecb' }
   ],
   people: [
     {
@@ -68,6 +69,13 @@ window.OFFICE_SEED = {
       resp: ['أي تحديث أو قسم جديد على الموقع', 'النصوص والترجمات والفوتر', 'إكس وتليجرام والربط التلقائي مع يوتيوب'],
       delivers: { to: 'محمود', what: 'تحديث لايف + لينك الصفحة' },
       lastUpdate: 'تعديل سطر الفوتر (9 ديسمبر)'
+    },
+    {
+      id: 'p-sophia', name: 'صوفيا', title: 'التدقيق اللغوي والعلاقات العامة / Language & PR', dept: 'language',
+      type: 'virtual', availability: 'available', sample: false, color: '#ff9ecb',
+      resp: ['تدقيق كل نص بينشر عربي وإنجليزي', 'صوت الشركة وملفها على المنصات', 'التواصل مع المنشئين والشركاء'],
+      delivers: { to: 'جرجس', what: 'نسخة مدقّقة قبل النشر' },
+      lastUpdate: 'دليل صوت Zayro Clips — شغال عليه (9 ديسمبر)'
     },
     {
       id: 'p-mortada', name: 'مرتضى', title: 'المخاطر والقانوني / Risk & Legal', dept: 'legal',
