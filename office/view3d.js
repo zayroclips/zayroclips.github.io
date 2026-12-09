@@ -537,7 +537,14 @@
       var av = w.g;
       if (w.bubble && t > w.bubbleUntil) dropBubble(w);
       if (w.state === 'talk') {
-        if (t > w.talkUntil) { w.state = 'idle'; w.waitUntil = t + 0.8; }
+        if (t > w.talkUntil) {
+          w.state = 'idle';
+          w.waitUntil = t + 0.4;
+          w.noTalk = t + 9;
+          var zz = zones();
+          var away = [w.home, zz.reception, zz.meeting, zz.board];
+          walkTo(w, away[Math.floor(Math.random() * away.length)], 0.9 + Math.random() * 0.6);
+        }
         return;
       }
       if (w.state === 'walk') {
@@ -566,8 +573,9 @@
       for (var b = a + 1; b < walkers.length; b++) {
         var A = walkers[a], B = walkers[b];
         if (A.state === 'talk' || B.state === 'talk') continue;
+        if ((A.noTalk && t < A.noTalk) || (B.noTalk && t < B.noTalk)) continue;
         var ddx = A.g.position.x - B.g.position.x, ddz = A.g.position.z - B.g.position.z;
-        if (ddx * ddx + ddz * ddz < 1.0) {
+        if (ddx * ddx + ddz * ddz < 0.75) {
           A.state = 'talk'; B.state = 'talk';
           A.talkUntil = B.talkUntil = t + 2;
           A.g.rotation.y = Math.atan2(-ddx, -ddz);
