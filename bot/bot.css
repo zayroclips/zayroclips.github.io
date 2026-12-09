@@ -1,0 +1,39 @@
+/* ZAYRO CLIPS assistant widget. Scoped to .zb-* so nothing else on the site moves. */
+.zb-root{position:fixed;z-index:90;inset-inline-end:18px;bottom:18px;display:flex;flex-direction:column;align-items:flex-end;gap:12px;font-family:var(--body,"DM Sans",Arial,sans-serif)}
+.zb-btn{width:56px;height:56px;border-radius:50%;border:1px solid var(--pink,#ff4d9d);background:linear-gradient(145deg,#ff4d9d,#b41f6b);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 30px rgba(255,77,157,.35);transition:transform .18s ease,box-shadow .18s ease}
+.zb-btn:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(255,77,157,.45)}
+.zb-btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.zb-panel{width:360px;max-width:calc(100vw - 36px);height:min(540px,72vh);display:flex;flex-direction:column;background:var(--z-panel,#12121b);color:var(--z-text,var(--text,#f7f4f6));border:1px solid var(--z-line,var(--line,rgba(255,255,255,.13)));border-radius:18px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.45);opacity:0;transform:translateY(14px) scale(.98);pointer-events:none;transition:opacity .18s ease,transform .18s ease}
+.zb-panel.is-open{opacity:1;transform:none;pointer-events:auto}
+.zb-head{display:flex;align-items:center;gap:10px;padding:14px 14px 12px;border-bottom:1px solid var(--z-line,var(--line,rgba(255,255,255,.13)));background:linear-gradient(180deg,rgba(255,77,157,.10),transparent)}
+.zb-head-text{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.zb-title{font-family:var(--display,"Barlow Condensed",Impact,sans-serif);font-size:17px;letter-spacing:.06em;text-transform:uppercase}
+.zb-sub{font-size:11px;color:var(--z-muted,var(--muted,#aaa4b2));line-height:1.35}
+.zb-close{background:transparent;border:0;color:inherit;font-size:24px;line-height:1;cursor:pointer;padding:2px 6px;border-radius:8px}
+.zb-close:hover{background:rgba(255,255,255,.08)}
+.zb-list{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;scrollbar-width:thin}
+.zb-row{display:flex}
+.zb-row.zb-me{justify-content:flex-end}
+.zb-bubble{max-width:86%;padding:10px 12px;border-radius:14px;font-size:13px;line-height:1.5;word-break:break-word;background:rgba(255,255,255,.07);border:1px solid var(--z-line,var(--line,rgba(255,255,255,.10)))}
+.zb-me .zb-bubble{background:var(--pink,#ff4d9d);border-color:transparent;color:#fff}
+.zb-bubble a{color:var(--cyan,#68e4ed);text-decoration:underline;word-break:break-all}
+.zb-me .zb-bubble a{color:#fff}
+.zb-chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 10px}
+.zb-chip{font-size:11px;padding:6px 10px;border-radius:999px;border:1px solid var(--z-line,var(--line,rgba(255,255,255,.18)));background:transparent;color:inherit;cursor:pointer;white-space:nowrap}
+.zb-chip:hover{border-color:var(--pink,#ff4d9d);color:var(--pink,#ff4d9d)}
+.zb-form{display:flex;gap:8px;padding:10px 12px 12px;border-top:1px solid var(--z-line,var(--line,rgba(255,255,255,.13)))}
+.zb-input{flex:1;min-width:0;background:rgba(255,255,255,.06);border:1px solid var(--z-line,var(--line,rgba(255,255,255,.14)));border-radius:10px;color:inherit;font:inherit;font-size:13px;padding:10px 12px}
+.zb-input:focus{outline:none;border-color:var(--pink,#ff4d9d)}
+.zb-send{border:0;border-radius:10px;padding:0 14px;background:var(--pink,#ff4d9d);color:#fff;font-weight:700;font-size:12px;cursor:pointer}
+.zb-root[dir="rtl"] .zb-title,.zb-root[dir="rtl"] .zb-bubble,.zb-root[dir="rtl"] .zb-chip,.zb-root[dir="rtl"] .zb-input{font-family:"Cairo","DM Sans",Arial,sans-serif;letter-spacing:0}
+.zb-root[dir="rtl"] .zb-title{letter-spacing:0}
+@media(max-width:600px){
+  .zb-root{inset-inline-end:12px;bottom:12px;left:12px;align-items:flex-end}
+  .zb-panel{width:100%;max-width:none;height:min(70vh,520px)}
+  .zb-btn{width:52px;height:52px}
+  .zb-bubble{max-width:90%;font-size:13.5px}
+}
+html[data-theme="light"] .zb-panel{background:#fff;color:#14141f}
+html[data-theme="light"] .zb-bubble{background:#f1f1f6;border-color:rgba(10,10,25,.10)}
+html[data-theme="light"] .zb-input{background:#f7f7fb}
+@media(prefers-reduced-motion:reduce){.zb-btn,.zb-panel{transition:none}}
