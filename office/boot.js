@@ -62,6 +62,7 @@
     window.Office3D.init().then(function () {
       clearTimeout(guard);
       window.Office3D.ready = true;
+      if (window.OfficeLive && window.OfficeLive.replayLatest) { try { window.OfficeLive.replayLatest(); } catch (e) {} }
     }).catch(function () {
       clearTimeout(guard);
       fallback3D();
