@@ -175,8 +175,8 @@ Object.assign(window.ZAYRO_I18N.es = window.ZAYRO_I18N.es || {}, {
   copyrightTitle: "COPYRIGHT",
   copy1h: "Trabajo propio",
   copy1p: "El personaje ZAYRO, el diseño del sitio, los gráficos originales y los artículos escritos de este sitio son © ZAYRO CLIPS. Todos los derechos reservados.",
-  copy2h: "Imágenes y marcas de juegos",
-  copy2p: "GTA, Grand Theft Auto, Vice City y Rockstar Games son marcas de Take-Two Interactive. Fortnite es una marca de Epic Games. Minecraft es una marca de Mojang Studios. Las imágenes de los juegos aparecen con fines de comentario, análisis y entretenimiento. ZAYRO CLIPS no está afiliado, patrocinado ni respaldado por ningún editor de juegos.",
+  copy2h: "Imágenes y marcas",
+  copy2p: "GTA, Grand Theft Auto, Vice City y Rockstar Games son marcas de Take-Two Interactive. Fortnite es una marca de Epic Games. Minecraft es una marca de Mojang Studios. Las imágenes de nuestros clips son ilustraciones generadas con IA y recreaciones estilizadas, no son gameplay capturado. Los nombres y las marcas de los juegos pertenecen a sus dueños y se usan solo para identificarlos y comentarlos. ZAYRO CLIPS no está afiliado, patrocinado ni respaldado por ningún editor de juegos.",
   copy3h: "Música y recursos de terceros",
   copy3p: "Cualquier música, fuente o recurso de terceros usado en un clip sigue siendo propiedad de sus dueños y se usa según sus propias condiciones.",
   copy4h: "Solicitudes",
@@ -202,7 +202,7 @@ Object.assign(window.ZAYRO_I18N.es = window.ZAYRO_I18N.es || {}, {
   metaTitleTerms: "Términos — ZAYRO CLIPS",
   metaDescTerms: "Las condiciones de uso de la web de ZAYRO CLIPS: propiedad del contenido, uso aceptable y límites de responsabilidad.",
   metaTitleCopyright: "Copyright — ZAYRO CLIPS",
-  metaDescCopyright: "Aviso de copyright y marcas de ZAYRO CLIPS, incluidas las imágenes de juegos y marcas de terceros."
+  metaDescCopyright: "Aviso de copyright y marcas de ZAYRO CLIPS y de las marcas de terceros a las que hace referencia."
 });
 Object.assign(window.ZAYRO_I18N.es = window.ZAYRO_I18N.es || {}, {
   pollOther: "Otro",
@@ -252,7 +252,7 @@ Object.assign(window.ZAYRO_I18N.es = window.ZAYRO_I18N.es || {}, {
 });
 Object.assign(window.ZAYRO_I18N.es = window.ZAYRO_I18N.es || {}, {
   footerNote: "ZAYRO CLIPS no está afiliado, patrocinado ni respaldado por ningún editor de juegos.",
-  copy2p: "GTA, Grand Theft Auto, Vice City y Rockstar Games son marcas de Take-Two Interactive. Fortnite es una marca de Epic Games. Minecraft es una marca de Mojang Studios. Los clips de este canal son escenas ilustrativas generadas con IA e inspiradas en juegos: no son imágenes capturadas del juego ni material oficial. ZAYRO CLIPS no está afiliado, patrocinado ni respaldado por ningún editor de juegos.",
+  copy2p: "GTA, Grand Theft Auto, Vice City y Rockstar Games son marcas de Take-Two Interactive. Fortnite es una marca de Epic Games. Minecraft es una marca de Mojang Studios. Las imágenes de nuestros clips son ilustraciones generadas con IA y recreaciones estilizadas, no son gameplay capturado. Los nombres y las marcas de los juegos pertenecen a sus dueños y se usan solo para identificarlos y comentarlos. ZAYRO CLIPS no está afiliado, patrocinado ni respaldado por ningún editor de juegos.",
   term6h: "Sin productos ni publicidad",
   term6p: "Este sitio no vende nada. No hay productos de pago, ventas, suscripciones ni publicidad en estas páginas; cualquier apoyo al canal ocurre en otras plataformas, bajo sus propias condiciones."
 });

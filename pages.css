@@ -95,6 +95,8 @@ html[data-theme="light"] .library-tools select{background:#fff;color:#3a3346}
 .game-world.ai .game-world-copy h2 em{color:#8affc1}
 .game-world.minecraft .game-world-copy h2 em{color:#ffd166}
 .game-world-copy p:not(.eyebrow){color:var(--muted);font-size:14px;line-height:1.85;margin:0 0 22px;max-width:42ch}
+.game-world .game-world-copy h2{color:#f7f4f6}
+.game-world .game-world-copy p:not(.eyebrow){color:#cfc6d6}
 .game-clips{grid-template-columns:repeat(3,1fr)}
 .game-epic-note{grid-column:1/-1;margin:26px 0 0;padding:14px 18px;border-left:3px solid rgba(143,216,255,.55);background:rgba(255,255,255,.06);border-radius:0 12px 12px 0;color:rgba(255,255,255,.76);font-size:12.5px;line-height:1.65;letter-spacing:0;max-width:860px}
 .game-world.gta{background:linear-gradient(140deg,#170c1a,#09090d 60%)}

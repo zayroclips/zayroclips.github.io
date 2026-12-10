@@ -175,8 +175,8 @@ Object.assign(window.ZAYRO_I18N.ru = window.ZAYRO_I18N.ru || {}, {
   copyrightTitle: "ПРАВА",
   copy1h: "Своя работа",
   copy1p: "Персонаж ZAYRO, дизайн сайта, оригинальная графика и статьи на этом сайте © ZAYRO CLIPS. Все права защищены.",
-  copy2h: "Кадры и знаки игр",
-  copy2p: "GTA, Grand Theft Auto, Vice City и Rockstar Games - товарные знаки Take-Two Interactive. Fortnite - товарный знак Epic Games. Minecraft - товарный знак Mojang Studios. Кадры игр показаны для комментария, обзора и развлечения. ZAYRO CLIPS не связан, не спонсируется и не одобряется ни одним издателем игр.",
+  copy2h: "Изображения и знаки",
+  copy2p: "GTA, Grand Theft Auto, Vice City и Rockstar Games - товарные знаки Take-Two Interactive. Fortnite - товарный знак Epic Games. Minecraft - товарный знак Mojang Studios. Изображения в наших клипах — иллюстрации, созданные ИИ, и стилизованные реконструкции, а не записанный геймплей. Названия и товарные знаки игр принадлежат их владельцам и используются только для обозначения и комментария. ZAYRO CLIPS не связан, не спонсируется и не одобряется ни одним издателем игр.",
   copy3h: "Музыка и чужие материалы",
   copy3p: "Любая сторонняя музыка, шрифты или материалы в клипе остаются собственностью их владельцев и используются по их условиям.",
   copy4h: "Запросы",
@@ -202,7 +202,7 @@ Object.assign(window.ZAYRO_I18N.ru = window.ZAYRO_I18N.ru || {}, {
   metaTitleTerms: "Условия — ZAYRO CLIPS",
   metaDescTerms: "Условия использования сайта ZAYRO CLIPS: права на контент, допустимое использование и пределы ответственности.",
   metaTitleCopyright: "Права — ZAYRO CLIPS",
-  metaDescCopyright: "Уведомление об авторских правах и товарных знаках ZAYRO CLIPS, включая кадры игр и чужие знаки."
+  metaDescCopyright: "Уведомление об авторских правах и товарных знаках ZAYRO CLIPS и упомянутых чужих знаках."
 });
 Object.assign(window.ZAYRO_I18N.ru = window.ZAYRO_I18N.ru || {}, {
   pollOther: "Другое",
@@ -255,7 +255,7 @@ Object.assign(window.ZAYRO_I18N.ru = window.ZAYRO_I18N.ru || {}, {
 });
 Object.assign(window.ZAYRO_I18N.ru = window.ZAYRO_I18N.ru || {}, {
   footerNote: "ZAYRO CLIPS не связан, не спонсируется и не одобряется ни одним издателем игр.",
-  copy2p: "GTA, Grand Theft Auto, Vice City и Rockstar Games — товарные знаки Take-Two Interactive. Fortnite — товарный знак Epic Games. Minecraft — товарный знак Mojang Studios. Клипы на этом канале — иллюстративные сцены, созданные ИИ по мотивам игр; это не запись игрового процесса и не официальные материалы. ZAYRO CLIPS не связан ни с одним издателем игр, не спонсируется и не поддерживается ими.",
+  copy2p: "GTA, Grand Theft Auto, Vice City и Rockstar Games — товарные знаки Take-Two Interactive. Fortnite — товарный знак Epic Games. Minecraft — товарный знак Mojang Studios. Изображения в наших клипах — иллюстрации, созданные ИИ, и стилизованные реконструкции, а не записанный геймплей. Названия и товарные знаки игр принадлежат их владельцам и используются только для обозначения и комментария. ZAYRO CLIPS не связан ни с одним издателем игр, не спонсируется и не поддерживается ими.",
   term6h: "Без товаров и рекламы",
   term6p: "Этот сайт ничего не продаёт. На этих страницах нет платных продуктов, продаж, подписок и рекламы; поддержка канала происходит на других платформах по их правилам."
 });
