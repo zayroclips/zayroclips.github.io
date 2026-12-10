@@ -234,17 +234,17 @@
     { id: "legal",
       kw: ["real footage", "gameplay", "ai", "fake", "rockstar", "epic", "legal", "copyright", "حقيق", "جيم بلاي", "ذكاء", "روكستار", "epic", "حقوق", "echt", "ki", "real", "ia", "réel", "vrai", "vero", "reale", "reali", "реальн", "ии", "本物", "実写", "AI", "असली", "अधिकार", "asli", "nyata"],
       a: {
-        ar: "المشاهد المعلّمة بالـAI هي مشاهد توضيحية معمولة بالذكاء الاصطناعي مستوحاة من الألعاب، مش تسجيل من اللعبة نفسها. الموقع مش تابع لـRockstar Games ولا Epic Games.",
-        en: "The scenes marked AI are illustrative scenes made with AI, inspired by the games — not captured gameplay. The site is not affiliated with Rockstar Games or Epic Games.",
-        de: "Die als KI markierten Szenen sind mit KI erstellte illustrative Szenen, inspiriert von den Spielen — kein aufgenommenes Gameplay. Die Seite ist nicht mit Rockstar Games oder Epic Games verbunden.",
-        es: "Las escenas marcadas como IA son escenas ilustrativas hechas con IA, inspiradas en los juegos, no gameplay capturado. El sitio no está afiliado a Rockstar Games ni a Epic Games.",
-        fr: "Les scènes marquées IA sont des scènes illustratives créées par IA, inspirées des jeux — pas du gameplay capturé. Le site n'est pas affilié à Rockstar Games ni à Epic Games.",
-        hi: "AI चिह्नित दृश्य AI से बने उदाहरणात्मक दृश्य हैं, खेलों से प्रेरित — असली गेमप्ले नहीं। यह साइट Rockstar Games या Epic Games से संबद्ध नहीं है।",
-        id: "Adegan bertanda AI adalah adegan ilustratif buatan AI yang terinspirasi game, bukan rekaman gameplay. Situs ini tidak berafiliasi dengan Rockstar Games atau Epic Games.",
-        it: "Le scene contrassegnate IA sono scene illustrative create con l'IA, ispirate ai giochi: non sono gameplay registrato. Il sito non è affiliato a Rockstar Games né a Epic Games.",
-        ja: "AI と表示されたシーンは、ゲームに着想を得て AI で作ったイメージシーンで、実際のプレイ映像ではありません。当サイトは Rockstar Games と Epic Games のいずれとも関係ありません。",
-        pt: "As cenas marcadas como IA são cenas ilustrativas feitas com IA, inspiradas nos jogos — não é gameplay gravado. O site não é afiliado à Rockstar Games nem à Epic Games.",
-        ru: "Сцены с пометкой ИИ — иллюстративные сцены, созданные ИИ по мотивам игр, а не записанный геймплей. Сайт не связан с Rockstar Games или Epic Games."
+        ar: "المشاهد المعلّمة بالـAI هي مشاهد توضيحية معمولة بالذكاء الاصطناعي مستوحاة من الألعاب، مش تسجيل من اللعبة نفسها. ZAYRO CLIPS مش تابع ولا مدعوم ولا معتمد من أي ناشر ألعاب.",
+        en: "The scenes marked AI are illustrative scenes made with AI, inspired by the games — not captured gameplay. ZAYRO CLIPS is not affiliated with, sponsored by or endorsed by any game publisher.",
+        de: "Die als KI markierten Szenen sind mit KI erstellte illustrative Szenen, inspiriert von den Spielen — kein aufgenommenes Gameplay. ZAYRO CLIPS ist mit keinem Spiele-Publisher verbunden, wird von keinem gesponsert oder unterstützt.",
+        es: "Las escenas marcadas como IA son escenas ilustrativas hechas con IA, inspiradas en los juegos, no gameplay capturado. ZAYRO CLIPS no está afiliado, patrocinado ni respaldado por ningún editor de juegos.",
+        fr: "Les scènes marquées IA sont des scènes illustratives créées par IA, inspirées des jeux — pas du gameplay capturé. ZAYRO CLIPS n'est ni affilié, ni sponsorisé, ni approuvé par un éditeur de jeux.",
+        hi: "AI चिह्नित दृश्य AI से बने उदाहरणात्मक दृश्य हैं, खेलों से प्रेरित — असली गेमप्ले नहीं। ZAYRO CLIPS किसी गेम पब्लिशर से जुड़ा, स्पॉन्सर्ड या समर्थित नहीं है।",
+        id: "Adegan bertanda AI adalah adegan ilustratif buatan AI yang terinspirasi game, bukan rekaman gameplay. ZAYRO CLIPS tidak berafiliasi, disponsori, atau didukung penerbit game mana pun.",
+        it: "Le scene contrassegnate IA sono scene illustrative create con l'IA, ispirate ai giochi: non sono gameplay registrato. ZAYRO CLIPS non è affiliato, sponsorizzato o approvato da nessun editore di giochi.",
+        ja: "AI と表示されたシーンは、ゲームに着想を得て AI で作ったイメージシーンで、実際のプレイ映像ではありません。ZAYRO CLIPSはいかなるゲームパブリッシャーとも提携、スポンサー、承認関係にありません。",
+        pt: "As cenas marcadas como IA são cenas ilustrativas feitas com IA, inspiradas nos jogos — não é gameplay gravado. ZAYRO CLIPS não é afiliado, patrocinado ou endossado por nenhuma publicadora de jogos.",
+        ru: "Сцены с пометкой ИИ — иллюстративные сцены, созданные ИИ по мотивам игр, а не записанный геймплей. ZAYRO CLIPS не связан, не спонсируется и не одобряется ни одним издателем игр."
       } },
 
     { id: "langs",
