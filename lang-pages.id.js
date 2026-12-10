@@ -176,8 +176,8 @@ Object.assign(window.ZAYRO_I18N.id = window.ZAYRO_I18N.id || {}, {
   copyrightTitle: "HAK CIPTA",
   copy1h: "Karya sendiri",
   copy1p: "Karakter ZAYRO, desain situs, gambar orisinal, dan artikel tulisan di situs ini adalah © ZAYRO CLIPS. Semua hak dilindungi.",
-  copy2h: "Rekaman dan merek game",
-  copy2p: "GTA, Grand Theft Auto, Vice City, dan Rockstar Games adalah merek Take-Two Interactive. Fortnite adalah merek Epic Games. Minecraft adalah merek Mojang Studios. Rekaman game ditampilkan untuk komentar, ulasan, dan hiburan. ZAYRO CLIPS tidak berafiliasi, disponsori, atau didukung penerbit game mana pun.",
+  copy2h: "Gambar dan merek",
+  copy2p: "GTA, Grand Theft Auto, Vice City, dan Rockstar Games adalah merek Take-Two Interactive. Fortnite adalah merek Epic Games. Minecraft adalah merek Mojang Studios. Gambar di klip kami adalah ilustrasi buatan AI dan rekreasi bergaya, bukan gameplay yang direkam. Nama dan merek game milik pemiliknya dan hanya dipakai untuk identifikasi dan komentar. ZAYRO CLIPS tidak berafiliasi, disponsori, atau didukung penerbit game mana pun.",
   copy3h: "Musik dan aset pihak ketiga",
   copy3p: "Musik, font, atau aset pihak ketiga yang dipakai di klip tetap milik pemiliknya dan dipakai sesuai ketentuan mereka.",
   copy4h: "Permintaan",
@@ -203,7 +203,7 @@ Object.assign(window.ZAYRO_I18N.id = window.ZAYRO_I18N.id || {}, {
   metaTitleTerms: "Ketentuan — ZAYRO CLIPS",
   metaDescTerms: "Ketentuan memakai situs ZAYRO CLIPS: kepemilikan konten, penggunaan yang wajar, dan batas tanggung jawab.",
   metaTitleCopyright: "Hak cipta — ZAYRO CLIPS",
-  metaDescCopyright: "Pemberitahuan hak cipta dan merek untuk ZAYRO CLIPS, termasuk rekaman game dan merek pihak ketiga."
+  metaDescCopyright: "Pemberitahuan hak cipta dan merek untuk ZAYRO CLIPS serta merek pihak ketiga yang dirujuk."
 });
 Object.assign(window.ZAYRO_I18N.id = window.ZAYRO_I18N.id || {}, {
   pollOther: "Lainnya",
@@ -250,7 +250,7 @@ Object.assign(window.ZAYRO_I18N.id = window.ZAYRO_I18N.id || {}, {
 });
 Object.assign(window.ZAYRO_I18N.id = window.ZAYRO_I18N.id || {}, {
   footerNote: "ZAYRO CLIPS tidak berafiliasi, disponsori, atau didukung penerbit game mana pun.",
-  copy2p: "GTA, Grand Theft Auto, Vice City, dan Rockstar Games adalah merek dagang Take-Two Interactive. Fortnite adalah merek dagang Epic Games. Minecraft adalah merek dagang Mojang Studios. Klip di kanal ini adalah adegan ilustratif buatan AI yang terinspirasi dari game - bukan rekaman gameplay dan bukan materi resmi. ZAYRO CLIPS tidak berafiliasi, disponsori, atau didukung oleh penerbit game mana pun.",
+  copy2p: "GTA, Grand Theft Auto, Vice City, dan Rockstar Games adalah merek dagang Take-Two Interactive. Fortnite adalah merek dagang Epic Games. Minecraft adalah merek dagang Mojang Studios. Gambar di klip kami adalah ilustrasi buatan AI dan rekreasi bergaya, bukan gameplay yang direkam. Nama dan merek game milik pemiliknya dan hanya dipakai untuk identifikasi dan komentar. ZAYRO CLIPS tidak berafiliasi, disponsori, atau didukung oleh penerbit game mana pun.",
   term6h: "Tanpa produk atau iklan",
   term6p: "Situs ini tidak menjual apa pun. Tidak ada produk berbayar, penjualan, langganan, atau iklan di halaman ini; dukungan untuk kanal terjadi di platform lain sesuai ketentuannya."
 });

@@ -176,8 +176,8 @@ Object.assign(window.ZAYRO_I18N.ja = window.ZAYRO_I18N.ja || {}, {
   copyrightTitle: "著作権",
   copy1h: "自社の制作物",
   copy1p: "ZAYROキャラクター、サイトデザイン、オリジナルアート、このサイトの記事は© ZAYRO CLIPSです。すべての権利を留保します。",
-  copy2h: "ゲーム映像と商標",
-  copy2p: "GTA、Grand Theft Auto、Vice City、Rockstar GamesはTake-Two Interactiveの商標です。FortniteはEpic Gamesの商標です。MinecraftはMojang Studiosの商標です。ゲーム映像は批評、レビュー、娯楽のために表示しています。ZAYRO CLIPSはいかなるゲームパブリッシャーとも提携、スポンサー、承認関係にありません。",
+  copy2h: "映像と商標",
+  copy2p: "GTA、Grand Theft Auto、Vice City、Rockstar GamesはTake-Two Interactiveの商標です。FortniteはEpic Gamesの商標です。MinecraftはMojang Studiosの商標です。 私たちのクリップの映像はAIで生成したイラストと様式化した再現であり、実際に撮影したゲームプレイではありません。ゲーム名および商標は各所有者に帰属し、識別と解説の目的でのみ使用しています。 ZAYRO CLIPSはいかなるゲームパブリッシャーとも提携、スポンサー、承認関係にありません。",
   copy3h: "音楽と第三者の素材",
   copy3p: "クリップで使用している第三者の音楽、フォント、素材は所有者に帰属し、それぞれの条件で使用しています。",
   copy4h: "削除のご依頼",
@@ -203,7 +203,7 @@ Object.assign(window.ZAYRO_I18N.ja = window.ZAYRO_I18N.ja || {}, {
   metaTitleTerms: "利用規約 — ZAYRO CLIPS",
   metaDescTerms: "ZAYRO CLIPSサイトの利用条件。コンテンツの権利、許容される利用、責任の範囲。",
   metaTitleCopyright: "著作権 — ZAYRO CLIPS",
-  metaDescCopyright: "ZAYRO CLIPSの著作権と商標の表示。ゲーム映像や第三者の商標を含みます。"
+  metaDescCopyright: "ZAYRO CLIPSと、そこで言及する第三者の商標についての著作権・商標表示。"
 });
 Object.assign(window.ZAYRO_I18N.ja = window.ZAYRO_I18N.ja || {}, {
   pollOther: "その他",
@@ -250,7 +250,7 @@ Object.assign(window.ZAYRO_I18N.ja = window.ZAYRO_I18N.ja || {}, {
 });
 Object.assign(window.ZAYRO_I18N.ja = window.ZAYRO_I18N.ja || {}, {
   footerNote: "ZAYRO CLIPSはいかなるゲームパブリッシャーとも提携、スポンサー、承認関係にありません。",
-  copy2p: "GTA、Grand Theft Auto、Vice City、Rockstar GamesはTake-Two Interactiveの商標です。FortniteはEpic Gamesの商標です。MinecraftはMojang Studiosの商標です。このチャンネルのクリップはゲームに着想を得たAI生成のイメージシーンであり、ゲームの録画映像でも公式素材でもありません。ZAYRO CLIPSはどのゲームパブリッシャーとも提携・スポンサー・承認関係にありません。",
+  copy2p: "GTA、Grand Theft Auto、Vice City、Rockstar GamesはTake-Two Interactiveの商標です。FortniteはEpic Gamesの商標です。MinecraftはMojang Studiosの商標です。 私たちのクリップの映像はAIで生成したイラストと様式化した再現であり、実際に撮影したゲームプレイではありません。ゲーム名および商標は各所有者に帰属し、識別と解説の目的でのみ使用しています。 ZAYRO CLIPSはどのゲームパブリッシャーとも提携・スポンサー・承認関係にありません。",
   term6h: "製品・広告はありません",
   term6p: "このサイトは何も販売していません。有料製品、販売、サブスクリプション、広告はこれらのページにありません。チャンネルへの支援は他のプラットフォームで、その規約に従って行われます。"
 });

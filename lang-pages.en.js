@@ -128,7 +128,7 @@ Object.assign(window.ZAYRO_I18N.en = window.ZAYRO_I18N.en || {}, {
   copyrightTitle: "COPYRIGHT",
   copy1h: "Own work",
   copy1p: "The ZAYRO character, the site design, the original artwork and the written articles on this site are © ZAYRO CLIPS. All rights reserved.",
-  copy2h: "Game footage and marks",
+  copy2h: "Visuals and marks",
   copy2p: "GTA, Grand Theft Auto, Vice City and Rockstar Games are trademarks of Take-Two Interactive. Fortnite is a trademark of Epic Games. Minecraft is a trademark of Mojang Studios. Visuals in our clips are AI-generated illustrations and stylised recreations, not captured gameplay. Game names and marks belong to their owners and are used for identification and commentary only. ZAYRO CLIPS is not affiliated with, sponsored by or endorsed by any game publisher.",
   copy3h: "Music and third-party assets",
   copy3p: "Any third-party music, fonts or assets used in a clip remain the property of their owners and are used under their own terms.",
@@ -155,7 +155,7 @@ Object.assign(window.ZAYRO_I18N.en = window.ZAYRO_I18N.en || {}, {
   metaTitleTerms: "Terms — ZAYRO CLIPS",
   metaDescTerms: "The terms for using the ZAYRO CLIPS site: content ownership, acceptable use and limits of liability.",
   metaTitleCopyright: "Copyright — ZAYRO CLIPS",
-  metaDescCopyright: "Copyright and trademark notice for ZAYRO CLIPS, including game footage and third-party marks."
+  metaDescCopyright: "Copyright and trademark notice for ZAYRO CLIPS and the third-party marks it references."
 });
 Object.assign(window.ZAYRO_I18N.en = window.ZAYRO_I18N.en || {}, {
   pollOther: "Other",

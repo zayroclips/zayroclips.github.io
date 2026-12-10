@@ -176,8 +176,8 @@ Object.assign(window.ZAYRO_I18N.hi = window.ZAYRO_I18N.hi || {}, {
   copyrightTitle: "कॉपीराइट",
   copy1h: "अपना काम",
   copy1p: "ZAYRO किरदार, साइट का डिज़ाइन, ओरिजिनल आर्ट और इस साइट के लिखे लेख © ZAYRO CLIPS हैं। सारे अधिकार सुरक्षित।",
-  copy2h: "गेम फुटेज और मार्क",
-  copy2p: "GTA, Grand Theft Auto, Vice City और Rockstar Games Take-Two Interactive के ट्रेडमार्क हैं। Fortnite Epic Games का ट्रेडमार्क है। Minecraft Mojang Studios का ट्रेडमार्क है। गेम फुटेज कमेंट्री, रिव्यू और मनोरंजन के लिए दिखाया जाता है। ZAYRO CLIPS किसी गेम पब्लिशर से जुड़ा, स्पॉन्सर्ड या समर्थित नहीं है।",
+  copy2h: "तस्वीरें और मार्क्स",
+  copy2p: "GTA, Grand Theft Auto, Vice City और Rockstar Games Take-Two Interactive के ट्रेडमार्क हैं। Fortnite Epic Games का ट्रेडमार्क है। Minecraft Mojang Studios का ट्रेडमार्क है। हमारे क्लिप्स की तस्वीरें AI से बनी इलस्ट्रेशन और स्टाइलाइज़्ड रीक्रिएशन हैं, कैप्चर किया गया गेमप्ले नहीं। गेम के नाम और मार्क्स उनके मालिकों के हैं और सिर्फ़ पहचान और कमेंट्री के लिए इस्तेमाल होते हैं। ZAYRO CLIPS किसी गेम पब्लिशर से जुड़ा, स्पॉन्सर्ड या समर्थित नहीं है।",
   copy3h: "म्यूज़िक और तीसरे पक्ष की सामग्री",
   copy3p: "किसी क्लिप में इस्तेमाल हुआ तीसरे पक्ष का म्यूज़िक, फ़ॉन्ट या सामग्री उसके मालिकों की ही रहती है और उनकी शर्तों के तहत इस्तेमाल होती है।",
   copy4h: "अनुरोध",
@@ -203,7 +203,7 @@ Object.assign(window.ZAYRO_I18N.hi = window.ZAYRO_I18N.hi || {}, {
   metaTitleTerms: "शर्तें — ZAYRO CLIPS",
   metaDescTerms: "ZAYRO CLIPS साइट इस्तेमाल करने की शर्तें: कंटेंट का मालिकाना, स्वीकार्य इस्तेमाल और ज़िम्मेदारी की सीमाएँ।",
   metaTitleCopyright: "कॉपीराइट — ZAYRO CLIPS",
-  metaDescCopyright: "ZAYRO CLIPS के लिए कॉपीराइट और ट्रेडमार्क सूचना, जिसमें गेम फुटेज और तीसरे पक्ष के मार्क शामिल हैं।"
+  metaDescCopyright: "ZAYRO CLIPS और उसमें उल्लिखित तीसरे पक्ष के मार्क्स के लिए कॉपीराइट और ट्रेडमार्क सूचना।"
 });
 Object.assign(window.ZAYRO_I18N.hi = window.ZAYRO_I18N.hi || {}, {
   pollOther: "अन्य",
@@ -250,7 +250,7 @@ Object.assign(window.ZAYRO_I18N.hi = window.ZAYRO_I18N.hi || {}, {
 });
 Object.assign(window.ZAYRO_I18N.hi = window.ZAYRO_I18N.hi || {}, {
   footerNote: "ZAYRO CLIPS किसी गेम पब्लिशर से जुड़ा, स्पॉन्सर्ड या समर्थित नहीं है।",
-  copy2p: "GTA, Grand Theft Auto, Vice City और Rockstar Games, Take-Two Interactive के ट्रेडमार्क हैं। Fortnite, Epic Games का ट्रेडमार्क है। Minecraft, Mojang Studios का ट्रेडमार्क है। इस चैनल की क्लिप्स गेम से प्रेरित AI-निर्मित उदाहरणात्मक दृश्य हैं - ये गेम की रिकॉर्डेड फुटेज या आधिकारिक सामग्री नहीं हैं। ZAYRO CLIPS किसी भी गेम पब्लिशर से संबद्ध, प्रायोजित या समर्थित नहीं है।",
+  copy2p: "GTA, Grand Theft Auto, Vice City और Rockstar Games, Take-Two Interactive के ट्रेडमार्क हैं। Fortnite, Epic Games का ट्रेडमार्क है। Minecraft, Mojang Studios का ट्रेडमार्क है। हमारे क्लिप्स की तस्वीरें AI से बनी इलस्ट्रेशन और स्टाइलाइज़्ड रीक्रिएशन हैं, कैप्चर किया गया गेमप्ले नहीं। गेम के नाम और मार्क्स उनके मालिकों के हैं और सिर्फ़ पहचान और कमेंट्री के लिए इस्तेमाल होते हैं। ZAYRO CLIPS किसी भी गेम पब्लिशर से संबद्ध, प्रायोजित या समर्थित नहीं है।",
   term6h: "कोई उत्पाद या विज्ञापन नहीं",
   term6p: "यह साइट कुछ नहीं बेचती। इन पेजों पर कोई सशुल्क उत्पाद, बिक्री, सदस्यता या विज्ञापन नहीं है; चैनल का कोई भी समर्थन अन्य प्लेटफ़ॉर्म पर उनकी शर्तों के अनुसार होता है।"
 });
