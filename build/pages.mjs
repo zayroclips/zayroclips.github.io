@@ -344,6 +344,7 @@ pages.push({
     <section class="game-world fortnite" id="fortnite">
       <div class="wrap game-world-inner">
         <div class="game-world-copy"><p class="eyebrow"><span data-i18n="gameLabel">GAME</span> / 02</p><h2>FORTNITE</h2><p data-i18n="gameFortniteCopy">Drop in, build fast, clutch harder. Event coverage, clutch endings and the moments that decide a match in the last three seconds.</p><a class="text-link" href="videos.html" data-i18n="watchGame">WATCH THE CLIPS ↗</a></div>
+        <p class="game-epic-note" lang="en" dir="ltr">Portions of the materials used are trademarks and/or copyrighted works of Epic Games, Inc. All rights reserved by Epic. This material is not official and is not endorsed by Epic.</p>
         <div class="clip-grid game-clips" id="gameGrid-fortnite"></div>
       </div>
     </section>
@@ -541,7 +542,7 @@ pages.push(legal("copyright.html", "metaTitleCopyright", "Copyright — ZAYRO CL
   "Copyright and trademark notice for ZAYRO CLIPS, including game footage and third-party marks.",
   "copyrightTitle", "COPYRIGHT", [
     ["copy1h", "Own work", "copy1p", "The ZAYRO character, the site design, the original artwork and the written articles on this site are © ZAYRO CLIPS. All rights reserved."],
-    ["copy2h", "Game footage and marks", "copy2p", "GTA, Grand Theft Auto, Vice City and Rockstar Games are trademarks of Take-Two Interactive. Fortnite is a trademark of Epic Games. Minecraft is a trademark of Mojang Studios. Game footage appears for commentary, review and entertainment. ZAYRO CLIPS is not affiliated with, sponsored by or endorsed by any game publisher."],
+    ["copy2h", "Game footage and marks", "copy2p", "GTA, Grand Theft Auto, Vice City and Rockstar Games are trademarks of Take-Two Interactive. Fortnite is a trademark of Epic Games. Minecraft is a trademark of Mojang Studios. Visuals in our clips are AI-generated illustrations and stylised recreations, not captured gameplay. Game names and marks belong to their owners and are used for identification and commentary only. ZAYRO CLIPS is not affiliated with, sponsored by or endorsed by any game publisher."],
     ["copy3h", "Music and third-party assets", "copy3p", "Any third-party music, fonts or assets used in a clip remain the property of their owners and are used under their own terms."],
     ["copy4h", "Requests", "copy4p", "If you own a right in something on this site and want it credited or removed, use the contact page with the details and it will be handled."]
   ]));
