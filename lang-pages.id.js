@@ -166,7 +166,7 @@ Object.assign(window.ZAYRO_I18N.id = window.ZAYRO_I18N.id || {}, {
   term1h: "Memakai situs ini",
   term1p: "Kamu boleh melihat, menonton, dan membagikan tautan situs ini untuk keperluan pribadi dan nonkomersial. Jangan mengganggu situs, mengambil isinya secara massal, atau memakai kode dan gambarnya sebagai milikmu.",
   term2h: "Konten",
-  term2p: "Klip, gambar, karakter ZAYRO, dan teks di situs ini milik ZAYRO CLIPS kecuali dinyatakan lain. Nama game, rekaman, dan merek milik penerbitnya dan dipakai untuk komentar dan hiburan.",
+  term2p: "Klip, gambar, karakter ZAYRO, dan teks di situs ini milik ZAYRO CLIPS kecuali dinyatakan lain. Gambar di klip kami adalah ilustrasi buatan AI dan rekreasi bergaya, bukan gameplay yang direkam. Nama dan merek game milik pemiliknya dan hanya dipakai untuk identifikasi dan komentar.",
   term3h: "Jawaban komunitas",
   term3p: "Suara, penilaian, polling, dan ide yang kamu kirim bisa tampil di kanal atau dipakai menentukan apa yang dibuat berikutnya. Jangan kirim sesuatu yang melanggar hukum, kasar, atau milik orang lain.",
   term4h: "Ketersediaan",
@@ -255,5 +255,5 @@ Object.assign(window.ZAYRO_I18N.id = window.ZAYRO_I18N.id || {}, {
   term6p: "Situs ini tidak menjual apa pun. Tidak ada produk berbayar, penjualan, langganan, atau iklan di halaman ini; dukungan untuk kanal terjadi di platform lain sesuai ketentuannya."
 });
 Object.assign(window.ZAYRO_I18N.id = window.ZAYRO_I18N.id || {}, {
-  term2p: "Klip, karya seni, karakter ZAYRO, dan teks di situs ini milik ZAYRO CLIPS kecuali dinyatakan lain. Nama game dan merek dagang milik penerbitnya."
+  term2p: "Klip, karya seni, karakter ZAYRO, dan teks di situs ini milik ZAYRO CLIPS kecuali dinyatakan lain. Gambar di klip kami adalah ilustrasi buatan AI dan rekreasi bergaya, bukan gameplay yang direkam. Nama dan merek game milik pemiliknya dan hanya dipakai untuk identifikasi dan komentar."
 });

@@ -165,7 +165,7 @@ Object.assign(window.ZAYRO_I18N.de = window.ZAYRO_I18N.de || {}, {
   term1h: "Diese Seite nutzen",
   term1p: "Du darfst diese Seite für den persönlichen, nicht kommerziellen Gebrauch ansehen, Videos schauen und Links teilen. Störe die Seite nicht, scrape sie nicht massenhaft und verwende ihren Code oder ihre Grafiken nicht als deine eigenen.",
   term2h: "Inhalte",
-  term2p: "Clips, Grafiken, die ZAYRO-Figur und die Texte auf dieser Seite gehören ZAYRO CLIPS, sofern nicht anders angegeben. Spielnamen, Footage und Marken gehören ihren Publishern und werden für Kommentar und Unterhaltung verwendet.",
+  term2p: "Clips, Grafiken, die ZAYRO-Figur und die Texte auf dieser Seite gehören ZAYRO CLIPS, sofern nicht anders angegeben. Die Bilder in unseren Clips sind KI-generierte Illustrationen und stilisierte Nachstellungen, kein aufgenommenes Gameplay. Spielnamen und Marken gehören ihren Inhabern und werden nur zur Kennzeichnung und Kommentierung verwendet.",
   term3h: "Community-Antworten",
   term3p: "Stimmen, Bewertungen, Umfragen und Ideen, die du schickst, können im Kanal gezeigt werden oder mitentscheiden, was als Nächstes kommt. Schick nichts Rechtswidriges, Beleidigendes oder etwas, das jemand anderem gehört.",
   term4h: "Verfügbarkeit",
@@ -260,5 +260,5 @@ Object.assign(window.ZAYRO_I18N.de = window.ZAYRO_I18N.de || {}, {
   term6p: "Diese Seite verkauft nichts. Es gibt keine bezahlten Produkte, keine Verkäufe, keine Abos und keine Werbung auf diesen Seiten; Unterstützung für den Kanal findet auf anderen Plattformen nach deren Bedingungen statt."
 });
 Object.assign(window.ZAYRO_I18N.de = window.ZAYRO_I18N.de || {}, {
-  term2p: "Clips, Grafiken, die ZAYRO-Figur und die Texte auf dieser Seite gehören ZAYRO CLIPS, sofern nicht anders angegeben. Spielnamen und Marken gehören ihren Publishern."
+  term2p: "Clips, Grafiken, die ZAYRO-Figur und die Texte auf dieser Seite gehören ZAYRO CLIPS, sofern nicht anders angegeben. Die Bilder in unseren Clips sind KI-generierte Illustrationen und stilisierte Nachstellungen, kein aufgenommenes Gameplay. Spielnamen und Marken gehören ihren Inhabern und werden nur zur Kennzeichnung und Kommentierung verwendet."
 });

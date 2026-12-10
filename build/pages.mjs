@@ -533,7 +533,7 @@ pages.push(legal("terms.html", "metaTitleTerms", "Terms — ZAYRO CLIPS", "metaD
   "The terms for using the ZAYRO CLIPS site: content ownership, acceptable use and limits of liability.",
   "termsTitle", "TERMS", [
     ["term1h", "Using this site", "term1p", "You may browse, watch and share links to this site for personal, non-commercial use. Do not attempt to disrupt the site, scrape it at scale, or reuse its code or artwork as your own."],
-    ["term2h", "Content", "term2p", "Clips, artwork, the ZAYRO character and the text on this site belong to ZAYRO CLIPS unless stated otherwise. Game names, footage and trademarks belong to their publishers and are used for commentary and entertainment."],
+    ["term2h", "Content", "term2p", "Clips, artwork, the ZAYRO character and the text on this site belong to ZAYRO CLIPS unless stated otherwise. Visuals in our clips are AI-generated illustrations and stylised recreations, not captured gameplay. Game names and marks belong to their owners and are used for identification and commentary only."],
     ["term3h", "Community answers", "term3p", "Votes, ratings, polls and ideas you send may be shown on the channel or used to decide what gets made next. Do not send anything unlawful, abusive, or that belongs to someone else."],
     ["term4h", "Availability", "term4p", "The site is offered as it is, with no guarantee that it stays online or that every number is exact at every moment. Channel totals come from YouTube and can lag."],
     ["term5h", "Changes", "term5p", "These terms may change as the site changes. The current version always lives on this page."]

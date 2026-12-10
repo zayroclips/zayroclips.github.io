@@ -165,7 +165,7 @@ Object.assign(window.ZAYRO_I18N.fr = window.ZAYRO_I18N.fr || {}, {
   term1h: "Utiliser ce site",
   term1p: "Tu peux parcourir, regarder et partager des liens vers ce site pour un usage personnel et non commercial. N'essaie pas de perturber le site, de l'aspirer à grande échelle ou de réutiliser son code ou ses visuels comme les tiens.",
   term2h: "Contenus",
-  term2p: "Les clips, les visuels, le personnage ZAYRO et les textes de ce site appartiennent à ZAYRO CLIPS sauf mention contraire. Les noms de jeux, les images et les marques appartiennent à leurs éditeurs et sont utilisés à des fins de commentaire et de divertissement.",
+  term2p: "Les clips, les visuels, le personnage ZAYRO et les textes de ce site appartiennent à ZAYRO CLIPS sauf mention contraire. Les visuels de nos clips sont des illustrations générées par IA et des recréations stylisées, et non des séquences de jeu capturées. Les noms et les marques des jeux appartiennent à leurs propriétaires et servent uniquement à l'identification et au commentaire.",
   term3h: "Réponses de la communauté",
   term3p: "Les votes, notes, sondages et idées que tu envoies peuvent être montrés sur la chaîne ou servir à décider de la suite. N'envoie rien d'illégal, d'injurieux ou qui appartient à quelqu'un d'autre.",
   term4h: "Disponibilité",
@@ -257,5 +257,5 @@ Object.assign(window.ZAYRO_I18N.fr = window.ZAYRO_I18N.fr || {}, {
   term6p: "Ce site ne vend rien. Il n'y a ni produits payants, ni ventes, ni abonnements, ni publicité sur ces pages ; tout soutien à la chaîne se fait sur d'autres plateformes, selon leurs propres conditions."
 });
 Object.assign(window.ZAYRO_I18N.fr = window.ZAYRO_I18N.fr || {}, {
-  term2p: "Les clips, les visuels, le personnage ZAYRO et les textes de ce site appartiennent à ZAYRO CLIPS sauf mention contraire. Les noms de jeux et les marques appartiennent à leurs éditeurs."
+  term2p: "Les clips, les visuels, le personnage ZAYRO et les textes de ce site appartiennent à ZAYRO CLIPS sauf mention contraire. Les visuels de nos clips sont des illustrations générées par IA et des recréations stylisées, et non des séquences de jeu capturées. Les noms et les marques des jeux appartiennent à leurs propriétaires et servent uniquement à l'identification et au commentaire."
 });
