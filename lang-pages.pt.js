@@ -165,7 +165,7 @@ Object.assign(window.ZAYRO_I18N.pt = window.ZAYRO_I18N.pt || {}, {
   term1h: "Usar este site",
   term1p: "Você pode navegar, assistir e compartilhar links deste site para uso pessoal e não comercial. Não tente atrapalhar o site, extrair conteúdo em massa ou reutilizar o código ou as artes como suas.",
   term2h: "Conteúdo",
-  term2p: "Clipes, artes, o personagem ZAYRO e os textos deste site pertencem ao ZAYRO CLIPS salvo indicação contrária. Nomes de jogos, imagens e marcas pertencem às suas publicadoras e são usados para comentário e entretenimento.",
+  term2p: "Clipes, artes, o personagem ZAYRO e os textos deste site pertencem ao ZAYRO CLIPS salvo indicação contrária. As imagens dos nossos clipes são ilustrações geradas por IA e recriações estilizadas, não são gameplay capturado. Os nomes e as marcas dos jogos pertencem aos seus donos e são usados apenas para identificação e comentário.",
   term3h: "Respostas da comunidade",
   term3p: "Votos, avaliações, enquetes e ideias que você envia podem aparecer no canal ou ajudar a decidir o que vem depois. Não envie nada ilegal, ofensivo ou que pertença a outra pessoa.",
   term4h: "Disponibilidade",
@@ -258,5 +258,5 @@ Object.assign(window.ZAYRO_I18N.pt = window.ZAYRO_I18N.pt || {}, {
   term6p: "Este site não vende nada. Não há produtos pagos, vendas, assinaturas nem publicidade nestas páginas; qualquer apoio ao canal acontece em outras plataformas, sob os seus próprios termos."
 });
 Object.assign(window.ZAYRO_I18N.pt = window.ZAYRO_I18N.pt || {}, {
-  term2p: "Os clipes, as artes, o personagem ZAYRO e os textos deste site pertencem à ZAYRO CLIPS, salvo indicação em contrário. Nomes de jogos e marcas pertencem às suas publicadoras."
+  term2p: "Os clipes, as artes, o personagem ZAYRO e os textos deste site pertencem à ZAYRO CLIPS, salvo indicação em contrário. As imagens dos nossos clipes são ilustrações geradas por IA e recriações estilizadas, não são gameplay capturado. Os nomes e as marcas dos jogos pertencem aos seus donos e são usados apenas para identificação e comentário."
 });

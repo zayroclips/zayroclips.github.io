@@ -118,7 +118,7 @@ Object.assign(window.ZAYRO_I18N.en = window.ZAYRO_I18N.en || {}, {
   term1h: "Using this site",
   term1p: "You may browse, watch and share links to this site for personal, non-commercial use. Do not attempt to disrupt the site, scrape it at scale, or reuse its code or artwork as your own.",
   term2h: "Content",
-  term2p: "Clips, artwork, the ZAYRO character and the text on this site belong to ZAYRO CLIPS unless stated otherwise. Game names, footage and trademarks belong to their publishers and are used for commentary and entertainment.",
+  term2p: "Clips, artwork, the ZAYRO character and the text on this site belong to ZAYRO CLIPS unless stated otherwise. Visuals in our clips are AI-generated illustrations and stylised recreations, not captured gameplay. Game names and marks belong to their owners and are used for identification and commentary only.",
   term3h: "Community answers",
   term3p: "Votes, ratings, polls and ideas you send may be shown on the channel or used to decide what gets made next. Do not send anything unlawful, abusive, or that belongs to someone else.",
   term4h: "Availability",
@@ -210,5 +210,5 @@ Object.assign(window.ZAYRO_I18N.en = window.ZAYRO_I18N.en || {}, {
   term6p: "This site sells nothing. There are no paid products, no sales, no subscriptions and no advertising on these pages; any support for the channel happens on other platforms, under their own terms."
 });
 Object.assign(window.ZAYRO_I18N.en = window.ZAYRO_I18N.en || {}, {
-  term2p: "Clips, artwork, the ZAYRO character and the text on this site belong to ZAYRO CLIPS unless stated otherwise. Game names and trademarks belong to their publishers."
+  term2p: "Clips, artwork, the ZAYRO character and the text on this site belong to ZAYRO CLIPS unless stated otherwise. Visuals in our clips are AI-generated illustrations and stylised recreations, not captured gameplay. Game names and marks belong to their owners and are used for identification and commentary only."
 });

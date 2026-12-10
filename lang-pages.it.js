@@ -165,7 +165,7 @@ Object.assign(window.ZAYRO_I18N.it = window.ZAYRO_I18N.it || {}, {
   term1h: "Usare questo sito",
   term1p: "Puoi navigare, guardare e condividere link a questo sito per uso personale e non commerciale. Non provare a disturbare il sito, a scaricarlo in massa o a riusare il suo codice o le sue grafiche come tue.",
   term2h: "Contenuti",
-  term2p: "Clip, grafiche, il personaggio ZAYRO e i testi di questo sito appartengono a ZAYRO CLIPS salvo diversa indicazione. Nomi dei giochi, filmati e marchi appartengono ai loro editori e sono usati per commento e intrattenimento.",
+  term2p: "Clip, grafiche, il personaggio ZAYRO e i testi di questo sito appartengono a ZAYRO CLIPS salvo diversa indicazione. Le immagini dei nostri clip sono illustrazioni generate con l'IA e ricreazioni stilizzate, non gameplay registrato. I nomi e i marchi dei giochi appartengono ai loro proprietari e sono usati solo per identificazione e commento.",
   term3h: "Risposte della community",
   term3p: "Voti, valutazioni, sondaggi e idee che invii possono essere mostrati sul canale o usati per decidere cosa arriva dopo. Non inviare nulla di illegale, offensivo o che appartenga a qualcun altro.",
   term4h: "Disponibilità",
@@ -257,5 +257,5 @@ Object.assign(window.ZAYRO_I18N.it = window.ZAYRO_I18N.it || {}, {
   term6p: "Questo sito non vende nulla. Non ci sono prodotti a pagamento, vendite, abbonamenti o pubblicità in queste pagine; qualsiasi sostegno al canale avviene su altre piattaforme, secondo i loro termini."
 });
 Object.assign(window.ZAYRO_I18N.it = window.ZAYRO_I18N.it || {}, {
-  term2p: "I clip, le grafiche, il personaggio ZAYRO e i testi di questo sito appartengono a ZAYRO CLIPS salvo diversa indicazione. I nomi dei giochi e i marchi appartengono ai loro editori."
+  term2p: "I clip, le grafiche, il personaggio ZAYRO e i testi di questo sito appartengono a ZAYRO CLIPS salvo diversa indicazione. Le immagini dei nostri clip sono illustrazioni generate con l'IA e ricreazioni stilizzate, non gameplay registrato. I nomi e i marchi dei giochi appartengono ai loro proprietari e sono usati solo per identificazione e commento."
 });

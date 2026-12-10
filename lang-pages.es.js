@@ -165,7 +165,7 @@ Object.assign(window.ZAYRO_I18N.es = window.ZAYRO_I18N.es || {}, {
   term1h: "Usar este sitio",
   term1p: "Puedes navegar, ver y compartir enlaces a este sitio para uso personal y no comercial. No intentes interrumpir el sitio, extraerlo a gran escala ni reutilizar su código o sus gráficos como tuyos.",
   term2h: "Contenido",
-  term2p: "Los clips, los gráficos, el personaje ZAYRO y los textos de este sitio pertenecen a ZAYRO CLIPS salvo que se indique lo contrario. Los nombres de los juegos, las imágenes y las marcas pertenecen a sus editores y se usan con fines de comentario y entretenimiento.",
+  term2p: "Los clips, los gráficos, el personaje ZAYRO y los textos de este sitio pertenecen a ZAYRO CLIPS salvo que se indique lo contrario. Las imágenes de nuestros clips son ilustraciones generadas con IA y recreaciones estilizadas, no son gameplay capturado. Los nombres y las marcas de los juegos pertenecen a sus dueños y se usan solo para identificarlos y comentarlos.",
   term3h: "Respuestas de la comunidad",
   term3p: "Los votos, puntuaciones, encuestas e ideas que envíes pueden mostrarse en el canal o usarse para decidir qué se hace después. No envíes nada ilegal, ofensivo ni que pertenezca a otra persona.",
   term4h: "Disponibilidad",
@@ -257,5 +257,5 @@ Object.assign(window.ZAYRO_I18N.es = window.ZAYRO_I18N.es || {}, {
   term6p: "Este sitio no vende nada. No hay productos de pago, ventas, suscripciones ni publicidad en estas páginas; cualquier apoyo al canal ocurre en otras plataformas, bajo sus propias condiciones."
 });
 Object.assign(window.ZAYRO_I18N.es = window.ZAYRO_I18N.es || {}, {
-  term2p: "Los clips, las ilustraciones, el personaje ZAYRO y los textos de este sitio pertenecen a ZAYRO CLIPS salvo que se indique lo contrario. Los nombres de juegos y las marcas pertenecen a sus editores."
+  term2p: "Los clips, las ilustraciones, el personaje ZAYRO y los textos de este sitio pertenecen a ZAYRO CLIPS salvo que se indique lo contrario. Las imágenes de nuestros clips son ilustraciones generadas con IA y recreaciones estilizadas, no son gameplay capturado. Los nombres y las marcas de los juegos pertenecen a sus dueños y se usan solo para identificarlos y comentarlos."
 });
