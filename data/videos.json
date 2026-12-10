@@ -1,105 +1,142 @@
 {
- "updatedAt": "2026-12-09T21:07:34.107Z",
- "source": "youtube-rss",
+ "updatedAt": "2026-12-10T14:05:17.354Z",
+ "source": "youtube-rss+merge",
  "channelId": "UCbkBJHqhKCcBPc6uUTTG1fA",
  "videos": [
   {
+   "videoId": "bl5H8REiZLU",
+   "title": "FORTNITE GUIDE #05 | 5 Settings You Should Check Right Now | FORTNITE",
+   "game": "Fortnite",
+   "publishedAt": "2026-12-10T14:00:00+00:00",
+   "thumbnail": "https://i.ytimg.com/vi/bl5H8REiZLU/maxresdefault.jpg",
+   "type": "SHORTS",
+   "views": null
+  },
+  {
    "videoId": "_vNuJFJy6W4",
    "title": "FORTNITE GUIDE #04 | More Kills Don't Guarantee a Victory | FORTNITE",
+   "game": "Fortnite",
    "publishedAt": "2026-12-09T21:00:39+00:00",
-   "thumbnail": "https://i.ytimg.com/vi/_vNuJFJy6W4/hqdefault.jpg",
-   "game": "Fortnite"
+   "thumbnail": "https://i.ytimg.com/vi/_vNuJFJy6W4/maxresdefault.jpg",
+   "type": "SHORTS",
+   "views": null
   },
   {
    "videoId": "Q9USk4w_mAQ",
    "title": "GTA 6 GUIDE #16 | Heists and Robberies Explained: How They Work | GTA VI",
+   "game": "GTA VI",
    "publishedAt": "2026-12-09T20:00:17+00:00",
-   "thumbnail": "https://i.ytimg.com/vi/Q9USk4w_mAQ/hqdefault.jpg",
-   "game": "GTA VI"
+   "thumbnail": "https://i.ytimg.com/vi/Q9USk4w_mAQ/maxresdefault.jpg",
+   "type": "SHORTS",
+   "views": null
   },
   {
    "videoId": "yNfIEZc7rEs",
    "title": "GTA 6 GUIDE #15 | Missions 8-9 Walkthrough: Hey Arnold! Island Dreams | GTA VI",
+   "game": "GTA VI",
    "publishedAt": "2026-12-09T18:00:04+00:00",
-   "thumbnail": "https://i.ytimg.com/vi/yNfIEZc7rEs/hqdefault.jpg",
-   "game": "GTA VI"
+   "thumbnail": "https://i.ytimg.com/vi/yNfIEZc7rEs/maxresdefault.jpg",
+   "type": "SHORTS",
+   "views": null
   },
   {
    "videoId": "b_qRlaRC6zo",
    "title": "GTA 6 GUIDE #14 | Hardest Early Missions: How to Beat Them | GTA VI",
+   "game": "GTA VI",
    "publishedAt": "2026-12-09T16:00:06+00:00",
-   "thumbnail": "https://i.ytimg.com/vi/b_qRlaRC6zo/hqdefault.jpg",
-   "game": "GTA VI"
+   "thumbnail": "https://i.ytimg.com/vi/b_qRlaRC6zo/maxresdefault.jpg",
+   "type": "SHORTS",
+   "views": null
   },
   {
    "videoId": "Tvkpf3NWxu0",
    "title": "FORTNITE GUIDE #03 | Build vs Zero Build: Which Is Better? | FORTNITE",
+   "game": "Fortnite",
    "publishedAt": "2026-12-09T14:00:28+00:00",
-   "thumbnail": "https://i.ytimg.com/vi/Tvkpf3NWxu0/hqdefault.jpg",
-   "game": "Fortnite"
+   "thumbnail": "https://i.ytimg.com/vi/Tvkpf3NWxu0/maxresdefault.jpg",
+   "type": "SHORTS",
+   "views": null
   },
   {
    "videoId": "Le6mEr5aZBE",
    "title": "FORTNITE GUIDE #02 | Where Should You Land? Land Smarter! | FORTNITE",
+   "game": "Fortnite",
    "publishedAt": "2026-12-08T21:00:22+00:00",
-   "thumbnail": "https://i.ytimg.com/vi/Le6mEr5aZBE/hqdefault.jpg",
-   "game": "Fortnite"
+   "thumbnail": "https://i.ytimg.com/vi/Le6mEr5aZBE/maxresdefault.jpg",
+   "type": "SHORTS",
+   "views": null
   },
   {
    "videoId": "3NB72BExaoQ",
    "title": "GTA 6 GUIDE #13 | Hidden Secrets: 8 Easter Eggs You Probably Missed | GTA VI",
+   "game": "GTA VI",
    "publishedAt": "2026-12-08T20:00:20+00:00",
-   "thumbnail": "https://i.ytimg.com/vi/3NB72BExaoQ/hqdefault.jpg",
-   "game": "GTA VI"
+   "thumbnail": "https://i.ytimg.com/vi/3NB72BExaoQ/maxresdefault.jpg",
+   "type": "SHORTS",
+   "views": null
   },
   {
    "videoId": "HfAo1tP0bXQ",
    "title": "GTA 6 GUIDE #12 | Missions 6-7 Walkthrough: Unwanted Attention | GTA VI",
+   "game": "GTA VI",
    "publishedAt": "2026-12-08T18:00:10+00:00",
-   "thumbnail": "https://i.ytimg.com/vi/HfAo1tP0bXQ/hqdefault.jpg",
-   "game": "GTA VI"
+   "thumbnail": "https://i.ytimg.com/vi/HfAo1tP0bXQ/maxresdefault.jpg",
+   "type": "SHORTS",
+   "views": null
   },
   {
    "videoId": "RNiBbgNA3K0",
    "title": "GTA 6 GUIDE #11 | Missions 4-5 Walkthrough: Just a Scratch, Lab Fees | GTA VI",
+   "game": "GTA VI",
    "publishedAt": "2026-12-08T16:00:23+00:00",
-   "thumbnail": "https://i.ytimg.com/vi/RNiBbgNA3K0/hqdefault.jpg",
-   "game": "GTA VI"
+   "thumbnail": "https://i.ytimg.com/vi/RNiBbgNA3K0/maxresdefault.jpg",
+   "type": "SHORTS",
+   "views": null
   },
   {
    "videoId": "GUHhLx_bqjM",
    "title": "FORTNITE GUIDE #01 | 5 Mistakes That Get You Eliminated | FORTNITE",
+   "game": "Fortnite",
    "publishedAt": "2026-12-08T14:00:14+00:00",
-   "thumbnail": "https://i.ytimg.com/vi/GUHhLx_bqjM/hqdefault.jpg",
-   "game": "Fortnite"
+   "thumbnail": "https://i.ytimg.com/vi/GUHhLx_bqjM/maxresdefault.jpg",
+   "type": "SHORTS",
+   "views": null
   },
   {
    "videoId": "YdzRuWqBk20",
    "title": "GTA 6 GUIDE #10 | Snap Gun: How to Unlock It and Use It | GTA VI",
+   "game": "GTA VI",
    "publishedAt": "2026-12-07T20:00:15+00:00",
-   "thumbnail": "https://i.ytimg.com/vi/YdzRuWqBk20/hqdefault.jpg",
-   "game": "GTA VI"
+   "thumbnail": "https://i.ytimg.com/vi/YdzRuWqBk20/maxresdefault.jpg",
+   "type": "SHORTS",
+   "views": null
   },
   {
    "videoId": "lbblPYKiaIM",
    "title": "GTA 6 GUIDE #09 | Mission 3 Walkthrough: Gear Up (Step by Step) | GTA VI",
+   "game": "GTA VI",
    "publishedAt": "2026-12-07T18:00:39+00:00",
-   "thumbnail": "https://i.ytimg.com/vi/lbblPYKiaIM/hqdefault.jpg",
-   "game": "GTA VI"
+   "thumbnail": "https://i.ytimg.com/vi/lbblPYKiaIM/maxresdefault.jpg",
+   "type": "SHORTS",
+   "views": null
   },
   {
    "videoId": "9IUN8EY_S1M",
    "title": "GTA 6 GUIDE #08 | Mission 2 Walkthrough: Gone Fishing (Step by Step) | GTA VI",
+   "game": "GTA VI",
    "publishedAt": "2026-12-07T16:00:35+00:00",
-   "thumbnail": "https://i.ytimg.com/vi/9IUN8EY_S1M/hqdefault.jpg",
-   "game": "GTA VI"
+   "thumbnail": "https://i.ytimg.com/vi/9IUN8EY_S1M/maxresdefault.jpg",
+   "type": "SHORTS",
+   "views": null
   },
   {
    "videoId": "gpMgOVJZsqo",
    "title": "GTA 6 GUIDE #07 | Mission 1 Walkthrough: Prologue (Step by Step) | GTA VI",
+   "game": "GTA VI",
    "publishedAt": "2026-12-06T20:00:32+00:00",
-   "thumbnail": "https://i.ytimg.com/vi/gpMgOVJZsqo/hqdefault.jpg",
-   "game": "GTA VI"
+   "thumbnail": "https://i.ytimg.com/vi/gpMgOVJZsqo/maxresdefault.jpg",
+   "type": "SHORTS",
+   "views": null
   },
   {
    "videoId": "FIBE9PU2rwA",
