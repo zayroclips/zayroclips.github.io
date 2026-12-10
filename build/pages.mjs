@@ -13,6 +13,7 @@ import { dirname, join } from "node:path";
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "https://zayroclips.github.io/";
 const V = process.env.ASSET_V || new Date().toISOString().replace(/[-:T]/g, "").slice(0, 12);
+const TODAY = new Date().toISOString().slice(0, 10);
 
 const NAV = [
   ["index.html", "navHome", "Home", "home"],
@@ -131,7 +132,7 @@ ${body}
 
   <script src="config.js?v=${V}"></script>
   <script src="lang.js?v=${V}"></script>
-  <script src="lang-pages.js?v=${V}"></script>
+  <script src="lang-pages.en.js?v=${V}"></script>
   <script src="app.js?v=${V}" defer></script>
 </body>
 </html>
@@ -547,13 +548,30 @@ pages.push(legal("copyright.html", "metaTitleCopyright", "Copyright — ZAYRO CL
     ["copy4h", "Requests", "copy4p", "If you own a right in something on this site and want it credited or removed, use the contact page with the details and it will be handled."]
   ]));
 
-for (const p of pages) await writeFile(join(ROOT, p.file), shell(p), "utf8");
-
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${pages.map((p) => `  <url><loc>${SITE}${p.path}</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq></url>`).join("\n")}
+${pages.map((p) => `  <url><loc>${SITE}${p.path}</loc><lastmod>${TODAY}</lastmod><changefreq>weekly</changefreq></url>`).join("\n")}
 </urlset>
 `;
-await writeFile(join(ROOT, "sitemap.xml"), sitemap, "utf8");
-await writeFile(join(ROOT, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${SITE}sitemap.xml\n`, "utf8");
+const robots = `User-agent: *\nAllow: /\nDisallow: /office/\nSitemap: ${SITE}sitemap.xml\n`;
+
+/* Safety guard. The pages committed in the repo are the source of truth and
+   this template can fall behind them. Nothing is written when a file on disk
+   differs from what this build would produce, so a build can never replace
+   newer live markup with older markup. --force overwrites anyway. */
+const FORCE = process.argv.includes("--force");
+const outputs = pages
+  .map((p) => ({ file: p.file, next: shell(p) }))
+  .concat([{ file: "sitemap.xml", next: sitemap }, { file: "robots.txt", next: robots }]);
+const drifted = outputs.filter((o) => {
+  try { return readFileSync(join(ROOT, o.file), "utf8") !== o.next; } catch { return false; }
+});
+if (drifted.length && !FORCE) {
+  console.error(`Refusing to write: ${drifted.length} file(s) on disk differ from this template:`);
+  for (const o of drifted) console.error(`  ${o.file}`);
+  console.error("The pages in the repo are newer than this generator, so nothing was written.");
+  console.error("Re-run with --force to overwrite them anyway.");
+  process.exit(1);
+}
+for (const o of outputs) await writeFile(join(ROOT, o.file), o.next, "utf8");
 console.log(`Built ${pages.length} pages: ${pages.map((p) => p.file).join(", ")}`);
