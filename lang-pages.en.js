@@ -205,7 +205,7 @@ Object.assign(window.ZAYRO_I18N.en = window.ZAYRO_I18N.en || {}, {
 });
 Object.assign(window.ZAYRO_I18N.en = window.ZAYRO_I18N.en || {}, {
   footerNote: "ZAYRO CLIPS is not affiliated with, sponsored by or endorsed by any game publisher.",
-  copy2p: "GTA, Grand Theft Auto, Vice City and Rockstar Games are trademarks of Take-Two Interactive. Fortnite is a trademark of Epic Games. Minecraft is a trademark of Mojang Studios. The clips on this channel are AI-generated illustrative scenes inspired by games - they are not captured game footage and not official material. ZAYRO CLIPS is not affiliated with, sponsored by or endorsed by any game publisher.",
+  copy2p: "GTA, Grand Theft Auto, Vice City and Rockstar Games are trademarks of Take-Two Interactive. Fortnite is a trademark of Epic Games. Minecraft is a trademark of Mojang Studios. Visuals in our clips are AI-generated illustrations and stylised recreations, not captured gameplay. Game names and marks belong to their owners and are used for identification and commentary only. ZAYRO CLIPS is not affiliated with, sponsored by or endorsed by any game publisher.",
   term6h: "No products or advertising",
   term6p: "This site sells nothing. There are no paid products, no sales, no subscriptions and no advertising on these pages; any support for the channel happens on other platforms, under their own terms."
 });
