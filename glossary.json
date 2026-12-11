@@ -1,0 +1,619 @@
+{
+ "name": "ZAYRO OFFICE — القاموس الرسمي / Official glossary",
+ "version": "1.2",
+ "date": "2026-12-11",
+ "owner": "عبده — المحتوى والمواصفة",
+ "source": "office/office-db.enc (البيانات اللايف) — 10 أقسام و13 عضو",
+ "rule": "المرجع الوحيد للنصوص في الكود. أي نص جديد في /office/ يستخدم ar/en من هنا بالحرف. مفيش مصطلح بصيغتين.",
+ "changelog": [
+  "1.2: مبنية على القايمة الرسمية من office-db.enc — قسم risk بدل legal، قسم المنتجات، مينا اتضافت (qa)، مساعد الدعم الفني اتشال، وأقسام المكتبة القديمة اتسجلت كممنوعة.",
+  "1.1: قسم products بقى المنتجات."
+ ],
+ "terms": [
+  {
+   "key": "status.new",
+   "ar": "جديدة",
+   "en": "New",
+   "group": "status",
+   "where": "كارت المهمة",
+   "note": ""
+  },
+  {
+   "key": "status.doing",
+   "ar": "قيد التنفيذ",
+   "en": "In progress",
+   "group": "status",
+   "where": "كارت المهمة",
+   "note": ""
+  },
+  {
+   "key": "status.review",
+   "ar": "قيد المراجعة",
+   "en": "In review",
+   "group": "status",
+   "where": "كارت المهمة",
+   "note": "المعتمد بكلام المالك؛ «بانتظار المراجعة» ممنوعة."
+  },
+  {
+   "key": "status.done",
+   "ar": "مكتملة",
+   "en": "Done",
+   "group": "status",
+   "where": "كارت المهمة",
+   "note": "«تم» للمحادثة بس."
+  },
+  {
+   "key": "avail.available",
+   "ar": "متاح",
+   "en": "Available",
+   "group": "availability",
+   "where": "حلقة الحالة 3D",
+   "note": ""
+  },
+  {
+   "key": "avail.busy",
+   "ar": "مشغول",
+   "en": "Busy",
+   "group": "availability",
+   "where": "حلقة الحالة 3D",
+   "note": ""
+  },
+  {
+   "key": "avail.away",
+   "ar": "بعيد",
+   "en": "Away",
+   "group": "availability",
+   "where": "حلقة الحالة 3D",
+   "note": ""
+  },
+  {
+   "key": "dept.mgmt",
+   "ar": "الإدارة",
+   "en": "Management",
+   "group": "department",
+   "where": "الأقسام / 3D / المهام",
+   "note": ""
+  },
+  {
+   "key": "dept.content",
+   "ar": "الإنتاج والمحتوى",
+   "en": "Content",
+   "group": "department",
+   "where": "الأقسام / 3D / المهام",
+   "note": ""
+  },
+  {
+   "key": "dept.dev",
+   "ar": "التطوير",
+   "en": "Development",
+   "group": "department",
+   "where": "الأقسام / 3D / المهام",
+   "note": ""
+  },
+  {
+   "key": "dept.publish",
+   "ar": "النشر والتوزيع",
+   "en": "Publishing",
+   "group": "department",
+   "where": "الأقسام / 3D / المهام",
+   "note": ""
+  },
+  {
+   "key": "dept.qa",
+   "ar": "الجودة والمراجعة",
+   "en": "QA & Review",
+   "group": "department",
+   "where": "الأقسام / 3D / المهام",
+   "note": ""
+  },
+  {
+   "key": "dept.risk",
+   "ar": "المخاطر والقانوني",
+   "en": "Risk & Legal",
+   "group": "department",
+   "where": "الأقسام / 3D / المهام",
+   "note": ""
+  },
+  {
+   "key": "dept.sales",
+   "ar": "المبيعات والعملاء",
+   "en": "Sales & Clients",
+   "group": "department",
+   "where": "الأقسام / 3D / المهام",
+   "note": ""
+  },
+  {
+   "key": "dept.language",
+   "ar": "التدقيق اللغوي والعلاقات العامة",
+   "en": "Language & PR",
+   "group": "department",
+   "where": "الأقسام / 3D / المهام",
+   "note": ""
+  },
+  {
+   "key": "dept.it",
+   "ar": "تكنولوجيا المعلومات",
+   "en": "IT",
+   "group": "department",
+   "where": "الأقسام / 3D / المهام",
+   "note": ""
+  },
+  {
+   "key": "dept.products",
+   "ar": "المنتجات",
+   "en": "Products",
+   "group": "department",
+   "where": "الأقسام / 3D / المهام",
+   "note": ""
+  },
+  {
+   "key": "role.p-owner",
+   "ar": "جرجس — المالك",
+   "en": "Gerges — Owner",
+   "group": "role",
+   "dept": "mgmt",
+   "where": "الفريق / 3D / مالك المهمة",
+   "note": ""
+  },
+  {
+   "key": "role.p-admin",
+   "ar": "الوكيل — الإدارة — إدارة وتوزيع الشغل",
+   "en": "The Agent — Management — Operations",
+   "group": "role",
+   "dept": "mgmt",
+   "where": "الفريق / 3D / مالك المهمة",
+   "note": ""
+  },
+  {
+   "key": "role.p-mahmoud",
+   "ar": "محمود — مراجعة الجودة",
+   "en": "Mahmoud — QA gate",
+   "group": "role",
+   "dept": "qa",
+   "where": "الفريق / 3D / مالك المهمة",
+   "note": ""
+  },
+  {
+   "key": "role.p-sameh",
+   "ar": "سامح — تطوير اللعبة",
+   "en": "Sameh — Game dev lead",
+   "group": "role",
+   "dept": "dev",
+   "where": "الفريق / 3D / مالك المهمة",
+   "note": ""
+  },
+  {
+   "key": "role.p-speed",
+   "ar": "سبيد — يوتيوب وتيك توك",
+   "en": "Speed — YouTube & TikTok",
+   "group": "role",
+   "dept": "content",
+   "where": "الفريق / 3D / مالك المهمة",
+   "note": ""
+  },
+  {
+   "key": "role.p-youssef",
+   "ar": "يوسف — المحتوى والموقع",
+   "en": "Youssef — Content & Web",
+   "group": "role",
+   "dept": "publish",
+   "where": "الفريق / 3D / مالك المهمة",
+   "note": ""
+  },
+  {
+   "key": "role.p-sophia",
+   "ar": "صوفيا — التدقيق اللغوي والعلاقات العامة",
+   "en": "Sophia — Language & PR",
+   "group": "role",
+   "dept": "language",
+   "where": "الفريق / 3D / مالك المهمة",
+   "note": ""
+  },
+  {
+   "key": "role.p-mortada",
+   "ar": "مرتضى — المخاطر والقانوني",
+   "en": "Mortada — Risk & Legal",
+   "group": "role",
+   "dept": "risk",
+   "where": "الفريق / 3D / مالك المهمة",
+   "note": ""
+  },
+  {
+   "key": "role.p-shaer",
+   "ar": "الشاعر — مدير المنتجات",
+   "en": "Al-Shaer — Products Director",
+   "group": "role",
+   "dept": "products",
+   "where": "الفريق / 3D / مالك المهمة",
+   "note": ""
+  },
+  {
+   "key": "role.p-refaat",
+   "ar": "رفعت — تخطيط المشاريع",
+   "en": "Refaat — Planning",
+   "group": "role",
+   "dept": "products",
+   "where": "الفريق / 3D / مالك المهمة",
+   "note": ""
+  },
+  {
+   "key": "role.p-abdou",
+   "ar": "عبده — الموقع والنشر",
+   "en": "Abdullah — IT & Deploy",
+   "group": "role",
+   "dept": "it",
+   "where": "الفريق / 3D / مالك المهمة",
+   "note": ""
+  },
+  {
+   "key": "role.p-karim",
+   "ar": "كريم — منسق عام",
+   "en": "Karim — General Coordinator",
+   "group": "role",
+   "dept": "sales",
+   "where": "الفريق / 3D / مالك المهمة",
+   "note": ""
+  },
+  {
+   "key": "role.p-mina",
+   "ar": "مينا — اختبار اللعب",
+   "en": "Mina — Playtesting",
+   "group": "role",
+   "dept": "qa",
+   "where": "الفريق / 3D / مالك المهمة",
+   "note": ""
+  },
+  {
+   "key": "tab.home",
+   "ar": "الرئيسية",
+   "en": "Dashboard",
+   "group": "tab",
+   "where": "الناف بار",
+   "note": ""
+  },
+  {
+   "key": "tab.business",
+   "ar": "الأعمال",
+   "en": "Business",
+   "group": "tab",
+   "where": "الناف بار",
+   "note": ""
+  },
+  {
+   "key": "tab.finance",
+   "ar": "المالية",
+   "en": "Finance",
+   "group": "tab",
+   "where": "الناف بار",
+   "note": ""
+  },
+  {
+   "key": "tab.decisions",
+   "ar": "القرارات",
+   "en": "Approvals",
+   "group": "tab",
+   "where": "الناف بار",
+   "note": ""
+  },
+  {
+   "key": "tab.office",
+   "ar": "المكتب",
+   "en": "Office",
+   "group": "tab",
+   "where": "الناف بار",
+   "note": ""
+  },
+  {
+   "key": "tab.team",
+   "ar": "الفريق",
+   "en": "Team",
+   "group": "tab",
+   "where": "الناف بار",
+   "note": ""
+  },
+  {
+   "key": "tab.today",
+   "ar": "اليوم",
+   "en": "Today",
+   "group": "tab",
+   "where": "الناف بار",
+   "note": ""
+  },
+  {
+   "key": "tab.tasks",
+   "ar": "المهام",
+   "en": "Tasks",
+   "group": "tab",
+   "where": "الناف بار",
+   "note": ""
+  },
+  {
+   "key": "tab.clients",
+   "ar": "العملاء",
+   "en": "Clients",
+   "group": "tab",
+   "where": "الناف بار",
+   "note": ""
+  },
+  {
+   "key": "tab.reports",
+   "ar": "التقارير",
+   "en": "Reports",
+   "group": "tab",
+   "where": "الناف بار",
+   "note": ""
+  },
+  {
+   "key": "tab.admin",
+   "ar": "مكتب الإدارة",
+   "en": "Admin",
+   "group": "tab",
+   "where": "الناف بار",
+   "note": ""
+  },
+  {
+   "key": "tab.settings",
+   "ar": "الإعدادات",
+   "en": "Settings",
+   "group": "tab",
+   "where": "الناف بار",
+   "note": ""
+  },
+  {
+   "key": "report.daily",
+   "ar": "تقرير يومي",
+   "en": "Daily report",
+   "group": "report",
+   "where": "تاب التقارير",
+   "note": ""
+  },
+  {
+   "key": "report.weekly",
+   "ar": "تقرير أسبوعي",
+   "en": "Weekly report",
+   "group": "report",
+   "where": "تاب التقارير",
+   "note": ""
+  },
+  {
+   "key": "report.interactive",
+   "ar": "فحص تفاعلي",
+   "en": "Interactive check",
+   "group": "report",
+   "where": "تاب التقارير",
+   "note": ""
+  },
+  {
+   "key": "report.live",
+   "ar": "الأنشطة الحية",
+   "en": "Live activity",
+   "group": "report",
+   "where": "شريط أعلى الصفحة",
+   "note": ""
+  },
+  {
+   "key": "sla.avg",
+   "ar": "متوسط زمن المهمة",
+   "en": "Average task time",
+   "group": "sla",
+   "where": "بانل SLA",
+   "note": "آخر 7 أيام على المقفولين."
+  },
+  {
+   "key": "sla.over24",
+   "ar": "مهام عدّت 24 ساعة في المراجعة",
+   "en": "Tasks over 24h in review",
+   "group": "sla",
+   "where": "بانل SLA",
+   "note": ""
+  },
+  {
+   "key": "sla.closed7",
+   "ar": "مهام مقفولة آخر 7 أيام",
+   "en": "Tasks closed in last 7 days",
+   "group": "sla",
+   "where": "بانل SLA",
+   "note": ""
+  },
+  {
+   "key": "decision.auto",
+   "ar": "قرار إدارة تلقائي",
+   "en": "Automatic management decision",
+   "group": "decision",
+   "where": "سجل المهمة",
+   "note": ""
+  },
+  {
+   "key": "decision.list",
+   "ar": "قرارات الإدارة",
+   "en": "Management decisions",
+   "group": "decision",
+   "where": "البانل / تاب القرارات",
+   "note": ""
+  },
+  {
+   "key": "place.hq",
+   "ar": "المقر",
+   "en": "Headquarters",
+   "group": "place3d",
+   "where": "لافتة 3D",
+   "note": "«مكتب الشركة» ممنوعة في نصوص الواجهة."
+  },
+  {
+   "key": "place.reception",
+   "ar": "الاستقبال",
+   "en": "Reception",
+   "group": "place3d",
+   "where": "3D",
+   "note": ""
+  },
+  {
+   "key": "place.meeting",
+   "ar": "قاعة الاجتماعات",
+   "en": "Meeting room",
+   "group": "place3d",
+   "where": "3D",
+   "note": ""
+  },
+  {
+   "key": "place.board",
+   "ar": "المجلس",
+   "en": "Board room",
+   "group": "place3d",
+   "where": "3D",
+   "note": ""
+  },
+  {
+   "key": "place.pod",
+   "ar": "رُكن القسم",
+   "en": "Department pod",
+   "group": "place3d",
+   "where": "3D",
+   "note": ""
+  },
+  {
+   "key": "field.owner",
+   "ar": "المالك",
+   "en": "Owner",
+   "group": "field",
+   "where": "كارت المهمة",
+   "note": ""
+  },
+  {
+   "key": "field.dept",
+   "ar": "القسم",
+   "en": "Department",
+   "group": "field",
+   "where": "كارت المهمة",
+   "note": ""
+  },
+  {
+   "key": "field.due",
+   "ar": "تاريخ الاستحقاق",
+   "en": "Due date",
+   "group": "field",
+   "where": "كارت المهمة",
+   "note": ""
+  },
+  {
+   "key": "field.output",
+   "ar": "المخرج",
+   "en": "Output",
+   "group": "field",
+   "where": "كارت المهمة",
+   "note": ""
+  },
+  {
+   "key": "field.history",
+   "ar": "السجل",
+   "en": "History",
+   "group": "field",
+   "where": "كارت المهمة",
+   "note": ""
+  },
+  {
+   "key": "field.next",
+   "ar": "الخطوة التالية",
+   "en": "Next step",
+   "group": "field",
+   "where": "كارت المهمة",
+   "note": ""
+  },
+  {
+   "key": "field.stage",
+   "ar": "المرحلة التالية",
+   "en": "Next stage",
+   "group": "field",
+   "where": "كارت المهمة",
+   "note": ""
+  },
+  {
+   "key": "library.index",
+   "ar": "فهرس المكتبة",
+   "en": "Library index",
+   "group": "library",
+   "where": "المكتبة",
+   "note": ""
+  },
+  {
+   "key": "library.skill",
+   "ar": "مهارة",
+   "en": "Skill",
+   "group": "library",
+   "where": "المكتبة",
+   "note": ""
+  }
+ ],
+ "retired": [
+  {
+   "wrong": "بانتظار المراجعة",
+   "canonical": "قيد المراجعة",
+   "why": "كلام المالك هو الحكم."
+  },
+  {
+   "wrong": "تم / خلصت",
+   "canonical": "مكتملة",
+   "why": "لافتة حالة موحّدة."
+  },
+  {
+   "wrong": "مكتب الشركة",
+   "canonical": "المقر",
+   "why": "في نصوص الواجهة."
+  },
+  {
+   "wrong": "الموافقات",
+   "canonical": "القرارات",
+   "why": "التاب اسمه القرارات."
+  },
+  {
+   "wrong": "شغال",
+   "canonical": "قيد التنفيذ",
+   "why": "كلافتة حالة فقط."
+  },
+  {
+   "wrong": "بودة / pod",
+   "canonical": "رُكن القسم",
+   "why": "مصطلح إنجليزي."
+  },
+  {
+   "wrong": "المنتجات والمبيعات والعملاء",
+   "canonical": "المنتجات",
+   "why": "كان بيتلخبط مع المبيعات والعملاء."
+  },
+  {
+   "wrong": "legal (كود القسم)",
+   "canonical": "risk",
+   "why": "الكود الرسمي risk، الاسم المخاطر والقانوني."
+  },
+  {
+   "wrong": "إنتاج الفيديو الطويل",
+   "canonical": "الإنتاج والمحتوى",
+   "why": "قسم غير موجود."
+  },
+  {
+   "wrong": "الإنتاج والنشر",
+   "canonical": "الإنتاج والمحتوى + النشر والتوزيع",
+   "why": "قسمين منفصلين رسميًا (content وpublish)."
+  },
+  {
+   "wrong": "جدول النشر (كقسم)",
+   "canonical": "النشر والتوزيع",
+   "why": "مش قسم — تنظيم جوه قسم النشر."
+  },
+  {
+   "wrong": "الجودة والتقارير",
+   "canonical": "الجودة والمراجعة",
+   "why": "اسم المكتبة القديم؛ الرسمي qa = الجودة والمراجعة."
+  },
+  {
+   "wrong": "اللغة والترجمة",
+   "canonical": "التدقيق اللغوي والعلاقات العامة",
+   "why": "اسم المكتبة القديم؛ الرسمي language."
+  },
+  {
+   "wrong": "مساعد الدعم الفني",
+   "canonical": "—",
+   "why": "مش في بيانات المكتب الحالية؛ مش بيتضاف تاني."
+  }
+ ]
+}
