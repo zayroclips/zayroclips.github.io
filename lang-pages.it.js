@@ -259,3 +259,10 @@ Object.assign(window.ZAYRO_I18N.it = window.ZAYRO_I18N.it || {}, {
 Object.assign(window.ZAYRO_I18N.it = window.ZAYRO_I18N.it || {}, {
   term2p: "I clip, le grafiche, il personaggio ZAYRO e i testi di questo sito appartengono a ZAYRO CLIPS salvo diversa indicazione. Le immagini dei nostri clip sono illustrazioni generate con l'IA e ricreazioni stilizzate, non gameplay registrato. I nomi e i marchi dei giochi appartengono ai loro proprietari e sono usati solo per identificazione e commento."
 });
+Object.assign(window.ZAYRO_I18N.it = window.ZAYRO_I18N.it || {}, {
+  playEyebrow: "GIOCA NEL BROWSER",
+  playTitle: "Cairo Taxi",
+  playSub: "/ TAHRIR SQUARE",
+  playDesc: "Il nostro gioco nel browser: guida per le strade del Cairo, carica i passeggeri e completa le corse. Si apre su telefono e computer senza installare nulla.",
+  playBtn: "GIOCA ORA ↗"
+});

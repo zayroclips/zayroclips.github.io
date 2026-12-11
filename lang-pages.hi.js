@@ -257,3 +257,10 @@ Object.assign(window.ZAYRO_I18N.hi = window.ZAYRO_I18N.hi || {}, {
 Object.assign(window.ZAYRO_I18N.hi = window.ZAYRO_I18N.hi || {}, {
   term2p: "इस साइट की क्लिप्स, आर्टवर्क, ZAYRO चरित्र और टेक्स्ट ZAYRO CLIPS के हैं, जब तक कुछ और न कहा जाए। हमारे क्लिप्स की तस्वीरें AI से बनी इलस्ट्रेशन और स्टाइलाइज़्ड रीक्रिएशन हैं, कैप्चर किया गया गेमप्ले नहीं। गेम के नाम और मार्क्स उनके मालिकों के हैं और सिर्फ़ पहचान और कमेंट्री के लिए इस्तेमाल होते हैं।"
 });
+Object.assign(window.ZAYRO_I18N.hi = window.ZAYRO_I18N.hi || {}, {
+  playEyebrow: "ब्राउज़र में खेलें",
+  playTitle: "Cairo Taxi",
+  playSub: "/ TAHRIR SQUARE",
+  playDesc: "हमारा गेम ब्राउज़र में: काहिरा की सड़कों पर गाड़ी चलाओ, सवारी बैठाओ और सफ़र पूरे करो। फ़ोन और कंप्यूटर पर बिना डाउनलोड खुलता है।",
+  playBtn: "अभी खेलें ↗"
+});

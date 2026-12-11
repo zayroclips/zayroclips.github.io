@@ -257,3 +257,10 @@ Object.assign(window.ZAYRO_I18N.ja = window.ZAYRO_I18N.ja || {}, {
 Object.assign(window.ZAYRO_I18N.ja = window.ZAYRO_I18N.ja || {}, {
   term2p: "このサイトのクリップ、アートワーク、ZAYROキャラクター、テキストは、特に記載がない限りZAYRO CLIPSに帰属します。 私たちのクリップの映像はAIで生成したイラストと様式化した再現であり、実際に撮影したゲームプレイではありません。ゲーム名および商標は各所有者に帰属し、識別と解説の目的でのみ使用しています。"
 });
+Object.assign(window.ZAYRO_I18N.ja = window.ZAYRO_I18N.ja || {}, {
+  playEyebrow: "ブラウザでプレイ",
+  playTitle: "Cairo Taxi",
+  playSub: "/ TAHRIR SQUARE",
+  playDesc: "ブラウザで遊べるゲームです。カイロの街を走り、客を乗せてミッションをこなそう。スマホでもPCでもダウンロード不要で開けます。",
+  playBtn: "今すぐプレイ ↗"
+});

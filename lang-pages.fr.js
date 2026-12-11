@@ -259,3 +259,10 @@ Object.assign(window.ZAYRO_I18N.fr = window.ZAYRO_I18N.fr || {}, {
 Object.assign(window.ZAYRO_I18N.fr = window.ZAYRO_I18N.fr || {}, {
   term2p: "Les clips, les visuels, le personnage ZAYRO et les textes de ce site appartiennent à ZAYRO CLIPS sauf mention contraire. Les visuels de nos clips sont des illustrations générées par IA et des recréations stylisées, et non des séquences de jeu capturées. Les noms et les marques des jeux appartiennent à leurs propriétaires et servent uniquement à l'identification et au commentaire."
 });
+Object.assign(window.ZAYRO_I18N.fr = window.ZAYRO_I18N.fr || {}, {
+  playEyebrow: "JOUE DANS LE NAVIGATEUR",
+  playTitle: "Cairo Taxi",
+  playSub: "/ TAHRIR SQUARE",
+  playDesc: "Notre jeu dans le navigateur : roule dans les rues du Caire, prends des passagers et termine les courses. Il s'ouvre sur mobile et ordinateur, sans rien installer.",
+  playBtn: "JOUER MAINTENANT ↗"
+});

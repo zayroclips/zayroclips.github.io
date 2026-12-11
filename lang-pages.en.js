@@ -212,3 +212,10 @@ Object.assign(window.ZAYRO_I18N.en = window.ZAYRO_I18N.en || {}, {
 Object.assign(window.ZAYRO_I18N.en = window.ZAYRO_I18N.en || {}, {
   term2p: "Clips, artwork, the ZAYRO character and the text on this site belong to ZAYRO CLIPS unless stated otherwise. Visuals in our clips are AI-generated illustrations and stylised recreations, not captured gameplay. Game names and marks belong to their owners and are used for identification and commentary only."
 });
+Object.assign(window.ZAYRO_I18N.en = window.ZAYRO_I18N.en || {}, {
+  playEyebrow: "PLAY IN THE BROWSER",
+  playTitle: "Cairo Taxi",
+  playSub: "/ TAHRIR SQUARE",
+  playDesc: "Our game in the browser: drive the streets of Cairo, pick up passengers and finish the runs. It opens on phone and desktop with nothing to install.",
+  playBtn: "PLAY NOW ↗"
+});
