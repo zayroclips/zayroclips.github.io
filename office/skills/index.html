@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#08080d">
+<title>مكتبة مهارات مكتب جرجس — ZAYRO CLIPS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#08080d;--card:#12121a;--line:rgba(255,255,255,.09);--txt:#e9e9f2;--dim:#9a9ab0;--pink:#ff4d9d;--cyan:#68e4ed}
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#1b1030,transparent),var(--bg);color:var(--txt);font-family:Cairo,system-ui,sans-serif;line-height:1.85}
+  a{color:var(--cyan)}
+  .wrap{max-width:980px;margin:0 auto;padding:16px}
+  header.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0 14px;border-bottom:1px solid var(--line);margin-bottom:14px}
+  .brand{font-weight:900;letter-spacing:.5px}
+  .brand span{color:var(--pink)}
+  .btn{background:var(--pink);color:#12060c;border:0;border-radius:12px;padding:10px 16px;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
+  input,select{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#0e0e15;color:var(--txt);font-family:inherit;font-size:15px}
+  .lock{max-width:420px;margin:12vh auto;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px 20px}
+  .lock h1{font-size:18px;margin:0 0 4px}
+  .lock p{color:var(--dim);font-size:13px;margin:0 0 16px}
+  .err{color:#ff8080;font-size:13px;min-height:20px;margin-top:8px}
+  #app{display:none}
+  .layout{display:grid;grid-template-columns:260px 1fr;gap:16px}
+  @media(max-width:760px){.layout{grid-template-columns:1fr}}
+  nav.idx{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;position:sticky;top:10px;max-height:78vh;overflow:auto}
+  nav.idx h4{margin:12px 6px 6px;font-size:12px;color:var(--dim);letter-spacing:.4px}
+  nav.idx a{display:block;padding:9px 10px;border-radius:10px;color:var(--txt);text-decoration:none;font-size:14px}
+  nav.idx a:hover{background:rgba(255,255,255,.05)}
+  nav.idx a.on{background:rgba(255,77,157,.16);color:#fff}
+  article.doc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 18px;min-height:60vh}
+  article.doc h1{font-size:22px;margin:0 0 10px;line-height:1.5}
+  article.doc h2{font-size:18px;margin:22px 0 8px;color:#fff}
+  article.doc h3{font-size:16px;margin:16px 0 6px}
+  article.doc p{margin:0 0 12px;color:#dcdce8}
+  article.doc li{margin:0 0 6px}
+  article.doc code{background:#0c0c12;border:1px solid var(--line);padding:1px 6px;border-radius:6px;font-size:13px;direction:ltr;display:inline-block}
+  article.doc table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}
+  article.doc th,article.doc td{border:1px solid var(--line);padding:8px;text-align:right;vertical-align:top}
+  article.doc th{background:rgba(255,255,255,.04)}
+  article.doc blockquote{border-right:3px solid var(--pink);margin:10px 0;padding:6px 12px;color:var(--dim)}
+  article.doc hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+  .toolbar{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+  .toolbar input{flex:1;min-width:160px}
+  .muted{color:var(--dim);font-size:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">مكتبة مهارات <span>ZAYRO</span></div>
+    <div id="topActions"></div>
+  </header>
+
+  <section class="lock" id="lock">
+    <h1>🔐 المكتبة مقفولة</h1>
+    <p>اكتب كود المكتب نفسه — المكتبة بتفتح بنفس الكود.</p>
+    <input id="pw" type="password" placeholder="كود الدخول" autocomplete="current-password">
+    <div style="height:10px"></div>
+    <button class="btn" id="go" style="width:100%">فتح المكتبة</button>
+    <div class="err" id="err"></div>
+  </section>
+
+  <section id="app">
+    <div class="layout">
+      <nav class="idx" id="idx"></nav>
+      <div>
+        <div class="toolbar">
+          <input id="q" placeholder="دوّر على ملف…">
+          <button class="btn ghost" id="home">الفهرس</button>
+        </div>
+        <article class="doc" id="doc"></article>
+        <p class="muted" id="meta"></p>
+      </div>
+    </div>
+  </section>
+</div>
+<script>
+(function(){
+  var SALT = Uint8Array.from(atob('WmF5cm9PZmZpY2VPbmx5U2FsdDIwMjY='), function(c){return c.charCodeAt(0);});
+  var ITER = 310000, KNAME='zayro.office.key.v1', DATA=null, KEY=null;
+  var GROUPS = {index:'الفهرس', dept:'الأقسام', people:'الموظفين', template:'القالب'};
+  function $(id){return document.getElementById(id);}
+  function b64(s){var bin=atob(s),a=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return a;}
+  function derive(pw){
+    var enc=new TextEncoder();
+    return crypto.subtle.importKey('raw',enc.encode(pw),{name:'PBKDF2'},false,['deriveKey']).then(function(km){
+      return crypto.subtle.deriveKey({name:'PBKDF2',salt:SALT,iterations:ITER,hash:'SHA-256'},km,{name:'AES-GCM',length:256},true,['decrypt']);
+    });
+  }
+  function open(k){
+    return fetch('skills.enc?t='+Date.now(),{cache:'no-store'}).then(function(r){ if(!r.ok) throw new Error('http '+r.status); return r.json(); })
+      .then(function(env){
+        return crypto.subtle.decrypt({name:'AES-GCM',iv:b64(env.iv)},k,b64(env.ct));
+      }).then(function(buf){ return JSON.parse(new TextDecoder().decode(buf)); });
+  }
+  function render(){
+    var idx=$('idx'), html='';
+    ['index','dept','people','template'].forEach(function(g){
+      var docs=(DATA.docs||[]).filter(function(d){return d.group===g;});
+      if(!docs.length) return;
+      html += '<h4>'+GROUPS[g]+'</h4>';
+      docs.forEach(function(d){
+        html += '<a href="#'+d.slug+'" data-slug="'+d.slug+'">'+d.title+'</a>';
+      });
+    });
+    idx.innerHTML = html;
+    show(location.hash.replace('#','') || (DATA.docs[0] && DATA.docs[0].slug));
+  }
+  function show(slug){
+    var d=(DATA.docs||[]).filter(function(x){return x.slug===slug;})[0] || (DATA.docs||[])[0];
+    if(!d) return;
+    $('doc').innerHTML = d.html;
+    Array.prototype.forEach.call(document.querySelectorAll('nav.idx a'), function(a){
+      a.className = (a.getAttribute('data-slug')===d.slug) ? 'on' : '';
+    });
+    $('meta').textContent = 'آخر تحديث: ' + (DATA.updated_at||'') + ' · ' + (DATA.docs||[]).length + ' ملف';
+    window.scrollTo(0,0);
+  }
+  function boot(key,data){
+    KEY=key; DATA=data;
+    try{ var raw=key?null:null; }catch(e){}
+    $('lock').style.display='none'; $('app').style.display='block';
+    render();
+    window.addEventListener('hashchange',function(){ show(location.hash.replace('#','')); });
+    $('home').onclick=function(){ location.hash=''; show((DATA.docs||[])[0].slug); };
+    $('q').oninput=function(){
+      var q=this.value.trim();
+      if(!q){ Array.prototype.forEach.call(document.querySelectorAll('nav.idx a'),function(a){a.style.display=''}); return; }
+      Array.prototype.forEach.call(document.querySelectorAll('nav.idx a'),function(a){
+        a.style.display = a.textContent.indexOf(q)>-1 ? '' : 'none';
+      });
+    };
+  }
+  $('go').onclick=function(){
+    var v=$('pw').value; if(!v) return;
+    $('err').textContent=''; $('go').disabled=true;
+    derive(v).then(function(k){ return open(k).then(function(d){ return {k:k,d:d}; }); })
+      .then(function(r){
+        crypto.subtle.exportKey('raw',r.k).then(function(raw){
+          var s='',a=new Uint8Array(raw); for(var i=0;i<a.length;i++) s+=String.fromCharCode(a[i]);
+          try{ sessionStorage.setItem(KNAME,btoa(s)); }catch(e){}
+        });
+        boot(r.k,r.d);
+      })
+      .catch(function(){ $('err').textContent='الكود غلط. جرّب تاني.'; $('go').disabled=false; });
+  };
+  $('pw').addEventListener('keydown',function(e){ if(e.key==='Enter') $('go').click(); });
+})();
+</script>
+</body>
+</html>
