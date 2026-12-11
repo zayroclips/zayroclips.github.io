@@ -30,7 +30,7 @@
       .replace(/[\u0623\u0625\u0622]/g, "\u0627")
       .replace(/\u0649/g, "\u064A")
       .replace(/\u0629/g, "\u0647")
-      .replace(/[^\p{L}\p{N}#\s]/gu, " ")
+      .replace(/[^\p{L}\p{M}\p{N}#\s]/gu, " ")
       .replace(/\s+/g, " ")
       .trim();
   }

@@ -104,7 +104,7 @@
       } },
 
     { id: "about",
-      kw: ["about", "who are you", "what is zayro", "zayro clips", "site", "website", "موقع", "صفحة", "seite", "sitio", "site web", "sito", "сайт", "サイト", "साइट", "situs", "شركة", "القناة", "ايه هو", "über", "was ist", "acerca", "qué es", "à propos", "qu'est-ce", "su", "che cos", "über uns", "о канале", "что такое", "とは", "何の", "क्या है", "tentang", "apa itu", "sobre", "o que é", "что за"],
+      kw: ["about", "who are you", "what is zayro", "zayro clips", "site", "website", "موقع", "صفحة", "seite", "sitio", "site web", "sito", "сайт", "サイト", "साइट", "situs", "شركة", "القناة", "ايه هو زايرو", "الموقع بيقدم ايه", "was ist zayro", "was ist die seite", "worum geht es", "acerca", "qué es zayro", "qué es esta página", "de qué trata", "à propos", "qu'est-ce que zayro", "c'est quoi ce site", "de quoi parle", "su", "che cos'è zayro", "che cos'è questo sito", "di cosa parla", "über uns", "о канале", "что такое zayro", "что за сайт", "о чём сайт", "とは", "ザイロとは", "何のサイト", "どんなサイト", "साइट क्या है", "zayro क्या है", "यह साइट क्या है", "tentang", "apa itu zayro", "apa itu situs ini", "situs ini apa", "sobre", "o que é zayro", "o que é este site"],
       a: {
         ar: "ZAYRO CLIPS قناة جيمنج وموقع: أدلة GTA 6 خطوة بخطوة، لحظات فورتنايت، ومشاهد معمولة بالـ AI مستوحاة من الألعاب. الموقع: " + SITE,
         en: "ZAYRO CLIPS is a gaming channel and site: step-by-step GTA 6 guides, Fortnite moments and AI-made illustrative scenes inspired by the games. Site: " + SITE,
@@ -152,7 +152,7 @@
       } },
 
     { id: "guides",
-      kw: ["guide", "walkthrough", "mission", "دليل", "شرح", "مهمة", "مهام", "دليل كامل", "anleitung", "komplettlösung", "mission", "guía", "guia", "misión", "guide", "solution", "guida", "missione", "missão", "гайд", "прохождение", "миссия", "ガイド", "攻略", "ミッション", "गाइड", "मिशन", "panduan", "misi"],
+      kw: ["guide", "walkthrough", "mission", "دليل", "شرح", "مهمة", "مهام", "anleitung", "komplettlösung", "mission", "guía", "guia", "misión", "guide", "solution", "guida", "missione", "missão", "гайд", "прохождение", "миссия", "ガイド", "攻略", "ミッション", "गाइड", "मिशन", "panduan", "misi"],
       a: {
         ar: "سلسلة أدلة GTA 6 على القناة: مشي المهمات خطوة بخطوة، الأسرار، والإعدادات. كلها متجمعة في صفحة البلاي ليست: " + SITE + "playlists.html — ولو عايز حلقة معينة اكتبلي مثلًا «دليل GTA 7».",
         en: "The GTA 6 guide series runs on the channel: mission walkthroughs, secrets and settings. They're collected on the playlists page: " + SITE + "playlists.html — ask me e.g. \"GTA guide 7\" for one episode.",
@@ -168,7 +168,7 @@
       } },
 
     { id: "blog",
-      kw: ["blog", "article", "articles", "read", "مدونة", "مقال", "مقالات", "اقرا", "أقرا", "artikel", "beitrag", "lesen", "artículo", "articulo", "leer", "article", "lire", "articolo", "articol", "leggi", "artigo", "ler", "стать", "чита", "記事", "読", "लेख", "पढ़", "artikel", "baca"],
+      kw: ["blog", "article", "articles", "مدونة", "مقال", "مقالات", "artikel", "beitrag", "artículo", "articulo", "article", "articolo", "articol", "artigo", "стать", "記事", "लेख", "artikel", "ब्लॉग", "блог", "ブログ"],
       a: {
         ar: "في المدونة ٥ مقالات: GTA 6، تفاصيل شوارع فايس سيتي، إزاي بنصوّر الكليبات، لحظات الكلاتش، وليه بنضحك على الفيلز. كل مقال متاح بالـ١١ لغة: " + SITE + "blog.html",
         en: "The blog has five articles: GTA 6, the details on Vice City's streets, how the clips get recorded, clutch moments, and why fail clips make us laugh. Every article is readable in all 11 languages: " + SITE + "blog.html",
@@ -200,7 +200,7 @@
       } },
 
     { id: "socials",
-      kw: ["social", "x.com", "twitter", "tiktok", "instagram", "telegram", "follow", "سوشيال", "تويتر", "تيك توك", "انستجرام", "تليجرام", "تابع", "sozial", "folgen", "redes", "seguir", "réseaux", "suivre", "social", "segui", "redes sociais", "соцсет", "подписаться", "телеграм", "sns", "フォロー", "सोशल", "फॉलो", "medsos", "sosial", "ikuti"],
+      kw: ["social", "x.com", "twitter", "tiktok", "instagram", "telegram", "سوشيال", "تويتر", "تيك توك", "انستجرام", "تليجرام", "sozial", "redes", "réseaux", "social", "redes sociais", "соцсет", "телеграм", "sns", "सोशल", "medsos", "sosial", "follow", "تابع", "folgen", "seguir", "suivre", "segui", "подписаться", "フォロー", "फॉलो", "ikuti"],
       a: {
         ar: "تلاقينا على: يوتيوب " + YT + " · إكس " + X + " · تيك توك " + TT + " · إنستجرام " + IG + " · تليجرام " + TG,
         en: "Find us on: YouTube " + YT + " · X " + X + " · TikTok " + TT + " · Instagram " + IG + " · Telegram " + TG,
@@ -216,7 +216,7 @@
       } },
 
     { id: "contact",
-      kw: ["contact", "email", "message", "reach", "business", "تواصل", "اتصل", "رسالة", "ايميل", "بريد", "kontakt", "nachricht", "contacto", "mensaje", "contato", "mensagem", "contatti", "contatt", "messaggio", "контакт", "связ", "сообщени", "お問い合わせ", "連絡", "संपर्क", "संदेश", "kontak", "hubungi", "falo", "falar", "contactar", "contatt", "pesan"],
+      kw: ["contact", "email", "message", "reach", "business", "تواصل", "اتصل", "رسالة", "ايميل", "بريد", "kontakt", "contacto", "mensaje", "contato", "mensagem", "contatti", "contatt", "messaggio", "контакт", "связ", "сообщени", "お問い合わせ", "連絡", "संपर्क", "संदेश", "kontak", "hubungi", "falo", "falar", "contactar", "contatt", "pesan"],
       a: {
         ar: "للتواصل فيه فورم في صفحة التواصل: " + SITE + "contact.html — ولو عايز تصوّت أو تعلّق على كليب، استخدم صفحة المجتمع: " + SITE + "community.html",
         en: "For contact there's a form on the contact page: " + SITE + "contact.html — to vote or comment on a clip, use the community page: " + SITE + "community.html",
@@ -248,7 +248,7 @@
       } },
 
     { id: "langs",
-      kw: ["language", "languages", "translate", "لغة", "لغات", "ترجمة", "sprache", "sprachen", "idioma", "idiomas", "langue", "langues", "lingua", "lingue", "idioma", "язык", "языки", "言語", "भाषा", "bahasa", "dil"],
+      kw: ["language", "languages", "لغة", "لغات", "sprache", "sprachen", "idioma", "idiomas", "langue", "langues", "lingua", "lingue", "idioma", "язык", "языки", "言語", "भाषा", "bahasa", "dil"],
       a: {
         ar: "الموقع متاح بـ١١ لغة: العربية، English، Deutsch، Español، Français، हिन्दी، Indonesia، Italiano، 日本語، Português، Русский. غيّر اللغة من قائمة اللغة في الهيدر.",
         en: "The site comes in 11 languages: العربية, English, Deutsch, Español, Français, हिन्दी, Indonesia, Italiano, 日本語, Português, Русский. Switch from the language menu in the header.",
@@ -264,7 +264,7 @@
       } },
 
     { id: "videos",
-      kw: ["clip", "clips", "video", "videos", "watch", "كليب", "كليبات", "فيديو", "فيديوهات", "شاهد", "مقاطع", "video", "videos", "ansehen", "ver", "regarder", "guardare", "assistir", "видео", "смотреть", "動画", "見る", "वीडियो", "देख", "tonton"],
+      kw: ["clip", "video", "كليب", "فيديو", "شاهد", "مقاطع", "видео", "動画", "वीडियो"],
       a: {
         ar: "كل الكليبات في صفحة المقاطع: " + SITE + "videos.html — وبتحمّل الأرقام لايف من يوتيوب، وممكن تدوّر بالاسم أو تدوّر على لعبة معينة.",
         en: "Every clip is on the clips page: " + SITE + "videos.html — the numbers load live from YouTube, and you can search by name or filter by game.",
