@@ -53,7 +53,7 @@
       err: "У меня что-то пошло не так. Попробуйте ещё раз." }
   };
 
-  var SITE = "https://zayroclips.github.io/";
+  var SITE = "https://zayroclips.pages.dev/";
   var YT = "https://youtube.com/@zayroclips-w5o";
   var X = "https://x.com/ZayroClips1";
   var TT = "https://www.tiktok.com/@zayro.clips1";
