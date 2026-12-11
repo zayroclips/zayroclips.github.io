@@ -236,3 +236,10 @@ Object.assign(window.ZAYRO_I18N.ar = window.ZAYRO_I18N.ar || {}, {
 Object.assign(window.ZAYRO_I18N.ar = window.ZAYRO_I18N.ar || {}, {
   term2p: "المقاطع والرسومات وشخصية ZAYRO والنصوص على الموقع دي ملك ZAYRO CLIPS إلا لو مكتوب غير كده. الصور في مقاطعنا رسومات معمولة بالـ AI وإعادة تصوير بأسلوب فني، مش لقطات مسجّلة من اللعب. أسماء الألعاب وعلاماتها ملك أصحابها وبتتستخدم للتعريف والتعليق بس."
 });
+Object.assign(window.ZAYRO_I18N.ar = window.ZAYRO_I18N.ar || {}, {
+  playEyebrow: "العب في المتصفح",
+  playTitle: "تاكسي القاهرة",
+  playSub: "/ Cairo Taxi",
+  playDesc: "لعبتنا على المتصفح: سوّق في شوارع القاهرة، شيل الزباين، وخلّص المشاوير. بتفتح على الموبايل والكمبيوتر من غير تحميل.",
+  playBtn: "العب دلوقتي ↗"
+});

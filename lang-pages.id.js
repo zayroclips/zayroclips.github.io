@@ -257,3 +257,10 @@ Object.assign(window.ZAYRO_I18N.id = window.ZAYRO_I18N.id || {}, {
 Object.assign(window.ZAYRO_I18N.id = window.ZAYRO_I18N.id || {}, {
   term2p: "Klip, karya seni, karakter ZAYRO, dan teks di situs ini milik ZAYRO CLIPS kecuali dinyatakan lain. Gambar di klip kami adalah ilustrasi buatan AI dan rekreasi bergaya, bukan gameplay yang direkam. Nama dan merek game milik pemiliknya dan hanya dipakai untuk identifikasi dan komentar."
 });
+Object.assign(window.ZAYRO_I18N.id = window.ZAYRO_I18N.id || {}, {
+  playEyebrow: "MAIN DI BROWSER",
+  playTitle: "Cairo Taxi",
+  playSub: "/ TAHRIR SQUARE",
+  playDesc: "Game kami di browser: berkendara di jalan Kairo, antar penumpang dan selesaikan perjalanan. Terbuka di ponsel dan komputer tanpa unduhan.",
+  playBtn: "MAIN SEKARANG ↗"
+});
