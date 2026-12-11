@@ -44,11 +44,11 @@ function head({ page, title, desc, titleKey, descKey, path }) {
   <meta name="theme-color" content="#09090d">
   <title>${title}</title>
   <meta name="description" content="${desc}" data-i18n-content="${descKey}">
-  <link rel="canonical" href="${SITE}${path}">
+  <link rel="canonical" href="${SITE}${urlPath}">
   <meta property="og:type" content="website">
   <meta property="og:title" content="${title}" data-i18n-content="${titleKey}">
   <meta property="og:description" content="${desc}" data-i18n-content="${descKey}">
-  <meta property="og:url" content="${SITE}${path}">
+  <meta property="og:url" content="${SITE}${urlPath}">
   <meta property="og:image" content="${SITE}assets/og-cover.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="${SITE}assets/og-cover.jpg">
@@ -122,6 +122,7 @@ ${body}
         <a href="copyright.html" data-i18n="footerCopyright">Copyright</a>
       </div>
     </div>
+        <p class="game-epic-note footer-epic" lang="en" dir="ltr">Portions of the materials used are trademarks and/or copyrighted works of Epic Games, Inc. All rights reserved by Epic. This material is not official and is not endorsed by Epic.</p>
     <div class="footer-bottom">© <span id="year"></span> ZAYRO CLIPS · <span data-i18n="footerNote">ZAYRO CLIPS is not affiliated with, sponsored by or endorsed by any game publisher.</span></div>
   </footer>
 
@@ -548,9 +549,10 @@ pages.push(legal("copyright.html", "metaTitleCopyright", "Copyright — ZAYRO CL
     ["copy4h", "Requests", "copy4p", "If you own a right in something on this site and want it credited or removed, use the contact page with the details and it will be handled."]
   ]));
 
+const urlPath = (f) => (f === 'index.html' ? '' : String(f).replace(/\.html$/, ''));
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${pages.map((p) => `  <url><loc>${SITE}${p.path}</loc><lastmod>${TODAY}</lastmod><changefreq>weekly</changefreq></url>`).join("\n")}
+${pages.map((p) => `  <url><loc>${SITE}${urlPath(p.path)}</loc><lastmod>${TODAY}</lastmod><changefreq>weekly</changefreq></url>`).join("\n")}
 </urlset>
 `;
 const robots = `User-agent: *\nAllow: /\nDisallow: /office/\nSitemap: ${SITE}sitemap.xml\n`;
