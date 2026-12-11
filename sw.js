@@ -4,7 +4,7 @@
      can never be pinned to an old copy of app.js or config.js;
    - images are cache-first (they never change under the same name);
    - the cache name carries a version, and activation deletes every other cache. */
-const VERSION = "2026-12-11-v12-4";
+const VERSION = "2026-12-11-v12-5";
 const CACHE = "zayro-clips-" + VERSION;
 const CORE = [
   "./", "./index.html", "./videos.html", "./playlists.html", "./games.html", "./blog.html",
@@ -27,7 +27,11 @@ self.addEventListener("install", (event) => {
 self.addEventListener("activate", (event) => {
   event.waitUntil((async () => {
     const keys = await caches.keys();
-    await Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)));
+    /* Cairo Taxi (/cairo-taxi/) has its own service worker and its own caches,
+       named ct4-*. The root scope covers that path, so deleting "every cache
+       that is not mine" used to wipe the game's caches and leave it stuck on
+       the loading screen. Never touch ct4-*. */
+    await Promise.all(keys.filter((k) => k !== CACHE && !k.startsWith("ct4-")).map((k) => caches.delete(k)));
     await self.clients.claim();
   })());
 });
