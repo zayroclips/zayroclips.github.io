@@ -294,34 +294,26 @@
     return changed;
   }
 
+  var _slaAt = 0, _slaBusy = false;
+  /* قرار الـ24 ساعة بقى في الملف المشترك على توقيت السيرفر (OfficeDB.sla).
+     هنا بنستدعيها بس: مفيش حساب محلي، ومفيش قرار من ساعة الجهاز، والقرار ليه id ثابت
+     فلو أكتر من متصفح نادى في نفس اللحظة، أول واحد بيكتب والباقي بيلاقيه موجود. */
   function sla() {
-    normalizeTasks();
-    var now = Date.now(), changed = false, made = [];
-    state.tasks.forEach(function (t) {
-      if (t.status !== 'review' || !t.reviewSince) return;
-      var since = Date.parse(t.reviewSince);
-      if (!isFinite(since)) return;
-      var hrs = (now - since) / 3600000;
-      if (hrs <= SLA_HOURS) return;
-      var at = new Date().toISOString();
-      t.status = 'doing';
-      t.reviewSince = null;
-      t.history = t.history || [];
-      t.history.push({ at: at, from: t.dept, to: t.dept, by: 'الإدارة', what: 'قرار إدارة تلقائي: عدّت 24 ساعة في المراجعة', next: t.owner });
-      made.push({ at: at, id: t.id, title: t.title, hours: Math.round(hrs), owner: t.owner });
-      changed = true;
-    });
-    if (made.length) {
-      state.mgmtDecisions = (state.mgmtDecisions || []).concat(made).slice(-100);
-      state.activity = state.activity || [];
-      made.forEach(function (d) {
-        state.activity.unshift({ at: d.at, text: 'قرار إدارة تلقائي: ' + d.title + ' رجعت قيد التنفيذ بعد ' + d.hours + ' ساعة في المراجعة' });
-        if (window.OfficeStore) OfficeStore.log('قرار إدارة تلقائي: ' + d.title + ' رجعت قيد التنفيذ بعد ' + d.hours + ' ساعة في المراجعة');
-      });
-      changed = true;
-    }
-    if (changed) { save(true); if (window.OfficeRender) window.OfficeRender.renderAll(); }
-    return made;
+    if (!(window.OfficeDB && typeof OfficeDB.sla === 'function')) return [];
+    var tok = (typeof OfficeDB.token === 'function') ? OfficeDB.token() : null;
+    if (!tok) return [];                       /* مش كاتب → مفيش قرار */
+    var now = Date.now();
+    if (_slaBusy || (now - _slaAt) < 10 * 60 * 1000) return [];   /* مرة كل 10 دقايق بالكتير */
+    _slaBusy = true; _slaAt = now;
+    OfficeDB.sla().then(function (res) {
+      var d = (typeof OfficeDB.data === 'function') ? OfficeDB.data() : null;
+      if (d && Array.isArray(d.tasks)) { state.tasks = d.tasks; normalizeTasks(); }
+      if (window.OfficeRender) window.OfficeRender.renderAll();
+      return res;
+    }).catch(function () {
+      /* فشل الشبكة أو التوكن: بنسيب المحاولة للفة الجاية، ومفيش قرار محلي بديل */
+    }).then(function () { _slaBusy = false; });
+    return [];
   }
 
   function slaStats() {
