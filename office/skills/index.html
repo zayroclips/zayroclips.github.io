@@ -131,6 +131,7 @@
     KEY=key; DATA=data;
     try{ var raw=key?null:null; }catch(e){}
     $('lock').style.display='none'; $('app').style.display='block';
+    var q = $('q'); if (q) q.value = '';   /* صندوق البحث يبدأ فاضي مهما حصل قبل الفتح */
     render();
     window.addEventListener('hashchange',function(){ show(curSlug()); });
     $('home').onclick=function(){ location.hash=''; show((DATA.docs||[])[0].slug); };
