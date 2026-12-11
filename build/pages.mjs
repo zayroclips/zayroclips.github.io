@@ -11,7 +11,7 @@ import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const SITE = "https://zayroclips.github.io/";
+const SITE = "https://zayroclips.pages.dev/";
 const V = process.env.ASSET_V || new Date().toISOString().replace(/[-:T]/g, "").slice(0, 12);
 const TODAY = new Date().toISOString().slice(0, 10);
 
