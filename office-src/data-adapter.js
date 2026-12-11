@@ -22,6 +22,9 @@
   var PREFS_KEY = 'zayro.office.prefs.v1';
   var ENTITIES = ['departments', 'people', 'projects', 'tasks', 'leads', 'meetings', 'activity', 'financeEntries', 'decisions', 'businessUnits', 'meta', 'members', 'rules'];
   var APPEND_ONLY = ['activity'];
+  /* قرار الإدارة: بيانات حساسة تفضل محلية على الجهاز لحد ما يبقى فيه مسار كتابة محمي.
+     leads (أسعار عملاء) و financeEntries (أرقام مالية) مش جزء من الملف المشترك. */
+  var LOCAL_ONLY = ['leads', 'financeEntries'];
   var PREF_KEYS = ['role', 'viewMode', 'viewModeW', 'teamMemberId', 'clientProjectId', 'showLeads'];
 
   var listeners = [];
@@ -102,8 +105,19 @@
   }
 
   /* ---------- التنفيذ ---------- */
+  function isLocalOnly(entity) { return LOCAL_ONLY.indexOf(entity) > -1; }
+
   function run(entity, mutator, note, ids) {
     setStatus('saving');
+    if (isLocalOnly(entity)) {
+      /* كتابة محلية: مفيش مزامنة، ومفيش توكن مطلوب */
+      var ldoc = localDoc() || coreState();
+      if (!ldoc) { setStatus('error', 'مفيش مستند'); return Promise.reject(new Error('no doc')); }
+      try { mutator(ldoc, { id: who(), role: roleOf() }); } catch (e) { setStatus('error', e.message); return Promise.reject(e); }
+      var lok = localWrite(ldoc);
+      setStatus(lok ? 'synced' : 'error', lok ? '' : 'الحفظ المحلي فشل');
+      return lok ? Promise.resolve({ ok: true, local: true }) : Promise.reject(new Error('local save failed'));
+    }
     if (hasDB()) {
       var out;
       try {
@@ -197,6 +211,13 @@
     migratePrefs: migratePrefs,
     status: function () { return status; },
     error: function () { return lastError; },
+    isLocalOnly: isLocalOnly,
+    /* نص جاهز تعرضه الواجهة جنب أي حقل محلي */
+    localNotice: function (entity) {
+      return isLocalOnly(entity)
+        ? 'محلي على الجهاز ده — مش بيتزامن مع باقي الفريق'
+        : '';
+    },
     subscribe: function (fn) {
       if (typeof fn !== 'function') return function () {};
       listeners.push(fn);
