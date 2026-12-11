@@ -316,8 +316,18 @@
     return [];
   }
 
+  /* وقت الملف نفسه (هيدر Date من GitHub) بدل ساعة الجهاز — العرض والتصفية على نفس المرجع */
+  function fileNow() {
+    try {
+      if (window.OfficeDB && typeof OfficeDB.serverTime === 'function') {
+        var t = OfficeDB.serverTime();
+        if (t) return t;
+      }
+    } catch (e) {}
+    return Date.now();
+  }
   function slaStats() {
-    var now = Date.now(), week = 7 * 86400000, spans = [], over = 0;
+    var now = fileNow(), week = 7 * 86400000, spans = [], over = 0;
     state.tasks.forEach(function (t) {
       if (t.status === 'done' && t.doneAt && t.createdAt) {
         var at = Date.parse(t.doneAt), c = Date.parse(t.createdAt);
