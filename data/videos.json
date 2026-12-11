@@ -1,8 +1,35 @@
 {
- "updatedAt": "2026-12-11T01:08:42.860Z",
+ "updatedAt": "2026-12-11T19:11:12.830Z",
  "source": "youtube-rss+merge",
  "channelId": "UCbkBJHqhKCcBPc6uUTTG1fA",
  "videos": [
+  {
+   "videoId": "dUkkUYpkVJA",
+   "title": "GTA 6 GUIDE #21 | Stats Guide: Upgrade Health, Stamina, Focus | GTA VI",
+   "game": "GTA VI",
+   "publishedAt": "2026-12-11T18:00:07+00:00",
+   "thumbnail": "https://i.ytimg.com/vi/dUkkUYpkVJA/maxresdefault.jpg",
+   "type": "SHORTS",
+   "views": null
+  },
+  {
+   "videoId": "1AEq3xw0siU",
+   "title": "GTA 6 GUIDE #20 | Missions 12-13 Walkthrough: Buck Me | GTA VI",
+   "game": "GTA VI",
+   "publishedAt": "2026-12-11T16:00:02+00:00",
+   "thumbnail": "https://i.ytimg.com/vi/1AEq3xw0siU/maxresdefault.jpg",
+   "type": "SHORTS",
+   "views": null
+  },
+  {
+   "videoId": "8Xss2EDuvi0",
+   "title": "FORTNITE GUIDE #07 | How to Survive the Storm | FORTNITE",
+   "game": "Fortnite",
+   "publishedAt": "2026-12-11T14:00:34+00:00",
+   "thumbnail": "https://i.ytimg.com/vi/8Xss2EDuvi0/maxresdefault.jpg",
+   "type": "SHORTS",
+   "views": null
+  },
   {
    "videoId": "F2ylaWTE6aA",
    "title": "FORTNITE GUIDE #06 | How to Build a Balanced Loadout | FORTNITE",
