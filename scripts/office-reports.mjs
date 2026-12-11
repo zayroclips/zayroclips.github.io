@@ -26,6 +26,18 @@ if (missing.length) {
   process.exit(1);
 }
 
+/* تقارير الفريق وأرقام السوشيال: ملف داخل الريبو عشان أي حد يقراه.
+   لو مش موجود، البناء بيكمل عادي من غير قسم الفريق. */
+try {
+  const teamPath = new URL('../data/team-reports.json', import.meta.url);
+  const team = JSON.parse(fs.readFileSync(teamPath, 'utf8'));
+  src.team = Array.isArray(team.team) ? team.team : [];
+  src.socials = Array.isArray(team.socials) ? team.socials : [];
+  src.team_updated_at = team.updated_at || null;
+} catch (e) {
+  delete src.team; delete src.socials; delete src.team_updated_at;
+}
+
 src.updated_at = new Date().toISOString();
 const env = JSON.parse(fs.readFileSync('office/reports.enc', 'utf8'));
 const iv = crypto.randomBytes(12);
