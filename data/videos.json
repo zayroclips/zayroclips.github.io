@@ -1,8 +1,26 @@
 {
- "updatedAt": "2026-12-10T19:08:37.566Z",
+ "updatedAt": "2026-12-11T01:08:42.860Z",
  "source": "youtube-rss+merge",
  "channelId": "UCbkBJHqhKCcBPc6uUTTG1fA",
  "videos": [
+  {
+   "videoId": "F2ylaWTE6aA",
+   "title": "FORTNITE GUIDE #06 | How to Build a Balanced Loadout | FORTNITE",
+   "game": "Fortnite",
+   "publishedAt": "2026-12-10T21:00:05+00:00",
+   "thumbnail": "https://i.ytimg.com/vi/F2ylaWTE6aA/maxresdefault.jpg",
+   "type": "SHORTS",
+   "views": null
+  },
+  {
+   "videoId": "kT6uZO49XJk",
+   "title": "GTA 6 GUIDE #19 | Mid-Game Money: 4 Best Ways to Make Cash | GTA VI",
+   "game": "GTA VI",
+   "publishedAt": "2026-12-10T20:00:04+00:00",
+   "thumbnail": "https://i.ytimg.com/vi/kT6uZO49XJk/maxresdefault.jpg",
+   "type": "SHORTS",
+   "views": null
+  },
   {
    "videoId": "Nj7XVjHVsB4",
    "title": "GTA 6 GUIDE #18 | vs GTA 5: 10 New Things GTA 5 Didn't Have | GTA VI",
