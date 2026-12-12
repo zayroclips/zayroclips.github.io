@@ -33,7 +33,7 @@
     .ct-fact{border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:16px 18px}
     .ct-fact b{display:block;font:800 20px var(--display);letter-spacing:.5px;color:var(--text)}
     .ct-fact span{display:block;margin-top:4px;color:var(--muted);font-size:13px;line-height:1.6}
-    .ct-block{margin-block:52px 0;margin-inline:auto}
+    .ct-block{padding-top:0;padding-bottom:0;margin-block:64px 0;margin-inline:auto}
     .ct-h2{font:900 clamp(28px,4vw,44px)/1 var(--display);letter-spacing:-.5px;margin:0 0 14px}
     .ct-h2 em{color:var(--pink);font-style:normal}
     .ct-p{max-width:68ch;color:var(--muted);font-size:15px;line-height:1.9;margin:0}
@@ -195,13 +195,15 @@
     (function () {
       var url = location.origin + location.pathname;
       var title = document.title;
-      var ar = document.documentElement.lang === "ar";
-      var text = ar ? "تاكسي القاهرة 4.0 — العب في المتصفح" : "Cairo Taxi 4.0 — play it in the browser";
-      var links = {
-        wa: "https://wa.me/?text=" + encodeURIComponent(text + " " + url),
-        tg: "https://t.me/share/url?url=" + encodeURIComponent(url) + "&text=" + encodeURIComponent(text),
-        x: "https://x.com/intent/post?url=" + encodeURIComponent(url) + "&text=" + encodeURIComponent(text)
-      };
+      /* Built at click time: the page can be switched to Arabic after load. */
+      function shareLink(kind) {
+        var text = document.documentElement.lang === "ar"
+          ? "تاكسي القاهرة 4.0 — العب في المتصفح"
+          : "Cairo Taxi 4.0 — play it in the browser";
+        if (kind === "wa") return "https://wa.me/?text=" + encodeURIComponent(text + " " + url);
+        if (kind === "tg") return "https://t.me/share/url?url=" + encodeURIComponent(url) + "&text=" + encodeURIComponent(text);
+        return "https://x.com/intent/post?url=" + encodeURIComponent(url) + "&text=" + encodeURIComponent(text);
+      }
       document.querySelectorAll("[data-share]").forEach(function (el) {
         var kind = el.getAttribute("data-share");
         if (kind === "copy") {
@@ -218,7 +220,11 @@
           });
           return;
         }
-        el.setAttribute("href", links[kind] || "#");
+        el.setAttribute("href", shareLink(kind));
+        el.addEventListener("click", function (event) {
+          event.preventDefault();
+          window.open(shareLink(kind), "_blank", "noopener");
+        });
       });
     })();
   </script>
