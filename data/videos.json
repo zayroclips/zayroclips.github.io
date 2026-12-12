@@ -1,8 +1,26 @@
 {
- "updatedAt": "2026-12-11T19:11:12.830Z",
+ "updatedAt": "2026-12-12T01:08:38.835Z",
  "source": "youtube-rss+merge",
  "channelId": "UCbkBJHqhKCcBPc6uUTTG1fA",
  "videos": [
+  {
+   "videoId": "tAhhpYUB0io",
+   "title": "FORTNITE GUIDE #08 | Stop Taking Every Fight | FORTNITE",
+   "game": "Fortnite",
+   "publishedAt": "2026-12-11T21:00:07+00:00",
+   "thumbnail": "https://i.ytimg.com/vi/tAhhpYUB0io/maxresdefault.jpg",
+   "type": "SHORTS",
+   "views": null
+  },
+  {
+   "videoId": "uz55epxA2mk",
+   "title": "GTA 6 GUIDE #22 | Missions 14-15 Walkthrough: Down to Earth | GTA VI",
+   "game": "GTA VI",
+   "publishedAt": "2026-12-11T20:00:10+00:00",
+   "thumbnail": "https://i.ytimg.com/vi/uz55epxA2mk/maxresdefault.jpg",
+   "type": "SHORTS",
+   "views": null
+  },
   {
    "videoId": "dUkkUYpkVJA",
    "title": "GTA 6 GUIDE #21 | Stats Guide: Upgrade Health, Stamina, Focus | GTA VI",
