@@ -26,7 +26,7 @@ const tasks = (db.tasks||[]).map(t => {
   const row = {
     id: t.id,
     title: t.title,
-    owner: people.get(t.owner) || t.owner || '',
+    owner: people.get(t.owner) || t.ownerLabel || t.owner || '',
     dept: depts.get(t.dept) || t.dept || '',
     state,
     note: t.output || ''
