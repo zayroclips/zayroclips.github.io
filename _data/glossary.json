@@ -1,6 +1,6 @@
 {
  "name": "ZAYRO OFFICE — القاموس الرسمي / Official glossary",
- "version": "1.3",
+ "version": "1.4",
  "date": "2026-12-12",
  "owner": "عبده — المحتوى والمواصفة",
  "source": "office/office-db.enc (البيانات اللايف) — 10 أقسام و13 عضو",
@@ -11,7 +11,8 @@
   "1.3 (12/12، قرارات جرجس + تصحيح 10:05): قسمين جداد (الأمن والصلاحيات / التدريب والمهارات)، مينا بقى QA Tester، رفعت = مدير مشروع الفيديوهات الطويلة / Long Videos Project Lead، أمين = مساعد تنفيذ / Execution Assistant، طارق وهدى اتضافوا، +19 مصطلح، و7 ممنوعات جديدة.",
   "1.3a (12/12 10:06): لقب عبده بقى مدير تكنولوجيا المعلومات / IT Manager، و«الموقع والنشر / IT & Deploy» اتشال.",
   "1.3b (12/12 11:19، مواصفة عبده): اتشال term.owner-assignee المكرر (الفلتر على field.owner)، «المسؤول» اتضافت للممنوعين، dept اتضاف لطارق/هدى/أمين، إنجليزي place.decision-centre/place.desk-map/report.unread بقى Title Case، وrole.p-admin عربي بشرطة واحدة.",
-  "1.3c (12/12 11:30، قرار عبده): role.p-admin إنجليزي «The Agent — Operations»، وملاحظة role.p-ameen اتظبطت (قسمه content والتبعية للمشروع)."
+  "1.3c (12/12 11:30، قرار عبده): role.p-admin إنجليزي «The Agent — Operations»، وملاحظة role.p-ameen اتظبطت (قسمه content والتبعية للمشروع).",
+  "1.4 (12/12 12:15، مواصفة عبده): قسم archive (الأرشيف والنسخ الاحتياطي / Archive & Backup، #8fbc5a) وrole.p-kyrillos مع dept. مفيش ممنوعات جديدة."
  ],
  "terms": [
   {
@@ -733,6 +734,23 @@
    "where": "بطاقة أمين",
    "note": "قسمه content، وبيشتغل تحت رفعت على مشروع الفيديوهات الطويلة.",
    "dept": "content"
+  },
+  {
+   "key": "dept.archive",
+   "ar": "الأرشيف والنسخ الاحتياطي",
+   "en": "Archive & Backup",
+   "group": "department",
+   "where": "الفريق / الأقسام / 3D",
+   "note": ""
+  },
+  {
+   "key": "role.p-kyrillos",
+   "ar": "كيرلس — مسؤول الأرشيف والنسخ الاحتياطي",
+   "en": "Kyrillos — Archive & Backup Officer",
+   "group": "role",
+   "dept": "archive",
+   "where": "بطاقة كيرلس",
+   "note": ""
   }
  ],
  "retired": [
@@ -852,5 +870,5 @@
    "why": "الواجهة بتقول «المالك»؛ «المسؤول» ممنوعة في أي نص جديد."
   }
  ],
- "count": 88
+ "count": 90
 }
