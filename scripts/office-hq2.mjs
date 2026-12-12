@@ -378,6 +378,12 @@ sub(`          <div class="stage-loading" id="stageLoading">جاري بناء ا
           </div>
           <div class="stage-loading" id="stageLoading">جاري بناء المقر…</div>`);
 
+/* centre the orbit camera on the new floor and frame it a little tighter */
+sub('    overview: { az: -0.62, pol: 0.66, dist: 58, tx: 1.0, ty: 0.6, tz: -0.5 },',
+    '    overview: { az: -0.62, pol: 0.66, dist: 58, tx: 0, ty: 0.6, tz: 0 },');
+sub('    cam.dAz = -0.78; cam.dPol = 0.74; cam.dtx = 0.8; cam.dty = 0.6; cam.dtz = -1.6;',
+    '    cam.dAz = -0.78; cam.dPol = 0.74; cam.dtx = 0; cam.dty = 0.6; cam.dtz = 0;');
+
 sub('</head>', '<style id="hq2css">\n' + CSS + '\n</style>\n</head>');
 sub('</html>', '<script id="hq2js">\n' + JS + '\n</script>\n</html>');
 
