@@ -44,11 +44,11 @@ function head({ page, title, desc, titleKey, descKey, path }) {
   <meta name="theme-color" content="#09090d">
   <title>${title}</title>
   <meta name="description" content="${desc}" data-i18n-content="${descKey}">
-  <link rel="canonical" href="${SITE}${urlPath}">
+  <link rel="canonical" href="${SITE}${urlPath(path)}">
   <meta property="og:type" content="website">
   <meta property="og:title" content="${title}" data-i18n-content="${titleKey}">
   <meta property="og:description" content="${desc}" data-i18n-content="${descKey}">
-  <meta property="og:url" content="${SITE}${urlPath}">
+  <meta property="og:url" content="${SITE}${urlPath(path)}">
   <meta property="og:image" content="${SITE}assets/og-cover.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="${SITE}assets/og-cover.jpg">
