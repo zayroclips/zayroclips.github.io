@@ -9,7 +9,8 @@
   "1.2: مبنية على القايمة الرسمية من office-db.enc — قسم risk بدل legal، قسم المنتجات، مينا اتضافت (qa)، مساعد الدعم الفني اتشال، وأقسام المكتبة القديمة اتسجلت كممنوعة.",
   "1.1: قسم products بقى المنتجات.",
   "1.3 (12/12، قرارات جرجس + تصحيح 10:05): قسمين جداد (الأمن والصلاحيات / التدريب والمهارات)، مينا بقى QA Tester، رفعت = مدير مشروع الفيديوهات الطويلة / Long Videos Project Lead، أمين = مساعد تنفيذ / Execution Assistant، طارق وهدى اتضافوا، +19 مصطلح، و7 ممنوعات جديدة.",
-  "1.3a (12/12 10:06): لقب عبده بقى مدير تكنولوجيا المعلومات / IT Manager، و«الموقع والنشر / IT & Deploy» اتشال."
+  "1.3a (12/12 10:06): لقب عبده بقى مدير تكنولوجيا المعلومات / IT Manager، و«الموقع والنشر / IT & Deploy» اتشال.",
+  "1.3b (12/12 11:19، مواصفة عبده): اتشال term.owner-assignee المكرر (الفلتر على field.owner)، «المسؤول» اتضافت للممنوعين، dept اتضاف لطارق/هدى/أمين، إنجليزي place.decision-centre/place.desk-map/report.unread بقى Title Case، وrole.p-admin عربي بشرطة واحدة."
  ],
  "terms": [
   {
@@ -159,7 +160,7 @@
   },
   {
    "key": "role.p-admin",
-   "ar": "الوكيل — الإدارة — إدارة وتوزيع الشغل",
+   "ar": "الوكيل — إدارة وتوزيع الشغل",
    "en": "The Agent — Management — Operations",
    "group": "role",
    "dept": "mgmt",
@@ -567,7 +568,8 @@
    "en": "Tarek — Security & Permissions",
    "group": "role",
    "where": "بطاقة طارق",
-   "note": "التهجئة المعتمدة: Tarek."
+   "note": "التهجئة المعتمدة: Tarek.",
+   "dept": "security"
   },
   {
    "key": "role.p-huda",
@@ -575,7 +577,8 @@
    "en": "Hoda — Training & Skills",
    "group": "role",
    "where": "بطاقة هدى",
-   "note": "التهجئة المعتمدة: Hoda."
+   "note": "التهجئة المعتمدة: Hoda.",
+   "dept": "training"
   },
   {
    "key": "term.thumbnail",
@@ -666,14 +669,6 @@
    "note": ""
   },
   {
-   "key": "term.owner-assignee",
-   "ar": "المالك",
-   "en": "Owner",
-   "group": "term",
-   "where": "المهام / الفلاتر",
-   "note": "«المسؤول» اتشالت من الواجهة؛ المالك هو صاحب المهمة، زي field.owner."
-  },
-  {
    "key": "lib.shared-file",
    "ar": "الملف المشترك",
    "en": "The shared file",
@@ -684,7 +679,7 @@
   {
    "key": "place.decision-centre",
    "ar": "مركز القرارات",
-   "en": "the decision centre",
+   "en": "Decision centre",
    "group": "decision",
    "where": "الرئيسية / الاعتمادات",
    "note": ""
@@ -692,7 +687,7 @@
   {
    "key": "place.desk-map",
    "ar": "خريطة المكاتب",
-   "en": "the desk map",
+   "en": "Desk map",
    "group": "place3d",
    "where": "المقر / خريطة المكاتب",
    "note": ""
@@ -724,7 +719,7 @@
   {
    "key": "report.unread",
    "ar": "مش مقروء",
-   "en": "not read",
+   "en": "Unread",
    "group": "report",
    "where": "بلوك أرقام السوشيال",
    "note": "يعني لسه متقاسش، مش صفر."
@@ -735,7 +730,8 @@
    "en": "Amin — Execution Assistant",
    "group": "role",
    "where": "بطاقة أمين",
-   "note": "معتمد 12/12 — تحت رفعت في مشروع الفيديوهات الطويلة."
+   "note": "معتمد 12/12 — تحت رفعت في مشروع الفيديوهات الطويلة.",
+   "dept": "content"
   }
  ],
  "retired": [
@@ -848,7 +844,12 @@
    "wrong": "الموقع والنشر / IT & Deploy (كلقب لعبده)",
    "canonical": "مدير تكنولوجيا المعلومات / IT Manager",
    "why": "قرار جرجس 12/12 — اللقب اللي على اللايف هو الرسمي."
+  },
+  {
+   "wrong": "المسؤول",
+   "canonical": "المالك",
+   "why": "الواجهة بتقول «المالك»؛ «المسؤول» ممنوعة في أي نص جديد."
   }
  ],
- "count": 89
+ "count": 88
 }
