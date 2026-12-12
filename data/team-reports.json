@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12T03:50:00+02:00",
+  "updated_at": "2026-12-12T09:11:00+02:00",
   "note_ar": "مصدر تقارير الفريق وأرقام السوشيال. أي رقم هنا محطوط بتاريخه ومصدره — الأرقام اللي مش لايف بتفضل بتاريخ آخر تحقق.",
   "note_en": "Source for team reports and social numbers. Every number carries its date and source; numbers that are not live stay at their last verified date.",
   "team": [
@@ -131,12 +131,15 @@
         "videos_published": 35,
         "videos_scheduled": 10,
         "channel_views_total": 7336,
-        "subscribers": null
+        "subscribers": 5,
+        "views_last_28d": "8.3 ألف",
+        "new_subscribers_28d": 4,
+        "views_last_48h": 1328
       },
-      "as_of": "2026-12-12T03:50:00+02:00",
-      "source": "YouTube Studio — قراءة 12 ديسمبر 3:50ص",
-      "note_ar": "35 منشور + 10 مجدول. إجمالي مشاهدات القناة 7,336. عدد المشتركين مش مقروء في القراءة الأخيرة (null).",
-      "note_en": "35 published + 10 scheduled. Channel total views 7,336. Subscriber count was not part of the last read (null)."
+      "as_of": "2026-12-12T09:11:00+02:00",
+      "source": "YouTube Studio — قراءة 12 ديسمبر 9:11ص (المشتركين مؤكدين من صفحة القناة العامة)",
+      "note_ar": "35 منشور + 10 مجدول. إجمالي مشاهدات القناة 7,336. 5 مشتركين. آخر 28 يوم: 8.3 ألف مشاهدة و+4 مشتركين. آخر 48 ساعة: 1,328 مشاهدة.",
+      "note_en": "35 published + 10 scheduled. Channel total views 7,336. 5 subscribers. Last 28 days: 8.3k views and +4 subscribers. Last 48 hours: 1,328 views."
     },
     {
       "platform": "TikTok",
