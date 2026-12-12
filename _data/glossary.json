@@ -10,7 +10,8 @@
   "1.1: قسم products بقى المنتجات.",
   "1.3 (12/12، قرارات جرجس + تصحيح 10:05): قسمين جداد (الأمن والصلاحيات / التدريب والمهارات)، مينا بقى QA Tester، رفعت = مدير مشروع الفيديوهات الطويلة / Long Videos Project Lead، أمين = مساعد تنفيذ / Execution Assistant، طارق وهدى اتضافوا، +19 مصطلح، و7 ممنوعات جديدة.",
   "1.3a (12/12 10:06): لقب عبده بقى مدير تكنولوجيا المعلومات / IT Manager، و«الموقع والنشر / IT & Deploy» اتشال.",
-  "1.3b (12/12 11:19، مواصفة عبده): اتشال term.owner-assignee المكرر (الفلتر على field.owner)، «المسؤول» اتضافت للممنوعين، dept اتضاف لطارق/هدى/أمين، إنجليزي place.decision-centre/place.desk-map/report.unread بقى Title Case، وrole.p-admin عربي بشرطة واحدة."
+  "1.3b (12/12 11:19، مواصفة عبده): اتشال term.owner-assignee المكرر (الفلتر على field.owner)، «المسؤول» اتضافت للممنوعين، dept اتضاف لطارق/هدى/أمين، إنجليزي place.decision-centre/place.desk-map/report.unread بقى Title Case، وrole.p-admin عربي بشرطة واحدة.",
+  "1.3c (12/12 11:30، قرار عبده): role.p-admin إنجليزي «The Agent — Operations»، وملاحظة role.p-ameen اتظبطت (قسمه content والتبعية للمشروع)."
  ],
  "terms": [
   {
@@ -161,7 +162,7 @@
   {
    "key": "role.p-admin",
    "ar": "الوكيل — إدارة وتوزيع الشغل",
-   "en": "The Agent — Management — Operations",
+   "en": "The Agent — Operations",
    "group": "role",
    "dept": "mgmt",
    "where": "الفريق / 3D / مالك المهمة",
@@ -730,7 +731,7 @@
    "en": "Amin — Execution Assistant",
    "group": "role",
    "where": "بطاقة أمين",
-   "note": "معتمد 12/12 — تحت رفعت في مشروع الفيديوهات الطويلة.",
+   "note": "قسمه content، وبيشتغل تحت رفعت على مشروع الفيديوهات الطويلة.",
    "dept": "content"
   }
  ],
