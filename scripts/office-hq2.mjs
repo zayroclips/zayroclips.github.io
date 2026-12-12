@@ -168,11 +168,11 @@ sub(`  /* ---------- build all ---------- */`,
         g.add(m);
       });
 
-      var tag = labelSprite(z.no + ' · ' + z.ar, { w: 900, h: 170, size: 60, color: '#ffffff', bg: 'rgba(8,13,25,0.86)', border: z.color, scale: 4.8 });
-      tag.position.set(0, 3.3, -8.2);
+      var tag = labelSprite(z.no + ' · ' + z.ar, { w: 900, h: 170, size: 70, color: '#ffffff', bg: 'rgba(8,13,25,0.9)', border: z.color, scale: 6.4 });
+      tag.position.set(0, 3.7, -8.2);
       g.add(tag);
-      var tagEn = labelSprite(z.en, { w: 900, h: 110, size: 40, color: z.color, bg: 'rgba(8,13,25,0.72)', scale: 3.6 });
-      tagEn.position.set(0, 2.5, -8.2);
+      var tagEn = labelSprite(z.en, { w: 900, h: 110, size: 48, color: z.color, bg: 'rgba(8,13,25,0.78)', scale: 4.9 });
+      tagEn.position.set(0, 2.65, -8.2);
       g.add(tagEn);
 
       root.add(addPick(g, 'zone', z.id));
@@ -365,8 +365,8 @@ sub(`    <section class="view is-active" id="view-office">
 
 sub(`            <div class="hud-views" role="group" aria-label="زوايا الكاميرا / Camera views">`,
 `            <div class="hq-cam-hud" role="group" aria-label="كاميرا / Camera">
+              <button type="button" data-hqm="overview">نظرة عامة / Overview</button>
               <button type="button" data-hqm="iso">علوي / Isometric</button>
-              <button type="button" data-hqm="top">من فوق / Top</button>
               <button type="button" data-hqm="fp">تجول / First person</button>
             </div>
             <div class="hud-views" role="group" aria-label="زوايا الكاميرا / Camera views">`);
@@ -383,6 +383,9 @@ sub('    overview: { az: -0.62, pol: 0.66, dist: 58, tx: 1.0, ty: 0.6, tz: -0.5 
     '    overview: { az: -0.62, pol: 0.66, dist: 58, tx: 0, ty: 0.6, tz: 0 },');
 sub('    cam.dAz = -0.78; cam.dPol = 0.74; cam.dtx = 0.8; cam.dty = 0.6; cam.dtz = -1.6;',
     '    cam.dAz = -0.78; cam.dPol = 0.74; cam.dtx = 0; cam.dty = 0.6; cam.dtz = 0;');
+
+sub("var label = labelSprite(d.name, { w: 700, h: 150, size: 66, color: '#ffffff', bg: 'rgba(9,9,14,0.82)', border: d.color, scale: 2.45 });",
+    "var label = labelSprite(d.name, { w: 700, h: 150, size: 66, color: '#ffffff', bg: 'rgba(9,9,14,0.86)', border: d.color, scale: 2.95 });");
 
 sub('</head>', '<style id="hq2css">\n' + CSS + '\n</style>\n</head>');
 sub('</html>', '<script id="hq2js">\n' + JS + '\n</script>\n</html>');

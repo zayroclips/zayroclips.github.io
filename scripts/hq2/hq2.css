@@ -162,3 +162,6 @@ body.hq-fp #scene{cursor:crosshair}
   .hq-joy{width:104px;height:104px;bottom:14px;inset-inline-start:14px}
   .an-grid{grid-template-columns:1fr}
 }
+
+/* one camera control row only (the legacy preset row is hidden; the HQ row carries overview / isometric / walk) */
+.hud-views{display:none !important}
