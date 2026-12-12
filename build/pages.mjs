@@ -571,8 +571,14 @@ const drifted = outputs.filter((o) => {
 if (drifted.length && !FORCE) {
   console.error(`Refusing to write: ${drifted.length} file(s) on disk differ from this template:`);
   for (const o of drifted) console.error(`  ${o.file}`);
-  console.error("The pages in the repo are newer than this generator, so nothing was written.");
-  console.error("Re-run with --force to overwrite them anyway.");
+  console.error("The live pages are the source of truth and this generator is behind them, so nothing was written.");
+  console.error("A --force build overwrites them with older markup and drops:");
+  console.error("  - the github.io -> pages.dev redirect script (kept in redirect-old-host.js)");
+  console.error("  - the bot and comments scripts (bot/loader.js, comments/comments.js)");
+  console.error("  - the JSON-LD block, the skip link, the playlists nav link");
+  console.error("  - the hero preload, ticker band and comments section, and the second CTA button");
+  console.error("  - newer meta titles and descriptions, and the current CSS version strings");
+  console.error("Re-run with --force only if you really mean to replace the live pages.");
   process.exit(1);
 }
 for (const o of outputs) await writeFile(join(ROOT, o.file), o.next, "utf8");

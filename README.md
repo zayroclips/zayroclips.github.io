@@ -1,6 +1,6 @@
-# Zayro Clips — zayroclips.github.io
+# Zayro Clips — zayroclips.pages.dev
 
-Static site for the Zayro Clips gaming channel, served at https://zayroclips.github.io/ .
+Static site for the Zayro Clips gaming channel, served at https://zayroclips.pages.dev/ (zayroclips.github.io forwards to it).
 Original neon Vice-City-inspired artwork and CSS. Not affiliated with Rockstar Games.
 
 ## Pages
@@ -17,6 +17,8 @@ Eight pages plus three legal ones, all generated from one shell:
 | About | `about.html` |
 | Contact | `contact.html` |
 | Privacy / Terms / Copyright | `privacy.html`, `terms.html`, `copyright.html` |
+
+**الحي هو المصدر، المولّد متأخر — متشغلوش بـ`--force`.** The pages committed here are the source of truth; the generator is behind them and refuses to overwrite them by default.
 
 `build/pages.mjs` writes every page, `sitemap.xml` and `robots.txt` from one shell,
 so the header, footer, social strip and meta never drift apart. Run it after editing
