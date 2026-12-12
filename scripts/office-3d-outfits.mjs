@@ -1,5 +1,6 @@
 import fs from 'fs'; import crypto from 'crypto';
-const pw = fs.readFileSync('/home/sandbox/.vault/zayroclips-github-io-office-72c7a4/password','utf8').trim();
+const pw = process.env.OFFICE_PASS;
+if (!pw) { console.error('OFFICE_PASS is required (office passcode)'); process.exit(1); }
 const h0 = fs.readFileSync('office/index.html','utf8');
 const SALT = Buffer.from(h0.match(/SALT=B\("([^"]+)"\)/)[1],'base64');
 const IV = Buffer.from(h0.match(/IV=B\("([^"]+)"\)/)[1],'base64');
