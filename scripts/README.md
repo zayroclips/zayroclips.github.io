@@ -14,6 +14,7 @@ OFFICE_PASS='…' node scripts/office-rule-banner.mjs
 | --- | --- | --- |
 | `office-rule-banner.mjs` | يحقن بانر «قاعدة المكتب» جوه الـ inner HTML بتاع `office/index.html` (v64). | لما نص القاعدة يتغيّر أو البانر يتشال. |
 | `office-rule-banner-lines.mjs` | يقسّم نص البانر لـ3 سطور مرقّمة عربي + إنجليزي (v68). | بعد `office-rule-banner.mjs` لو عايز البانر مقسّم. |
+| `office-rule-banner-link.mjs` | يخلّي بانر `/office/` سطر واحد + لينك لـ`/rules.html` (المصدر الوحيد للقواعد) بدل تكرار النص (v70). | بعد أي تغيير في نص القاعدة. |
 | `office-rename-archive-dept.mjs` | يغيّر اسم قسم الأرشيف لـ«المراجع والمصادر والأرشيف / References, Sources & Archive» في الـ inner + `src.enc` + `office-db.enc` + `_data/glossary.json` (v69). | مرة واحدة لكل تغيير اسم قسم. |
 | `office-tasks-view-initial.mjs` | أول بناء لعرض صفحة المهام من `office/tasks.json` (v63). | مرجع تاريخي — اتبنى عليه `office-tasks-view-sections.mjs`. |
 | `office-tasks-view-sections.mjs` | يبني عرض المهام بثلاث أقسام + «قائمة الإنجازات» (v66). | لما شكل صفحة المهام يتغيّر. |

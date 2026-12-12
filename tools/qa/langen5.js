@@ -1,0 +1,30 @@
+'use strict';
+const puppeteer = require('puppeteer-core');
+const URL_ = process.argv[2];
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+(async () => {
+  const b = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome', headless: 'new', args: ['--no-sandbox', '--disable-dev-shm-usage', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--mute-audio'] });
+  const p = await b.newPage();
+  await p.setViewport({ width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+  const errs = []; p.on('pageerror', (e) => errs.push(String(e).slice(0, 90)));
+  await p.goto(URL_, { waitUntil: 'domcontentloaded', timeout: 60000 });
+  await sleep(4000);
+  const card = await p.evaluate(() => { const cd = document.getElementById('ct4card'); return { w: cd ? Math.round(cd.getBoundingClientRect().width) : 0, txt: cd ? (cd.innerText || '').replace(/\n+/g, ' | ').slice(0, 400) : null, btns: cd ? [...cd.querySelectorAll('button')].map((x) => (x.textContent || '').trim()).slice(0, 5) : null }; }).catch(() => null);
+  await p.screenshot({ path: '/downloads/b233-en-cardfix.png' }).catch(() => {});
+  const lobby = await p.evaluate(() => { const c4 = window.__ct4; let ret = null; try { ret = c4.lobbyOpen ? c4.lobbyOpen() : 'no'; } catch (e) { ret = 'err'; } return { ret }; }).catch(() => null);
+  await sleep(1200);
+  const lobbyBody = await p.evaluate(() => (document.body.innerText || '').replace(/\n+/g, ' | ').slice(0, 700)).catch(() => null);
+  await p.screenshot({ path: '/downloads/b233-en-lobby.png' }).catch(() => {});
+  const garageBtn = await p.evaluate(() => {
+    const cands = [...document.querySelectorAll('button,[role="button"],div,span,a')].filter((e) => /Garage|جراج|الجراج/i.test(e.textContent || '') && (e.textContent || '').length < 30);
+    const vis = cands.map((e) => ({ e, r: e.getBoundingClientRect() })).filter((x) => x.r.width > 20 && x.r.height > 14).sort((a, b) => a.r.width - b.r.width);
+    if (!vis.length) return { found: false, seen: cands.map((x) => (x.textContent || '').trim().slice(0, 20)).slice(0, 4) };
+    return { found: true, t: (vis[0].e.textContent || '').trim().slice(0, 30), x: vis[0].r.x + vis[0].r.width / 2, y: vis[0].r.y + vis[0].r.height / 2 };
+  }).catch(() => null);
+  if (garageBtn && garageBtn.found) await p.mouse.click(garageBtn.x, garageBtn.y).catch(() => {});
+  await sleep(1500);
+  const garageBody = await p.evaluate(() => (document.body.innerText || '').replace(/\n+/g, ' | ').slice(0, 800)).catch(() => null);
+  await p.screenshot({ path: '/downloads/b233-en-garage3.png' }).catch(() => {});
+  console.log(JSON.stringify({ card, lobby, lobbyBody, garageBtn, garageBody, errs }, null, 1));
+  process.exit(0);
+})().catch((e) => { console.error('ERR', e.message); process.exit(1); });

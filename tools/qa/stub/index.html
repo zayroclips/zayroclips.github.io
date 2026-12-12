@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>stub 4.0</title>
+<style>
+  html,body{margin:0;height:100%;background:#111;overflow:hidden}
+  canvas{width:100%;height:100%;display:block;touch-action:none}
+  #hud{position:fixed;top:8px;right:8px;color:#fff;font:12px system-ui;background:#0008;padding:6px;border-radius:6px}
+  #speedo{position:fixed;bottom:8px;right:8px;color:#ff0;font:14px monospace}
+  .ctl{position:fixed;width:64px;height:64px;border-radius:50%;background:#fff3;color:#fff;font:20px system-ui;
+       display:flex;align-items:center;justify-content:center;user-select:none;touch-action:none}
+  #c-fwd{left:12px;bottom:12px}
+  #c-brake{left:88px;bottom:12px}
+  #c-right{left:12px;bottom:92px}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud">stub 4.0</div>
+<div id="speedo">0 km/h</div>
+<div class="ctl" id="c-fwd" data-control="forward">▲</div>
+<div class="ctl" id="c-brake" data-control="brake">▼</div>
+<div class="ctl" id="c-right" data-control="right">▶</div>
+<script src="https://cdn.babylonjs.com/babylon.js"></script>
+<script>
+(function(){
+  const canvas = document.getElementById('c');
+  const engine = new BABYLON.Engine(canvas, true, { stencil: true, preserveDrawingBuffer: false });
+  const scene = new BABYLON.Scene(engine);
+  scene.clearColor = new BABYLON.Color4(0.05, 0.05, 0.07, 1);
+
+  const cam = new BABYLON.ArcRotateCamera('cam', -Math.PI/2, 1.1, 18, BABYLON.Vector3.Zero(), scene);
+  cam.attachControl(canvas, true);
+  new BABYLON.HemisphericLight('hemi', new BABYLON.Vector3(0,1,0), scene);
+  const dir = new BABYLON.DirectionalLight('sun', new BABYLON.Vector3(-0.4,-1,0.2), scene);
+  dir.intensity = 1.2;
+
+  const ground = BABYLON.MeshBuilder.CreateGround('road', {width: 200, height: 200}, scene);
+  const gm = new BABYLON.StandardMaterial('gm', scene);
+  gm.diffuseColor = new BABYLON.Color3(0.2,0.2,0.22);
+  ground.material = gm;
+
+  const taxi = BABYLON.MeshBuilder.CreateBox('taxi', {width: 1.8, height: 1.4, depth: 4}, scene);
+  const tm = new BABYLON.StandardMaterial('tm', scene);
+  tm.diffuseColor = new BABYLON.Color3(0.9,0.8,0.1);
+  taxi.material = tm;
+  taxi.position = new BABYLON.Vector3(0, 0.7, 0);
+
+  /* زحمة ومشاة وهميين — عشان عدّاد العربيات/المشاة يبقى له معنى */
+  for (let i = 0; i < 12; i++) {
+    const b = BABYLON.MeshBuilder.CreateBox('car_' + i, {size: 1.2}, scene);
+    b.position = new BABYLON.Vector3((i % 4) * 6 - 9, 0.6, Math.floor(i / 4) * 8 - 8);
+  }
+  for (let i = 0; i < 8; i++) {
+    const p = BABYLON.MeshBuilder.CreateCylinder('ped_' + i, {height: 1.7, diameter: 0.5}, scene);
+    p.position = new BABYLON.Vector3((i % 4) * 3 - 4, 0.85, 6 + Math.floor(i / 4) * 3);
+  }
+  for (let i = 0; i < 24; i++) {
+    const b = BABYLON.MeshBuilder.CreateBox('bld_' + i, {width: 6, height: 12 + (i % 5) * 4, depth: 6}, scene);
+    b.position = new BABYLON.Vector3(((i % 6) - 3) * 16, 6, -20 - Math.floor(i / 6) * 16);
+  }
+
+  /* حالة العربية (كينماتيك بسيط — الستب بس) */
+  const st = { x: 0, z: 0, y: 0.7, speed: 0, heading: 0 };
+  const keys = {};
+  addEventListener('keydown', e => { keys[e.code] = true; });
+  addEventListener('keyup', e => { keys[e.code] = false; });
+
+  let touchFwd = false, touchBrake = false, touchRight = false;
+  const bind = (id, set) => {
+    const el = document.getElementById(id);
+    el.addEventListener('pointerdown', e => { e.preventDefault(); set(true); });
+    el.addEventListener('pointerup', e => { e.preventDefault(); set(false); });
+    el.addEventListener('pointercancel', () => set(false));
+    el.addEventListener('touchstart', e => { e.preventDefault(); set(true); }, {passive:false});
+    el.addEventListener('touchend', e => { e.preventDefault(); set(false); }, {passive:false});
+  };
+  bind('c-fwd', v => touchFwd = v);
+  bind('c-brake', v => touchBrake = v);
+  bind('c-right', v => touchRight = v);
+
+  const speedo = document.getElementById('speedo');
+  let acc = 0;
+  scene.onBeforeRenderObservable.add(() => {
+    const dt = Math.min(0.05, engine.getDeltaTime() / 1000);
+    const gas = keys['KeyW'] || keys['ArrowUp'] || touchFwd;
+    const brk = keys['KeyS'] || keys['ArrowDown'] || touchBrake;
+    const right = keys['KeyD'] || keys['ArrowRight'] || touchRight;
+    const left = keys['KeyA'] || keys['ArrowLeft'];
+
+    if (gas) st.speed += 30 * dt;
+    else if (brk) st.speed -= 45 * dt;
+    else st.speed -= 8 * dt * Math.sign(st.speed);
+    st.speed = Math.max(-30, Math.min(110, st.speed));
+
+    const steer = (right ? 1 : 0) - (left ? 1 : 0);
+    if (Math.abs(st.speed) > 0.5) st.heading += steer * 60 * dt * Math.min(1, Math.abs(st.speed) / 30);
+
+    const rad = st.heading * Math.PI / 180;
+    st.x += Math.sin(rad) * (st.speed / 3.6) * dt;
+    st.z += Math.cos(rad) * (st.speed / 3.6) * dt;
+
+    taxi.position.x = st.x; taxi.position.z = st.z; taxi.rotation.y = rad;
+    acc += dt;
+    if (acc > 0.25) { acc = 0; speedo.textContent = Math.round(st.speed) + ' km/h'; }
+  });
+
+  engine.runRenderLoop(() => scene.render());
+  addEventListener('resize', () => engine.resize());
+
+  window.__ct4 = {
+    build: 'stub-0.1',
+    engine: engine,
+    scene: scene,
+    vehicle: {
+      pos: () => ({ x: st.x, y: st.y, z: st.z }),
+      speed: () => st.speed,
+      heading: () => st.heading
+    },
+    stats: () => ({
+      cars: scene.meshes.filter(m => /^car_|^taxi/.test(m.name)).length,
+      peds: scene.meshes.filter(m => /^ped_/.test(m.name)).length,
+      phys_bodies: 1
+    })
+  };
+})();
+</script>
+</body>
+</html>
