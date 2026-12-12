@@ -222,6 +222,13 @@
           return;
         }
         el.setAttribute("href", shareLink(kind));
+        /* Keep the plain href right too, for a middle-click or copy-link, after
+           the visitor switches the page language. */
+        var sync = function () { el.setAttribute("href", shareLink(kind)); };
+        el.addEventListener("pointerenter", sync);
+        el.addEventListener("focus", sync);
+        var sel = document.getElementById("languageSelect");
+        if (sel) sel.addEventListener("change", function () { setTimeout(sync, 60); });
         el.addEventListener("click", function (event) {
           event.preventDefault();
           window.open(shareLink(kind), "_blank", "noopener");
