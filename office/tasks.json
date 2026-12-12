@@ -1,223 +1,216 @@
 {
- "generatedAt": "2026-12-12T15:42:00+02:00",
- "source": "office/tasks.json — مصدر الحقيقة، محدّث بجردة عبده بعد مراجعة الإدارة",
- "tasks": [
-  {
-   "id": "t-1",
-   "title": "إصلاح سطر الفوتر في الموقع",
-   "dept": "content",
-   "owner": "p-youssef",
-   "project": "site",
-   "status": "done",
-   "createdAt": "2026-12-09T08:10:00+02:00",
-   "closedAt": "2026-12-11T07:55:00Z",
-   "blockedBy": null,
-   "evidence": "السطر العام لايف في فوتر / و/copyright.html و/about.html"
-  },
-  {
-   "id": "t-2",
-   "title": "تدقيق الموقع على اللايف",
-   "dept": "qa",
-   "owner": "p-mahmoud",
-   "project": "site",
-   "status": "done",
-   "createdAt": "2026-12-08T16:00:00+02:00",
-   "closedAt": "2026-12-12",
-   "blockedBy": null,
-   "evidence": "12 صفحة من 12 بترد 200 — قياس 12 ديسمبر 15:38"
-  },
-  {
-   "id": "t-3",
-   "title": "جدولة فورتنايت #02",
-   "dept": "publish",
-   "owner": "p-speed",
-   "project": "zayro",
-   "status": "done",
-   "createdAt": "2026-12-07T20:00:00+02:00",
-   "closedAt": "2026-12-08",
-   "blockedBy": null,
-   "evidence": "تاريخ آخر متابعة — القفل مش مسجّل بدقة"
-  },
-  {
-   "id": "t-4",
-   "title": "لعبة Cairo Taxi — تطوير مستمر",
-   "dept": "dev",
-   "owner": "p-sameh",
-   "project": "cairo",
-   "status": "doing",
-   "createdAt": "2026-12-09T09:00:00+02:00",
-   "closedAt": null,
-   "blockedBy": null,
-   "evidence": "البيلد اللايف b233 واللعبة شغالة"
-  },
-  {
-   "id": "t-5",
-   "title": "مراجعة حقوق الثامبنيل",
-   "dept": "risk",
-   "owner": "p-mortada",
-   "project": "zayro",
-   "status": "doing",
-   "createdAt": "2026-12-09T09:30:00+02:00",
-   "closedAt": null,
-   "blockedBy": null,
-   "evidence": "مرتضى بيراجع أغلفة كل الفيديوهات"
-  },
-  {
-   "id": "t-6",
-   "title": "ملف Upwork v5",
-   "dept": "products",
-   "owner": "p-shaer",
-   "project": "upwork",
-   "status": "done",
-   "createdAt": "2026-12-08T14:00:00+02:00",
-   "closedAt": "2026-12-11T07:56:00Z",
-   "blockedBy": null,
-   "evidence": "Upwork-upload-ready-2026-12-11.pdf — 33 صفحة"
-  },
-  {
-   "id": "t-7",
-   "title": "خطة الفيديوهات الطويلة",
-   "dept": "mgmt",
-   "owner": "p-refaat",
-   "project": "zayro",
-   "status": "done",
-   "createdAt": "2026-12-08T18:00:00+02:00",
-   "closedAt": "2026-12-09",
-   "blockedBy": null,
-   "evidence": "تاريخ آخر متابعة — القفل مش مسجّل بدقة"
-  },
-  {
-   "id": "t-8",
-   "title": "إضافة 5 لغات للموقع",
-   "dept": "content",
-   "owner": "p-youssef",
-   "project": "site",
-   "status": "done",
-   "createdAt": "2026-12-08T14:00:00+02:00",
-   "closedAt": "2026-12-12",
-   "blockedBy": null,
-   "evidence": "11 لغة كلها 200 (ar/de/en/es/fr/hi/id/it/ja/pt/ru)"
-  },
-  {
-   "id": "t-9",
-   "title": "تسليم 30 شورت مجدول",
-   "dept": "publish",
-   "owner": "p-speed",
-   "project": "zayro",
-   "status": "doing",
-   "createdAt": "2026-12-08T20:00:00+02:00",
-   "closedAt": null,
-   "blockedBy": null,
-   "evidence": "27 منشور على تيك توك من 30"
-  },
-  {
-   "id": "t-10",
-   "title": "مراجعة سعر كتب الأطفال",
-   "dept": "products",
-   "owner": "p-karim",
-   "project": "amazon",
-   "status": "blocked",
-   "createdAt": "2026-12-09T10:00:00+02:00",
-   "closedAt": null,
-   "blockedBy": {
-    "what": "مستنية تحديث من صاحبها",
-    "who": "p-karim"
-   },
-   "evidence": "مفيش دليل على شغل من 9 ديسمبر"
-  },
-  {
-   "id": "t-11",
-   "title": "تدقيق لغوي لكل محتوى الموقع والقناة",
-   "dept": "language",
-   "owner": "p-sophia",
-   "project": "zayro",
-   "status": "doing",
-   "createdAt": "2026-12-09T23:40:00+02:00",
-   "closedAt": null,
-   "blockedBy": null,
-   "evidence": "42 + 25 تصحيح نزلوا 12 ديسمبر — الشغل مستمر"
-  },
-  {
-   "id": "t-12",
-   "title": "مراجعة تعليقات الموقع قبل النشر",
-   "dept": "language",
-   "owner": "p-sophia",
-   "project": "site",
-   "status": "done",
-   "createdAt": "2026-12-09T23:40:00+02:00",
-   "closedAt": "2026-12-12",
-   "blockedBy": null,
-   "evidence": "صفر تعليقات والشيت اتقرا لايف"
-  },
-  {
-   "id": "t-13",
-   "title": "ملف العلاقات العامة — منشئون وشركاء",
-   "dept": "language",
-   "owner": "p-sophia",
-   "project": "zayro",
-   "status": "blocked",
-   "createdAt": "2026-12-09T23:40:00+02:00",
-   "closedAt": null,
-   "blockedBy": {
-    "what": "مين الشركاء — قرار المالك",
-    "who": "p-owner"
-   },
-   "evidence": "المنشئين خلصوا (12 قناة)"
-  },
-  {
-   "id": "t-14",
-   "title": "تحديث موقع ZAYRO CLIPS — تحسين شامل",
-   "dept": "it",
-   "owner": "p-abdou",
-   "project": "site",
-   "status": "doing",
-   "createdAt": "2026-12-09T23:40:00+02:00",
-   "closedAt": null,
-   "blockedBy": null,
-   "evidence": "كوميتات 12 ديسمبر: هيدر، مكتبة المهارات، لغات، تقارير"
-  },
-  {
-   "id": "t-15",
-   "title": "خطة منتجات الشركة والقرارات",
-   "dept": "products",
-   "owner": "p-shaer",
-   "project": "zayro",
-   "status": "doing",
-   "createdAt": "2026-12-09T23:45:00+02:00",
-   "closedAt": null,
-   "blockedBy": null,
-   "evidence": "الشاعر بيشتغل عليها"
-  },
-  {
-   "id": "t-16",
-   "title": "تجهيز ملفات المنتجات والعروض",
-   "dept": "products",
-   "owner": "p-karim",
-   "project": "zayro",
-   "status": "blocked",
-   "createdAt": "2026-12-09T23:45:00+02:00",
-   "closedAt": null,
-   "blockedBy": {
-    "what": "مستنية تحديث من صاحبها",
-    "who": "p-karim"
-   },
-   "evidence": "مفيش دليل على شغل من 9 ديسمبر"
-  },
-  {
-   "id": "t-17",
-   "title": "متابعة تنفيذ مهام المنتجات اليومية",
-   "dept": "products",
-   "owner": "p-karim",
-   "project": "zayro",
-   "status": "blocked",
-   "createdAt": "2026-12-09T23:45:00+02:00",
-   "closedAt": null,
-   "blockedBy": {
-    "what": "مستنية تحديث من صاحبها",
-    "who": "p-karim"
-   },
-   "evidence": "مفيش دليل على شغل من 9 ديسمبر"
-  }
- ],
- "generatedBy": "عبده (IT)"
+  "updatedAt": "2026-12-12T16:10:00+02:00",
+  "source": "live inventory from Gerges (30 tasks)",
+  "tasks": [
+    {
+      "title": "لعبة Cairo Taxi — تطوير مستمر (4.0)",
+      "owner": "سامح",
+      "dept": "التطوير",
+      "state": "doing",
+      "note": "b235 على اللايف · b236 وb237 في الطريق"
+    },
+    {
+      "title": "معرض وورشة وشاشة رئيسية — Cairo Taxi",
+      "owner": "سامح ٦",
+      "dept": "التطوير",
+      "state": "doing",
+      "note": "فرع showroom-fix جاهز للدمج"
+    },
+    {
+      "title": "٣٠ تحدي يومي + بونص إعلان مضاعف",
+      "owner": "سامح ٦",
+      "dept": "التطوير",
+      "state": "doing",
+      "note": "٣ باجات اتصلحوا النهاردة"
+    },
+    {
+      "title": "حزمة CrazyGames — رفع وإعلانات",
+      "owner": "قسم التطوير",
+      "dept": "التطوير",
+      "state": "blocked",
+      "note": "مستنية حساب المطوّر من جرجس"
+    },
+    {
+      "title": "يوم الجرافيك: صورة بصرية + تكسير وتقطيع",
+      "owner": "سامح ٦",
+      "dept": "التصميم",
+      "state": "doing",
+      "note": "15 ديسمبر"
+    },
+    {
+      "title": "أغلفة الشورتس — ستايل واحد للكل",
+      "owner": "سبيد",
+      "dept": "النشر والتوزيع",
+      "state": "doing",
+      "note": "22 كوفر اتحدّثوا · الباقي في الطريق"
+    },
+    {
+      "title": "الرفع اليومي على تيك توك",
+      "owner": "سبيد",
+      "dept": "النشر والتوزيع",
+      "state": "doing",
+      "note": "جداول يومية"
+    },
+    {
+      "title": "جدول النشر اليومي على يوتيوب وتيك توك",
+      "owner": "سبيد",
+      "dept": "النشر والتوزيع",
+      "state": "doing",
+      "note": ""
+    },
+    {
+      "title": "لماذا شورتس تيك توك بدون مشاهدات",
+      "owner": "سبيد",
+      "dept": "النشر والتوزيع",
+      "state": "doing",
+      "note": "تشخيص جاري"
+    },
+    {
+      "title": "٣٠ مؤثر GTA وفورتنايت — متابعة يومية",
+      "owner": "قسم التسويق",
+      "dept": "التسويق",
+      "state": "doing",
+      "note": "صامت"
+    },
+    {
+      "title": "قناة تليجرام — ١٠٠ مشترك",
+      "owner": "قسم التسويق",
+      "dept": "التسويق",
+      "state": "doing",
+      "note": "صامت"
+    },
+    {
+      "title": "مراجعة الكوفرات قبل النشر",
+      "owner": "محمود",
+      "dept": "الجودة",
+      "state": "doing",
+      "note": "مراجعة 7:15م اليوم"
+    },
+    {
+      "title": "تقارير محمود اليومية والأسبوعية",
+      "owner": "محمود",
+      "dept": "الجودة",
+      "state": "doing",
+      "note": ""
+    },
+    {
+      "title": "تقرير صبح 9 القصير",
+      "owner": "محمود",
+      "dept": "الجودة",
+      "state": "doing",
+      "note": "يومي"
+    },
+    {
+      "title": "مراجع مستقل يراجع الفريق كل يوم",
+      "owner": "مرتضى",
+      "dept": "الجودة",
+      "state": "doing",
+      "note": ""
+    },
+    {
+      "title": "مراجعة حقوق الأمثلة والتراخيص",
+      "owner": "مرتضى",
+      "dept": "الجودة",
+      "state": "doing",
+      "note": "جردة الأصول قفلت 100%"
+    },
+    {
+      "title": "قاعدة الموظف الواقف ساعة — مراجعة وإصلاح",
+      "owner": "الإدارة",
+      "dept": "الإدارة",
+      "state": "doing",
+      "note": "تعمل كل ساعة"
+    },
+    {
+      "title": "تحديث موقع ZAYRO CLIPS",
+      "owner": "عبده",
+      "dept": "تكنولوجيا المعلومات",
+      "state": "doing",
+      "note": "v73 نزل"
+    },
+    {
+      "title": "مراقب مواقع أوتوماتيك كل 6 ساعات",
+      "owner": "قسم IT",
+      "dept": "تكنولوجيا المعلومات",
+      "state": "doing",
+      "note": "صامت"
+    },
+    {
+      "title": "صفحة روابط كل الحسابات",
+      "owner": "عبده",
+      "dept": "تكنولوجيا المعلومات",
+      "state": "doing",
+      "note": ""
+    },
+    {
+      "title": "تدقيق لغوي وترجمة للشركة كلها",
+      "owner": "صوفيا",
+      "dept": "الترجمة",
+      "state": "doing",
+      "note": "v1.3 القاموس"
+    },
+    {
+      "title": "مشروع الفيديوهات الطويلة",
+      "owner": "رفعت",
+      "dept": "إنتاج الفيديو",
+      "state": "doing",
+      "note": "العربي بيتكتب من جديد"
+    },
+    {
+      "title": "ملف أب ورك كامل",
+      "owner": "الشاعر",
+      "dept": "المنتجات",
+      "state": "blocked",
+      "note": "مستني حساب Upwork من جرجس"
+    },
+    {
+      "title": "خطة منتجات الشركة والقرارات",
+      "owner": "الشاعر",
+      "dept": "المنتجات",
+      "state": "doing",
+      "note": "9 باقات + 12 إضافة"
+    },
+    {
+      "title": "مراجعة أسعار أب ورك",
+      "owner": "جرجس",
+      "dept": "المنتجات",
+      "state": "blocked",
+      "note": "مستنية قرار المالك"
+    },
+    {
+      "title": "قسم المراجع والمصادر والأرشيف",
+      "owner": "كيرلس",
+      "dept": "الأرشيف",
+      "state": "doing",
+      "note": "فهرس الشركة v1"
+    },
+    {
+      "title": "اسم شامل لشركة Zayro",
+      "owner": "جرجس",
+      "dept": "الإدارة",
+      "state": "blocked",
+      "note": "مستني قرار المالك"
+    },
+    {
+      "title": "تغيير اسم Zayro Gaming",
+      "owner": "جرجس",
+      "dept": "الإدارة",
+      "state": "blocked",
+      "note": "مستني قرار المالك"
+    },
+    {
+      "title": "حسابات ريديت وديسكورد وفيسبوك",
+      "owner": "جرجس",
+      "dept": "التسويق",
+      "state": "blocked",
+      "note": "جلسة الاثنين 14 ديسمبر"
+    },
+    {
+      "title": "حسابات أدوات الذكاء الاصطناعي المجانية",
+      "owner": "جرجس",
+      "dept": "الإدارة",
+      "state": "blocked",
+      "note": "مستنية جرجس"
+    }
+  ]
 }
