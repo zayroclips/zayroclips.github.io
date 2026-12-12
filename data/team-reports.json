@@ -1,25 +1,178 @@
 {
-  "updated_at": "2026-12-11T20:05:00+02:00",
+  "updated_at": "2026-12-12T03:50:00+02:00",
   "note_ar": "مصدر تقارير الفريق وأرقام السوشيال. أي رقم هنا محطوط بتاريخه ومصدره — الأرقام اللي مش لايف بتفضل بتاريخ آخر تحقق.",
   "note_en": "Source for team reports and social numbers. Every number carries its date and source; numbers that are not live stay at their last verified date.",
   "team": [
-    {"name": "جرجس", "role_ar": "المالك", "role_en": "Owner", "dept": "mgmt", "status": "owner", "note_ar": "بيوافق على التغييرات الكبيرة والوعود الجديدة.", "note_en": "Approves big changes and new promises.", "as_of": "2026-12-11"},
-    {"name": "عبده", "role_ar": "مدير تكنولوجيا المعلومات", "role_en": "IT director", "dept": "it", "status": "working", "note_ar": "مكتب الشركة: SLA، شاشة القفل، الترجمة، إصلاحات اللايف.", "note_en": "Company office: SLA, lock screen, translation, live fixes.", "as_of": "2026-12-11"},
-    {"name": "يوسف", "role_ar": "جدول النشر", "role_en": "Publishing schedule", "dept": "publish", "status": "working", "note_ar": "جدول الفيديوهات المعتمد وقائمة التحقق.", "note_en": "Approved video schedule and checklist.", "as_of": "2026-12-10"},
-    {"name": "محمود", "role_ar": "مراجعة الجودة", "role_en": "QA review", "dept": "qa", "status": "working", "note_ar": "فحص الليل مكتمل وكل الأنظمة مطابقة.", "note_en": "Night check complete, all systems matching.", "as_of": "2026-12-10"},
-    {"name": "سامح", "role_ar": "تطوير Cairo Taxi", "role_en": "Cairo Taxi development", "dept": "dev", "status": "working", "note_ar": "b114 لايف: عربيات المرور بأجسام وزجاج وعجل.", "note_en": "b114 live: traffic cars with bodies, glass and wheels.", "as_of": "2026-12-10"},
-    {"name": "صوفيا", "role_ar": "التدقيق اللغوي والعلاقات العامة", "role_en": "Language & PR", "dept": "language", "status": "idle", "note_ar": "قاموس 521 نص و42 تصحيح عربي اتسلّموا.", "note_en": "521-string dictionary and 42 Arabic corrections delivered.", "as_of": "2026-12-11"},
-    {"name": "الشاعر", "role_ar": "المنتجات", "role_en": "Products", "dept": "products", "status": "idle", "note_ar": "خطة المنتجات والقرارات.", "note_en": "Product plan and decisions.", "as_of": "2026-12-10"},
-    {"name": "رفعت", "role_ar": "المنتجات والمحتوى", "role_en": "Products and content", "dept": "products", "status": "idle", "note_ar": "مفيش شغل جديد في إيده.", "note_en": "No new work assigned.", "as_of": "2026-12-10"},
-    {"name": "مرتضى", "role_ar": "المخاطر والقانوني", "role_en": "Risk & legal", "dept": "risk", "status": "working", "note_ar": "مراجعة الحقوق وإخلاء المسؤولية.", "note_en": "Rights review and disclaimers.", "as_of": "2026-12-10"},
-    {"name": "سبيد", "role_ar": "الإنتاج والمحتوى", "role_en": "Content production", "dept": "content", "status": "working", "note_ar": "متابعة مهام المنتجات اليومية.", "note_en": "Daily products task follow-up.", "as_of": "2026-12-10"},
-    {"name": "كريم", "role_ar": "المبيعات والعملاء", "role_en": "Sales & clients", "dept": "sales", "status": "working", "note_ar": "ملف Upwork v5 وعرض التعاون.", "note_en": "Upwork profile v5 and the collaboration pitch.", "as_of": "2026-12-11"},
-    {"name": "مينا", "role_ar": "اختبار اللعب", "role_en": "Playtesting", "dept": "qa", "status": "working", "note_ar": "بتلعب وتختبر كل 10–20 دقيقة.", "note_en": "Playing and testing every 10-20 minutes.", "as_of": "2026-12-10"}
+    {
+      "name": "جرجس",
+      "role_ar": "المالك",
+      "role_en": "Owner",
+      "dept": "mgmt",
+      "status": "owner",
+      "note_ar": "بيوافق على التغييرات الكبيرة والوعود الجديدة.",
+      "note_en": "Approves big changes and new promises.",
+      "as_of": "2026-12-11"
+    },
+    {
+      "name": "عبده",
+      "role_ar": "مدير تكنولوجيا المعلومات",
+      "role_en": "IT director",
+      "dept": "it",
+      "status": "working",
+      "note_ar": "مكتب الشركة: SLA، شاشة القفل، الترجمة، إصلاحات اللايف.",
+      "note_en": "Company office: SLA, lock screen, translation, live fixes.",
+      "as_of": "2026-12-11"
+    },
+    {
+      "name": "يوسف",
+      "role_ar": "جدول النشر",
+      "role_en": "Publishing schedule",
+      "dept": "publish",
+      "status": "working",
+      "note_ar": "جدول الفيديوهات المعتمد وقائمة التحقق.",
+      "note_en": "Approved video schedule and checklist.",
+      "as_of": "2026-12-10"
+    },
+    {
+      "name": "محمود",
+      "role_ar": "مراجعة الجودة",
+      "role_en": "QA review",
+      "dept": "qa",
+      "status": "working",
+      "note_ar": "فحص الليل مكتمل وكل الأنظمة مطابقة.",
+      "note_en": "Night check complete, all systems matching.",
+      "as_of": "2026-12-10"
+    },
+    {
+      "name": "سامح",
+      "role_ar": "تطوير Cairo Taxi",
+      "role_en": "Cairo Taxi development",
+      "dept": "dev",
+      "status": "working",
+      "note_ar": "b200 لايف (بناء 12 ديسمبر).",
+      "note_en": "b200 live (12 December build).",
+      "as_of": "2026-12-12"
+    },
+    {
+      "name": "صوفيا",
+      "role_ar": "التدقيق اللغوي والعلاقات العامة",
+      "role_en": "Language & PR",
+      "dept": "language",
+      "status": "idle",
+      "note_ar": "قاموس 521 نص و42 تصحيح عربي اتسلّموا.",
+      "note_en": "521-string dictionary and 42 Arabic corrections delivered.",
+      "as_of": "2026-12-11"
+    },
+    {
+      "name": "الشاعر",
+      "role_ar": "المنتجات",
+      "role_en": "Products",
+      "dept": "products",
+      "status": "idle",
+      "note_ar": "خطة المنتجات والقرارات.",
+      "note_en": "Product plan and decisions.",
+      "as_of": "2026-12-10"
+    },
+    {
+      "name": "رفعت",
+      "role_ar": "المنتجات والمحتوى",
+      "role_en": "Products and content",
+      "dept": "products",
+      "status": "idle",
+      "note_ar": "مفيش شغل جديد في إيده.",
+      "note_en": "No new work assigned.",
+      "as_of": "2026-12-10"
+    },
+    {
+      "name": "مرتضى",
+      "role_ar": "المخاطر والقانوني",
+      "role_en": "Risk & legal",
+      "dept": "risk",
+      "status": "working",
+      "note_ar": "مراجعة الحقوق وإخلاء المسؤولية.",
+      "note_en": "Rights review and disclaimers.",
+      "as_of": "2026-12-10"
+    },
+    {
+      "name": "سبيد",
+      "role_ar": "الإنتاج والمحتوى",
+      "role_en": "Content production",
+      "dept": "content",
+      "status": "working",
+      "note_ar": "متابعة مهام المنتجات اليومية.",
+      "note_en": "Daily products task follow-up.",
+      "as_of": "2026-12-10"
+    },
+    {
+      "name": "كريم",
+      "role_ar": "المبيعات والعملاء",
+      "role_en": "Sales & clients",
+      "dept": "sales",
+      "status": "working",
+      "note_ar": "ملف Upwork v5 وعرض التعاون.",
+      "note_en": "Upwork profile v5 and the collaboration pitch.",
+      "as_of": "2026-12-11"
+    },
+    {
+      "name": "مينا",
+      "role_ar": "اختبار اللعب",
+      "role_en": "Playtesting",
+      "dept": "qa",
+      "status": "working",
+      "note_ar": "بتلعب وتختبر كل 10–20 دقيقة.",
+      "note_en": "Playing and testing every 10-20 minutes.",
+      "as_of": "2026-12-10"
+    }
   ],
   "socials": [
-    {"platform": "YouTube", "metrics": {"videos_channel": 29, "videos_on_site": 20, "subscribers": 4}, "as_of": "2026-12-11", "source": "YouTube Data API / data/videos.json"},
-    {"platform": "TikTok", "metrics": {"posts": 27, "best_views": 73, "note": "الرفع من الويب بيدي 0 مشاهدات"}, "as_of": "2026-12-10", "source": "تقرير 10 ديسمبر"},
-    {"platform": "Telegram", "metrics": {"posts_today": 7, "total_posts": 20}, "as_of": "2026-12-10", "source": "تقرير 10 ديسمبر"},
-    {"platform": "X", "metrics": {"posts": 11, "status": "stopped"}, "as_of": "2026-12-09", "source": "تقرير 9 ديسمبر"}
-  ]
+    {
+      "platform": "YouTube",
+      "metrics": {
+        "videos_published": 35,
+        "videos_scheduled": 10,
+        "channel_views_total": 7336,
+        "subscribers": null
+      },
+      "as_of": "2026-12-12T03:50:00+02:00",
+      "source": "YouTube Studio — قراءة 12 ديسمبر 3:50ص",
+      "note_ar": "35 منشور + 10 مجدول. إجمالي مشاهدات القناة 7,336. عدد المشتركين مش مقروء في القراءة الأخيرة (null).",
+      "note_en": "35 published + 10 scheduled. Channel total views 7,336. Subscriber count was not part of the last read (null)."
+    },
+    {
+      "platform": "TikTok",
+      "metrics": {
+        "posts": 12,
+        "best_views": 784,
+        "best_video": "#19"
+      },
+      "as_of": "2026-12-12T03:41:00+02:00",
+      "source": "TikTok Studio — قراءة 12 ديسمبر 3:41ص",
+      "note_ar": "12 بوست منشور. أعلى فيديو 784 مشاهدة (#19).",
+      "note_en": "12 posts published. Best video 784 views (#19)."
+    },
+    {
+      "platform": "Telegram",
+      "metrics": {
+        "subscribers": 2,
+        "total_posts": 47
+      },
+      "as_of": "2026-12-12T00:00:00+02:00",
+      "source": "قناة تليجرام — قراءة 12 ديسمبر",
+      "note_ar": "2 مشتركين، حوالي 47 بوست.",
+      "note_en": "2 subscribers, about 47 posts."
+    },
+    {
+      "platform": "X",
+      "metrics": {
+        "posts": 11,
+        "status": "stopped"
+      },
+      "as_of": "2026-12-09T00:00:00+02:00",
+      "source": "تقرير 9 ديسمبر",
+      "note_ar": "النشر على X واقف بأمر جرجس — مفيش تحديث أرقام من 9 ديسمبر.",
+      "note_en": "X posting is stopped by Gerges — numbers unchanged since 9 December."
+    }
+  ],
+  "rule_ar": "كل رقم جنبه تاريخ القراءة والمصدر. مفيش رقم من غير تاريخ. الرقم اللي لسه متقاسش بيتسجل null مش تخمين.",
+  "rule_en": "Every number carries its read date and source. No number without a date. Anything not measured yet is null, never a guess."
 }
