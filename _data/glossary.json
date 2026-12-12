@@ -1,13 +1,15 @@
 {
  "name": "ZAYRO OFFICE — القاموس الرسمي / Official glossary",
- "version": "1.2",
- "date": "2026-12-11",
+ "version": "1.3",
+ "date": "2026-12-12",
  "owner": "عبده — المحتوى والمواصفة",
  "source": "office/office-db.enc (البيانات اللايف) — 10 أقسام و13 عضو",
  "rule": "المرجع الوحيد للنصوص في الكود. أي نص جديد في /office/ يستخدم ar/en من هنا بالحرف. مفيش مصطلح بصيغتين.",
  "changelog": [
   "1.2: مبنية على القايمة الرسمية من office-db.enc — قسم risk بدل legal، قسم المنتجات، مينا اتضافت (qa)، مساعد الدعم الفني اتشال، وأقسام المكتبة القديمة اتسجلت كممنوعة.",
-  "1.1: قسم products بقى المنتجات."
+  "1.1: قسم products بقى المنتجات.",
+  "1.3 (12/12، قرارات جرجس + تصحيح 10:05): قسمين جداد (الأمن والصلاحيات / التدريب والمهارات)، مينا بقى QA Tester، رفعت = مدير مشروع الفيديوهات الطويلة / Long Videos Project Lead، أمين = مساعد تنفيذ / Execution Assistant، طارق وهدى اتضافوا، +19 مصطلح، و7 ممنوعات جديدة.",
+  "1.3a (12/12 10:06): لقب عبده بقى مدير تكنولوجيا المعلومات / IT Manager، و«الموقع والنشر / IT & Deploy» اتشال."
  ],
  "terms": [
   {
@@ -229,21 +231,21 @@
   },
   {
    "key": "role.p-refaat",
-   "ar": "رفعت — تخطيط المشاريع",
-   "en": "Refaat — Planning",
+   "ar": "رفعت — مدير مشروع الفيديوهات الطويلة",
+   "en": "Refaat — Long Videos Project Lead",
    "group": "role",
    "dept": "products",
    "where": "الفريق / 3D / مالك المهمة",
-   "note": ""
+   "note": "قرار 12/12 (تصحيح): رفعت بيخطّط مشروع الفيديوهات الطويلة وبيتعامل مع المنشئين. «مساعد تنفيذ» مش لقبه — دي وظيفة أمين."
   },
   {
    "key": "role.p-abdou",
-   "ar": "عبده — الموقع والنشر",
-   "en": "Abdullah — IT & Deploy",
+   "ar": "عبده — مدير تكنولوجيا المعلومات",
+   "en": "Abdullah — IT Manager",
    "group": "role",
    "dept": "it",
    "where": "الفريق / 3D / مالك المهمة",
-   "note": ""
+   "note": "قرار جرجس 12/12: اللقب الرسمي «مدير تكنولوجيا المعلومات / IT Manager» زي ما هو على اللايف. «الموقع والنشر / IT & Deploy» اتشال من مدخله."
   },
   {
    "key": "role.p-karim",
@@ -256,12 +258,12 @@
   },
   {
    "key": "role.p-mina",
-   "ar": "مينا — اختبار اللعب",
-   "en": "Mina — Playtesting",
+   "ar": "مينا — اختبار الجودة",
+   "en": "Mina — QA Tester",
    "group": "role",
    "dept": "qa",
    "where": "الفريق / 3D / مالك المهمة",
-   "note": ""
+   "note": "قرار 12/12: QA Tester في كل مكان. «اختبار اللعب» ممنوعة."
   },
   {
    "key": "tab.home",
@@ -542,6 +544,198 @@
    "group": "library",
    "where": "المكتبة",
    "note": ""
+  },
+  {
+   "key": "dept.security",
+   "ar": "الأمن والصلاحيات",
+   "en": "Security & Permissions",
+   "group": "department",
+   "where": "قسم / بطاقة طارق",
+   "note": "معتمد 12/12 — قسم رسمي."
+  },
+  {
+   "key": "dept.training",
+   "ar": "التدريب والمهارات",
+   "en": "Training & Skills",
+   "group": "department",
+   "where": "قسم / بطاقة هدى",
+   "note": "معتمد 12/12 — قسم رسمي."
+  },
+  {
+   "key": "role.p-tarek",
+   "ar": "طارق — الأمن والصلاحيات",
+   "en": "Tarek — Security & Permissions",
+   "group": "role",
+   "where": "بطاقة طارق",
+   "note": "التهجئة المعتمدة: Tarek."
+  },
+  {
+   "key": "role.p-hoda",
+   "ar": "هدى — التدريب والمهارات",
+   "en": "Hoda — Training & Skills",
+   "group": "role",
+   "where": "بطاقة هدى",
+   "note": "التهجئة المعتمدة: Hoda."
+  },
+  {
+   "key": "term.thumbnail",
+   "ar": "الثامبنيل",
+   "en": "Thumbnail",
+   "group": "term",
+   "where": "المهام / المشاريع",
+   "note": "مصطلح الفريق المستخدم؛ ممنوع «غلاف» لنفس المعنى في نفس الشاشة."
+  },
+  {
+   "key": "term.shorts",
+   "ar": "شورتس",
+   "en": "Shorts",
+   "group": "term",
+   "where": "النشر / المشاريع",
+   "note": "زي الدليل: ممنوع Reels لفيديو يوتيوب رأسي."
+  },
+  {
+   "key": "term.live",
+   "ar": "لايف",
+   "en": "Live",
+   "group": "term",
+   "where": "المشاريع / الأنشطة الحية",
+   "note": ""
+  },
+  {
+   "key": "term.lead",
+   "ar": "عميل محتمل",
+   "en": "Lead",
+   "group": "term",
+   "where": "العملاء",
+   "note": "الجمع: عملاء محتملون."
+  },
+  {
+   "key": "term.stage",
+   "ar": "المرحلة",
+   "en": "Stage",
+   "group": "term",
+   "where": "سجل العملاء",
+   "note": ""
+  },
+  {
+   "key": "term.last-contact",
+   "ar": "آخر تواصل",
+   "en": "Last contact",
+   "group": "term",
+   "where": "سجل العملاء",
+   "note": ""
+  },
+  {
+   "key": "term.next-action",
+   "ar": "الإجراء التالي",
+   "en": "Next action",
+   "group": "term",
+   "where": "سجل العملاء",
+   "note": ""
+  },
+  {
+   "key": "term.decision-register",
+   "ar": "سجل القرارات",
+   "en": "Decision register",
+   "group": "term",
+   "where": "القرارات",
+   "note": ""
+  },
+  {
+   "key": "term.business-unit",
+   "ar": "وحدة أعمال",
+   "en": "Business unit",
+   "group": "term",
+   "where": "الأعمال",
+   "note": ""
+  },
+  {
+   "key": "term.transaction",
+   "ar": "حركة مالية",
+   "en": "Transaction",
+   "group": "term",
+   "where": "المالية",
+   "note": ""
+  },
+  {
+   "key": "term.assignment-rule",
+   "ar": "قاعدة التوزيع",
+   "en": "Assignment rule",
+   "group": "term",
+   "where": "مكتب الإدارة",
+   "note": ""
+  },
+  {
+   "key": "term.owner-assignee",
+   "ar": "المالك",
+   "en": "Owner",
+   "group": "term",
+   "where": "المهام / الفلاتر",
+   "note": "«المسؤول» اتشالت من الواجهة؛ المالك هو صاحب المهمة، زي field.owner."
+  },
+  {
+   "key": "lib.shared-file",
+   "ar": "الملف المشترك",
+   "en": "The shared file",
+   "group": "library",
+   "where": "تاب الملف المشترك",
+   "note": ""
+  },
+  {
+   "key": "place.decision-centre",
+   "ar": "مركز القرارات",
+   "en": "the decision centre",
+   "group": "decision",
+   "where": "الرئيسية / الاعتمادات",
+   "note": ""
+  },
+  {
+   "key": "place.desk-map",
+   "ar": "خريطة المكاتب",
+   "en": "the desk map",
+   "group": "place3d",
+   "where": "المقر / خريطة المكاتب",
+   "note": ""
+  },
+  {
+   "key": "perm.requests",
+   "ar": "طلبات الصلاحيات",
+   "en": "Permission requests",
+   "group": "perm",
+   "where": "تاب الصلاحيات",
+   "note": ""
+  },
+  {
+   "key": "perm.needs-owner",
+   "ar": "مستنية قرار المالك",
+   "en": "Needs the owner's decision",
+   "group": "perm",
+   "where": "بطاقة صلاحية",
+   "note": ""
+  },
+  {
+   "key": "report.social",
+   "ar": "أرقام السوشيال",
+   "en": "Social numbers",
+   "group": "report",
+   "where": "تاب التقارير",
+   "note": ""
+  },
+  {
+   "key": "report.unread",
+   "ar": "مش مقروء",
+   "en": "not read",
+   "group": "report",
+   "where": "بلوك أرقام السوشيال",
+   "note": "يعني لسه متقاسش، مش صفر."
+  },
+  {
+   "key": "role.p-amin",
+   "ar": "أمين — مساعد تنفيذ",
+   "en": "Amin — Execution Assistant",
+   "group": "role",
+   "where": "بطاقة أمين",
+   "note": "معتمد 12/12 — تحت رفعت في مشروع الفيديوهات الطويلة."
   }
  ],
  "retired": [
@@ -614,6 +808,47 @@
    "wrong": "مساعد الدعم الفني",
    "canonical": "—",
    "why": "مش في بيانات المكتب الحالية؛ مش بيتضاف تاني."
+  },
+  {
+   "wrong": "اختبار اللعب / Playtesting",
+   "canonical": "اختبار الجودة / QA Tester",
+   "why": "قرار جرجس 12/12."
+  },
+  {
+   "wrong": "تخطيط المشاريع (كلقب وظيفي)",
+   "canonical": "مدير مشروع الفيديوهات الطويلة / Long Videos Project Lead",
+   "why": "قرار 12/12: لقب رفعت الرسمي."
+  },
+  {
+   "wrong": "تقنية المعلومات",
+   "canonical": "تكنولوجيا المعلومات",
+   "why": "ظهرت 12/12 في مكتبة المهارات؛ القاموس بيمنعها."
+  },
+  {
+   "wrong": "درايف Google / Drive",
+   "canonical": "Google Drive",
+   "why": "الاسم الرسمي إنجليزي بالكامل."
+  },
+  {
+   "wrong": "شغال / شغالة (حالة ملف موظف)",
+   "canonical": "نشط / نشطة",
+   "why": "«شغال» ممنوعة كمصطلح حالة."
+  },
+  {
+   "wrong": "Zayro Clips",
+   "canonical": "ZAYRO CLIPS",
+   "why": "اسم الشركة كابيتال في كل حتة."
+  },
+  {
+   "wrong": "مساعد تنفيذ (لرفعت)",
+   "canonical": "مدير مشروع الفيديوهات الطويلة / Long Videos Project Lead",
+   "why": "تصحيح 12/12: مساعد التنفيذ هو أمين، مش رفعت."
+  },
+  {
+   "wrong": "الموقع والنشر / IT & Deploy (كلقب لعبده)",
+   "canonical": "مدير تكنولوجيا المعلومات / IT Manager",
+   "why": "قرار جرجس 12/12 — اللقب اللي على اللايف هو الرسمي."
   }
- ]
+ ],
+ "count": 89
 }
