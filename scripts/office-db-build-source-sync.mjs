@@ -35,7 +35,7 @@ function replaceBlock(src, key, value) {
     if (c === '[') depth++;
     else if (c === ']') { depth--; if (depth === 0) break; }
   }
-  return src.slice(0, src.indexOf('[', start) + 1) + '\n' + JSON.stringify(value, null, 2) + '\n  ' + src.slice(i);
+  return src.slice(0, src.indexOf('[', start)) + JSON.stringify(value, null, 2) + src.slice(i + 1);
 }
 dj = replaceBlock(dj, 'tasks', db.tasks);
 dj = replaceBlock(dj, 'departments', db.departments);
