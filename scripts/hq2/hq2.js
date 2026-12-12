@@ -261,8 +261,8 @@
       if (cam) {
         var mode = cam.getAttribute('data-hqm');
         if (mode === 'fp') enterFP();
-        else if (mode === 'iso') { exitFP(); window.Office3D && window.Office3D.preset && window.Office3D.preset('overview'); }
-        else if (mode === 'top') { exitFP(); window.Office3D && window.Office3D.preset && window.Office3D.preset('top'); }
+        else if (mode === 'overview') { exitFP(); window.Office3D && window.Office3D.preset && window.Office3D.preset('overview'); }
+        else if (mode === 'iso') { exitFP(); window.Office3D && window.Office3D.preset && window.Office3D.preset('top'); }
         return;
       }
       var chip = t.closest && t.closest('[data-zone]');
