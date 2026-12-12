@@ -101,8 +101,12 @@ test("the service worker never serves stale code first", async () => {
 
 test("the sitemap lists every page", async () => {
   const map = await read("sitemap.xml");
+  /* The site lives on pages.dev now and Cloudflare serves the extensionless
+     URL, so the sitemap lists those, not the .html paths on the old host. */
+  const SITE = "https://zayroclips.pages.dev/";
+  const urlPath = (f) => (f === "index.html" ? "" : String(f).replace(/\.html$/, ""));
   for (const f of PAGES) {
-    const loc = f === "index.html" ? "https://zayroclips.github.io/" : `https://zayroclips.github.io/${f}`;
+    const loc = SITE + urlPath(f);
     assert.ok(map.includes(loc), `sitemap is missing ${loc}`);
   }
 });
