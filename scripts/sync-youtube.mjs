@@ -4,6 +4,8 @@
    and keeps the fields the site already shows (views, type, big thumbnails).
    Run it on a schedule; it is safe to run as often as you like. */
 import { readFile, writeFile, mkdir } from "node:fs/promises";
+import { execFileSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
 
 const channelId = process.env.YOUTUBE_CHANNEL_ID || "UCbkBJHqhKCcBPc6uUTTG1fA";
 const feedUrl = `https://www.youtube.com/feeds/videos.xml?channel_id=${encodeURIComponent(channelId)}`;
@@ -78,3 +80,14 @@ await writeFile(file, JSON.stringify({
   videos: merged
 }, null, 1) + "\n");
 console.log(`Synced ${merged.length} videos (${fresh.length} from the feed) for ${channelId}`);
+
+// The hosted workflow commits the staged files. Its checkout is shallow and
+// does not use the local publish hook, so stage the sitemap here as well.
+if (process.env.GITHUB_ACTIONS === 'true') {
+  const cwd = fileURLToPath(new URL('../', import.meta.url));
+  const git = (...args) => execFileSync('git', args, { cwd, encoding: 'utf8' }).trim();
+  if (git('rev-parse', '--is-shallow-repository') === 'true') git('fetch', '--unshallow', 'origin');
+  git('add', '--', 'data/videos.json');
+  execFileSync(process.execPath, ['scripts/update-sitemap.mjs', '--staged'], { cwd, stdio: 'inherit' });
+  git('add', '--', 'sitemap.xml');
+}

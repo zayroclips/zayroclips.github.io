@@ -13,7 +13,6 @@ import { dirname, join } from "node:path";
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "https://zayroclips.pages.dev/";
 const V = process.env.ASSET_V || new Date().toISOString().replace(/[-:T]/g, "").slice(0, 12);
-const TODAY = new Date().toISOString().slice(0, 10);
 
 const NAV = [
   ["index.html", "navHome", "Home", "home"],
@@ -550,11 +549,6 @@ pages.push(legal("copyright.html", "metaTitleCopyright", "Copyright — ZAYRO CL
   ]));
 
 const urlPath = (f) => (f === 'index.html' ? '' : String(f).replace(/\.html$/, ''));
-const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${pages.map((p) => `  <url><loc>${SITE}${urlPath(p.path)}</loc><lastmod>${TODAY}</lastmod><changefreq>weekly</changefreq></url>`).join("\n")}
-</urlset>
-`;
 const robots = `User-agent: *\nAllow: /\nDisallow: /office/\nSitemap: ${SITE}sitemap.xml\n`;
 
 /* Safety guard. The pages committed in the repo are the source of truth and
@@ -564,7 +558,7 @@ const robots = `User-agent: *\nAllow: /\nDisallow: /office/\nSitemap: ${SITE}sit
 const FORCE = process.argv.includes("--force");
 const outputs = pages
   .map((p) => ({ file: p.file, next: shell(p) }))
-  .concat([{ file: "sitemap.xml", next: sitemap }, { file: "robots.txt", next: robots }]);
+  .concat([{ file: "robots.txt", next: robots }]);
 const drifted = outputs.filter((o) => {
   try { return readFileSync(join(ROOT, o.file), "utf8") !== o.next; } catch { return false; }
 });
