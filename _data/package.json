@@ -4,9 +4,11 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test tests/*.test.mjs",
-    "sync:youtube": "node scripts/sync-youtube.mjs",
-    "build:pages": "node build/pages.mjs"
+    "test": "node ../scripts/test-run.mjs",
+    "build:pages": "node ../build/pages.mjs",
+    "sync:youtube": "node ../scripts/sync-youtube.mjs"
   },
-  "engines": { "node": ">=20" }
+  "engines": {
+    "node": ">=20"
+  }
 }
