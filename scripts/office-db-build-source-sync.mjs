@@ -1,0 +1,49 @@
+#!/usr/bin/env node
+/* office-db-build-source-sync — writes the db tasks (and any new departments /
+   people) into the build source `data.js` inside office/src.enc, so the first
+   paint matches the published feed instead of showing last week's numbers.
+   Run from the repo root with OFFICE_PASS set. */
+import fs from 'fs'; import crypto from 'crypto';
+const pw = process.env.OFFICE_PASS;
+if (!pw) { console.error('OFFICE_PASS is required'); process.exit(1); }
+const html = fs.readFileSync('office/index.html','utf8');
+const SALT = Buffer.from(html.match(/SALT=B\("([^"]+)"\)/)[1],'base64');
+const ITER = Number(html.match(/ITER=(\d+)/)[1]);
+const k = crypto.pbkdf2Sync(pw,SALT,ITER,32,'sha256');
+
+const denv = JSON.parse(fs.readFileSync('office/office-db.enc','utf8'));
+const dd = crypto.createDecipheriv('aes-256-gcm',k,Buffer.from(denv.iv,'base64'));
+const dct = Buffer.from(denv.ct,'base64'); dd.setAuthTag(dct.subarray(dct.length-16));
+const db = JSON.parse(Buffer.concat([dd.update(dct.subarray(0,dct.length-16)),dd.final()]).toString('utf8'));
+
+const env = JSON.parse(fs.readFileSync('office/src.enc','utf8'));
+const sk = crypto.pbkdf2Sync(pw,Buffer.from(env.salt,'base64'),env.iter,32,'sha256');
+const sd = crypto.createDecipheriv('aes-256-gcm',sk,Buffer.from(env.iv,'base64'));
+const sct = Buffer.from(env.ct,'base64'); sd.setAuthTag(sct.subarray(sct.length-16));
+const B = JSON.parse(Buffer.concat([sd.update(sct.subarray(0,sct.length-16)),sd.final()]).toString('utf8'));
+
+let dj = B['data.js'];
+function replaceBlock(src, key, value) {
+  const marker = key + ': [';
+  const start = src.indexOf(marker);
+  if (start < 0) throw new Error('block not found: ' + key);
+  let i = src.indexOf('[', start), depth = 0, inStr = null, esc = false;
+  for (; i < src.length; i++) {
+    const c = src[i];
+    if (inStr) { if (esc) esc = false; else if (c === '\\') esc = true; else if (c === inStr) inStr = null; continue; }
+    if (c === '"' || c === "'") { inStr = c; continue; }
+    if (c === '[') depth++;
+    else if (c === ']') { depth--; if (depth === 0) break; }
+  }
+  return src.slice(0, src.indexOf('[', start) + 1) + '\n' + JSON.stringify(value, null, 2) + '\n  ' + src.slice(i);
+}
+dj = replaceBlock(dj, 'tasks', db.tasks);
+dj = replaceBlock(dj, 'departments', db.departments);
+dj = replaceBlock(dj, 'people', db.people);
+B['data.js'] = dj;
+
+const iv3 = crypto.randomBytes(12);
+const sc2 = crypto.createCipheriv('aes-256-gcm', k, iv3);
+const sct2 = Buffer.concat([sc2.update(Buffer.from(JSON.stringify(B),'utf8')),sc2.final(),sc2.getAuthTag()]);
+fs.writeFileSync('office/src.enc', JSON.stringify({v:env.v,iter:env.iter,salt:env.salt,iv:iv3.toString('base64'),ct:sct2.toString('base64')}));
+console.log('data.js synced: tasks', db.tasks.length, '| depts', db.departments.length, '| people', db.people.length);
