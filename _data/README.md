@@ -4,12 +4,13 @@ Static site for the Zayro Clips gaming channel, served at https://zayroclips.pag
 Original neon Vice-City-inspired artwork and CSS. Not affiliated with Rockstar Games.
 
 ## Pages
-Eight pages plus three legal ones, all generated from one shell:
+Twelve pages plus three legal ones. The committed HTML is the source of truth (see the generator note below):
 
 | Page | File |
 | --- | --- |
 | Home (hero, featured, clips, blog, games, community, socials) | `index.html` |
 | Clips library (search, filters, sort, in-site player) | `videos.html` |
+| Playlists | `playlists.html` |
 | Games (one section per world, its own colour) | `games.html` |
 | Blog (eleven languages, reads in the page) | `blog.html` |
 | Community (vote, weekly poll, best clip, rating, ideas, comments) | `community.html` |
@@ -17,6 +18,7 @@ Eight pages plus three legal ones, all generated from one shell:
 | About | `about.html` |
 | Contact | `contact.html` |
 | Privacy / Terms / Copyright | `privacy.html`, `terms.html`, `copyright.html` |
+| Cairo Taxi 4.0 landing page (noindex until launch) | `cairo-taxi-game.html` |
 
 **Tests:** run `./test.sh` from the repo root (not `npm test`). `package.json` lives in `_data/` so Cloudflare Pages never starts its own build; `npm test` inside `_data/` also works.
 
