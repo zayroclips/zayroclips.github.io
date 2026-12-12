@@ -18,6 +18,8 @@ Eight pages plus three legal ones, all generated from one shell:
 | Contact | `contact.html` |
 | Privacy / Terms / Copyright | `privacy.html`, `terms.html`, `copyright.html` |
 
+**Tests:** run `./test.sh` from the repo root (not `npm test`). `package.json` lives in `_data/` so Cloudflare Pages never starts its own build; `npm test` inside `_data/` also works.
+
 **الحي هو المصدر، المولّد متأخر — متشغلوش بـ`--force`.** The pages committed here are the source of truth; the generator is behind them and refuses to overwrite them by default.
 
 `build/pages.mjs` writes every page, `sitemap.xml` and `robots.txt` from one shell,
