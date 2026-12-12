@@ -126,12 +126,10 @@
     return { id: "offtopic", text: (KB.filter(function (e) { return e.id === "offtopic"; })[0] || {}).a[lang] || UNKNOWN[lang] };
   }
 
-  if (typeof module !== "undefined" && module.exports) {
-    module.exports = { answer: answer, detectLang: detectLang, norm: norm, LANGS: LANGS };
-    return;
-  }
-
   var API = { answer: answer, detectLang: detectLang, norm: norm, LANGS: LANGS, GUIDE: GUIDE };
+  /* Publish the global as well as the CommonJS export. The browser widget reads
+     the global, and so do the tests, which load this file as an ES module; the
+     old early return left the global unset whenever `module` existed. */
+  root.ZAYRO_BOT_ENGINE = API;
   if (typeof module !== "undefined" && module.exports) module.exports = API;
-  else root.ZAYRO_BOT_ENGINE = API;
 })(typeof window !== "undefined" ? window : globalThis);
