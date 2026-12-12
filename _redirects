@@ -2,8 +2,3 @@
 # The site moved to pages.dev, so send the old path there instead of a 404.
 /cairo-taxi/*  https://zayroclips.github.io/cairo-taxi/:splat  302
 /cairo-taxi    https://zayroclips.github.io/cairo-taxi/  302
-
-# ملفات مش المفروض تتقدم للعامة
-/README.md      /404.html  404
-/package.json   /404.html  404
-/_data/*        /404.html  404
