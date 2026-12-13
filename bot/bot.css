@@ -1,6 +1,6 @@
 /* ZAYRO CLIPS assistant widget. Scoped to .zb-* so nothing else on the site moves. */
-.zb-root{position:fixed;z-index:90;inset-inline-end:18px;bottom:18px;display:flex;flex-direction:column;align-items:flex-end;gap:12px;font-family:var(--body,"DM Sans",Arial,sans-serif)}
-.zb-btn{width:56px;height:56px;border-radius:50%;border:1px solid var(--pink,#ff4d9d);background:linear-gradient(145deg,#ff4d9d,#b41f6b);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 30px rgba(255,77,157,.35);transition:transform .18s ease,box-shadow .18s ease}
+.zb-root{position:fixed;z-index:90;inset-inline-end:18px;bottom:18px;display:flex;flex-direction:column;align-items:flex-end;gap:12px;font-family:var(--body,"DM Sans",Arial,sans-serif);pointer-events:none}
+.zb-btn{pointer-events:auto;width:56px;height:56px;border-radius:50%;border:1px solid var(--pink,#ff4d9d);background:linear-gradient(145deg,#ff4d9d,#b41f6b);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 30px rgba(255,77,157,.35);transition:transform .18s ease,box-shadow .18s ease}
 .zb-btn:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(255,77,157,.45)}
 .zb-btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .zb-panel{width:360px;max-width:calc(100vw - 36px);height:min(540px,72vh);display:flex;flex-direction:column;background:var(--z-panel,#12121b);color:var(--z-text,var(--text,#f7f4f6));border:1px solid var(--z-line,var(--line,rgba(255,255,255,.13)));border-radius:18px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.45);opacity:0;transform:translateY(14px) scale(.98);pointer-events:none;transition:opacity .18s ease,transform .18s ease}

@@ -193,6 +193,8 @@ html[data-theme="light"] .clip-card p,
 html[data-theme="light"] .post-card p{color:var(--muted)}
 html[data-theme="light"] .clip-card small,
 html[data-theme="light"] .post-card small{color:var(--cyan)}
+/* the type badge sits on its own dark plate in both themes, so it stays white */
+html[data-theme="light"] .clip-thumb small{color:#fff}
 html[data-theme="light"] .post-card span{color:var(--pink)}
 html[data-theme="light"] .card-share{background:#fff;color:var(--text);border-color:var(--line)}
 
