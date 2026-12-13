@@ -270,16 +270,13 @@ body.has-install-bar{padding-bottom:0}
 /* ---------- playlists ---------- */
 @media(min-width:981px){[data-page="playlists"] .page-head+.section{padding-top:42px}[data-page="playlists"] #playlistStatus{margin-block-start:0}}
 .playlist-grid{display:grid;grid-template-columns:repeat(3,minmax(0,198px));justify-content:center;gap:18px}
-.playlist-card{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);overflow:hidden;transition:transform .25s,border-color .25s}
-.playlist-card:hover{transform:translateY(-6px);border-color:var(--pink)}
-.playlist-thumb{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;isolation:isolate;background:linear-gradient(135deg,#36213e,#161b2c)}
+.playlist-card{display:flex;flex-direction:column;align-self:stretch;background:var(--panel);border:1px solid var(--line);overflow:hidden;transition:transform .25s,border-color .25s}
+.playlist-card:hover{border-color:var(--pink)}
+.playlist-thumb{position:relative;display:block;flex:none;aspect-ratio:9/16;overflow:hidden;isolation:isolate;background:linear-gradient(135deg,#36213e,#161b2c)}
 .playlist-thumb .playlist-backdrop{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(33px);transform:scale(1.38);pointer-events:none}
 .playlist-thumb::after{content:"";position:absolute;inset:0;z-index:0;background:rgba(9,9,13,.50);pointer-events:none}
 .playlist-cover{position:absolute;inset:0;z-index:1;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.playlist-cover img{display:block;width:100%;height:100%;object-fit:contain}
-/* YouTube's Shorts thumbnails can have sharp side panels baked into the image. */
-.playlist-thumb:has(.is-portrait){aspect-ratio:9/16}
-.playlist-cover.is-portrait img{width:auto;max-width:none;flex:none}
+.playlist-cover img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
 .playlist-thumb i{position:absolute;z-index:2;top:12px;left:12px;background:#09090dcc;padding:6px 9px;font-size:9px;font-weight:900;letter-spacing:1px;font-style:normal;color:#fff}
 .playlist-info{display:flex;flex-direction:column;gap:10px;padding:17px;flex:1}
 .playlist-info h3{font:800 22px/1.05 var(--display);margin:0;color:var(--text)}

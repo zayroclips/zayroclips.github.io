@@ -783,7 +783,7 @@
     return '<article class="playlist-card">' +
       '<a class="playlist-thumb" href="' + esc(url) + '" target="_blank" rel="noopener" aria-label="' + esc(p.name) + '">' +
         (p.thumb ? '<img class="playlist-backdrop" loading="lazy" src="' + esc(p.thumb) + '" alt="" aria-hidden="true">' +
-          '<span class="playlist-cover' + (p.portrait ? ' is-portrait' : '') + '"><img loading="lazy" src="' + esc(p.thumb) + '" alt=""></span>' : '') +
+          '<span class="playlist-cover"><img loading="lazy" src="' + esc(p.thumb) + '" alt=""></span>' : '') +
         (countLabel ? '<i>' + esc(countLabel) + '</i>' : '') +
       '</a>' +
       '<div class="playlist-info">' +
@@ -827,7 +827,7 @@
     }
     videos.sort((x, y) => Date.parse(y.snippet.publishedAt) - Date.parse(x.snippet.publishedAt));
     const thumbs = videos[0]?.snippet?.thumbnails || {};
-    return { count: videos.length, thumb: (thumbs.maxres || thumbs.high || thumbs.medium || thumbs.default || {}).url || '', coverId: videos[0]?.id };
+    return { count: videos.length, thumb: (thumbs.maxres || thumbs.high || thumbs.medium || thumbs.default || {}).url || '' };
   }
 
   // Never render an empty playlist or an unverified fallback card. On partial
@@ -835,12 +835,10 @@
   async function loadPlaylists() {
     if (!$('#playlistGrid')) return;
     const configured = cfg.playlists || [];
-    const [counted, snapshot] = await Promise.all([
-      Promise.allSettled(configured.map(async (p) => ({ ...p, ...await publishedPlaylistItems(p.id, channel.apiKey || '') }))),
-      fetch('data/videos.json', { cache: 'no-store', signal: AbortSignal.timeout(4000) }).then(r => r.ok ? r.json() : null).catch(() => null)
-    ]);
-    const shortIds = new Set((Array.isArray(snapshot?.videos) ? snapshot.videos : []).filter(v => /short/i.test(v.type || '')).map(v => v.videoId));
-    state.playlists = counted.flatMap(r => r.status === 'fulfilled' && r.value.count > 0 ? [{ ...r.value, portrait: shortIds.has(r.value.coverId) }] : []);
+    const counted = await Promise.allSettled(configured.map(async (p) => ({
+      ...p, ...await publishedPlaylistItems(p.id, channel.apiKey || '')
+    })));
+    state.playlists = counted.flatMap(r => r.status === 'fulfilled' && r.value.count > 0 ? [r.value] : []);
     state.playlistsLive = counted.every(r => r.status === 'fulfilled');
     renderPlaylists();
   }
