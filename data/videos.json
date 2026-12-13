@@ -1,8 +1,26 @@
 {
- "updatedAt": "2026-12-13T16:19:32.630Z",
+ "updatedAt": "2026-12-13T19:16:04.478Z",
  "source": "youtube-rss+public-status",
  "channelId": "UCbkBJHqhKCcBPc6uUTTG1fA",
  "videos": [
+  {
+   "videoId": "SIIlLMrFLHw",
+   "title": "5 Fortnite Mistakes That Get You Eliminated",
+   "game": "Fortnite",
+   "publishedAt": "2026-12-13T19:00:11Z",
+   "thumbnail": "https://i.ytimg.com/vi/SIIlLMrFLHw/maxresdefault.jpg",
+   "type": "SHORTS",
+   "views": null
+  },
+  {
+   "videoId": "Wa28JJ7CtRM",
+   "title": "GTA 6 GUIDE #27 | Chapter 1 Missables: Don't Lose These | GTA VI",
+   "game": "GTA VI",
+   "publishedAt": "2026-12-13T18:00:16Z",
+   "thumbnail": "https://i.ytimg.com/vi/Wa28JJ7CtRM/maxresdefault.jpg",
+   "type": "SHORTS",
+   "views": null
+  },
   {
    "videoId": "LLuscZ74QhU",
    "title": "GTA 6 GUIDE #26 | Endings Explained: How Many Are There? No Spoilers | GTA VI",
