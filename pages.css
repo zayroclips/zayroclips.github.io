@@ -287,7 +287,7 @@ body.has-install-bar{padding-bottom:0}
 .playlist-foot .pl-meta{color:var(--cyan);font-size:9px;font-weight:900;letter-spacing:1.2px}
 .playlist-foot a{color:var(--pink);font-size:9px;font-weight:900;letter-spacing:1.2px}
 @media(max-width:980px){.playlist-grid{grid-template-columns:repeat(2,minmax(0,198px))}}
-@media(max-width:640px){.playlist-grid{grid-template-columns:minmax(0,360px)}.playlist-info h3{font-size:20px}}
+@media(max-width:640px){.playlist-grid{grid-template-columns:minmax(0,254px)}.playlist-info h3{font-size:20px}}
 
 /* ---------- nothing may push the page sideways ---------- */
 html,body{overflow-x:clip}
