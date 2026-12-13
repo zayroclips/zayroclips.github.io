@@ -126,7 +126,7 @@ Object.assign(window.ZAYRO_I18N.id = window.ZAYRO_I18N.id || {}, {
   accountInstagram: "Di balik layar, rilis baru, dan sesekali tangkapan layar dari proses edit.",
   aboutStoryTitleA: "KENALAN",
   aboutStoryTitleB: "DENGAN ZAYRO.",
-  aboutStory1: "ZAYRO CLIPS dimulai dari satu short tentang kabur dari polisi lewat apartemen nenek. Jadi kanal tentang momen yang diberikan game gratis: pengejaran yang seharusnya berakhir buruk, bangunan yang runtuh, clutch yang tak ada yang menduga.",
+  aboutStory1: "ZAYRO CLIPS adalah kanal tentang momen yang diberikan game gratis: pengejaran yang seharusnya berakhir buruk, bangunan yang runtuh, clutch yang tak ada yang menduga.",
   aboutStory2: "Setiap klip dipotong untuk tiga detik pertama, diberi teks agar tetap jalan tanpa suara, dan diunggah dengan nama game di judul supaya kamu selalu tahu apa yang akan kamu tonton.",
   factGamesTitle: "EMPAT DUNIA",
   factGamesBody: "GTA VI, Fortnite, video AI, dan Minecraft",

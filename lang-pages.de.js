@@ -125,7 +125,7 @@ Object.assign(window.ZAYRO_I18N.de = window.ZAYRO_I18N.de || {}, {
   accountInstagram: "Behind the scenes, neue Drops und der eine oder andere Screenshot aus dem Schnitt.",
   aboutStoryTitleA: "LERNE",
   aboutStoryTitleB: "ZAYRO KENNEN.",
-  aboutStory1: "ZAYRO CLIPS begann als ein Short darüber, wie man durch die Wohnung einer Oma vor der Polizei entkommt. Daraus wurde ein Kanal über die Momente, die Spiele dir gratis schenken: die Verfolgung, die böse hätte enden müssen, der Bau, der zusammenfällt, der Clutch, den niemand kommen sah.",
+  aboutStory1: "ZAYRO CLIPS ist ein Kanal über die Momente, die Spiele dir gratis schenken: die Verfolgung, die böse hätte enden müssen, der Bau, der zusammenfällt, der Clutch, den niemand kommen sah.",
   aboutStory2: "Jeder Clip ist auf die ersten drei Sekunden geschnitten, untertitelt, damit er ohne Ton funktioniert, und mit dem Spiel im Titel hochgeladen, damit du immer weißt, worauf du dich einlässt.",
   factGamesTitle: "VIER WELTEN",
   factGamesBody: "GTA VI, Fortnite, KI-Video und Minecraft",

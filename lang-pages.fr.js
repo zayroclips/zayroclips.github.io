@@ -125,7 +125,7 @@ Object.assign(window.ZAYRO_I18N.fr = window.ZAYRO_I18N.fr || {}, {
   accountInstagram: "Coulisses, nouvelles sorties et quelques captures du montage.",
   aboutStoryTitleA: "VOICI",
   aboutStoryTitleB: "ZAYRO.",
-  aboutStory1: "ZAYRO CLIPS a commencé avec un short sur une fuite devant la police dans l'appartement d'une grand-mère. C'est devenu une chaîne sur les moments que les jeux offrent gratuitement : la poursuite qui aurait dû mal finir, la construction qui s'écroule, le clutch que personne n'a vu venir.",
+  aboutStory1: "ZAYRO CLIPS est une chaîne sur les moments que les jeux offrent gratuitement : la poursuite qui aurait dû mal finir, la construction qui s'écroule, le clutch que personne n'a vu venir.",
   aboutStory2: "Chaque clip est monté pour les trois premières secondes, sous-titré pour fonctionner sans son et mis en ligne avec le jeu dans le titre pour que tu saches toujours où tu mets les pieds.",
   factGamesTitle: "QUATRE MONDES",
   factGamesBody: "GTA VI, Fortnite, vidéo IA et Minecraft",

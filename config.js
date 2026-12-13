@@ -18,7 +18,7 @@ window.ZAYRO_CONFIG = {
      Counts and covers are read live from the YouTube Data API on every page
      load; these numbers are only the fallback for when the API cannot be reached. */
   playlists: [
-    { id: "PLJQUALycfenc", name: "GTA VI", descKey: "plDescGta", desc: "Featured GTA VI clips from the channel: missions, secrets and the moments in between.", fallback: { count: 4, thumb: "https://i.ytimg.com/vi/31yw2T4itno/maxresdefault.jpg" } },
+    { id: "PLJQUALycfenc", name: "GTA VI", descKey: "plDescGta", desc: "Featured GTA VI clips from the channel: missions, secrets and the moments in between.", fallback: { count: 4, thumb: "https://i.ytimg.com/vi/I1neQoJojNc/maxresdefault.jpg" } },
     { id: "PLBSUxIbWbE28", name: "Fortnite", descKey: "plDescFortnite", desc: "Featured Fortnite clips and guides, from the drop to the win.", fallback: { count: 1, thumb: "https://i.ytimg.com/vi/LD427o0Z5Ag/maxresdefault.jpg" } },
     { id: "PLAIJytfvoeQg", name: "AI Scenes", descKey: "plDescAi", desc: "AI-generated illustrative scenes inspired by the games, not captured footage.", fallback: { count: 1, thumb: "https://i.ytimg.com/vi/cKNuy3MdQqQ/maxresdefault.jpg" } },
     { id: "PLUS6CCyV-k2o", name: "GTA 6 – The Ultimate Guide", descKey: "plDescGtaGuide", desc: "The full GTA VI walkthrough, mission by mission.", fallback: { count: 30, thumb: "https://i.ytimg.com/vi/I1neQoJojNc/maxresdefault.jpg" } },

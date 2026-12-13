@@ -464,7 +464,7 @@ pages.push({
       <div class="about-art"><img src="assets/zayro-character.png" alt="ZAYRO character" width="620" height="780" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'about-monogram',textContent:'Z'}))"></div>
       <div class="about-copy">
         <h2><span data-i18n="aboutStoryTitleA">MEET</span> <em data-i18n="aboutStoryTitleB">ZAYRO.</em></h2>
-        <p data-i18n="aboutStory1">ZAYRO CLIPS started as one short about escaping the cops through a grandmother's apartment. It became a channel about the moments games hand you for free: the chase that should have ended badly, the build that collapses, the clutch nobody saw coming.</p>
+        <p data-i18n="aboutStory1">ZAYRO CLIPS is a channel about the moments games hand you for free: the chase that should have ended badly, the build that collapses, the clutch nobody saw coming.</p>
         <p data-i18n="aboutStory2">Every clip is cut for the first three seconds, captioned so it works with the sound off, and uploaded with the game named in the title so you always know what you are walking into.</p>
         <div class="about-facts">
           <div><b data-i18n="factGamesTitle">FOUR WORLDS</b><span data-i18n="factGamesBody">GTA VI, Fortnite, AI video and Minecraft</span></div>

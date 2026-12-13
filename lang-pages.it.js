@@ -125,7 +125,7 @@ Object.assign(window.ZAYRO_I18N.it = window.ZAYRO_I18N.it || {}, {
   accountInstagram: "Dietro le quinte, nuove uscite e qualche screenshot dal montaggio.",
   aboutStoryTitleA: "ECCO",
   aboutStoryTitleB: "ZAYRO.",
-  aboutStory1: "ZAYRO CLIPS è nato da uno short su una fuga dalla polizia attraverso l'appartamento di una nonna. È diventato un canale sui momenti che i giochi ti regalano: l'inseguimento che doveva finire male, la costruzione che crolla, il clutch che nessuno si aspettava.",
+  aboutStory1: "ZAYRO CLIPS è un canale sui momenti che i giochi ti regalano: l'inseguimento che doveva finire male, la costruzione che crolla, il clutch che nessuno si aspettava.",
   aboutStory2: "Ogni clip è montato per i primi tre secondi, sottotitolato per funzionare senza audio e caricato con il gioco nel titolo, così sai sempre dove stai mettendo i piedi.",
   factGamesTitle: "QUATTRO MONDI",
   factGamesBody: "GTA VI, Fortnite, video IA e Minecraft",

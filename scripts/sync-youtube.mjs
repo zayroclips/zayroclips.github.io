@@ -1,11 +1,12 @@
 /* Keep data/videos.json in step with the channel.
    Reads YouTube's public uploads feed (no key, no quota, updated by YouTube),
-   merges it into the file we already have so older videos are never dropped,
+   checks every new and archived ID against the public YouTube Data API,
    and keeps the fields the site already shows (views, type, big thumbnails).
    Run it on a schedule; it is safe to run as often as you like. */
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
+import { retainPublicUploads } from "./youtube-public-status.mjs";
 
 const channelId = process.env.YOUTUBE_CHANNEL_ID || "UCbkBJHqhKCcBPc6uUTTG1fA";
 const feedUrl = `https://www.youtube.com/feeds/videos.xml?channel_id=${encodeURIComponent(channelId)}`;
@@ -30,7 +31,13 @@ try {
 } catch (e) { /* first run: no file yet */ }
 const previous = new Map((existing.videos || []).map((v) => [v.videoId, v]));
 
-const res = await fetch(feedUrl, { headers: { "user-agent": "ZayroClipsFeedBot/1.0 (+https://zayroclips.github.io/)" } });
+let res;
+for (let attempt = 0; attempt < 3; attempt++) {
+  res = await fetch(feedUrl, { signal: AbortSignal.timeout(15000), headers: { "user-agent": "ZayroClipsFeedBot/1.0 (+https://zayroclips.github.io/)" } }).catch(() => null);
+  if (res && res.status < 500 && res.status !== 429) break;
+  if (attempt < 2) await new Promise((r) => setTimeout(r, (attempt + 1) * 1000));
+}
+if (!res) throw new Error("YouTube RSS was unreachable; keeping the existing file.");
 const xml = await res.text();
 if (!res.ok || !xml.includes("<feed") || !xml.includes("youtube.com")) {
   throw new Error(`YouTube feed was not valid (status ${res.status}); keeping the existing file.`);
@@ -59,15 +66,34 @@ const fresh = [...xml.matchAll(/<entry>([\s\S]*?)<\/entry>/g)].map(([, entry]) =
 
 if (!fresh.length) throw new Error("The feed parsed but held no videos; keeping the existing file.");
 
-const merged = [...fresh];
+const candidates = [...fresh];
 for (const old of existing.videos || []) {
-  if (!merged.some((v) => v.videoId === old.videoId)) merged.push(old);
+  if (!candidates.some((v) => v.videoId === old.videoId)) candidates.push(old);
 }
-merged.sort((a, b) => String(b.publishedAt || "").localeCompare(String(a.publishedAt || "")));
+// This is the site's existing HTTP-referrer-restricted public browser key.
+// Do not introduce an unrestricted CI key or print the public key in logs.
+const key = (await readFile(new URL('../config.js', import.meta.url), 'utf8')).match(/apiKey\s*:\s*["']([^"']+)["']/)?.[1];
+if (!key) throw new Error("Public YouTube API configuration missing; keeping the existing file.");
+const merged = await retainPublicUploads(candidates, channelId, async (ids) => {
+  const url = new URL('https://www.googleapis.com/youtube/v3/videos');
+  url.search = new URLSearchParams({ part: 'snippet,status', fields: 'kind,items(id,snippet(channelId,title,publishedAt),status(privacyStatus))', id: ids.join(','), key });
+  let response;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    response = await fetch(url, { signal: AbortSignal.timeout(15000), headers: { referer: 'https://zayroclips.github.io/' } }).catch(() => null);
+    if (response && response.status < 500 && response.status !== 429) break;
+    if (attempt < 2) await new Promise((r) => setTimeout(r, (attempt + 1) * 1000));
+  }
+  if (!response?.ok) throw new Error(`YouTube status check failed (${response?.status || 'network'}); keeping the existing file.`);
+  const body = await response.json();
+  if (body.kind !== 'youtube#videoListResponse') throw new Error('Unexpected YouTube status response; keeping the existing file.');
+  // YouTube can omit the items field when the list is empty and fields is set.
+  return body.items ?? [];
+});
+merged.sort((a, b) => Date.parse(b.publishedAt || 0) - Date.parse(a.publishedAt || 0));
 
-const before = (existing.videos || []).map((v) => v.videoId).join(",");
-const after = merged.map((v) => v.videoId).join(",");
-if (before === after && existing.updatedAt) {
+const before = JSON.stringify(existing.videos || []);
+const after = JSON.stringify(merged);
+if (before === after && existing.updatedAt && existing.source === "youtube-rss+public-status") {
   console.log(`No change: ${merged.length} videos already current.`);
   process.exit(0);
 }
@@ -75,11 +101,11 @@ if (before === after && existing.updatedAt) {
 await mkdir(new URL("../data/", import.meta.url), { recursive: true });
 await writeFile(file, JSON.stringify({
   updatedAt: new Date().toISOString(),
-  source: "youtube-rss+merge",
+  source: "youtube-rss+public-status",
   channelId,
   videos: merged
 }, null, 1) + "\n");
-console.log(`Synced ${merged.length} videos (${fresh.length} from the feed) for ${channelId}`);
+console.log(`Synced ${merged.length} videos (${fresh.length} in RSS, ${candidates.length - merged.length} no longer public) for ${channelId}`);
 
 // The hosted workflow commits the staged files. Its checkout is shallow and
 // does not use the local publish hook, so stage the sitemap here as well.

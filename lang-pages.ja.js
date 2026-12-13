@@ -126,7 +126,7 @@ Object.assign(window.ZAYRO_I18N.ja = window.ZAYRO_I18N.ja || {}, {
   accountInstagram: "舞台裏、新リリース、編集からのスクショをたまに。",
   aboutStoryTitleA: "ZAYROを",
   aboutStoryTitleB: "知る。",
-  aboutStory1: "ZAYRO CLIPSは、おばあさんの部屋を通って警察から逃げるショートから始まりました。そこからゲームがタダでくれる瞬間のチャンネルになりました。悪い終わり方をするはずだった追跡、崩れる建築、誰も予想しなかったクラッチ。",
+  aboutStory1: "ZAYRO CLIPSはゲームがタダでくれる瞬間を紹介するチャンネルです。悪い終わり方をするはずだった追跡、崩れる建築、誰も予想しなかったクラッチ。",
   aboutStory2: "どのクリップも最初の3秒のために切り、音なしでも伝わるように字幕を入れ、タイトルにゲーム名を入れて投稿しています。何を見るのかいつも分かるように。",
   factGamesTitle: "4つの世界",
   factGamesBody: "GTA VI、Fortnite、AI動画、Minecraft",

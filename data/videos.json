@@ -1,13 +1,22 @@
 {
- "updatedAt": "2026-12-13T08:16:08.267Z",
- "source": "youtube-rss+merge",
+ "updatedAt": "2026-12-13T09:16:31.261Z",
+ "source": "youtube-rss+public-status",
  "channelId": "UCbkBJHqhKCcBPc6uUTTG1fA",
  "videos": [
+  {
+   "videoId": "D8AxvBVl9-A",
+   "title": "FORTNITE GUIDE #13 | How to Use Cover in Zero Build | FORTNITE",
+   "game": "Fortnite",
+   "publishedAt": "2026-12-13T09:00:17Z",
+   "thumbnail": "https://i.ytimg.com/vi/D8AxvBVl9-A/maxresdefault.jpg",
+   "type": "SHORTS",
+   "views": null
+  },
   {
    "videoId": "qGKywHAgqUU",
    "title": "FORTNITE GUIDE #12 | 3 Building Mistakes That Cost You Fights | FORTNITE",
    "game": "Fortnite",
-   "publishedAt": "2026-12-13T05:00:27+00:00",
+   "publishedAt": "2026-12-13T05:00:27Z",
    "thumbnail": "https://i.ytimg.com/vi/qGKywHAgqUU/maxresdefault.jpg",
    "type": "SHORTS",
    "views": null
@@ -16,7 +25,7 @@
    "videoId": "GDFkQ9fdfcE",
    "title": "GTA 6 GUIDE #25 | Missions 16-18 Walkthrough: Day Release | GTA VI",
    "game": "GTA VI",
-   "publishedAt": "2026-12-12T20:00:20+00:00",
+   "publishedAt": "2026-12-12T20:00:20Z",
    "thumbnail": "https://i.ytimg.com/vi/GDFkQ9fdfcE/maxresdefault.jpg",
    "type": "SHORTS",
    "views": null
@@ -25,7 +34,7 @@
    "videoId": "foFAMNrKsio",
    "title": "GTA 6 GUIDE #24 | Vehicles: How to Get Every Type (Tanks, Planes) | GTA VI",
    "game": "GTA VI",
-   "publishedAt": "2026-12-12T18:00:04+00:00",
+   "publishedAt": "2026-12-12T18:00:04Z",
    "thumbnail": "https://i.ytimg.com/vi/foFAMNrKsio/maxresdefault.jpg",
    "type": "SHORTS",
    "views": null
@@ -34,7 +43,7 @@
    "videoId": "wnY7DsmybsI",
    "title": "GTA 6 GUIDE #23 | Hidden Secrets: 9 More Secrets Players Found | GTA VI",
    "game": "GTA VI",
-   "publishedAt": "2026-12-12T16:00:14+00:00",
+   "publishedAt": "2026-12-12T16:00:14Z",
    "thumbnail": "https://i.ytimg.com/vi/wnY7DsmybsI/maxresdefault.jpg",
    "type": "SHORTS",
    "views": null
@@ -43,7 +52,7 @@
    "videoId": "cuOPhAVu91g",
    "title": "FORTNITE GUIDE #11 | Why High Ground Wins You Fights | FORTNITE",
    "game": "Fortnite",
-   "publishedAt": "2026-12-12T09:00:36+00:00",
+   "publishedAt": "2026-12-12T09:00:36Z",
    "thumbnail": "https://i.ytimg.com/vi/cuOPhAVu91g/maxresdefault.jpg",
    "type": "SHORTS",
    "views": null
@@ -52,7 +61,7 @@
    "videoId": "ORl0Xz6Xwe0",
    "title": "FORTNITE GUIDE #10 | A 10-Minute Routine to Improve Your Aim | FORTNITE",
    "game": "Fortnite",
-   "publishedAt": "2026-12-12T05:00:02+00:00",
+   "publishedAt": "2026-12-12T05:00:02Z",
    "thumbnail": "https://i.ytimg.com/vi/ORl0Xz6Xwe0/maxresdefault.jpg",
    "type": "SHORTS",
    "views": null
@@ -61,7 +70,7 @@
    "videoId": "R0gV6Z59KGs",
    "title": "FORTNITE GUIDE #09 | Win More Close-Range Fights | FORTNITE",
    "game": "Fortnite",
-   "publishedAt": "2026-12-12T04:00:04+00:00",
+   "publishedAt": "2026-12-12T04:00:04Z",
    "thumbnail": "https://i.ytimg.com/vi/R0gV6Z59KGs/maxresdefault.jpg",
    "type": "SHORTS",
    "views": null
@@ -70,7 +79,7 @@
    "videoId": "tAhhpYUB0io",
    "title": "FORTNITE GUIDE #08 | Stop Taking Every Fight | FORTNITE",
    "game": "Fortnite",
-   "publishedAt": "2026-12-11T21:00:07+00:00",
+   "publishedAt": "2026-12-11T21:00:07Z",
    "thumbnail": "https://i.ytimg.com/vi/tAhhpYUB0io/maxresdefault.jpg",
    "type": "SHORTS",
    "views": null
@@ -79,7 +88,7 @@
    "videoId": "uz55epxA2mk",
    "title": "GTA 6 GUIDE #22 | Missions 14-15 Walkthrough: Down to Earth | GTA VI",
    "game": "GTA VI",
-   "publishedAt": "2026-12-11T20:00:10+00:00",
+   "publishedAt": "2026-12-11T20:00:10Z",
    "thumbnail": "https://i.ytimg.com/vi/uz55epxA2mk/maxresdefault.jpg",
    "type": "SHORTS",
    "views": null
@@ -88,7 +97,7 @@
    "videoId": "dUkkUYpkVJA",
    "title": "GTA 6 GUIDE #21 | Stats Guide: Upgrade Health, Stamina, Focus | GTA VI",
    "game": "GTA VI",
-   "publishedAt": "2026-12-11T18:00:07+00:00",
+   "publishedAt": "2026-12-11T18:00:07Z",
    "thumbnail": "https://i.ytimg.com/vi/dUkkUYpkVJA/maxresdefault.jpg",
    "type": "SHORTS",
    "views": null
@@ -97,7 +106,7 @@
    "videoId": "1AEq3xw0siU",
    "title": "GTA 6 GUIDE #20 | Missions 12-13 Walkthrough: Buck Me | GTA VI",
    "game": "GTA VI",
-   "publishedAt": "2026-12-11T16:00:02+00:00",
+   "publishedAt": "2026-12-11T16:00:02Z",
    "thumbnail": "https://i.ytimg.com/vi/1AEq3xw0siU/maxresdefault.jpg",
    "type": "SHORTS",
    "views": null
@@ -106,7 +115,7 @@
    "videoId": "8Xss2EDuvi0",
    "title": "FORTNITE GUIDE #07 | How to Survive the Storm | FORTNITE",
    "game": "Fortnite",
-   "publishedAt": "2026-12-11T14:00:34+00:00",
+   "publishedAt": "2026-12-11T14:00:34Z",
    "thumbnail": "https://i.ytimg.com/vi/8Xss2EDuvi0/maxresdefault.jpg",
    "type": "SHORTS",
    "views": null
@@ -115,7 +124,7 @@
    "videoId": "F2ylaWTE6aA",
    "title": "FORTNITE GUIDE #06 | How to Build a Balanced Loadout | FORTNITE",
    "game": "Fortnite",
-   "publishedAt": "2026-12-10T21:00:05+00:00",
+   "publishedAt": "2026-12-10T21:00:05Z",
    "thumbnail": "https://i.ytimg.com/vi/F2ylaWTE6aA/maxresdefault.jpg",
    "type": "SHORTS",
    "views": null
@@ -124,7 +133,7 @@
    "videoId": "kT6uZO49XJk",
    "title": "GTA 6 GUIDE #19 | Mid-Game Money: 4 Best Ways to Make Cash | GTA VI",
    "game": "GTA VI",
-   "publishedAt": "2026-12-10T20:00:04+00:00",
+   "publishedAt": "2026-12-10T20:00:04Z",
    "thumbnail": "https://i.ytimg.com/vi/kT6uZO49XJk/maxresdefault.jpg",
    "type": "SHORTS",
    "views": null
@@ -133,7 +142,7 @@
    "videoId": "Nj7XVjHVsB4",
    "title": "GTA 6 GUIDE #18 | vs GTA 5: 10 New Things GTA 5 Didn't Have | GTA VI",
    "game": "GTA VI",
-   "publishedAt": "2026-12-10T18:00:12+00:00",
+   "publishedAt": "2026-12-10T18:00:12Z",
    "thumbnail": "https://i.ytimg.com/vi/Nj7XVjHVsB4/maxresdefault.jpg",
    "type": "SHORTS",
    "views": null
@@ -142,7 +151,7 @@
    "videoId": "gJVIr91vNl4",
    "title": "GTA 6 GUIDE #17 | Missions 10-11 Walkthrough: Feng Shui, Coming Home | GTA VI",
    "game": "GTA VI",
-   "publishedAt": "2026-12-10T16:00:18+00:00",
+   "publishedAt": "2026-12-10T16:00:18Z",
    "thumbnail": "https://i.ytimg.com/vi/gJVIr91vNl4/maxresdefault.jpg",
    "type": "SHORTS",
    "views": null
@@ -151,7 +160,7 @@
    "videoId": "bl5H8REiZLU",
    "title": "FORTNITE GUIDE #05 | 5 Settings You Should Check Right Now | FORTNITE",
    "game": "Fortnite",
-   "publishedAt": "2026-12-10T14:00:00+00:00",
+   "publishedAt": "2026-12-10T14:00:00Z",
    "thumbnail": "https://i.ytimg.com/vi/bl5H8REiZLU/maxresdefault.jpg",
    "type": "SHORTS",
    "views": null
@@ -160,7 +169,7 @@
    "videoId": "_vNuJFJy6W4",
    "title": "FORTNITE GUIDE #04 | More Kills Don't Guarantee a Victory | FORTNITE",
    "game": "Fortnite",
-   "publishedAt": "2026-12-09T21:00:39+00:00",
+   "publishedAt": "2026-12-09T21:00:39Z",
    "thumbnail": "https://i.ytimg.com/vi/_vNuJFJy6W4/maxresdefault.jpg",
    "type": "SHORTS",
    "views": null
@@ -169,7 +178,7 @@
    "videoId": "Q9USk4w_mAQ",
    "title": "GTA 6 GUIDE #16 | Heists and Robberies Explained: How They Work | GTA VI",
    "game": "GTA VI",
-   "publishedAt": "2026-12-09T20:00:17+00:00",
+   "publishedAt": "2026-12-09T20:00:17Z",
    "thumbnail": "https://i.ytimg.com/vi/Q9USk4w_mAQ/maxresdefault.jpg",
    "type": "SHORTS",
    "views": null
@@ -178,7 +187,7 @@
    "videoId": "yNfIEZc7rEs",
    "title": "GTA 6 GUIDE #15 | Missions 8-9 Walkthrough: Hey Arnold! Island Dreams | GTA VI",
    "game": "GTA VI",
-   "publishedAt": "2026-12-09T18:00:04+00:00",
+   "publishedAt": "2026-12-09T18:00:04Z",
    "thumbnail": "https://i.ytimg.com/vi/yNfIEZc7rEs/maxresdefault.jpg",
    "type": "SHORTS",
    "views": null
@@ -187,7 +196,7 @@
    "videoId": "b_qRlaRC6zo",
    "title": "GTA 6 GUIDE #14 | Hardest Early Missions: How to Beat Them | GTA VI",
    "game": "GTA VI",
-   "publishedAt": "2026-12-09T16:00:06+00:00",
+   "publishedAt": "2026-12-09T16:00:06Z",
    "thumbnail": "https://i.ytimg.com/vi/b_qRlaRC6zo/maxresdefault.jpg",
    "type": "SHORTS",
    "views": null
@@ -196,7 +205,7 @@
    "videoId": "Tvkpf3NWxu0",
    "title": "FORTNITE GUIDE #03 | Build vs Zero Build: Which Is Better? | FORTNITE",
    "game": "Fortnite",
-   "publishedAt": "2026-12-09T14:00:28+00:00",
+   "publishedAt": "2026-12-09T14:00:28Z",
    "thumbnail": "https://i.ytimg.com/vi/Tvkpf3NWxu0/maxresdefault.jpg",
    "type": "SHORTS",
    "views": null
@@ -205,7 +214,7 @@
    "videoId": "Le6mEr5aZBE",
    "title": "FORTNITE GUIDE #02 | Where Should You Land? Land Smarter! | FORTNITE",
    "game": "Fortnite",
-   "publishedAt": "2026-12-08T21:00:22+00:00",
+   "publishedAt": "2026-12-08T21:00:22Z",
    "thumbnail": "https://i.ytimg.com/vi/Le6mEr5aZBE/maxresdefault.jpg",
    "type": "SHORTS",
    "views": null
@@ -214,7 +223,7 @@
    "videoId": "3NB72BExaoQ",
    "title": "GTA 6 GUIDE #13 | Hidden Secrets: 8 Easter Eggs You Probably Missed | GTA VI",
    "game": "GTA VI",
-   "publishedAt": "2026-12-08T20:00:20+00:00",
+   "publishedAt": "2026-12-08T20:00:20Z",
    "thumbnail": "https://i.ytimg.com/vi/3NB72BExaoQ/maxresdefault.jpg",
    "type": "SHORTS",
    "views": null
@@ -223,7 +232,7 @@
    "videoId": "HfAo1tP0bXQ",
    "title": "GTA 6 GUIDE #12 | Missions 6-7 Walkthrough: Unwanted Attention | GTA VI",
    "game": "GTA VI",
-   "publishedAt": "2026-12-08T18:00:10+00:00",
+   "publishedAt": "2026-12-08T18:00:10Z",
    "thumbnail": "https://i.ytimg.com/vi/HfAo1tP0bXQ/maxresdefault.jpg",
    "type": "SHORTS",
    "views": null
@@ -232,7 +241,7 @@
    "videoId": "RNiBbgNA3K0",
    "title": "GTA 6 GUIDE #11 | Missions 4-5 Walkthrough: Just a Scratch, Lab Fees | GTA VI",
    "game": "GTA VI",
-   "publishedAt": "2026-12-08T16:00:23+00:00",
+   "publishedAt": "2026-12-08T16:00:23Z",
    "thumbnail": "https://i.ytimg.com/vi/RNiBbgNA3K0/maxresdefault.jpg",
    "type": "SHORTS",
    "views": null
@@ -241,7 +250,7 @@
    "videoId": "GUHhLx_bqjM",
    "title": "FORTNITE GUIDE #01 | 5 Mistakes That Get You Eliminated | FORTNITE",
    "game": "Fortnite",
-   "publishedAt": "2026-12-08T14:00:14+00:00",
+   "publishedAt": "2026-12-08T14:00:14Z",
    "thumbnail": "https://i.ytimg.com/vi/GUHhLx_bqjM/maxresdefault.jpg",
    "type": "SHORTS",
    "views": null
@@ -250,7 +259,7 @@
    "videoId": "YdzRuWqBk20",
    "title": "GTA 6 GUIDE #10 | Snap Gun: How to Unlock It and Use It | GTA VI",
    "game": "GTA VI",
-   "publishedAt": "2026-12-07T20:00:15+00:00",
+   "publishedAt": "2026-12-07T20:00:15Z",
    "thumbnail": "https://i.ytimg.com/vi/YdzRuWqBk20/maxresdefault.jpg",
    "type": "SHORTS",
    "views": null
@@ -259,7 +268,7 @@
    "videoId": "lbblPYKiaIM",
    "title": "GTA 6 GUIDE #09 | Mission 3 Walkthrough: Gear Up (Step by Step) | GTA VI",
    "game": "GTA VI",
-   "publishedAt": "2026-12-07T18:00:39+00:00",
+   "publishedAt": "2026-12-07T18:00:39Z",
    "thumbnail": "https://i.ytimg.com/vi/lbblPYKiaIM/maxresdefault.jpg",
    "type": "SHORTS",
    "views": null
@@ -268,7 +277,7 @@
    "videoId": "9IUN8EY_S1M",
    "title": "GTA 6 GUIDE #08 | Mission 2 Walkthrough: Gone Fishing (Step by Step) | GTA VI",
    "game": "GTA VI",
-   "publishedAt": "2026-12-07T16:00:35+00:00",
+   "publishedAt": "2026-12-07T16:00:35Z",
    "thumbnail": "https://i.ytimg.com/vi/9IUN8EY_S1M/maxresdefault.jpg",
    "type": "SHORTS",
    "views": null
@@ -277,7 +286,7 @@
    "videoId": "gpMgOVJZsqo",
    "title": "GTA 6 GUIDE #07 | Mission 1 Walkthrough: Prologue (Step by Step) | GTA VI",
    "game": "GTA VI",
-   "publishedAt": "2026-12-06T20:00:32+00:00",
+   "publishedAt": "2026-12-06T20:00:32Z",
    "thumbnail": "https://i.ytimg.com/vi/gpMgOVJZsqo/maxresdefault.jpg",
    "type": "SHORTS",
    "views": null
@@ -285,7 +294,7 @@
   {
    "videoId": "FIBE9PU2rwA",
    "title": "GTA 6 GUIDE #06 | Map Explained: Every Region of Leonida | GTA VI",
-   "publishedAt": "2026-12-06T18:00:33+00:00",
+   "publishedAt": "2026-12-06T18:00:33Z",
    "thumbnail": "https://i.ytimg.com/vi/FIBE9PU2rwA/hqdefault.jpg",
    "game": "GTA VI"
   },
@@ -293,26 +302,8 @@
    "videoId": "_FZhZ2BNdmk",
    "title": "GTA 6 GUIDE #05 | How to Make Money Fast (Early Game) | GTA VI",
    "game": "GTA VI",
-   "publishedAt": "2026-12-06",
+   "publishedAt": "2026-12-06T16:00:30Z",
    "thumbnail": "https://i.ytimg.com/vi/_FZhZ2BNdmk/maxresdefault.jpg",
-   "type": "SHORTS",
-   "views": null
-  },
-  {
-   "videoId": "7o-TfIRgQVc",
-   "title": "GTA 6 GUIDE #02 | Mistakes to Avoid: 10 Beginner Errors | GTA VI",
-   "game": "GTA VI",
-   "publishedAt": "2026-12-05T15:00:37+00:00",
-   "thumbnail": "https://i.ytimg.com/vi/7o-TfIRgQVc/maxresdefault.jpg",
-   "type": "SHORTS",
-   "views": null
-  },
-  {
-   "videoId": "I1neQoJojNc",
-   "title": "GTA 6 GUIDE #01 | Everything You Need to Know Before You Play GTA 6",
-   "game": "GTA VI",
-   "publishedAt": "2026-12-05",
-   "thumbnail": "https://i.ytimg.com/vi/I1neQoJojNc/maxresdefault.jpg",
    "type": "SHORTS",
    "views": null
   },
@@ -320,7 +311,7 @@
    "videoId": "_EUAIwdoa7U",
    "title": "GTA 6 GUIDE #04 | Wanted System Explained: Every Star Level | GTA VI",
    "game": "GTA VI",
-   "publishedAt": "2026-12-05",
+   "publishedAt": "2026-12-05T20:00:04Z",
    "thumbnail": "https://i.ytimg.com/vi/_EUAIwdoa7U/maxresdefault.jpg",
    "type": "SHORTS",
    "views": null
@@ -329,26 +320,26 @@
    "videoId": "hGjiKWguDUQ",
    "title": "GTA 6 GUIDE #03 | Best Settings to Change Immediately | GTA VI",
    "game": "GTA VI",
-   "publishedAt": "2026-12-05",
+   "publishedAt": "2026-12-05T18:00:28Z",
    "thumbnail": "https://i.ytimg.com/vi/hGjiKWguDUQ/maxresdefault.jpg",
    "type": "SHORTS",
    "views": null
   },
   {
-   "videoId": "31yw2T4itno",
-   "title": "GTA VI A Dog On A Jet Ski ?",
+   "videoId": "7o-TfIRgQVc",
+   "title": "GTA 6 GUIDE #02 | Mistakes to Avoid: 10 Beginner Errors | GTA VI",
    "game": "GTA VI",
-   "publishedAt": "2026-12-04",
-   "thumbnail": "https://i.ytimg.com/vi/31yw2T4itno/maxresdefault.jpg",
+   "publishedAt": "2026-12-05T15:00:37Z",
+   "thumbnail": "https://i.ytimg.com/vi/7o-TfIRgQVc/maxresdefault.jpg",
    "type": "SHORTS",
    "views": null
   },
   {
-   "videoId": "LD427o0Z5Ag",
-   "title": "Fortnite's Finale Gives Everyone a Gold Skin (Sort Of)",
-   "game": "Fortnite",
-   "publishedAt": "2026-12-03",
-   "thumbnail": "https://i.ytimg.com/vi/LD427o0Z5Ag/maxresdefault.jpg",
+   "videoId": "I1neQoJojNc",
+   "title": "GTA 6 GUIDE #01 | Everything You Need to Know Before You Play GTA 6",
+   "game": "GTA VI",
+   "publishedAt": "2026-12-05T07:34:56Z",
+   "thumbnail": "https://i.ytimg.com/vi/I1neQoJojNc/maxresdefault.jpg",
    "type": "SHORTS",
    "views": null
   },
@@ -356,26 +347,17 @@
    "videoId": "cKNuy3MdQqQ",
    "title": "AI-Generated Scenes. Which One Looks Best?",
    "game": "Other",
-   "publishedAt": "2026-12-03",
+   "publishedAt": "2026-12-03T16:15:31Z",
    "thumbnail": "https://i.ytimg.com/vi/cKNuy3MdQqQ/maxresdefault.jpg",
    "type": "SHORTS",
    "views": null
   },
   {
-   "videoId": "B_pl2Zw1cZQ",
-   "title": "Why Does Lucia Look Like A Real 2026 Girl",
-   "game": "Other",
-   "publishedAt": "2026-12-03",
-   "thumbnail": "https://i.ytimg.com/vi/B_pl2Zw1cZQ/maxresdefault.jpg",
-   "type": "SHORTS",
-   "views": null
-  },
-  {
-   "videoId": "N6yPW3U8_bs",
-   "title": "Meeting Raymond Inside The GTA VI Drug Lab",
-   "game": "GTA VI",
-   "publishedAt": "2026-12-03",
-   "thumbnail": "https://i.ytimg.com/vi/N6yPW3U8_bs/maxresdefault.jpg",
+   "videoId": "LD427o0Z5Ag",
+   "title": "Fortnite's Finale Gives Everyone a Gold Skin (Sort Of)",
+   "game": "Fortnite",
+   "publishedAt": "2026-12-03T15:45:27Z",
+   "thumbnail": "https://i.ytimg.com/vi/LD427o0Z5Ag/maxresdefault.jpg",
    "type": "SHORTS",
    "views": null
   }

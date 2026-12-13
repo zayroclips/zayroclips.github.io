@@ -78,7 +78,7 @@ Object.assign(window.ZAYRO_I18N.en = window.ZAYRO_I18N.en || {}, {
   accountInstagram: "Behind the scenes, new drops and the odd screenshot from the edit.",
   aboutStoryTitleA: "MEET",
   aboutStoryTitleB: "ZAYRO.",
-  aboutStory1: "ZAYRO CLIPS started as one short about escaping the cops through a grandmother's apartment. It became a channel about the moments games hand you for free: the chase that should have ended badly, the build that collapses, the clutch nobody saw coming.",
+  aboutStory1: "ZAYRO CLIPS is a channel about the moments games hand you for free: the chase that should have ended badly, the build that collapses, the clutch nobody saw coming.",
   aboutStory2: "Every clip is cut for the first three seconds, captioned so it works with the sound off, and uploaded with the game named in the title so you always know what you are walking into.",
   factGamesTitle: "FOUR WORLDS",
   factGamesBody: "GTA VI, Fortnite, AI video and Minecraft",
