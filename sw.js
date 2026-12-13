@@ -4,7 +4,7 @@
      can never be pinned to an old copy of app.js or config.js;
    - images are cache-first (they never change under the same name);
    - the cache name carries a version, and activation deletes every other cache. */
-const VERSION = "2026-12-13-v97-1";
+const VERSION = "2026-12-13-v98-1";
 const CACHE = "zayro-clips-" + VERSION;
 const CORE = [
   "./", "./index.html", "./videos.html", "./playlists.html", "./games.html", "./blog.html",
@@ -13,7 +13,7 @@ const CORE = [
   "./config.js", "./lang.js", "./lang-pages.en.js", "./app.js",
   "./bot/loader.js", "./bot/bot.css", "./bot/kb.js", "./bot/engine.js", "./bot/bot.js",
   "./comments/comments.js", "./comments/comments.css",
-  "./manifest.webmanifest", "./assets/1-logo.jpg"
+  "./manifest.webmanifest", "./assets/1-logo.jpg", "./data/videos.json", "./data/posts-i18n.js"
 ];
 
 self.addEventListener("install", (event) => {
@@ -56,15 +56,25 @@ self.addEventListener("fetch", (event) => {
         const fresh = await fetch(req, { cache: "no-store" });
         if (fresh && fresh.ok) {
           const copy = fresh.clone();
-          caches.open(CACHE).then((c) => c.put(req, copy));
+          event.waitUntil(caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {}));
         }
         return fresh;
       } catch (err) {
         const hit = await caches.match(req);
         if (hit) return hit;
-        if (isDoc) {
-          const fallback = await caches.match("./index.html");
-          if (fallback) return fallback;
+        // Asset revision parameters should not prevent an offline cache hit.
+        // Only match known public shell files; never serve Home for Office or games.
+        const variant = new URL(url);
+        const onlyPublicVariant = [...variant.searchParams.keys()].every((k) => k === 'v' || (isDoc && k === 'lang'));
+        if (onlyPublicVariant) {
+          variant.search = '';
+          let path = variant.pathname;
+          if (isDoc && /^\/[a-z-]+$/.test(path)) path += '.html';
+          const core = CORE.find((entry) => new URL(entry, self.registration.scope).pathname === path);
+          if (core) {
+            const fallback = await caches.match(new URL(core, self.registration.scope).href);
+            if (fallback && !fallback.redirected) return fallback;
+          }
         }
         throw err;
       }
