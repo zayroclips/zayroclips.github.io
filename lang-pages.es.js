@@ -154,7 +154,7 @@ Object.assign(window.ZAYRO_I18N.es = window.ZAYRO_I18N.es || {}, {
   priv2h: "Qué se envía al canal",
   priv2p: "Cuando votas, puntúas un clip, respondes la encuesta semanal, envías una idea o un mensaje de contacto, esa respuesta se envía a una hoja de cálculo propiedad de ZAYRO CLIPS. Los votos y las puntuaciones se guardan sin tu nombre. El formulario de contacto guarda el nombre, el correo y el mensaje que escribes.",
   priv3h: "Terceros",
-  priv3p: "El sitio carga fuentes de Google Fonts, miniaturas y reproductores de YouTube y el formulario de comentarios de Google Forms. Esos servicios reciben tu dirección IP y los datos habituales de la petición según sus propias políticas de privacidad. Los totales del canal vienen de la API de datos de YouTube.",
+  priv3p: "El sitio carga fuentes de Google Fonts, miniaturas y reproductores de YouTube y usa Google Apps Script para enviar y recuperar comentarios. Esos servicios reciben tu dirección IP y los datos habituales de la petición según sus propias políticas de privacidad. Los totales del canal vienen de la API de datos de YouTube.",
   priv4h: "Analítica y anuncios",
   priv4p: "Este sitio no usa analítica, ni publicidad, ni píxeles de seguimiento, y no pone cookies propias.",
   priv5h: "Tus opciones",

@@ -107,7 +107,7 @@ Object.assign(window.ZAYRO_I18N.en = window.ZAYRO_I18N.en || {}, {
   priv2h: "What is sent to the channel",
   priv2p: "When you vote, rate a clip, answer the weekly poll, send an idea or send a contact message, that answer is sent to a spreadsheet owned by ZAYRO CLIPS. Votes and ratings are stored without your name. The contact form stores the name, email and message you type.",
   priv3h: "Third parties",
-  priv3p: "The site loads fonts from Google Fonts, thumbnails and players from YouTube, and the comments form from Google Forms. Those services receive your IP address and standard request data under their own privacy policies. Channel totals come from the YouTube Data API.",
+  priv3p: "The site loads fonts from Google Fonts, thumbnails and players from YouTube and uses Google Apps Script to send and retrieve comments. Those services receive your IP address and standard request data under their own privacy policies. Channel totals come from the YouTube Data API.",
   priv4h: "Analytics and ads",
   priv4p: "This site runs no analytics, no advertising and no tracking pixels, and sets no cookies of its own.",
   priv5h: "Your choices",
