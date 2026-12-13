@@ -10,14 +10,18 @@ export async function retainPublicUploads(candidates, channelId, lookup) {
       throw new Error('Invalid YouTube status response; keeping the existing file.');
     }
     for (const item of items) {
-      if (item.snippet.channelId === channelId && item.status.privacyStatus === 'public') publicById.set(item.id, item.snippet);
+      if (item.snippet.channelId === channelId && item.status.privacyStatus === 'public') publicById.set(item.id, item);
     }
   }
   // The just-fetched RSS advertised public uploads. Zero confirmed across the
   // entire catalog is a contradictory snapshot, not grounds to clear the site.
   if (candidates.length && !publicById.size) throw new Error('No public videos confirmed despite nonempty RSS; keeping the existing file.');
   return candidates.filter((v) => publicById.has(v.videoId)).map((v) => {
-    const snippet = publicById.get(v.videoId);
-    return { ...v, title: snippet.title || v.title, publishedAt: snippet.publishedAt || v.publishedAt };
+    const item = publicById.get(v.videoId);
+    const snippet = item.snippet;
+    const out = { ...v, title: snippet.title || v.title, publishedAt: snippet.publishedAt || v.publishedAt };
+    const duration = item.contentDetails?.duration;
+    if (duration) out.duration = duration;
+    return out;
   });
 }

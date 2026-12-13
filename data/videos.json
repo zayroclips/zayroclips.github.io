@@ -1,16 +1,27 @@
 {
- "updatedAt": "2026-12-13T19:16:04.478Z",
+ "updatedAt": "2026-12-13T20:12:33.215Z",
  "source": "youtube-rss+public-status",
  "channelId": "UCbkBJHqhKCcBPc6uUTTG1fA",
  "videos": [
+  {
+   "videoId": "sVgT2LxyfVs",
+   "title": "GTA 6 GUIDE #28 | GTA 6: What to Do After the Story (No Spoilers) | GTA VI",
+   "game": "GTA VI",
+   "publishedAt": "2026-12-13T20:00:38Z",
+   "thumbnail": "https://i.ytimg.com/vi/sVgT2LxyfVs/maxresdefault.jpg",
+   "type": "SHORTS",
+   "views": null,
+   "duration": "PT27S"
+  },
   {
    "videoId": "SIIlLMrFLHw",
    "title": "5 Fortnite Mistakes That Get You Eliminated",
    "game": "Fortnite",
    "publishedAt": "2026-12-13T19:00:11Z",
    "thumbnail": "https://i.ytimg.com/vi/SIIlLMrFLHw/maxresdefault.jpg",
-   "type": "SHORTS",
-   "views": null
+   "type": "LONG",
+   "views": null,
+   "duration": "PT3M17S"
   },
   {
    "videoId": "Wa28JJ7CtRM",
@@ -19,7 +30,8 @@
    "publishedAt": "2026-12-13T18:00:16Z",
    "thumbnail": "https://i.ytimg.com/vi/Wa28JJ7CtRM/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": null
+   "views": null,
+   "duration": "PT29S"
   },
   {
    "videoId": "LLuscZ74QhU",
@@ -28,7 +40,8 @@
    "publishedAt": "2026-12-13T16:00:09Z",
    "thumbnail": "https://i.ytimg.com/vi/LLuscZ74QhU/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": null
+   "views": null,
+   "duration": "PT27S"
   },
   {
    "videoId": "GEQhoaEnhdI",
@@ -37,7 +50,8 @@
    "publishedAt": "2026-12-13T13:00:51Z",
    "thumbnail": "https://i.ytimg.com/vi/GEQhoaEnhdI/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": null
+   "views": null,
+   "duration": "PT33S"
   },
   {
    "videoId": "D8AxvBVl9-A",
@@ -46,7 +60,8 @@
    "publishedAt": "2026-12-13T09:00:17Z",
    "thumbnail": "https://i.ytimg.com/vi/D8AxvBVl9-A/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": null
+   "views": null,
+   "duration": "PT32S"
   },
   {
    "videoId": "qGKywHAgqUU",
@@ -55,7 +70,8 @@
    "publishedAt": "2026-12-13T05:00:27Z",
    "thumbnail": "https://i.ytimg.com/vi/qGKywHAgqUU/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": null
+   "views": null,
+   "duration": "PT34S"
   },
   {
    "videoId": "GDFkQ9fdfcE",
@@ -64,7 +80,8 @@
    "publishedAt": "2026-12-12T20:00:20Z",
    "thumbnail": "https://i.ytimg.com/vi/GDFkQ9fdfcE/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": null
+   "views": null,
+   "duration": "PT33S"
   },
   {
    "videoId": "foFAMNrKsio",
@@ -73,7 +90,8 @@
    "publishedAt": "2026-12-12T18:00:04Z",
    "thumbnail": "https://i.ytimg.com/vi/foFAMNrKsio/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": null
+   "views": null,
+   "duration": "PT30S"
   },
   {
    "videoId": "wnY7DsmybsI",
@@ -82,7 +100,8 @@
    "publishedAt": "2026-12-12T16:00:14Z",
    "thumbnail": "https://i.ytimg.com/vi/wnY7DsmybsI/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": null
+   "views": null,
+   "duration": "PT31S"
   },
   {
    "videoId": "cuOPhAVu91g",
@@ -91,7 +110,8 @@
    "publishedAt": "2026-12-12T09:00:36Z",
    "thumbnail": "https://i.ytimg.com/vi/cuOPhAVu91g/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": null
+   "views": null,
+   "duration": "PT33S"
   },
   {
    "videoId": "ORl0Xz6Xwe0",
@@ -100,7 +120,8 @@
    "publishedAt": "2026-12-12T05:00:02Z",
    "thumbnail": "https://i.ytimg.com/vi/ORl0Xz6Xwe0/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": null
+   "views": null,
+   "duration": "PT32S"
   },
   {
    "videoId": "R0gV6Z59KGs",
@@ -109,7 +130,8 @@
    "publishedAt": "2026-12-12T04:00:04Z",
    "thumbnail": "https://i.ytimg.com/vi/R0gV6Z59KGs/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": null
+   "views": null,
+   "duration": "PT30S"
   },
   {
    "videoId": "tAhhpYUB0io",
@@ -118,7 +140,8 @@
    "publishedAt": "2026-12-11T21:00:07Z",
    "thumbnail": "https://i.ytimg.com/vi/tAhhpYUB0io/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": null
+   "views": null,
+   "duration": "PT30S"
   },
   {
    "videoId": "uz55epxA2mk",
@@ -127,7 +150,8 @@
    "publishedAt": "2026-12-11T20:00:10Z",
    "thumbnail": "https://i.ytimg.com/vi/uz55epxA2mk/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": null
+   "views": null,
+   "duration": "PT30S"
   },
   {
    "videoId": "dUkkUYpkVJA",
@@ -136,7 +160,8 @@
    "publishedAt": "2026-12-11T18:00:07Z",
    "thumbnail": "https://i.ytimg.com/vi/dUkkUYpkVJA/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": null
+   "views": null,
+   "duration": "PT27S"
   },
   {
    "videoId": "1AEq3xw0siU",
@@ -145,7 +170,8 @@
    "publishedAt": "2026-12-11T16:00:02Z",
    "thumbnail": "https://i.ytimg.com/vi/1AEq3xw0siU/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": null
+   "views": null,
+   "duration": "PT30S"
   },
   {
    "videoId": "8Xss2EDuvi0",
@@ -154,7 +180,8 @@
    "publishedAt": "2026-12-11T14:00:34Z",
    "thumbnail": "https://i.ytimg.com/vi/8Xss2EDuvi0/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": null
+   "views": null,
+   "duration": "PT26S"
   },
   {
    "videoId": "F2ylaWTE6aA",
@@ -163,7 +190,8 @@
    "publishedAt": "2026-12-10T21:00:05Z",
    "thumbnail": "https://i.ytimg.com/vi/F2ylaWTE6aA/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": null
+   "views": null,
+   "duration": "PT30S"
   },
   {
    "videoId": "kT6uZO49XJk",
@@ -172,7 +200,8 @@
    "publishedAt": "2026-12-10T20:00:04Z",
    "thumbnail": "https://i.ytimg.com/vi/kT6uZO49XJk/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": null
+   "views": null,
+   "duration": "PT33S"
   },
   {
    "videoId": "Nj7XVjHVsB4",
@@ -181,7 +210,8 @@
    "publishedAt": "2026-12-10T18:00:12Z",
    "thumbnail": "https://i.ytimg.com/vi/Nj7XVjHVsB4/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": null
+   "views": null,
+   "duration": "PT35S"
   },
   {
    "videoId": "gJVIr91vNl4",
@@ -190,7 +220,8 @@
    "publishedAt": "2026-12-10T16:00:18Z",
    "thumbnail": "https://i.ytimg.com/vi/gJVIr91vNl4/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": null
+   "views": null,
+   "duration": "PT33S"
   },
   {
    "videoId": "bl5H8REiZLU",
@@ -199,7 +230,8 @@
    "publishedAt": "2026-12-10T14:00:00Z",
    "thumbnail": "https://i.ytimg.com/vi/bl5H8REiZLU/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": null
+   "views": null,
+   "duration": "PT32S"
   },
   {
    "videoId": "_vNuJFJy6W4",
@@ -208,7 +240,8 @@
    "publishedAt": "2026-12-09T21:00:39Z",
    "thumbnail": "https://i.ytimg.com/vi/_vNuJFJy6W4/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": null
+   "views": null,
+   "duration": "PT30S"
   },
   {
    "videoId": "Q9USk4w_mAQ",
@@ -217,7 +250,8 @@
    "publishedAt": "2026-12-09T20:00:17Z",
    "thumbnail": "https://i.ytimg.com/vi/Q9USk4w_mAQ/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": null
+   "views": null,
+   "duration": "PT27S"
   },
   {
    "videoId": "yNfIEZc7rEs",
@@ -226,7 +260,8 @@
    "publishedAt": "2026-12-09T18:00:04Z",
    "thumbnail": "https://i.ytimg.com/vi/yNfIEZc7rEs/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": null
+   "views": null,
+   "duration": "PT27S"
   },
   {
    "videoId": "b_qRlaRC6zo",
@@ -235,7 +270,8 @@
    "publishedAt": "2026-12-09T16:00:06Z",
    "thumbnail": "https://i.ytimg.com/vi/b_qRlaRC6zo/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": null
+   "views": null,
+   "duration": "PT27S"
   },
   {
    "videoId": "Tvkpf3NWxu0",
@@ -244,7 +280,8 @@
    "publishedAt": "2026-12-09T14:00:28Z",
    "thumbnail": "https://i.ytimg.com/vi/Tvkpf3NWxu0/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": null
+   "views": null,
+   "duration": "PT30S"
   },
   {
    "videoId": "Le6mEr5aZBE",
@@ -253,7 +290,8 @@
    "publishedAt": "2026-12-08T21:00:22Z",
    "thumbnail": "https://i.ytimg.com/vi/Le6mEr5aZBE/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": null
+   "views": null,
+   "duration": "PT28S"
   },
   {
    "videoId": "3NB72BExaoQ",
@@ -262,7 +300,8 @@
    "publishedAt": "2026-12-08T20:00:20Z",
    "thumbnail": "https://i.ytimg.com/vi/3NB72BExaoQ/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": null
+   "views": null,
+   "duration": "PT32S"
   },
   {
    "videoId": "HfAo1tP0bXQ",
@@ -271,7 +310,8 @@
    "publishedAt": "2026-12-08T18:00:10Z",
    "thumbnail": "https://i.ytimg.com/vi/HfAo1tP0bXQ/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": null
+   "views": null,
+   "duration": "PT34S"
   },
   {
    "videoId": "RNiBbgNA3K0",
@@ -280,7 +320,8 @@
    "publishedAt": "2026-12-08T16:00:23Z",
    "thumbnail": "https://i.ytimg.com/vi/RNiBbgNA3K0/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": null
+   "views": null,
+   "duration": "PT31S"
   },
   {
    "videoId": "GUHhLx_bqjM",
@@ -289,7 +330,8 @@
    "publishedAt": "2026-12-08T14:00:14Z",
    "thumbnail": "https://i.ytimg.com/vi/GUHhLx_bqjM/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": null
+   "views": null,
+   "duration": "PT30S"
   },
   {
    "videoId": "YdzRuWqBk20",
@@ -298,7 +340,8 @@
    "publishedAt": "2026-12-07T20:00:15Z",
    "thumbnail": "https://i.ytimg.com/vi/YdzRuWqBk20/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": null
+   "views": null,
+   "duration": "PT30S"
   },
   {
    "videoId": "lbblPYKiaIM",
@@ -307,7 +350,8 @@
    "publishedAt": "2026-12-07T18:00:39Z",
    "thumbnail": "https://i.ytimg.com/vi/lbblPYKiaIM/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": null
+   "views": null,
+   "duration": "PT29S"
   },
   {
    "videoId": "9IUN8EY_S1M",
@@ -316,7 +360,8 @@
    "publishedAt": "2026-12-07T16:00:35Z",
    "thumbnail": "https://i.ytimg.com/vi/9IUN8EY_S1M/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": null
+   "views": null,
+   "duration": "PT30S"
   },
   {
    "videoId": "gpMgOVJZsqo",
@@ -325,14 +370,17 @@
    "publishedAt": "2026-12-06T20:00:32Z",
    "thumbnail": "https://i.ytimg.com/vi/gpMgOVJZsqo/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": null
+   "views": null,
+   "duration": "PT27S"
   },
   {
    "videoId": "FIBE9PU2rwA",
    "title": "GTA 6 GUIDE #06 | Map Explained: Every Region of Leonida | GTA VI",
    "publishedAt": "2026-12-06T18:00:33Z",
    "thumbnail": "https://i.ytimg.com/vi/FIBE9PU2rwA/hqdefault.jpg",
-   "game": "GTA VI"
+   "game": "GTA VI",
+   "duration": "PT30S",
+   "type": "SHORTS"
   },
   {
    "videoId": "_FZhZ2BNdmk",
@@ -341,7 +389,8 @@
    "publishedAt": "2026-12-06T16:00:30Z",
    "thumbnail": "https://i.ytimg.com/vi/_FZhZ2BNdmk/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": null
+   "views": null,
+   "duration": "PT30S"
   },
   {
    "videoId": "_EUAIwdoa7U",
@@ -350,7 +399,8 @@
    "publishedAt": "2026-12-05T20:00:04Z",
    "thumbnail": "https://i.ytimg.com/vi/_EUAIwdoa7U/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": null
+   "views": null,
+   "duration": "PT28S"
   },
   {
    "videoId": "hGjiKWguDUQ",
@@ -359,7 +409,8 @@
    "publishedAt": "2026-12-05T18:00:28Z",
    "thumbnail": "https://i.ytimg.com/vi/hGjiKWguDUQ/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": null
+   "views": null,
+   "duration": "PT30S"
   },
   {
    "videoId": "7o-TfIRgQVc",
@@ -368,7 +419,8 @@
    "publishedAt": "2026-12-05T15:00:37Z",
    "thumbnail": "https://i.ytimg.com/vi/7o-TfIRgQVc/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": null
+   "views": null,
+   "duration": "PT31S"
   },
   {
    "videoId": "I1neQoJojNc",
@@ -377,7 +429,8 @@
    "publishedAt": "2026-12-05T07:34:56Z",
    "thumbnail": "https://i.ytimg.com/vi/I1neQoJojNc/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": null
+   "views": null,
+   "duration": "PT33S"
   },
   {
    "videoId": "cKNuy3MdQqQ",
@@ -386,7 +439,8 @@
    "publishedAt": "2026-12-03T16:15:31Z",
    "thumbnail": "https://i.ytimg.com/vi/cKNuy3MdQqQ/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": null
+   "views": null,
+   "duration": "PT22S"
   },
   {
    "videoId": "LD427o0Z5Ag",
@@ -395,7 +449,8 @@
    "publishedAt": "2026-12-03T15:45:27Z",
    "thumbnail": "https://i.ytimg.com/vi/LD427o0Z5Ag/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": null
+   "views": null,
+   "duration": "PT25S"
   }
  ]
 }

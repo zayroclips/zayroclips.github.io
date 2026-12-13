@@ -76,7 +76,7 @@ const key = (await readFile(new URL('../config.js', import.meta.url), 'utf8')).m
 if (!key) throw new Error("Public YouTube API configuration missing; keeping the existing file.");
 const merged = await retainPublicUploads(candidates, channelId, async (ids) => {
   const url = new URL('https://www.googleapis.com/youtube/v3/videos');
-  url.search = new URLSearchParams({ part: 'snippet,status', fields: 'kind,items(id,snippet(channelId,title,publishedAt),status(privacyStatus))', id: ids.join(','), key });
+  url.search = new URLSearchParams({ part: 'snippet,status,contentDetails', fields: 'kind,items(id,snippet(channelId,title,publishedAt),status(privacyStatus),contentDetails(duration))', id: ids.join(','), key });
   let response;
   for (let attempt = 0; attempt < 3; attempt++) {
     response = await fetch(url, { signal: AbortSignal.timeout(15000), headers: { referer: 'https://zayroclips.github.io/' } }).catch(() => null);
@@ -90,6 +90,18 @@ const merged = await retainPublicUploads(candidates, channelId, async (ids) => {
   return body.items ?? [];
 });
 merged.sort((a, b) => Date.parse(b.publishedAt || 0) - Date.parse(a.publishedAt || 0));
+
+/* Length decides the label. YouTube Shorts top out at three minutes, so
+   anything longer is a regular video and must not be shown as a short. */
+const durationSeconds = (iso) => {
+  const m = /^P(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$/.exec(String(iso || ''));
+  if (!m) return 0;
+  return (+(m[1] || 0)) * 86400 + (+(m[2] || 0)) * 3600 + (+(m[3] || 0)) * 60 + (+(m[4] || 0));
+};
+for (const v of merged) {
+  const s = durationSeconds(v.duration);
+  if (s) v.type = s > 180 ? 'LONG' : 'SHORTS';
+}
 
 const before = JSON.stringify(existing.videos || []);
 const after = JSON.stringify(merged);
