@@ -782,7 +782,8 @@
     const countLabel = (p.count === undefined || p.count === null) ? "" : fullNum(p.count) + " " + (p.count === 1 ? t("playlistVideoOne", "VIDEO") : t("playlistVideos", "VIDEOS"));
     return '<article class="playlist-card">' +
       '<a class="playlist-thumb" href="' + esc(url) + '" target="_blank" rel="noopener" aria-label="' + esc(p.name) + '">' +
-        '<img loading="lazy" src="' + esc(p.thumb || "") + '" alt="">' +
+        (p.thumb ? '<img class="playlist-backdrop" loading="lazy" src="' + esc(p.thumb) + '" alt="" aria-hidden="true">' +
+          '<span class="playlist-cover' + (p.portrait ? ' is-portrait' : '') + '"><img loading="lazy" src="' + esc(p.thumb) + '" alt=""></span>' : '') +
         (countLabel ? '<i>' + esc(countLabel) + '</i>' : '') +
       '</a>' +
       '<div class="playlist-info">' +
@@ -826,7 +827,9 @@
     }
     videos.sort((x, y) => Date.parse(y.snippet.publishedAt) - Date.parse(x.snippet.publishedAt));
     const thumbs = videos[0]?.snippet?.thumbnails || {};
-    return { count: videos.length, thumb: (thumbs.maxres || thumbs.high || thumbs.medium || thumbs.default || {}).url || '' };
+    const lead = videos[0];
+    const known = lead && state.videos.find(v => v.videoId === lead.id);
+    return { count: videos.length, thumb: (thumbs.maxres || thumbs.high || thumbs.medium || thumbs.default || {}).url || '', portrait: /short/i.test(known?.type || '') };
   }
 
   // Never render an empty playlist or an unverified fallback card. On partial
