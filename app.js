@@ -797,78 +797,68 @@
      private. The public API lists only what anyone can watch, so the count and
      the cover come from those items, never from itemCount. */
   function isPublishedVideo(v) {
-    const when = v && v.snippet && v.snippet.publishedAt ? new Date(v.snippet.publishedAt).getTime() : 0;
-    const privacy = (v && v.status && v.status.privacyStatus) || "public";
-    return when > 0 && when <= Date.now() && privacy !== "private";
+    const when = Date.parse(v?.snippet?.publishedAt || '');
+    return when > 0 && when <= Date.now() && v?.status?.privacyStatus === 'public';
+  }
+
+  async function playlistApi(path, params, key) {
+    const query = new URLSearchParams({ ...params, key });
+    const response = await fetch('https://www.googleapis.com/youtube/v3/' + path + '?' + query, { cache: 'no-store', signal: AbortSignal.timeout(12000) });
+    if (!response.ok) throw new Error('YouTube playlist check failed');
+    const body = await response.json();
+    if (!Array.isArray(body.items)) throw new Error('Unexpected playlist response');
+    return body;
   }
 
   async function publishedPlaylistItems(playlistId, key) {
-    const base = "https://www.googleapis.com/youtube/v3";
-    const plRes = await fetch(base + "/playlistItems?part=snippet,contentDetails&maxResults=50&playlistId=" + encodeURIComponent(playlistId) + "&key=" + key, { cache: "no-store" });
-    const plData = await plRes.json();
-    const items = (plData && plData.items) || [];
-    const ids = items.map((it) => it.contentDetails && it.contentDetails.videoId).filter(Boolean);
-    if (!ids.length) return { count: 0, thumb: "" };
-    let videos = [];
-    for (let i = 0; i < ids.length; i += 50) {
-      const res = await fetch(base + "/videos?part=snippet,status&id=" + ids.slice(i, i + 50).join(",") + "&key=" + key, { cache: "no-store" });
-      const data = await res.json();
-      videos = videos.concat((data && data.items) || []);
+    const ids = new Set();
+    let pageToken;
+    do {
+      const page = await playlistApi('playlistItems', { part: 'contentDetails', maxResults: '50', playlistId, ...(pageToken ? { pageToken } : {}) }, key);
+      page.items.forEach(it => { if (it.contentDetails?.videoId) ids.add(it.contentDetails.videoId); });
+      pageToken = page.nextPageToken;
+    } while (pageToken);
+    const allIds = [...ids];
+    const videos = [];
+    for (let i = 0; i < allIds.length; i += 50) {
+      const page = await playlistApi('videos', { part: 'snippet,status', id: allIds.slice(i, i + 50).join(',') }, key);
+      videos.push(...page.items.filter(isPublishedVideo));
     }
-    const live = videos.filter(isPublishedVideo);
-    live.sort((x, y) => new Date(y.snippet.publishedAt) - new Date(x.snippet.publishedAt));
-    const first = live[0];
-    const thumbs = (first && first.snippet && first.snippet.thumbnails) || {};
-    return { count: live.length, thumb: ((thumbs.maxres || thumbs.high || thumbs.medium || thumbs.default || {}).url) || "" };
+    videos.sort((x, y) => Date.parse(y.snippet.publishedAt) - Date.parse(x.snippet.publishedAt));
+    const thumbs = videos[0]?.snippet?.thumbnails || {};
+    return { count: videos.length, thumb: (thumbs.maxres || thumbs.high || thumbs.medium || thumbs.default || {}).url || '' };
   }
 
-  /* Playlists: the list of playlist IDs is ours, the count and the cover are
-     read from the channel on every load so nothing here goes stale. */
+  // Never render an empty playlist or an unverified fallback card. On partial
+  // failures keep the playlists we did verify and show a neutral status.
   async function loadPlaylists() {
-    const grid = $("#playlistGrid");
-    if (!grid) return;
-    const cfg = window.ZAYRO_CONFIG || {};
-    const channel = cfg.channel || {};
-    const status = $("#playlistStatus");
-    let items = (cfg.playlists || []).map((p) => ({
-      id: p.id, name: p.name, descKey: p.descKey, desc: p.desc,
-      count: p.fallback ? p.fallback.count : null,
-      thumb: p.fallback ? p.fallback.thumb : ""
-    }));
-    if (!items.length) { if (status) status.hidden = true; return; }
-    let live = false;
-    if (channel.apiKey && channel.id) {
-      try {
-        const res = await fetch("https://www.googleapis.com/youtube/v3/playlists?part=snippet,contentDetails&maxResults=50&channelId=" + encodeURIComponent(channel.id) + "&key=" + channel.apiKey, { cache: "no-store" });
-        const data = await res.json();
-        const byId = {};
-        (data.items || []).forEach((p) => { byId[p.id] = p; });
-        if (Object.keys(byId).length) {
-          live = true;
-          const counted = await Promise.all(items.map((p) => publishedPlaylistItems(p.id, channel.apiKey).catch(() => null)));
-          items = items.map((p, i) => {
-            const c = counted[i];
-            if (!c) return p;
-            return { id: p.id, name: p.name, descKey: p.descKey, desc: p.desc, count: c.count, thumb: c.thumb || p.thumb };
-          });
-        }
-      } catch (e) { /* keep the saved numbers */ }
-    }
-    state.playlists = items;
-    state.playlistsLive = live;
+    if (!$('#playlistGrid')) return;
+    const configured = cfg.playlists || [];
+    const counted = await Promise.allSettled(configured.map(async (p) => ({
+      ...p, ...await publishedPlaylistItems(p.id, channel.apiKey || '')
+    })));
+    state.playlists = counted.flatMap(r => r.status === 'fulfilled' && r.value.count > 0 ? [r.value] : []);
+    state.playlistsLive = counted.every(r => r.status === 'fulfilled');
     renderPlaylists();
   }
 
   function renderPlaylists() {
-    const grid = $("#playlistGrid");
-    if (!grid || !state.playlists.length) return;
-    grid.innerHTML = state.playlists.map(playlistCard).join("");
-    const total = $("#playlistCount");
-    if (total) total.textContent = fullNum(state.playlists.length) + " " + t("playlistsLabel", "PLAYLISTS");
-    const status = $("#playlistStatus");
-    if (status) status.textContent = state.playlistsLive
-      ? t("playlistsLiveNote", "Counts and covers load live from the channel.")
-      : t("statOfflineNote", "Showing the last saved numbers; YouTube could not be reached.");
+    const grid = $('#playlistGrid');
+    if (!grid || state.playlistsLive === null) return;
+    grid.innerHTML = state.playlists.map(playlistCard).join('');
+    const total = $('#playlistCount');
+    if (total) total.textContent = fullNum(state.playlists.length) + ' ' + t('playlistsLabel', 'PLAYLISTS');
+    const status = $('#playlistStatus');
+    const empty = $('#playlistEmpty');
+    if (status) {
+      status.hidden = !state.playlists.length;
+      status.textContent = state.playlistsLive ? t('playlistsLiveNote', 'Counts and covers load live from the channel.') : '';
+      if (!state.playlistsLive) status.hidden = true;
+    }
+    if (empty) {
+      empty.hidden = state.playlists.length > 0;
+      empty.textContent = t('playlistsEmpty', 'Playlists could not be read right now. Open the channel on YouTube.');
+    }
   }
 
   /* ---------- PWA ---------- */
