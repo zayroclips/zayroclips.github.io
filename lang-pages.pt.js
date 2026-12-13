@@ -267,5 +267,16 @@ Object.assign(window.ZAYRO_I18N.pt = window.ZAYRO_I18N.pt || {}, {
   playSoon: "Em breve",
   playSub: "/ TAHRIR SQUARE",
   playDesc: "Nosso jogo no navegador: dirija pelas ruas do Cairo, pegue passageiros e complete as corridas. Abre no celular e no computador sem baixar nada.",
-  playBtn: "JOGAR AGORA ↗"
+  playBtn: "JOGAR AGORA ↗",
+  skipToContent: "Ir para o conteúdo",
+  closeLabel: "Fechar",
+  dismissLabel: "Dispensar",
+  menuLabel: "Abrir menu",
+  mainLabel: "Conteúdo principal",
+  langLabel: "Escolher idioma",
+  socialLabel: "Contas sociais",
+  searchLabel: "Procurar clipes",
+  sortLabel: "Ordenar clipes",
+  homeLabel: "ZAYRO CLIPS — início",
+  heroArtLabel: "ZAYRO CLIPS no YouTube",
 });

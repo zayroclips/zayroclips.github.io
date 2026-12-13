@@ -88,6 +88,7 @@
     });
     $$("[data-i18n-ph]").forEach((el) => { const v = t(el.dataset.i18nPh, ""); if (v) el.setAttribute("placeholder", v); });
     $$("[data-i18n-label]").forEach((el) => { const v = t(el.dataset.i18nLabel, ""); if (v) el.setAttribute("aria-label", v); });
+    $$("[data-i18n-title]").forEach((el) => { const v = t(el.dataset.i18nTitle, ""); if (v) el.setAttribute("title", v); });
     $$("[data-i18n-content]").forEach((el) => { const key = (shared && el.dataset.i18nContentShared) ? el.dataset.i18nContentShared : el.dataset.i18nContent; const v = t(key, ""); if (v) el.setAttribute("content", v); });
 
     /* The three legal pages share data-page="legal", so pick their meta by file name. */

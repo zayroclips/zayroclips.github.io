@@ -264,5 +264,16 @@ Object.assign(window.ZAYRO_I18N.id = window.ZAYRO_I18N.id || {}, {
   playSoon: "Segera hadir",
   playSub: "/ TAHRIR SQUARE",
   playDesc: "Game kami di browser: berkendara di jalan Kairo, antar penumpang dan selesaikan perjalanan. Terbuka di ponsel dan komputer tanpa unduhan.",
-  playBtn: "MAIN SEKARANG ↗"
+  playBtn: "MAIN SEKARANG ↗",
+  skipToContent: "Lompat ke konten",
+  closeLabel: "Tutup",
+  dismissLabel: "Abaikan",
+  menuLabel: "Buka menu",
+  mainLabel: "Konten utama",
+  langLabel: "Pilih bahasa",
+  socialLabel: "Akun media sosial",
+  searchLabel: "Cari klip",
+  sortLabel: "Urutkan klip",
+  homeLabel: "ZAYRO CLIPS — beranda",
+  heroArtLabel: "ZAYRO CLIPS di YouTube",
 });

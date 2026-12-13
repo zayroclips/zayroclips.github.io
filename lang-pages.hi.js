@@ -264,5 +264,16 @@ Object.assign(window.ZAYRO_I18N.hi = window.ZAYRO_I18N.hi || {}, {
   playSoon: "जल्द आ रहा है",
   playSub: "/ TAHRIR SQUARE",
   playDesc: "हमारा गेम ब्राउज़र में: काहिरा की सड़कों पर गाड़ी चलाओ, सवारी बैठाओ और सफ़र पूरे करो। फ़ोन और कंप्यूटर पर बिना डाउनलोड खुलता है।",
-  playBtn: "अभी खेलें ↗"
+  playBtn: "अभी खेलें ↗",
+  skipToContent: "सामग्री पर जाएँ",
+  closeLabel: "बंद करें",
+  dismissLabel: "हटाएँ",
+  menuLabel: "मेन्यू खोलें",
+  mainLabel: "मुख्य सामग्री",
+  langLabel: "भाषा चुनें",
+  socialLabel: "सोशल अकाउंट",
+  searchLabel: "क्लिप खोजें",
+  sortLabel: "क्लिप क्रमबद्ध करें",
+  homeLabel: "ZAYRO CLIPS — होम",
+  heroArtLabel: "ZAYRO CLIPS यूट्यूब पर",
 });

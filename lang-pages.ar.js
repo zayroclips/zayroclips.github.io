@@ -243,5 +243,16 @@ Object.assign(window.ZAYRO_I18N.ar = window.ZAYRO_I18N.ar || {}, {
   playSoon: "قريبًا",
   playSub: "/ Cairo Taxi",
   playDesc: "لعبتنا على المتصفح: سوّق في شوارع القاهرة، شيل الزباين، وخلّص المشاوير. بتفتح على الموبايل والكمبيوتر من غير تحميل.",
-  playBtn: "العب دلوقتي ↗"
+  playBtn: "العب دلوقتي ↗",
+  skipToContent: "تخطَّ إلى المحتوى",
+  closeLabel: "إغلاق",
+  dismissLabel: "تجاهل",
+  menuLabel: "فتح القائمة",
+  mainLabel: "المحتوى الرئيسي",
+  langLabel: "اختيار اللغة",
+  socialLabel: "حسابات التواصل",
+  searchLabel: "البحث في المقاطع",
+  sortLabel: "ترتيب المقاطع",
+  homeLabel: "ZAYRO CLIPS — الرئيسية",
+  heroArtLabel: "ZAYRO CLIPS على يوتيوب",
 });

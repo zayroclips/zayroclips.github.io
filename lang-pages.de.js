@@ -269,5 +269,16 @@ Object.assign(window.ZAYRO_I18N.de = window.ZAYRO_I18N.de || {}, {
   playSoon: "Demnächst",
   playSub: "/ TAHRIR SQUARE",
   playDesc: "Unser Spiel im Browser: fahr durch die Straßen von Kairo, nimm Fahrgäste mit und bring die Touren zu Ende. Läuft auf Handy und Rechner, ohne Installation.",
-  playBtn: "JETZT SPIELEN ↗"
+  playBtn: "JETZT SPIELEN ↗",
+  skipToContent: "Zum Inhalt springen",
+  closeLabel: "Schließen",
+  dismissLabel: "Ausblenden",
+  menuLabel: "Menü umschalten",
+  mainLabel: "Hauptinhalt",
+  langLabel: "Sprache wählen",
+  socialLabel: "Social-Media-Konten",
+  searchLabel: "Clips durchsuchen",
+  sortLabel: "Clips sortieren",
+  homeLabel: "ZAYRO CLIPS — Startseite",
+  heroArtLabel: "ZAYRO CLIPS auf YouTube",
 });

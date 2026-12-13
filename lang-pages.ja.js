@@ -264,5 +264,16 @@ Object.assign(window.ZAYRO_I18N.ja = window.ZAYRO_I18N.ja || {}, {
   playSoon: "近日公開",
   playSub: "/ TAHRIR SQUARE",
   playDesc: "ブラウザで遊べるゲームです。カイロの街を走り、客を乗せてミッションをこなそう。スマホでもPCでもダウンロード不要で開けます。",
-  playBtn: "今すぐプレイ ↗"
+  playBtn: "今すぐプレイ ↗",
+  skipToContent: "コンテンツへスキップ",
+  closeLabel: "閉じる",
+  dismissLabel: "非表示",
+  menuLabel: "メニューを開く",
+  mainLabel: "メインコンテンツ",
+  langLabel: "言語を選択",
+  socialLabel: "ソーシャルアカウント",
+  searchLabel: "クリップを検索",
+  sortLabel: "クリップを並べ替え",
+  homeLabel: "ZAYRO CLIPS — ホーム",
+  heroArtLabel: "ZAYRO CLIPS — YouTube",
 });

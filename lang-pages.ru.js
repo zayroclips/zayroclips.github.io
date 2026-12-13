@@ -269,5 +269,16 @@ Object.assign(window.ZAYRO_I18N.ru = window.ZAYRO_I18N.ru || {}, {
   playSoon: "Скоро",
   playSub: "/ TAHRIR SQUARE",
   playDesc: "Наша игра в браузере: гоняй по улицам Каира, подбирай пассажиров и выполняй заезды. Открывается на телефоне и компьютере без установки.",
-  playBtn: "ИГРАТЬ СЕЙЧАС ↗"
+  playBtn: "ИГРАТЬ СЕЙЧАС ↗",
+  skipToContent: "Перейти к содержимому",
+  closeLabel: "Закрыть",
+  dismissLabel: "Скрыть",
+  menuLabel: "Открыть меню",
+  mainLabel: "Основное содержимое",
+  langLabel: "Выбрать язык",
+  socialLabel: "Соцсети",
+  searchLabel: "Поиск клипов",
+  sortLabel: "Сортировать клипы",
+  homeLabel: "ZAYRO CLIPS — главная",
+  heroArtLabel: "ZAYRO CLIPS на YouTube",
 });

@@ -219,5 +219,16 @@ Object.assign(window.ZAYRO_I18N.en = window.ZAYRO_I18N.en || {}, {
   playSoon: "Coming soon",
   playSub: "/ TAHRIR SQUARE",
   playDesc: "Our game in the browser: drive the streets of Cairo, pick up passengers and finish the runs. It opens on phone and desktop with nothing to install.",
-  playBtn: "PLAY NOW ↗"
+  playBtn: "PLAY NOW ↗",
+  skipToContent: "Skip to content",
+  closeLabel: "Close",
+  dismissLabel: "Dismiss",
+  menuLabel: "Toggle menu",
+  mainLabel: "Main",
+  langLabel: "Choose language",
+  socialLabel: "Social accounts",
+  searchLabel: "Search clips",
+  sortLabel: "Sort clips",
+  homeLabel: "ZAYRO CLIPS home",
+  heroArtLabel: "ZAYRO CLIPS on YouTube",
 });
