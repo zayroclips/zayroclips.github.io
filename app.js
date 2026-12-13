@@ -300,7 +300,13 @@
         if (live.length) {
           const known = {};
           state.videos.forEach((v) => { known[v.videoId] = v; });
-          state.videos = live.map((v) => ({ ...v, title: (known[v.videoId] && known[v.videoId].title) || v.title, game: (known[v.videoId] && known[v.videoId].game) || "" }));
+          /* the playlist call knows nothing about length, so carry the feed's
+             type/duration across or every card would be labelled a short */
+          state.videos = live.map((v) => ({ ...v,
+            type: (known[v.videoId] && known[v.videoId].type) || v.type || "",
+            duration: (known[v.videoId] && known[v.videoId].duration) || v.duration || "",
+            title: (known[v.videoId] && known[v.videoId].title) || v.title,
+            game: (known[v.videoId] && known[v.videoId].game) || "" }));
           state.feedSource = "api";
           sortVideos();
         }
