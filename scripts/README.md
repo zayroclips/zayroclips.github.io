@@ -23,6 +23,7 @@ OFFICE_PASS='…' node scripts/office-rule-banner.mjs
 | `office-shrink-labels.mjs` | يصغّر ليفلات أسماء المكاتب في مشهد 3D (v61). | لما الليفلات تخرج بره الكادر. |
 | `office-live-sync.mjs` | يخلّي `office/live.enc` المنشور متساوي مع المصدر `live.json` جوه `src.enc`. | بعد أي بناء كامل للصفحة. |
 | `office-reports.mjs` | يبني `office/reports.enc` من المصدر الثنائي اللغة ويرفض أي تقرير ناقص إنجليزي. | مع كل تقرير جديد. |
+| `office-footer-telegram.mjs` | يحط لينك قناة تيليجرام (`t.me/zayroclips`) في فوتر المكتب بنفس شكل لينكات الموقع الرئيسي، في الـ inner + `src.enc`، وبيرفع نسخة الـ sw. | مرة واحدة، أو لو الفوتر اتغيّر. |
 
 ## عام
 | السكربت | بيعمل إيه | إمتى يتشغّل |
