@@ -41,3 +41,6 @@ OFFICE_PASS='…' node scripts/office-rule-banner.mjs
 
 ## تحديث الـsitemap مع النشر
 شغّل `git config --local core.hooksPath .githooks` مرة واحدة في نسخة الريبو اللي بتنشر منها. قبل كل كوميت، الـhook بيولّد `sitemap.xml` من الصفحات الأساسية وتواريخ تغييراتها في Git، وبيضيفه لنفس الكوميت. صفحة من غير تعديل فعلي مش بيتغيّر تاريخها لمجرد إن فيه نشر جديد. للتوليد من آخر كوميت: `node scripts/update-sitemap.mjs`. استخدم نسخة بتاريخ Git كامل.
+
+## روابط اللغات
+الموقع على Cloudflare بيرجع نسخة باللغة المختارة من `?lang=`. من غير المعامل ده النسخة الإنجليزية هي الأساس. `functions/_middleware.js` بيستخدم قاموس `assets/i18n-pages.json` المولّد من نفس ملفات الترجمة اللي المتصفح بيستخدمها. الـhook بيولّده تلقائيًا من الملفات المجهزة للكوميت. لو بتشتغل من غير الـhook شغّل `node scripts/build-page-languages.mjs` قبل النشر.

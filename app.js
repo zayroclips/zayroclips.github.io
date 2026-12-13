@@ -908,9 +908,15 @@
     const year = $("#year");
     if (year) year.textContent = new Date().getFullYear();
     initTheme(); initSound(); initMenu(); initFilters(); initClicks(); initCommunity(); initPwa();
-    setLanguage(store.get("zayro-language", "en"));
+    const url = new URL(location.href);
+    const requested = url.searchParams.get("lang");
+    setLanguage(Object.hasOwn(DICT(), requested) ? requested : (document.documentElement.lang || "en"));
     const sel = $("#languageSelect");
-    if (sel) sel.addEventListener("change", () => { setLanguage(sel.value); });
+    if (sel) sel.addEventListener("change", () => {
+      if (sel.value === "en") url.searchParams.delete("lang");
+      else url.searchParams.set("lang", sel.value);
+      location.assign(url.href);
+    });
     renderStats();
     await loadYouTube();
     if (!state.videos.length) await loadFeed();
