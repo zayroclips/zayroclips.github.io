@@ -523,9 +523,10 @@
       const res = await fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify(payload)
+        body: JSON.stringify(payload),
+        signal: AbortSignal.timeout(15000)
       });
-      return { ok: res.ok };
+      return { ok: res.ok && (await res.json()).ok === true };
     } catch (e) { return { ok: false, error: true }; }
   }
 
@@ -538,74 +539,74 @@
   const pollLabel = (value) => (POLL_LABELS[value] ? t(POLL_LABELS[value], value) : value);
   const pollItems = (options) => options.map((o) => ({ value: o, label: pollLabel(o) }));
 
-  function pollButtons(host, options, picked, onPick) {
+  const pendingVotes = new Set();
+  function pollButtons(host, options, { key, type, poll, note }) {
+    const picked = store.get(key, '');
     host.innerHTML = options.map((o) => {
-      const value = typeof o === "string" ? o : o.value;
-      const label = typeof o === "string" ? o : (o.label || o.value);
-      return '<button type="button" class="poll-option' + (picked === value ? " selected" : "") + '" data-value="' + esc(value) + '"><span>' + esc(label) + '</span><span class="bar"><i></i></span><b>' + (picked === value ? "✓" : "+") + '</b></button>';
-    }).join("");
-    host.onclick = (e) => {
-      const btn = e.target.closest("[data-value]");
-      if (!btn) return;
+      const value = typeof o === 'string' ? o : o.value;
+      const label = typeof o === 'string' ? o : (o.label || o.value);
+      const selected = picked === value;
+      return '<button type="button" class="poll-option' + (selected ? ' selected' : '') + '" data-value="' + esc(value) + '" aria-pressed="' + selected + '"' + (picked || pendingVotes.has(key) ? ' disabled' : '') + '><span>' + esc(label) + '</span><span class="bar" aria-hidden="true"><i></i></span><b aria-hidden="true">' + (selected ? '✓' : '+') + '</b></button>';
+    }).join('');
+    host.onclick = async (e) => {
+      const btn = e.target.closest('[data-value]');
+      if (!btn || pendingVotes.has(key) || store.get(key, '')) return;
       const value = btn.dataset.value;
-      Array.from(host.children).forEach((b) => {
-        const on = b.dataset.value === value;
-        b.classList.toggle("selected", on);
-        const strong = b.querySelector("b");
-        if (strong) strong.textContent = on ? "✓" : "+";
-      });
-      onPick(value);
+      const status = $(note);
+      pendingVotes.add(key);
+      host.setAttribute('aria-busy', 'true');
+      $$('button', host).forEach((b) => { b.disabled = true; });
+      const r = await post({ type, poll, value, lang: state.lang });
+      pendingVotes.delete(key);
+      host.removeAttribute('aria-busy');
+      if (r.ok) {
+        store.set(key, value);
+        Array.from(host.children).forEach((b) => {
+          const selected = b.dataset.value === value;
+          b.classList.toggle('selected', selected);
+          b.setAttribute('aria-pressed', String(selected));
+          b.querySelector('b').textContent = selected ? '✓' : '+';
+        });
+        if (status) status.textContent = t('voteThanks', 'Vote counted. Thanks.');
+        loadResults();
+      } else {
+        if (status) status.textContent = t('sendUnconfirmed', 'Could not confirm receipt. Please try again.');
+        $$('button', host).forEach((b) => { b.disabled = false; });
+        if (btn.isConnected) btn.focus();
+      }
     };
   }
 
   function renderPoll() {
-    const host = $("#pollOptions");
+    const host = $('#pollOptions');
     if (!host) return;
-    const options = community.pollOptions || (community.poll && community.poll.options) || ["GTA VI", "Fortnite", "AI Video", "Other"];
-    pollButtons(host, pollItems(options), store.get("zayro-vote", ""), async (value) => {
-      const already = store.get("zayro-vote", "");
-      store.set("zayro-vote", value);
-      const note = $("#voteNote");
-      if (already) { if (note) note.textContent = t("voteThanks", "Vote counted. Thanks."); loadResults(); return; }
-      const r = await post({ type: "vote", poll: "next-game", value: value, lang: state.lang });
-      if (note) note.textContent = connected() && r.ok ? t("voteThanks", "Vote counted. Thanks.") : t("voteLocal", "Saved on this device. The shared counter is not connected yet.");
-      loadResults();
-    });
-    const weekly = $("#weeklyOptions");
+    const options = community.pollOptions || community.poll?.options || ['GTA VI', 'Fortnite', 'AI Video', 'Other'];
+    // v2 records acknowledged votes only. Legacy keys include unsuccessful submissions.
+    pollButtons(host, pollItems(options), {key:'zayro-vote-confirmed', type:'vote', poll:'next-game', note:'#voteNote'});
+    const weekly = $('#weeklyOptions');
     if (weekly) {
-      const wk = community.weeklyOptions || (community.weeklyPoll && community.weeklyPoll.options) || [];
-      const key = "zayro-weekly-" + (community.weeklyPollId || (community.weeklyPoll && community.weeklyPoll.id) || "w1");
-      pollButtons(weekly, pollItems(wk), store.get(key, ""), async (value) => {
-        const already = store.get(key, "");
-        store.set(key, value);
-        const note = $("#weeklyNote");
-        if (already) { if (note) note.textContent = t("voteThanks", "Vote counted. Thanks."); loadResults(); return; }
-        const r = await post({ type: "weekly", poll: community.weeklyPollId || (community.weeklyPoll && community.weeklyPoll.id) || "weekly", value: value, lang: state.lang });
-        if (note) note.textContent = connected() && r.ok ? t("voteThanks", "Vote counted. Thanks.") : t("voteLocal", "Saved on this device. The shared counter is not connected yet.");
-        loadResults();
+      const id = community.weeklyPollId || community.weeklyPoll?.id || 'weekly';
+      pollButtons(weekly, pollItems(community.weeklyOptions || community.weeklyPoll?.options || []), {
+        key:'zayro-weekly-confirmed-'+id, type:'weekly', poll:id, note:'#weeklyNote'
       });
     }
     if (connected()) loadResults();
   }
 
   function renderBest() {
-    const host = $("#bestClipOptions");
+    const host = $('#bestClipOptions');
     if (!host) return;
     const top = state.videos.slice(0, 4);
-    if (!top.length) { host.innerHTML = '<p class="feed-status">' + esc(t("loadingVideos", "Loading channel videos…")) + '</p>'; return; }
-    pollButtons(host, top.map((v) => v.title), store.get("zayro-best", ""), async (value) => {
-      store.set("zayro-best", value);
-      const note = $("#bestNote");
-      const r = await post({ type: "best", poll: "best-clip", value: value, lang: state.lang });
-      if (note) note.textContent = connected() && r.ok ? t("voteThanks", "Vote counted. Thanks.") : t("voteLocal", "Saved on this device. The shared counter is not connected yet.");
-      loadResults();
+    if (!top.length) { host.innerHTML = '<p class="feed-status">' + esc(t('loadingVideos', 'Loading channel videos…')) + '</p>'; return; }
+    pollButtons(host, top.map((v) => v.title), {
+      key:'zayro-best-confirmed-'+top.map(v=>v.videoId).sort().join(','), type:'best', poll:'best-clip', note:'#bestNote'
     });
   }
 
   async function loadResults() {
     if (!connected()) return;
     try {
-      const res = await fetch(endpoint + "?action=results&poll=" + encodeURIComponent(community.weeklyPollId || ""));
+      const res = await fetch(endpoint + "?action=results&poll=" + encodeURIComponent(community.weeklyPollId || community.weeklyPoll?.id || ""));
       const data = await res.json();
       const apply = (host, counts) => {
         if (!host || !counts) return;
@@ -634,13 +635,15 @@
       if (saved) { const s = $("#rateStatus"); if (s) s.textContent = saved + " / 5"; }
       rateRow.onclick = async (e) => {
         const b = e.target.closest("[data-rate]");
-        if (!b) return;
+        if (!b || rateRow.getAttribute("aria-busy") === "true") return;
+        rateRow.setAttribute("aria-busy", "true");
         const n = Number(b.dataset.rate);
         store.set("zayro-rate", String(n));
         paint(n);
         const s = $("#rateStatus");
         const r = await post({ type: "rate", poll: "videos", value: n, lang: state.lang });
-        if (s) s.textContent = connected() && r.ok ? t("rateThanks", "Rating saved. Thanks.") : t("voteLocal", "Saved on this device. The shared counter is not connected yet.");
+        rateRow.removeAttribute("aria-busy");
+        if (s) s.textContent = r.ok ? t("rateThanks", "Rating saved. Thanks.") : t("voteLocal", "Saved on this device. The shared counter is not connected yet.");
       };
     }
 
@@ -650,11 +653,14 @@
         e.preventDefault();
         const input = $("#ideaInput"), note = $("#ideaStatus");
         const value = (input.value || "").trim();
-        if (!value) return;
-        const r = await post({ type: "idea", value: value, lang: state.lang });
-        if (note) note.textContent = connected() && r.ok ? t("ideaSent", "Idea sent to the channel. Thanks.") : t("ideaLocal", "Saved on this device. The shared inbox is not connected yet.");
-        input.value = "";
-        blip(700);
+        const send = $('button[type="submit"]', idea);
+        if (!value || send.disabled) return;
+        send.disabled = true;
+        try {
+          const r = await post({ type: 'idea', value, lang: state.lang });
+          if (note) note.textContent = r.ok ? t('ideaSent', 'Idea sent to the channel. Thanks.') : t('sendUnconfirmed', 'Could not confirm receipt. Please try again.');
+          if (r.ok) { if (input.value.trim() === value) input.value = ''; blip(700); }
+        } finally { send.disabled = false; }
       });
     }
 
@@ -671,10 +677,14 @@
           lang: state.lang
         };
         payload.name = payload.name.trim(); payload.email = payload.email.trim(); payload.message = payload.message.trim();
-        if (!payload.name || !payload.message) return;
-        const r = await post(payload);
-        if (note) note.textContent = connected() && r.ok ? t("messageSent", "Message sent. Thanks.") : t("messageLocal", "The shared inbox is not connected yet, so this message was not sent. Use the direct links meanwhile.");
-        if (connected() && r.ok) form.reset();
+        const send = $('button[type="submit"]', form);
+        if (!payload.name || !payload.message || send.disabled) return;
+        send.disabled = true;
+        try {
+          const r = await post(payload);
+          if (note) note.textContent = r.ok ? t('messageSent', 'Message sent. Thanks.') : t('sendUnconfirmed', 'Could not confirm receipt. Please try again.');
+          if (r.ok && $('#contactName').value.trim() === payload.name && $('#contactEmail').value.trim() === payload.email && $('#contactMessage').value.trim() === payload.message) form.reset();
+        } finally { send.disabled = false; }
       });
     }
   }
@@ -714,6 +724,7 @@
       host.classList.add("poster-only");
       return;
     }
+    if (video.dataset.src) video.src = video.dataset.src;
     const play = () => { const p = video.play(); if (p && p.catch) p.catch(() => {}); };
     play();
     video.addEventListener("canplay", play, { once: true });

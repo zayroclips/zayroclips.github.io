@@ -84,25 +84,25 @@
           <h3 data-i18n="voteTitle">WHAT SHOULD WE PLAY NEXT?</h3>
           <p class="local-note" data-i18n="voteNote" data-i18n-shared="voteNoteShared">One vote per device. Your vote is saved on this device only for now.</p>
           <div id="pollOptions" class="poll-options"></div>
-          <p class="local-note" id="voteNote"></p>
+          <p class="local-note" id="voteNote" role="status"></p>
         </div>
         <div class="vote-panel">
           <h3 data-i18n="weeklyTitle">WEEKLY POLL</h3>
           <p class="local-note" data-i18n="weeklyNote" data-i18n-shared="weeklyNoteShared">A new question every week. Your answer is saved on this device only for now.</p>
           <div id="weeklyOptions" class="poll-options"></div>
-          <p class="local-note" id="weeklyNote"></p>
+          <p class="local-note" id="weeklyNote" role="status"></p>
         </div>
         <div class="vote-panel">
           <h3 data-i18n="bestTitle">VOTE FOR THE BEST CLIP</h3>
           <p class="local-note" data-i18n="bestNote" data-i18n-shared="bestNoteShared">Pick the moment that deserves the spotlight. Your pick is saved on this device only for now.</p>
           <div id="bestClipOptions" class="poll-options"></div>
-          <p class="local-note" id="bestNote"></p>
+          <p class="local-note" id="bestNote" role="status"></p>
         </div>
         <div class="vote-panel">
           <h3 data-i18n="rateTitle">RATE THE VIDEOS</h3>
           <p class="local-note" data-i18n="rateNote">How are the clips landing? One to five stars.</p>
           <div class="rate-row" id="rateRow" role="group" aria-label="Rate the videos"></div>
-          <p class="local-note" id="rateStatus"></p>
+          <p class="local-note" id="rateStatus" role="status"></p>
         </div>
         <div class="vote-panel panel-wide">
           <h3 data-i18n="ideaTitle">DROP YOUR IDEA</h3>
@@ -110,7 +110,7 @@
           <form id="ideaForm">
             <label><span data-i18n="ideaLabel">YOUR IDEA</span><input id="ideaInput" maxlength="180" required placeholder="A game, challenge or video idea…" data-i18n-ph="ideaPlaceholder"></label>
             <button class="btn primary" type="submit" data-i18n="ideaButton">SEND IDEA ↗</button>
-            <p class="local-note" id="ideaStatus"></p>
+            <p class="local-note" id="ideaStatus" role="status"></p>
           </form>
         </div>
       </div>
@@ -149,12 +149,12 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <div class="install-banner" id="installBanner" hidden><span data-i18n="installTitle">INSTALL ZAYRO CLIPS</span><button id="installButton" data-i18n="installButton">INSTALL APP</button><button id="installDismiss" aria-label="Dismiss">×</button></div>
 
-  <script src="config.js?v=202612131117"></script>
+  <script src="config.js?v=202612131150"></script>
   <script src="lang.js?v=202612081810"></script>
-  <script src="lang-pages.en.js?v=202612112122"></script>
-  <script src="app.js?v=202612130915" defer></script>
+  <script src="lang-pages.en.js?v=202612131150"></script>
+  <script src="app.js?v=202612131150" defer></script>
 
   <script src="bot/loader.js" defer></script>
-  <script src="comments/comments.js" defer></script>
+  <script src="comments/comments.js?v=202612131150" defer></script>
 </body>
 </html>

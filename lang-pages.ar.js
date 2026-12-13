@@ -18,7 +18,8 @@ Object.assign(window.ZAYRO_I18N.ar = window.ZAYRO_I18N.ar || {}, {
   articlesEmpty: "المقالات مش راضية تتحمل.",
   videosTitleA: "كل المقاطع.",
   videosTitleB: "مكتبة واحدة.",
-  videosLead: "صور مصغرة، مشاهدات، تواريخ النشر، وتصنيف اللعبة على كل مقطع. دوس وشوفه هنا على طول.",
+  videosLead: "صور مصغرة، مشاهدات، تواريخ النشر، وتصنيف اللعبة على كل مقطع. دوس تشغيل عشان تتفرج على YouTube.",
+  sendUnconfirmed: "ماقدرناش نأكد إن الإرسال وصل. جرّب تاني.",
   gamesPageLead: "أربع عوالم وأربع أشكال. كل لعبة ليها قسمها ولونها ومقاطعها.",
   blogPageLead: "أي مقال بيفتح جوه الصفحة وبيتقرا بلغتك. مفيش تحويل ولا نوافذ.",
   communityLead: "صوّت، قيّم، وابعت أفكارك. كل إجابة بتوصل لصاحب القناة، مش على جهازك بس.",
@@ -135,7 +136,7 @@ Object.assign(window.ZAYRO_I18N.ar = window.ZAYRO_I18N.ar || {}, {
   copy4h: "الطلبات",
   copy4p: "لو عندك حق في حاجة على الموقع وعايز تنسبها أو تتشال، استخدم صفحة التواصل بالتفاصيل وهتتعالج.",
   metaTitleHome: "ZAYRO CLIPS — ادخل اللعبة",
-  metaDescHome: "لحظات جيمنج وشروح GTA VI ولقطات Fortnite ومشاهد بالذكاء الاصطناعي من ZAYRO CLIPS. اتفرج على كل مقطع جوه الموقع وصوّت على اللي جاي.",
+  metaDescHome: "لحظات جيمنج وشروح GTA VI ولقطات Fortnite ومشاهد بالذكاء الاصطناعي من ZAYRO CLIPS. تصفّح المقاطع وصوّت على اللي جاي.",
   metaTitleVideos: "المقاطع — ZAYRO CLIPS",
   metaDescVideos: "كل فيديوهات ZAYRO CLIPS في مكتبة واحدة: صور مصغرة، مشاهدات، تواريخ نشر، وتصنيف لعبة على كل مقطع، مع بحث وفلاتر ومشغل جوه الموقع.",
   metaTitleGames: "الألعاب — ZAYRO CLIPS",
@@ -197,7 +198,7 @@ Object.assign(window.ZAYRO_I18N.ar = window.ZAYRO_I18N.ar || {}, {
   voteNoteShared: "صوت واحد لكل متصفح.",
   bestNoteShared: "اختار اللحظة اللي تستاهل الضوء. اختيارك بيتحفظ على الجهاز ده، وصاحب القناة بيقرأ الإجمالي كل أسبوع.",
   weeklyNoteShared: "سؤال جديد كل أسبوع. النتايج بيجمعها صاحب القناة.",
-  ideaNoteShared: "الأفكار بتتحفظ على الجهاز ده.",
+  ideaNoteShared: "فكرتك بتتبعت لصاحب القناة. مش محتاج حساب.",
   commIntroShared: "اختار اللعبة الجاية أو ابعت فكرة لمقطع جديد.",
 });
 Object.assign(window.ZAYRO_I18N.ar = window.ZAYRO_I18N.ar || {}, {

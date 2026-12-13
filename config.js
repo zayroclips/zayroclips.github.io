@@ -10,7 +10,7 @@ window.ZAYRO_CONFIG = {
     instagram: "https://www.instagram.com/zayroclips1/",
     x: "https://x.com/ZayroClips1",
     apiKey: "AIzaSyAbaJvPATFV2CbsUu48vKtPCkDIkAr6E1s", // Referrer-restricted YouTube Data API v3 key (https://zayroclips.github.io/* and https://zayroclips.pages.dev/*).
-    statsFallback: { subscribers: 4, views: 3303, videos: 11, asOf: "2026-12-06" },
+    statsFallback: { subscribers: 6, views: 9914, videos: 40, asOf: "2026-12-13" },
     maxVideos: 50
   },
 
@@ -349,9 +349,6 @@ window.ZAYRO_CONFIG = {
   community: {
     /* Google Apps Script web app bound to the owner's Sheet. Empty = not connected yet. */
     endpoint: "https://script.google.com/macros/s/AKfycby0pEmvgtfy1zeR7dncbqSOedYTz8kUiiaBaC5eQUtHQSWRTa5Yw19eFM4fjlhDS59h/exec",
-    commentsForm: "https://docs.google.com/forms/d/e/1FAIpQLScGnVnSrehPk0uhYrN1Oq81C-9L_eFA9Yg-odg3qja_08YJ-w/viewform?embedded=true",
-    commentsSheet: "https://docs.google.com/spreadsheets/d/1hf1j-RuEwbwEuqIGnEzsPAWzR4gbR_fpbDcBvQYvjWk/edit",
-    suggestForm: "https://docs.google.com/forms/d/e/1FAIpQLScGnVnSrehPk0uhYrN1Oq81C-9L_eFA9Yg-odg3qja_08YJ-w/viewform?embedded=true",
     weeklyPoll:{id:"2026-w49",options:["GTA VI police chases","Fortnite clutch endings","AI-made cinematics","Minecraft builds"]},poll: { question: "What should Zayro play next?", options: ["GTA VI","Fortnite","AI Video","Other"] }
   }
 };

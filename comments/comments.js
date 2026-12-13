@@ -84,30 +84,6 @@
     document.body.appendChild(s);
   }
 
-  function fallbackPost(data, done) {
-    /* Plain form post into a hidden frame: works even if fetch is blocked. */
-    var frameName = "zayro-post-" + Date.now();
-    var frame = document.createElement("iframe");
-    frame.name = frameName;
-    frame.style.display = "none";
-    document.body.appendChild(frame);
-    var form = document.createElement("form");
-    form.method = "POST";
-    form.action = ENDPOINT;
-    form.target = frameName;
-    form.style.display = "none";
-    Object.keys(data).forEach(function (k) {
-      var input = document.createElement("input");
-      input.type = "hidden";
-      input.name = k;
-      input.value = data[k];
-      form.appendChild(input);
-    });
-    document.body.appendChild(form);
-    form.submit();
-    setTimeout(function () { done(true); }, 1200);
-  }
-
   function buildForm(section) {
     var page = section.getAttribute("data-comments") || "site";
     var form = el("form", "comments-form");
@@ -170,6 +146,7 @@
 
     form.addEventListener("submit", function (ev) {
       ev.preventDefault();
+      if (send.disabled) return;
       var text = textArea.value.trim();
       if (text.length < 2) {
         status.className = "comments-status is-error";
@@ -200,13 +177,15 @@
         send.disabled = false;
         if (ok) {
           rememberPost();
-          form.reset();
-          counter.textContent = "0/" + MAX_TEXT;
+          if (textArea.value.trim() === data.comment && nameInput.value.trim() === data.name) {
+            form.reset();
+            counter.textContent = "0/" + MAX_TEXT;
+          }
           status.className = "comments-status is-ok";
           status.textContent = t("cSent", "Got it! Your comment appears after review.");
         } else {
           status.className = "comments-status is-error";
-          status.textContent = t("cError", "That didn't send. Try again.");
+          status.textContent = t("sendUnconfirmed", "Could not confirm receipt. Please try again.");
         }
       }
 
@@ -214,13 +193,14 @@
         method: "POST",
         mode: "cors",
         headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
-        body: new URLSearchParams(data).toString()
-      }).then(function (r) { return r.text(); }).then(function (txt) {
-        var ok = true;
-        try { ok = JSON.parse(txt).ok !== false; } catch (e) { ok = true; }
-        done(ok);
+        body: new URLSearchParams(data).toString(),
+        signal: AbortSignal.timeout(15000)
+      }).then(function (r) {
+        return r.ok ? r.json() : null;
+      }).then(function (data) {
+        done(!!data && data.ok === true);
       }).catch(function () {
-        fallbackPost(data, done);
+        done(false);
       });
     });
 

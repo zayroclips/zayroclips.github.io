@@ -187,13 +187,13 @@ const pages = [];
 /* HOME - the live page, with the new hero and the eight-page navigation */
 pages.push({
   file: "index.html", page: "home", path: "",
-  title: "ZAYRO CLIPS — Enter the Game", desc: "Gaming highlights, GTA VI guides, Fortnite moments and AI-made scenes from ZAYRO CLIPS. Watch every clip in the site and vote on what comes next.",
+  title: "ZAYRO CLIPS — Enter the Game", desc: "Gaming highlights, GTA VI guides, Fortnite moments and AI-made scenes from ZAYRO CLIPS. Browse the clips and vote on what comes next.",
   titleKey: "metaTitleHome", descKey: "metaDescHome",
   body: `
     <section class="hero" id="featured">
       <div class="hero-bg"></div>
       <div class="hero-grid-art" aria-hidden="true"></div>
-      <div class="hero-video" aria-hidden="true"><video class="hero-loop" autoplay muted loop playsinline preload="auto" poster="assets/hero-loop-poster.webp"><source src="assets/hero-loop.mp4" type="video/mp4"></video></div>
+      <div class="hero-video" aria-hidden="true"><video class="hero-loop" muted loop playsinline preload="none" poster="assets/hero-loop-poster.webp" data-src="assets/hero-loop.mp4"></video></div>
       <div class="hero-content wrap">
         <p class="kicker"><i></i><span data-i18n="kicker">THE NEXT LEVEL OF GAMING MOMENTS</span></p>
         <p class="overline" data-i18n="welcome">WELCOME TO THE ZAYRO UNIVERSE</p>
@@ -272,7 +272,7 @@ pages.push({
           <div class="vote-panel">
             <h3 data-i18n="voteTitle">WHAT SHOULD WE PLAY NEXT?</h3>
             <div id="pollOptions" class="poll-options"></div>
-            <p class="local-note" id="voteNote" data-i18n="voteNote" data-i18n-shared="voteNoteShared">One vote per device. Your vote is saved on this device only for now.</p>
+            <p class="local-note" id="voteNote" role="status" data-i18n="voteNote" data-i18n-shared="voteNoteShared">One vote per device. Your vote is saved on this device only for now.</p>
           </div>
           <div class="vote-panel">
             <h3 data-i18n="weeklyTitle">WEEKLY POLL</h3>
@@ -294,7 +294,7 @@ pages.push({
   file: "videos.html", page: "videos", path: "videos.html",
   title: "Clips — ZAYRO CLIPS", desc: "Every ZAYRO CLIPS video in one library: thumbnails, views, publish dates, a game tag on every clip, search, filters and an in-site player.",
   titleKey: "metaTitleVideos", descKey: "metaDescVideos",
-  body: `${pageHead("clipsIndex", "THE ARCHIVE", "videosTitleA", "EVERY CLIP.", "videosTitleB", "ONE LIBRARY.", "videosLead", "Thumbnails, views, publish dates and a game tag on every clip. Press play and watch it right here.")}
+  body: `${pageHead("clipsIndex", "THE ARCHIVE", "videosTitleA", "EVERY CLIP.", "videosTitleB", "ONE LIBRARY.", "videosLead", "Thumbnails, views, publish dates and a game tag on every clip. Press play to watch on YouTube.")}
     <section class="section wrap">
       <div class="clip-toolbar library-toolbar">
         <div class="filters" id="filterList">
@@ -394,25 +394,25 @@ pages.push({
           <h3 data-i18n="voteTitle">WHAT SHOULD WE PLAY NEXT?</h3>
           <p class="local-note" data-i18n="voteNote" data-i18n-shared="voteNoteShared">One vote per device. Your vote is saved on this device only for now.</p>
           <div id="pollOptions" class="poll-options"></div>
-          <p class="local-note" id="voteNote"></p>
+          <p class="local-note" id="voteNote" role="status"></p>
         </div>
         <div class="vote-panel">
           <h3 data-i18n="weeklyTitle">WEEKLY POLL</h3>
           <p class="local-note" data-i18n="weeklyNote" data-i18n-shared="weeklyNoteShared">A new question every week. Your answer is saved on this device only for now.</p>
           <div id="weeklyOptions" class="poll-options"></div>
-          <p class="local-note" id="weeklyNote"></p>
+          <p class="local-note" id="weeklyNote" role="status"></p>
         </div>
         <div class="vote-panel">
           <h3 data-i18n="bestTitle">VOTE FOR THE BEST CLIP</h3>
           <p class="local-note" data-i18n="bestNote" data-i18n-shared="bestNoteShared">Pick the moment that deserves the spotlight. Your pick is saved on this device only for now.</p>
           <div id="bestClipOptions" class="poll-options"></div>
-          <p class="local-note" id="bestNote"></p>
+          <p class="local-note" id="bestNote" role="status"></p>
         </div>
         <div class="vote-panel">
           <h3 data-i18n="rateTitle">RATE THE VIDEOS</h3>
           <p class="local-note" data-i18n="rateNote">How are the clips landing? One to five stars.</p>
           <div class="rate-row" id="rateRow" role="group" aria-label="Rate the videos"></div>
-          <p class="local-note" id="rateStatus"></p>
+          <p class="local-note" id="rateStatus" role="status"></p>
         </div>
         <div class="vote-panel panel-wide">
           <h3 data-i18n="ideaTitle">DROP YOUR IDEA</h3>
@@ -420,7 +420,7 @@ pages.push({
           <form id="ideaForm">
             <label><span data-i18n="ideaLabel">YOUR IDEA</span><input id="ideaInput" maxlength="180" required placeholder="A game, challenge or video idea…" data-i18n-ph="ideaPlaceholder"></label>
             <button class="btn primary" type="submit" data-i18n="ideaButton">SEND IDEA ↗</button>
-            <p class="local-note" id="ideaStatus"></p>
+            <p class="local-note" id="ideaStatus" role="status"></p>
           </form>
         </div>
         <div class="vote-panel panel-wide" id="comments">
@@ -493,7 +493,7 @@ pages.push({
         <label><span data-i18n="yourEmail">YOUR EMAIL</span><input id="contactEmail" name="email" type="email" required maxlength="120" autocomplete="email"></label>
         <label><span data-i18n="yourMessage">YOUR MESSAGE</span><textarea id="contactMessage" name="message" rows="5" required maxlength="1200"></textarea></label>
         <button class="btn primary" type="submit" data-i18n="sendMessage">SEND MESSAGE ↗</button>
-        <p class="local-note" id="contactStatus"></p>
+        <p class="local-note" id="contactStatus" role="status"></p>
       </form>
       <div class="contact-aside">
         <div class="vote-panel"><h3 data-i18n="contactDirectTitle">DIRECT LINKS</h3><ul class="link-list">${SOCIALS.map((p) => `<li><a href="${p.url}" target="_blank" rel="noopener">${p.name} · ${p.handle} ↗</a></li>`).join("")}</ul></div>
