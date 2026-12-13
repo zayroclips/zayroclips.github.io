@@ -928,7 +928,9 @@
     });
     renderStats();
     await loadYouTube();
-    if (!state.videos.length) await loadFeed();
+    /* always read the synced feed: it carries the length type, the dates and
+       any upload the playlist call has not listed yet */
+    await loadFeed();
     renderSocials();
     renderBest();
     initHeroLoop();
