@@ -330,7 +330,7 @@ pages.push({
     <section class="section wrap play-band" aria-labelledby="taxi-coming-title">
       <div class="play-inner">
         <div class="play-copy">
-          <h2 id="taxi-coming-title"><span data-i18n="playTitle">Cairo Taxi</span> <em data-i18n="playSub"></em></h2>
+          <h2 id="taxi-coming-title"><span data-i18n="playTitle">Cairo Taxi</span></h2>
           <p data-i18n="playSoon">Coming soon</p>
         </div>
       </div>
