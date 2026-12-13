@@ -348,6 +348,13 @@
   }
 
   /* ---------- clip cards ---------- */
+  /* the data says SHORTS / LONG; the badge says SHORTS / VIDEO, which is what
+     a viewer knows from YouTube */
+  function typeLabel(v) {
+    if (v.type === "LONG") return "VIDEO";
+    return v.type || "SHORT";
+  }
+
   function clipCard(v) {
     const id = v.videoId;
     const game = gameOf(v);
@@ -357,7 +364,7 @@
     return '<article class="clip-card">' +
       '<button class="clip-thumb" type="button" data-video="' + esc(id) + '" data-title="' + esc(title) + '" aria-label="' + esc(t("watchMoment", "Watch")) + '">' +
         '<img loading="lazy" src="' + esc(v.thumbnail || thumb(id)) + '" alt="" onerror="this.src=\'' + esc(thumb(id)) + '\'">' +
-        '<i class="play" aria-hidden="true">▶</i><small>' + esc(v.type || "SHORT") + '</small>' +
+        '<i class="play" aria-hidden="true">▶</i><small>' + esc(typeLabel(v)) + '</small>' +
       '</button>' +
       '<span class="clip-info"><small>' + esc(game) + (when ? " · " + esc(when) : "") + '</small>' +
         '<strong>' + esc(title) + '</strong>' +
