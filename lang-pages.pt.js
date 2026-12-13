@@ -264,6 +264,7 @@ Object.assign(window.ZAYRO_I18N.pt = window.ZAYRO_I18N.pt || {}, {
 Object.assign(window.ZAYRO_I18N.pt = window.ZAYRO_I18N.pt || {}, {
   playEyebrow: "JOGUE NO NAVEGADOR",
   playTitle: "Cairo Taxi",
+  playSoon: "Em breve",
   playSub: "/ TAHRIR SQUARE",
   playDesc: "Nosso jogo no navegador: dirija pelas ruas do Cairo, pegue passageiros e complete as corridas. Abre no celular e no computador sem baixar nada.",
   playBtn: "JOGAR AGORA ↗"

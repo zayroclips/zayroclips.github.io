@@ -261,6 +261,7 @@ Object.assign(window.ZAYRO_I18N.ja = window.ZAYRO_I18N.ja || {}, {
 Object.assign(window.ZAYRO_I18N.ja = window.ZAYRO_I18N.ja || {}, {
   playEyebrow: "ブラウザでプレイ",
   playTitle: "Cairo Taxi",
+  playSoon: "近日公開",
   playSub: "/ TAHRIR SQUARE",
   playDesc: "ブラウザで遊べるゲームです。カイロの街を走り、客を乗せてミッションをこなそう。スマホでもPCでもダウンロード不要で開けます。",
   playBtn: "今すぐプレイ ↗"

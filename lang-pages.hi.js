@@ -261,6 +261,7 @@ Object.assign(window.ZAYRO_I18N.hi = window.ZAYRO_I18N.hi || {}, {
 Object.assign(window.ZAYRO_I18N.hi = window.ZAYRO_I18N.hi || {}, {
   playEyebrow: "ब्राउज़र में खेलें",
   playTitle: "Cairo Taxi",
+  playSoon: "जल्द आ रहा है",
   playSub: "/ TAHRIR SQUARE",
   playDesc: "हमारा गेम ब्राउज़र में: काहिरा की सड़कों पर गाड़ी चलाओ, सवारी बैठाओ और सफ़र पूरे करो। फ़ोन और कंप्यूटर पर बिना डाउनलोड खुलता है।",
   playBtn: "अभी खेलें ↗"

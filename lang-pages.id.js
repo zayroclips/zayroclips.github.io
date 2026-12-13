@@ -261,6 +261,7 @@ Object.assign(window.ZAYRO_I18N.id = window.ZAYRO_I18N.id || {}, {
 Object.assign(window.ZAYRO_I18N.id = window.ZAYRO_I18N.id || {}, {
   playEyebrow: "MAIN DI BROWSER",
   playTitle: "Cairo Taxi",
+  playSoon: "Segera hadir",
   playSub: "/ TAHRIR SQUARE",
   playDesc: "Game kami di browser: berkendara di jalan Kairo, antar penumpang dan selesaikan perjalanan. Terbuka di ponsel dan komputer tanpa unduhan.",
   playBtn: "MAIN SEKARANG ↗"

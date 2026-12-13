@@ -327,6 +327,14 @@ pages.push({
   title: "Games — ZAYRO CLIPS", desc: "The ZAYRO CLIPS game library: GTA VI, Fortnite, AI video and Minecraft, each with its own look and its own clips.",
   titleKey: "metaTitleGames", descKey: "metaDescGames",
   body: `${pageHead("gamesIndex", "THE PLAYGROUND", "gamesTitleA", "CHOOSE YOUR", "gamesTitleB", "WORLD.", "gamesPageLead", "Four worlds, four looks. Each game has its own section, its own colour and its own clips.")}
+    <section class="section wrap play-band" aria-labelledby="taxi-coming-title">
+      <div class="play-inner">
+        <div class="play-copy">
+          <h2 id="taxi-coming-title"><span data-i18n="playTitle">Cairo Taxi</span> <em data-i18n="playSub"></em></h2>
+          <p data-i18n="playSoon">Coming soon</p>
+        </div>
+      </div>
+    </section>
     <section class="section wrap">
       <div class="game-library">
         <a class="game-card gta" href="#gta"><small><span data-i18n="gameLabel">GAME</span> / 01</small><strong>GTA <em>VI</em></strong><span data-i18n="gameGtaSub">THE CITY IS YOURS ↗</span><b class="game-count" id="gameCount-gta"></b></a>

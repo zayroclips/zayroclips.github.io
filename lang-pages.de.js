@@ -266,6 +266,7 @@ Object.assign(window.ZAYRO_I18N.de = window.ZAYRO_I18N.de || {}, {
 Object.assign(window.ZAYRO_I18N.de = window.ZAYRO_I18N.de || {}, {
   playEyebrow: "IM BROWSER SPIELEN",
   playTitle: "Cairo Taxi",
+  playSoon: "Demnächst",
   playSub: "/ TAHRIR SQUARE",
   playDesc: "Unser Spiel im Browser: fahr durch die Straßen von Kairo, nimm Fahrgäste mit und bring die Touren zu Ende. Läuft auf Handy und Rechner, ohne Installation.",
   playBtn: "JETZT SPIELEN ↗"
