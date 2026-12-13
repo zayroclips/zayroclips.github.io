@@ -827,9 +827,7 @@
     }
     videos.sort((x, y) => Date.parse(y.snippet.publishedAt) - Date.parse(x.snippet.publishedAt));
     const thumbs = videos[0]?.snippet?.thumbnails || {};
-    const lead = videos[0];
-    const known = lead && state.videos.find(v => v.videoId === lead.id);
-    return { count: videos.length, thumb: (thumbs.maxres || thumbs.high || thumbs.medium || thumbs.default || {}).url || '', portrait: /short/i.test(known?.type || '') };
+    return { count: videos.length, thumb: (thumbs.maxres || thumbs.high || thumbs.medium || thumbs.default || {}).url || '', coverId: videos[0]?.id };
   }
 
   // Never render an empty playlist or an unverified fallback card. On partial
@@ -837,10 +835,12 @@
   async function loadPlaylists() {
     if (!$('#playlistGrid')) return;
     const configured = cfg.playlists || [];
-    const counted = await Promise.allSettled(configured.map(async (p) => ({
-      ...p, ...await publishedPlaylistItems(p.id, channel.apiKey || '')
-    })));
-    state.playlists = counted.flatMap(r => r.status === 'fulfilled' && r.value.count > 0 ? [r.value] : []);
+    const [counted, snapshot] = await Promise.all([
+      Promise.allSettled(configured.map(async (p) => ({ ...p, ...await publishedPlaylistItems(p.id, channel.apiKey || '') }))),
+      fetch('data/videos.json', { cache: 'no-store', signal: AbortSignal.timeout(4000) }).then(r => r.ok ? r.json() : null).catch(() => null)
+    ]);
+    const shortIds = new Set((Array.isArray(snapshot?.videos) ? snapshot.videos : []).filter(v => /short/i.test(v.type || '')).map(v => v.videoId));
+    state.playlists = counted.flatMap(r => r.status === 'fulfilled' && r.value.count > 0 ? [{ ...r.value, portrait: shortIds.has(r.value.coverId) }] : []);
     state.playlistsLive = counted.every(r => r.status === 'fulfilled');
     renderPlaylists();
   }
