@@ -168,14 +168,15 @@
   function initMenu() {
     const btn = $("#menuToggle"), nav = $("#mainNav");
     if (!btn || !nav) return;
-    btn.addEventListener("click", () => {
-      const open = nav.classList.toggle("open");
+    const setOpen = (open) => {
+      nav.classList.toggle("open", open);
       btn.setAttribute("aria-expanded", String(open));
-    });
-    $$("#mainNav a").forEach((a) => a.addEventListener("click", () => {
-      nav.classList.remove("open");
-      btn.setAttribute("aria-expanded", "false");
-    }));
+      /* the open menu covers the phone screen, so the page behind it must not scroll */
+      document.body.classList.toggle("nav-open", open);
+    };
+    btn.addEventListener("click", () => setOpen(!nav.classList.contains("open")));
+    $$("#mainNav a").forEach((a) => a.addEventListener("click", () => setOpen(false)));
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") setOpen(false); });
   }
 
   /* ---------- boot screen ---------- */
