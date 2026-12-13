@@ -44,3 +44,6 @@ OFFICE_PASS='…' node scripts/office-rule-banner.mjs
 
 ## روابط اللغات
 الموقع على Cloudflare بيرجع نسخة باللغة المختارة من `?lang=`. من غير المعامل ده النسخة الإنجليزية هي الأساس. `functions/_middleware.js` بيستخدم قاموس `assets/i18n-pages.json` المولّد من نفس ملفات الترجمة اللي المتصفح بيستخدمها. الـhook بيولّده تلقائيًا من الملفات المجهزة للكوميت. لو بتشتغل من غير الـhook شغّل `node scripts/build-page-languages.mjs` قبل النشر.
+
+## Cloudflare Pages
+اضبط أمر البناء على `node scripts/build-public-pages.mjs` ومجلد النشر على `dist`. البناء بينسخ ملفات القناة المسموح بيها بس، ومش بينقل ملفات المكتب أو التقارير أو أدوات التطوير. ملفات المكتب بتفضل على GitHub Pages من غير تغيير. ما تستخدمش جذر الريبو كمجلد نشر Cloudflare.

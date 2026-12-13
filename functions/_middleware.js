@@ -8,10 +8,13 @@ const htmlAttr = (s) => s.replace(/[&"<>]/g, c => ({'&':'&amp;','"':'&quot;','<'
 
 export const onRequest = async (context) => {
   const url = new URL(context.request.url);
-  if (url.pathname === '/README.md' || url.pathname === '/package.json' || url.pathname.startsWith('/_data/')) {
-    return new Response('Not found', { status: 404, headers: { 'content-type': 'text/plain; charset=utf-8' } });
-  }
-  if (/^\/rules(?:\.html)?\/?$/i.test(url.pathname)) {
+  let assetPath;
+  try { assetPath = decodeURIComponent(url.pathname).replace(/\\/g, '/').replace(/\/+/g, '/'); }
+  catch { assetPath = '/_data/'; }
+  // Also block removed paths while Pages' old-asset cache can still hold them.
+  if (/^\/(?:rules(?:\.html)?|office|office-src|reports|scripts|tools|build|tests|_data|assets\/models)(?:\/|$)/i.test(assetPath)
+      || /^\/(?:data\/team-reports\.json|README\.md|package\.json|test\.sh)$/i.test(assetPath)
+      || /(?:^|\/)\.[^/]+/.test(assetPath)) {
     return new Response('Not found', { status: 404, headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } });
   }
   const response = await context.next();
