@@ -256,8 +256,19 @@ body.has-install-bar{padding-bottom:0}
 .hero-meta{max-width:100%;overflow-wrap:anywhere}
 .hero-content{min-width:0}
 @media(max-width:720px){
-  .hero-meta{font-size:11px;letter-spacing:1px;line-height:2.1;margin-top:34px}
+  .hero-meta{font-size:11px;letter-spacing:1px;line-height:2.1}
   .hero-meta b{padding:0 5px}
+  /* phone hero: the rotated section index repeated the meta row and sat over the copy */
+  .hero-index{display:none}
+  /* tighter rhythm so the buttons, meta row and TikTok pill all land above the fold */
+  .hero-content{padding-top:18px}
+  .hero .overline{margin-top:12px}
+  .hero-copy{margin:12px 0 14px}
+  /* one full-width button per row */
+  .hero .hero-actions{display:grid;grid-template-columns:1fr;gap:8px}
+  .hero .hero-actions .btn{width:100%}
+  .hero-meta{margin-top:12px}
+  .hero-tiktok{margin-top:8px}
 }
 
 /* balanced wrapping for the hero kicker in long languages */
