@@ -4,7 +4,7 @@
      can never be pinned to an old copy of app.js or config.js;
    - images are cache-first (they never change under the same name);
    - the cache name carries a version, and activation deletes every other cache. */
-const VERSION = "2026-12-13-v92-1";
+const VERSION = "2026-12-13-v93-1";
 const CACHE = "zayro-clips-" + VERSION;
 const CORE = [
   "./", "./index.html", "./videos.html", "./playlists.html", "./games.html", "./blog.html",
@@ -41,6 +41,11 @@ self.addEventListener("fetch", (event) => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+
+  if (/^\/rules(?:\.html)?\/?$/i.test(url.pathname)) {
+    event.respondWith(new Response("Not found", {status: 404, headers: {"content-type": "text/plain; charset=utf-8"}}));
+    return;
+  }
 
   const isDoc = req.mode === "navigate" || (req.headers.get("accept") || "").includes("text/html");
   const isCode = /\.(js|css|json|webmanifest)$/.test(url.pathname);

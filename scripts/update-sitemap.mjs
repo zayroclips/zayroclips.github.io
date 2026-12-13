@@ -31,7 +31,7 @@ for (const path of tracked) {
   if (!stamp) throw new Error(`Missing history for ${path}`);
   urls.set(canonical, day(stamp));
 }
-if (!urls.has(origin + '/') || !urls.has(origin + '/rules')) throw new Error('Missing required canonical pages');
+if (!urls.has(origin + '/')) throw new Error('Missing required canonical pages');
 const xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + [...urls].sort(([a],[b])=>a.localeCompare(b)).map(([url,date]) => `  <url><loc>${url}</loc><lastmod>${date}</lastmod><changefreq>weekly</changefreq></url>`).join('\n')+'\n</urlset>\n';
 const out = new URL('../sitemap.xml', import.meta.url);
 if (readFileSync(out,'utf8') !== xml) writeFileSync(out,xml);
