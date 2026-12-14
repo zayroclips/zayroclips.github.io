@@ -154,7 +154,8 @@ try {
 
   const cfgSrc = await readFile(new URL('../config.js', import.meta.url), 'utf8');
   const playlistIds = [...new Set([...cfgSrc.matchAll(/id:\s*"(PL[\w-]+)"/g)].map((m) => m[1]))];
-  playlistCounts = {};
+  /* build the whole map first: a half-read list would drop playlist cards */
+  const builtPlaylists = {};
   for (const playlistId of playlistIds) {
     const videoIds = new Set();
     let pageToken;
@@ -175,8 +176,9 @@ try {
       }
     }
     const thumbs = (newest && newest.snippet.thumbnails) || {};
-    playlistCounts[playlistId] = { count, thumb: (thumbs.maxres || thumbs.high || thumbs.medium || thumbs.default || {}).url || '' };
+    builtPlaylists[playlistId] = { count, thumb: (thumbs.maxres || thumbs.high || thumbs.medium || thumbs.default || {}).url || '' };
   }
+  playlistCounts = builtPlaylists;
   statsUpdatedAt = new Date().toISOString();
 } catch (e) {
   console.warn(`stats refresh skipped (${e.message}); keeping the previous numbers`);
