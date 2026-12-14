@@ -46,12 +46,18 @@ function cardHtml(v) {
     + '<a href="https://www.youtube.com/watch?v=' + esc(id) + '" target="_blank" rel="noopener">YOUTUBE ↗</a></span>'
     + '</span></article>';
 }
+/* The live feed first; if it is missing or broken in a deploy, the snapshot the
+   upload sync keeps next to it, so a page never renders an empty library. */
 async function readFeed(context, url) {
-  try {
-    const r = await context.env.ASSETS.fetch(new Request(new URL('/data/videos.json', url.origin)));
-    if (!r.ok) return null;
-    return await r.json();
-  } catch { return null; }
+  for (const path of ['/data/videos.json', '/data/videos-snapshot.json']) {
+    try {
+      const r = await context.env.ASSETS.fetch(new Request(new URL(path, url.origin)));
+      if (!r.ok) continue;
+      const data = await r.json();
+      if (data && Array.isArray(data.videos) && data.videos.length) return data;
+    } catch { /* try the next source */ }
+  }
+  return null;
 }
 
 export const onRequest = async (context) => {

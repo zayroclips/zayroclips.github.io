@@ -242,12 +242,17 @@
     /* One retry: a single failed request on a phone should not drop the page
        back to the saved numbers and a stale date. */
     let res = null;
-    for (let attempt = 0; attempt < 2 && !res; attempt++) {
-      try {
-        const r = await fetch("data/videos.json", { cache: "no-store" });
-        if (r.ok) res = r;
-      } catch (e) { /* retry once */ }
-      if (!res && attempt === 0) await new Promise((r) => setTimeout(r, 900));
+    /* data/videos-snapshot.json is the copy the upload sync commits beside the
+       live feed; if the live one is missing or broken the page still has clips. */
+    for (const source of ["data/videos.json", "data/videos-snapshot.json"]) {
+      for (let attempt = 0; attempt < 2 && !res; attempt++) {
+        try {
+          const r = await fetch(source, { cache: "no-store" });
+          if (r.ok) res = r;
+        } catch (e) { /* retry once */ }
+        if (!res && attempt === 0) await new Promise((r) => setTimeout(r, 900));
+      }
+      if (res) break;
     }
     try {
       if (!res) throw new Error("feed");
