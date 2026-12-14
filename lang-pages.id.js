@@ -150,6 +150,7 @@ Object.assign(window.ZAYRO_I18N.id = window.ZAYRO_I18N.id || {}, {
   footerCopyright: "Hak cipta",
   footerLegal: "LEGAL",
   legalUpdated: "Terakhir diperbarui 12 Desember 2026",
+  privUpdated: "Terakhir diperbarui 14 Desember 2026",
   privacyTitle: "PRIVASI",
   priv1h: "Yang disimpan situs ini di perangkatmu",
   priv1p: "Bahasa, tema, pengaturan suara, dan suara atau penilaianmu disimpan di penyimpanan lokal browser supaya situs mengingatnya. Kalau kamu hapus data browser, semuanya hilang.",

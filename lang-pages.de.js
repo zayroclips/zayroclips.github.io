@@ -149,6 +149,7 @@ Object.assign(window.ZAYRO_I18N.de = window.ZAYRO_I18N.de || {}, {
   footerCopyright: "Urheberrecht",
   footerLegal: "RECHTLICHES",
   legalUpdated: "Zuletzt aktualisiert am 12. Dezember 2026",
+  privUpdated: "Zuletzt aktualisiert am 14. Dezember 2026",
   privacyTitle: "DATENSCHUTZ",
   priv1h: "Was diese Seite auf deinem Gerät speichert",
   priv1p: "Sprache, Design, Sound-Einstellung und deine Stimme oder Bewertung werden im lokalen Speicher deines Browsers gesichert, damit die Seite sie behält. Löschst du deine Browserdaten, sind sie weg.",

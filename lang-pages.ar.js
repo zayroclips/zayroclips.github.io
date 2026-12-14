@@ -102,6 +102,7 @@ Object.assign(window.ZAYRO_I18N.ar = window.ZAYRO_I18N.ar || {}, {
   footerCopyright: "حقوق النشر",
   footerLegal: "قانوني",
   legalUpdated: "آخر تحديث 12 ديسمبر 2026",
+  privUpdated: "آخر تحديث 14 ديسمبر 2026",
   privacyTitle: "الخصوصية",
   priv1h: "اللي الموقع بيحفظه على جهازك",
   priv1p: "اللغة والثيم وإعداد الصوت وتصويتك أو تقييمك بيتحفظوا في تخزين المتصفح عشان الموقع يفتكرهم. لو مسحت بيانات المتصفح بيتشالوا.",

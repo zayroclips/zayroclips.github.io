@@ -102,6 +102,7 @@ Object.assign(window.ZAYRO_I18N.en = window.ZAYRO_I18N.en || {}, {
   footerCopyright: "Copyright",
   footerLegal: "LEGAL",
   legalUpdated: "Last updated 12 December 2026",
+  privUpdated: "Last updated 14 December 2026",
   privacyTitle: "PRIVACY",
   priv1h: "What this site stores on your device",
   priv1p: "Your language, theme, sound setting and your vote or rating are saved in your browser's local storage so the site remembers them. Clearing your browser data removes them.",

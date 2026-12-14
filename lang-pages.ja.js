@@ -150,6 +150,7 @@ Object.assign(window.ZAYRO_I18N.ja = window.ZAYRO_I18N.ja || {}, {
   footerCopyright: "著作権",
   footerLegal: "法的情報",
   legalUpdated: "最終更新 2026年12月12日",
+  privUpdated: "最終更新 2026年12月14日",
   privacyTitle: "プライバシー",
   priv1h: "このサイトが端末に保存するもの",
   priv1p: "言語、テーマ、サウンド設定、投票や評価はブラウザのローカルストレージに保存され、サイトが記憶します。ブラウザのデータを消すと一緒に消えます。",

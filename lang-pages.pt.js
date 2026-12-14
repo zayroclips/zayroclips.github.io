@@ -149,6 +149,7 @@ Object.assign(window.ZAYRO_I18N.pt = window.ZAYRO_I18N.pt || {}, {
   footerCopyright: "Direitos autorais",
   footerLegal: "LEGAL",
   legalUpdated: "Última atualização em 12 de dezembro de 2026",
+  privUpdated: "Última atualização em 14 de dezembro de 2026",
   privacyTitle: "PRIVACIDADE",
   priv1h: "O que este site guarda no seu aparelho",
   priv1p: "Idioma, tema, ajuste de som e seu voto ou avaliação ficam no armazenamento local do navegador para o site lembrar. Se você limpar os dados do navegador, eles somem.",
