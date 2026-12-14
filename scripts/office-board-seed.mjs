@@ -57,6 +57,7 @@ const actBlock = '<script>/* activity-merge */\n' +
   'if(!st||!Array.isArray(st.tasks)){try{localStorage.setItem(K,V);}catch(e){}return;}' +
   'st.activity=Array.isArray(st.activity)?st.activity:[];' +
   'var seen={};st.activity.forEach(function(a){if(a&&a.at)seen[a.at+"|"+a.text]=1;});' +
+  'st.activity=st.activity.filter(function(a,i,arr){if(!a||a.kind!=="export")return true;return arr.findIndex(function(b){return b&&b.kind==="export"&&b.text===a.text})===i;});' +
   'var added=0;SEED.forEach(function(a){if(!a||!a.at)return;if(seen[a.at+"|"+a.text])return;st.activity.push(a);added++;});' +
   'try{if(added){st.activity.sort(function(a,b){return String(b.at||"").localeCompare(String(a.at||""));});st.activity=st.activity.slice(0,30);' +
   'localStorage.setItem("zayro.office.v1",JSON.stringify(st));}localStorage.setItem(K,V);}catch(e){return;}' +

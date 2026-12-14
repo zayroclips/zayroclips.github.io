@@ -111,7 +111,7 @@ if (todosPath) {
   /* شريط الأنشطة بياخد سطر حقيقي مع كل تصدير، بدل ما يقف عند آخر حدث قديم. */
   try {
     const live = JSON.parse(decrypt('office/live.enc').toString('utf8'));
-    const events = Array.isArray(live.events) ? live.events : [];
+    const events = (Array.isArray(live.events) ? live.events : []).filter((e) => !(e && e.kind === 'export'));
     const needsYou = todos.filter((t) => t.needsYou).length;
     events.unshift({
       ts: new Date().toISOString(),
@@ -172,7 +172,8 @@ if (process.argv.includes('--board')) {
      اللي الشريط بيقرا منه، من غير تكرار (مفتاح التسجيل: الوقت + النص). */
   try {
     const live = JSON.parse(decrypt('office/live.enc').toString('utf8'));
-    const seen = new Set((db.activity || []).map((a) => String(a.at) + '|' + String(a.text)));
+    db.activity = (db.activity || []).filter((a) => !(a && a.kind === 'export'));
+    const seen = new Set(db.activity.map((a) => String(a.at) + '|' + String(a.text)));
     const add = (live.events || []).slice(0, 12).filter((e) => e && e.ts && e.text && !seen.has(String(e.ts) + '|' + String(e.text)))
       .map((e) => ({ at: e.ts, text: e.text, by: e.by || e.actor || '', kind: e.kind || 'note' }));
     if (add.length) db.activity = add.concat(db.activity || []).slice(0, 30);
