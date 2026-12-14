@@ -268,9 +268,6 @@ payload.updatedAt = now;
 const writtenFile = JSON.stringify(payload, null, 1) + "\n";
 await mkdir(new URL("../data/", import.meta.url), { recursive: true });
 await writeFile(file, writtenFile);
-/* Same bytes next to the feed: the page falls back to this copy if the live
-   file is ever missing from a deploy, so the library is never empty. */
-await writeFile(new URL("../assets/videos-snapshot.json", import.meta.url), writtenFile);
 if (playlistsMoved) {
   await writeFile(playlistsFile, nextPlaylists);
 }
@@ -300,6 +297,10 @@ if (channelStats) {
   if (nextCfg !== cfgNow) await writeFile(cfgFile, nextCfg);
 }
 
+/* Bake the library into the two clip pages, so the committed HTML keeps the
+   last published library even if data/videos.json is missing from a deploy. */
+try { execFileSync(process.execPath, ['scripts/prerender-cards.mjs'], { cwd: fileURLToPath(new URL('../', import.meta.url)), stdio: 'inherit' }); } catch { /* the feed itself is written already */ }
+
 console.log(`Synced ${merged.length} videos (${fresh.length} in RSS, ${candidates.length - merged.length} no longer public), channel numbers ${channelStats ? "refreshed" : "kept"}, ${playlistCounts ? Object.keys(playlistCounts).length + " playlists" : "playlists kept"} for ${channelId}`);
 
 // The hosted workflow commits the staged files. Its checkout is shallow and
@@ -308,7 +309,7 @@ if (process.env.GITHUB_ACTIONS === 'true') {
   const cwd = fileURLToPath(new URL('../', import.meta.url));
   const git = (...args) => execFileSync('git', args, { cwd, encoding: 'utf8' }).trim();
   if (git('rev-parse', '--is-shallow-repository') === 'true') git('fetch', '--unshallow', 'origin');
-  git('add', '--', 'data/videos.json', 'assets/videos-snapshot.json', 'data/playlists.json', 'office/channel-stats.json');
+  git('add', '--', 'data/videos.json', 'data/playlists.json', 'office/channel-stats.json', 'index.html', 'videos.html');
   execFileSync(process.execPath, ['scripts/update-sitemap.mjs', '--staged'], { cwd, stdio: 'inherit' });
   git('add', '--', 'sitemap.xml');
 }

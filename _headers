@@ -5,7 +5,3 @@
 
 /data/playlists.json
   Cache-Control: public, max-age=600
-
-# The library snapshot the pages fall back to when the live feed is missing.
-/assets/videos-snapshot.json
-  Cache-Control: public, max-age=600
