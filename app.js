@@ -209,6 +209,10 @@
   }
   const thumb = (id) => (id ? "https://i.ytimg.com/vi/" + encodeURIComponent(id) + "/hqdefault.jpg" : "");
   const bigThumb = (id) => (id ? "https://i.ytimg.com/vi/" + encodeURIComponent(id) + "/maxresdefault.jpg" : "");
+  /* YouTube keeps the untouched poster of a Short at /oar2.jpg (1080x1920).
+     maxresdefault is that poster padded into a 16:9 canvas, and the padding
+     shows as empty strips the moment the frame is not 16:9. */
+  const posterThumb = (id) => (id ? "https://i.ytimg.com/vi/" + encodeURIComponent(id) + "/oar2.jpg" : "");
   const videoIdFrom = (url) => { const m = String(url || "").match(/(?:youtu\.be\/|youtube\.com\/(?:shorts\/|watch\?v=|embed\/))([\w-]{6,})/); return m ? m[1] : ""; };
   function gameOf(v) {
     const g = String(v.game || "").toLowerCase();
@@ -306,6 +310,14 @@
 
   /* The newest clip sits in the hero so a first-time visitor sees the work
      before anything asks them to subscribe. */
+  function shortTitle(text, max) {
+    const t = String(text).trim();
+    if (t.length <= max) return t;
+    const cut = t.slice(0, max);
+    const space = cut.lastIndexOf(" ");
+    return (space > max * 0.5 ? cut.slice(0, space) : cut).trim() + "…";
+  }
+
   function heroPick() {
     const skip = (cfg.heroSkip || []).map(String);
     const skipped = [];
@@ -327,16 +339,22 @@
     if (skipped.length) host.setAttribute("data-hero-skipped", skipped.join(" "));
     else host.removeAttribute("data-hero-skipped");
     if (!v || !v.videoId) return;
+    const kind = String(v.type || "SHORTS") === "LONG" ? "LONG" : "SHORTS";
     const img = host.querySelector("img");
     if (img) {
-      img.src = bigThumb(v.videoId);
+      /* The frame follows the source: a vertical poster gets the vertical file,
+         a widescreen video keeps the 16:9 one. */
+      img.src = kind === "SHORTS" ? posterThumb(v.videoId) : bigThumb(v.videoId);
       img.alt = v.title || "";
+      img.onerror = () => { img.onerror = null; img.src = bigThumb(v.videoId); };
     }
     host.href = "https://www.youtube.com/watch?v=" + encodeURIComponent(v.videoId);
     const small = host.querySelector("small");
     const strong = host.querySelector("strong");
+    host.dataset.type = kind;
     if (small) small.textContent = [gameOf(v), v.publishedAt ? dateLabel(v.publishedAt) : ""].filter(Boolean).join(" · ");
-    if (strong) strong.textContent = v.title || "";
+    /* Cut on a space: an ellipsis in the middle of a word reads as a bug. */
+    if (strong) strong.textContent = shortTitle(v.title || "", 64);
     host.hidden = false;
   }
 

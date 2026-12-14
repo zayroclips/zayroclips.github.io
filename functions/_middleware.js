@@ -90,6 +90,14 @@ async function readStatsFallback(context, url) {
   } catch { return null; }
 }
 
+const shortTitle = (text, max) => {
+  const t = String(text || '').trim();
+  if (t.length <= max) return t;
+  const cut = t.slice(0, max);
+  const space = cut.lastIndexOf(' ');
+  return (space > max * 0.5 ? cut.slice(0, space) : cut).trim() + '…';
+};
+
 /* The hero never shows a clip whose cover is missing, grey or reused, and it
    honours the skip list in config.js. The reason is written into the markup. */
 function heroPick(list) {
@@ -112,11 +120,15 @@ function heroClipHtml(v, lang, strings) {
   const when = dayLabel(v.publishedAt);
   const meta = [gameOf(v), when].filter(Boolean).join(' · ');
   const play = (strings[lang] && strings[lang].watchMoment) || 'WATCH MOMENT ↗';
-  return '<img alt="' + esc(title) + '" width="640" height="360" loading="eager" src="' + esc(bigThumbFor(id)) + '">'
+  const poster = heroType === 'SHORTS';
+  return '<img alt="' + esc(title) + '" width="' + (poster ? 720 : 1280) + '" height="' + (poster ? 1280 : 720) + '" loading="eager" src="' + esc(poster ? posterThumbFor(id) : bigThumbFor(id)) + '">'
     + '<i class="play" aria-hidden="true">▶</i>'
-    + '<span class="hero-clip-meta"><small>' + esc(meta) + '</small><strong>' + esc(title) + '</strong></span>';
+    + '<span class="hero-clip-meta"><small>' + esc(meta) + '</small><strong>' + esc(shortTitle(title, 64)) + '</strong></span>';
 }
 const bigThumbFor = (id) => 'https://i.ytimg.com/vi/' + encodeURIComponent(id) + '/maxresdefault.jpg';
+/* The untouched vertical poster of a Short; maxresdefault pads it into a 16:9
+   canvas and the padding shows as empty strips in a portrait frame. */
+const posterThumbFor = (id) => 'https://i.ytimg.com/vi/' + encodeURIComponent(id) + '/oar2.jpg';
 /* The live feed first; if it is missing or broken in a deploy, the snapshot the
    upload sync keeps next to it, so a page never renders an empty library. */
 async function readFeed(context, url) {
@@ -159,7 +171,7 @@ export const onRequest = async (context) => {
   /* The clip grid, the clip count and the channel numbers are rendered into the
      HTML here, so a crawler, a link preview or a browser with JavaScript off
      sees the same library the runtime shows. */
-  let cards = '', clipCount = '', stats = null, statsDate = '', itemList = '', heroClip = '', heroId = '', heroSkipped = '';
+  let cards = '', clipCount = '', stats = null, statsDate = '', itemList = '', heroClip = '', heroId = '', heroSkipped = '', heroType = 'SHORTS';
   if (path === '/' || path === '/videos') {
     const feed = await readFeed(context, url);
     if (feed && Array.isArray(feed.videos)) {
@@ -177,6 +189,7 @@ export const onRequest = async (context) => {
         heroClip = heroClipHtml(pick.v, lang, strings);
         heroId = String(pick.v.videoId || '');
         heroSkipped = pick.skipped.join(' ');
+        heroType = String(pick.v.type || 'SHORTS') === 'LONG' ? 'LONG' : 'SHORTS';
       }
       stats = feed.channel || null;
       statsDate = feed.statsUpdatedAt || feed.updatedAt || '';
@@ -207,6 +220,7 @@ export const onRequest = async (context) => {
     .on('#heroClip', { element(e) {
       if (!heroClip) return;
       e.setAttribute('href', 'https://www.youtube.com/watch?v=' + encodeURIComponent(heroId));
+      e.setAttribute('data-type', heroType);
       e.removeAttribute('hidden');
       e.setInnerContent(heroClip, { html: true });
       if (heroSkipped) { e.setAttribute('data-hero-skipped', heroSkipped); e.before('<!-- hero skipped: ' + heroSkipped + ' -->', { html: true }); }
