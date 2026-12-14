@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T17:10:00+02:00",
+  "updated_at": "2026-12-14T17:20:00+02:00",
   "note_ar": "مصدر تقارير الفريق وأرقام السوشيال. أي رقم هنا محطوط بتاريخه ومصدره — الأرقام اللي مش لايف بتفضل بتاريخ آخر تحقق.",
   "note_en": "Source for team reports and social numbers. Every number carries its date and source; numbers that are not live stay at their last verified date.",
   "team": [
@@ -149,8 +149,8 @@
     },
     {
       "name": "ايلينا",
-      "role_ar": "مترجمة",
-      "role_en": "Translator",
+      "role_ar": "رئيسة قسم الترجمة",
+      "role_en": "Head of Translation",
       "dept": "language",
       "dept_ar": "الترجمة والتدقيق اللغوي",
       "dept_en": "Translation & Language",
