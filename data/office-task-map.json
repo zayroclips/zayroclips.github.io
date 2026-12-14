@@ -185,6 +185,71 @@
       "dept": "dev",
       "owner": "p-sameh",
       "project": "cairo"
+    },
+    "صوفيا — قسم الترجمة والتدقيق اللغوي (تحت ايلينا)": {
+      "dept": "language",
+      "owner": "p-sophia",
+      "project": "zayro"
+    },
+    "أرشيف أسبوعي — لقطة موثّقة للقاهرة والموقع على آخر main": {
+      "dept": "archive",
+      "owner": "p-kyrillos",
+      "project": "site"
+    },
+    "فؤاد — الصوت والميديا: تحويل وقص وتجهيز أي ملف صوت أو فيديو": {
+      "dept": "content",
+      "owner": "p-ameen",
+      "project": "zayro"
+    },
+    "إعادة توزيع السلوتهات من فورتنايت لـGTA": {
+      "dept": "publish",
+      "owner": "p-speed",
+      "project": "zayro"
+    },
+    "أولجا — قسم العلاقات العامة: أهداف + بريز كيت + أول تواصل": {
+      "dept": "pr",
+      "owner": "p-olga",
+      "project": "zayro"
+    },
+    "Cairo Taxi 4.0 — بعد الإطلاق: LOD المشاة + تصادم الخصوم": {
+      "dept": "dev",
+      "owner": "p-sameh",
+      "project": "cairo"
+    },
+    "اختبار أول ثانيتين — ٣ مواضيع GTA × نسختين": {
+      "dept": "design",
+      "owner": "p-rami",
+      "project": "zayro"
+    },
+    "قرار: نصوص مقالات الموقع ٥ لغات ولا ١١": {
+      "dept": "it",
+      "owner": "p-abdou",
+      "project": "site"
+    },
+    "سلسلة GAME PLAN — السلسلة الجديدة بعد GTA 6 AI": {
+      "dept": "video",
+      "owner": "p-refaat",
+      "project": "zayro"
+    },
+    "سلسلة GAME PLAN — السلسلة الجديدة بعد GTA 6 GUIDE": {
+      "dept": "video",
+      "owner": "p-refaat",
+      "project": "zayro"
+    },
+    "فورتنايت #19–#30 — رفع وجدولة الـ١٢ الناقصين": {
+      "dept": "publish",
+      "owner": "p-speed",
+      "project": "zayro"
+    },
+    "موود السباق وموود التحديات — تسليم ١٥/١٢ الضهر": {
+      "dept": "dev",
+      "owner": "p-sameh",
+      "project": "cairo"
+    },
+    "تطوير موقع Zayro بمراجعة ChatGPT — ملاحظات مطبقة": {
+      "dept": "it",
+      "owner": "p-abdou",
+      "project": "site"
     }
   },
   "close": [

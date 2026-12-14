@@ -1,272 +1,230 @@
 {
- "updated_at": "2026-12-14T11:14:39Z",
- "source": "tools todos query --status open",
+ "updated_at": "2026-12-14T20:25:00+02:00",
  "todos": [
   {
-   "id": "todo-01M8YWTF350MC8PJFS2HSBSWVC",
    "title": "Link hub page for all his accounts",
    "owner": "agent",
-   "status": "open",
-   "owner_since": "Saturday, December 5, 2026, 4:44:14 PM EET"
+   "section": "تكنولوجيا المعلومات"
   },
   {
-   "id": "todo-01M96RH1HD95NNNMP9TS83HTRT",
    "title": "Accounts on the free AI tools created and connected",
    "owner": "user",
-   "status": "open",
-   "owner_since": "Tuesday, December 8, 2026, 1:15:19 PM EET"
+   "section": "الإدارة"
   },
   {
-   "id": "todo-01M98C2NZFC5Q2WEA54P8TC3X9",
    "title": "Daily social posting schedule covering YouTube and TikTok, running",
    "owner": "agent",
-   "status": "open",
-   "owner_since": "Monday, December 7, 2026, 3:46:17 PM EET"
+   "section": "النشر والتوزيع"
   },
   {
-   "id": "todo-01M98DQ8GQSQRHVSXPQ3MWCGCE",
    "title": "Silent: 30 GTA VI / Fortnite influencers followed, daily share running",
    "owner": "agent",
-   "status": "open",
-   "owner_since": "Monday, December 7, 2026, 4:15:00 PM EET"
+   "section": "التسويق"
   },
   {
-   "id": "todo-01M98FQJV4BKV8EFWFJFN3DFS3",
    "title": "Independent reviewer checking the team every day",
    "owner": "agent",
-   "status": "open",
-   "owner_since": "Monday, December 7, 2026, 4:50:08 PM EET"
+   "section": "الجودة والمراجعة"
   },
   {
-   "id": "todo-01M98FWRNN035H37NSDBYYP1NC",
    "title": "Mahmoud reviews the team every day",
    "owner": "agent",
-   "status": "open",
-   "owner_since": "Monday, December 7, 2026, 4:52:58 PM EET"
+   "section": "الجودة والمراجعة"
   },
   {
-   "id": "todo-01M9AAYCCR9MTKX2PZD3AACB9T",
    "title": "Telegram channel at 100 followers within a week",
    "owner": "agent",
-   "status": "open",
-   "owner_since": "Tuesday, December 8, 2026, 10:04:57 AM EET"
+   "section": "التسويق"
   },
   {
-   "id": "todo-01M9ABGJ09FRQ25CSVV36FRB2A",
    "title": "Permanent legal researcher in the Speedy team",
    "owner": "agent",
-   "status": "open",
-   "owner_since": "Tuesday, December 8, 2026, 10:14:52 AM EET"
+   "section": "المخاطر والقانوني"
   },
   {
-   "id": "todo-01M9ABGVKKA0GSB4BZJCPAKZSV",
    "title": "Permanent legal researcher in the Youssef team",
    "owner": "agent",
-   "status": "open",
-   "owner_since": "Tuesday, December 8, 2026, 10:15:02 AM EET"
+   "section": "المخاطر والقانوني"
   },
   {
-   "id": "todo-01M9AS16JA47QDEBWDK93RSH91",
    "title": "باحث قانوني دائم في فريق الشاعر",
    "owner": "agent",
-   "status": "open",
-   "owner_since": "Tuesday, December 8, 2026, 2:11:09 PM EET"
+   "section": "المخاطر والقانوني"
   },
   {
-   "id": "todo-01M9AS16QTKTH9KZ5PA1SR01G5",
    "title": "مراجع شامل يراجع فريق الشاعر يوميًا",
    "owner": "agent",
-   "status": "open",
-   "owner_since": "Tuesday, December 8, 2026, 2:11:09 PM EET"
+   "section": "الجودة والمراجعة"
   },
   {
-   "id": "todo-01M9B70855F59DGVAA67RJSMNP",
    "title": "مشروع «فيديوهات طويلة» — خطة وتقرير شامل من رفعت",
    "owner": "agent",
-   "status": "open",
-   "owner_since": "Sunday, December 13, 2026, 6:42:35 PM EET"
+   "section": "إنتاج الفيديو"
   },
   {
-   "id": "todo-01M9D0406T0HDZN1EJE0XB8KNQ",
    "title": "Cairo Taxi 4.0 — إعادة بناء على Babylon.js + Rapier",
-   "owner": "agent",
-   "status": "open",
-   "owner_since": "Wednesday, December 9, 2026, 10:53:30 AM EET"
+   "owner": "user",
+   "section": "التطوير"
   },
   {
-   "id": "todo-01M9DJQDPDBATZ8P3ZE7Y447CE",
    "title": "تقارير محمود اليومية والأسبوعية (مع الموقع)",
    "owner": "agent",
-   "status": "open",
-   "owner_since": "Wednesday, December 9, 2026, 4:18:41 PM EET"
+   "section": "الجودة والمراجعة"
   },
   {
-   "id": "todo-01M9E9JJDPFBF6RYC5YFNTT50G",
    "title": "مراقب مواقع أوتوماتيك كل 6 ساعات على كل مشاريع المالك",
    "owner": "agent",
-   "status": "open",
-   "owner_since": "Wednesday, December 9, 2026, 10:57:59 PM EET"
+   "section": "تكنولوجيا المعلومات"
   },
   {
-   "id": "todo-01M9E9KTDEHM5N75TDRKZF07H7",
-   "title": "صوفيا — تدقيق لغوي وعلاقات عامة للشركة كلها",
+   "title": "صوفيا — قسم الترجمة والتدقيق اللغوي (تحت ايلينا)",
    "owner": "user",
-   "status": "open",
-   "owner_since": "Thursday, December 10, 2026, 9:05:51 AM EET"
+   "section": "الترجمة والتدقيق اللغوي"
   },
   {
-   "id": "todo-01M9EAK5364TDVE6V02RP10YBD",
    "title": "اسم شامل لشركة Zayro (تطوير مواقع + إنتاج مشاريع + نشر محتوى)",
    "owner": "user",
-   "status": "open",
-   "owner_since": "Wednesday, December 9, 2026, 11:33:57 PM EET"
+   "section": "الإدارة"
   },
   {
-   "id": "todo-01M9FKYAWJPF3MX75JWCVYVNDS",
    "title": "مينا بيلعب ويختبر Cairo Taxi ويبعت تقارير أخطاء",
    "owner": "agent",
-   "status": "open",
-   "owner_since": "Thursday, December 10, 2026, 11:18:25 AM EET"
+   "section": "الجودة والمراجعة"
   },
   {
-   "id": "todo-01M9FNMSGMNNR2JVQH50YWPQZ3",
-   "title": "تغيير اسم Zayro Gaming — الجزء المجاني",
-   "owner": "user",
-   "status": "open",
-   "owner_since": "Thursday, December 10, 2026, 11:48:09 AM EET"
-  },
-  {
-   "id": "todo-01M9GWHY9K7473VD3PYPCAX4G4",
    "title": "قاعدة المالك: أي موظف واقف ساعة يراجع القسم ومهامه ويصلح أخطاءه",
    "owner": "agent",
-   "status": "open",
-   "owner_since": "Thursday, December 10, 2026, 11:08:10 PM EET"
+   "section": "الإدارة"
   },
   {
-   "id": "todo-01M9J57N7BF56DAQEMKK68F3TM",
    "title": "تيك توك: الرفع اليومي تحت إدارة Instinct",
    "owner": "agent",
-   "status": "open",
-   "owner_since": "Friday, December 11, 2026, 10:59:05 AM EET"
+   "section": "النشر والتوزيع"
   },
   {
-   "id": "todo-01M9JVAHZS8GSHEP8946PXT7GD",
    "title": "حسابات ريديت وديسكورد وفيسبوك — جلسة مع المالك الاثنين 14 ديسمبر",
    "owner": "user",
-   "status": "open",
-   "owner_since": "Friday, December 11, 2026, 5:25:08 PM EET"
+   "section": "التسويق"
   },
   {
-   "id": "todo-01M9K4YEBGYCFSSAEPWT29NBZ3",
    "title": "تقرير صبح 9 قصير يومي",
    "owner": "agent",
-   "status": "open",
-   "owner_since": "Friday, December 11, 2026, 8:13:17 PM EET"
+   "section": "الجودة والمراجعة"
   },
   {
-   "id": "todo-01M9MQQAD0Z9GBS8D4Z5KNB28X",
    "title": "Cairo Taxi على منصات الويب (CrazyGames/itch.io) — حزمة رفع + إعلانات",
    "owner": "agent",
-   "status": "open",
-   "owner_since": "Saturday, December 12, 2026, 11:00:41 AM EET"
+   "section": "التطوير"
   },
   {
-   "id": "todo-01M9N154PD31REE3KQHF1GQ80T",
    "title": "Cairo Taxi — يوم الجرافيك: صورة بصرية + تكسير وتقطيع وفريمات",
    "owner": "agent",
-   "status": "open",
-   "owner_since": "Saturday, December 12, 2026, 1:45:31 PM EET"
+   "section": "التصميم"
   },
   {
-   "id": "todo-01M9N9FPXDCPDDVBW7X4EJQCPF",
    "title": "صفحة مهام المكتب بتعرض الواقع — تحديث يومي",
    "owner": "agent",
-   "status": "open",
-   "owner_since": "Saturday, December 12, 2026, 4:11:06 PM EET"
+   "section": "تكنولوجيا المعلومات"
   },
   {
-   "id": "todo-01M9NA25QK0D9VR2MPTGKMY0D5",
    "title": "تقرير vidIQ أسبوعي — 5 outliers + 3 بريفات",
    "owner": "agent",
-   "status": "open",
-   "owner_since": "Saturday, December 12, 2026, 4:21:11 PM EET"
+   "section": "التسويق"
   },
   {
-   "id": "todo-01M9NF6W4FHAQ70YAW37DA5Y6V",
    "title": "مستقل — خطة وحساب وأول 10 عروض",
    "owner": "agent",
-   "status": "open",
-   "owner_since": "Sunday, December 13, 2026, 3:39:42 PM EET"
+   "section": "المبيعات والعملاء"
   },
   {
-   "id": "todo-01M9NZ37HZZ5SP4Z772S7Y199X",
    "title": "كوفرات GTA بتصميم صورة الولد + اسم اللعبة نص بدون لوجو",
    "owner": "agent",
-   "status": "open",
-   "owner_since": "Saturday, December 12, 2026, 11:52:07 PM EET"
+   "section": "التصميم"
   },
   {
-   "id": "todo-01M9QATZMHFR8XF5TZT3T9CM0D",
    "title": "فحص موقع Zayro كل ساعتين + إصلاح صامت",
    "owner": "agent",
-   "status": "open",
-   "owner_since": "Sunday, December 13, 2026, 11:13:13 AM EET"
+   "section": "تكنولوجيا المعلومات"
   },
   {
-   "id": "todo-01M9QCYG5C2YPGF6W7SWCB36G2",
    "title": "كفرات شورتس GTA — 24 اتركبوا والباقي يترفع 2:30",
    "owner": "user",
-   "status": "open",
-   "owner_since": "Sunday, December 13, 2026, 2:33:06 PM EET"
+   "section": "التصميم"
   },
   {
-   "id": "todo-01M9QW09VFBMHNTCMTDZVYM3YJ",
    "title": "حساب GitHub بتاع zayroclips ميسرّبش الاسم في البورتفوليو",
    "owner": "user",
-   "status": "open",
-   "owner_since": "Sunday, December 13, 2026, 4:13:13 PM EET"
+   "section": "تكنولوجيا المعلومات"
   },
   {
-   "id": "todo-01M9RFZ8RH5CBCZBSRX91WN9T0",
    "title": "عبده — وكيل جديد بدل اللي وقف",
    "owner": "agent",
-   "status": "open",
-   "owner_since": "Sunday, December 13, 2026, 10:02:11 PM EET"
+   "section": "تكنولوجيا المعلومات"
   },
   {
-   "id": "todo-01M9RS4QJSNFWEKRBXZCJPNWC4",
    "title": "باحث قانوني دائم — حقوق وتراخيص الفيديوهات الطويلة",
    "owner": "agent",
-   "status": "open",
-   "owner_since": "Monday, December 14, 2026, 12:42:27 AM EET"
+   "section": "المخاطر والقانوني"
   },
   {
-   "id": "todo-01M9RS67HTTP7XXB35YVJNSH0Q",
    "title": "المعيار البصري: احترافي واقعي — كروت و كوفرات",
    "owner": "agent",
-   "status": "open",
-   "owner_since": "Monday, December 14, 2026, 12:43:16 AM EET"
+   "section": "التصميم"
   },
   {
-   "id": "todo-01M9STVE2JMHGMW5MQ0F3WZG69",
    "title": "أرشيف أسبوعي — لقطة موثّقة للقاهرة والموقع على آخر main",
    "owner": "agent",
-   "status": "open",
-   "owner_since": "Monday, December 14, 2026, 10:31:34 AM EET"
+   "section": "المراجع والمصادر والأرشيف"
   },
   {
-   "id": "todo-01M9T0QEXE0XZKG39ZY7XEB29V",
-   "title": "٤ أغاني مصرية مجانية للراديو في Cairo Taxi",
-   "owner": "user",
-   "status": "open",
-   "owner_since": "Monday, December 14, 2026, 12:22:53 PM EET"
-  },
-  {
-   "id": "todo-01M9T1C06D35H2ER4E9JX38NSQ",
    "title": "فؤاد — الصوت والميديا: تحويل وقص وتجهيز أي ملف صوت أو فيديو",
    "owner": "agent",
-   "status": "open",
-   "owner_since": "Monday, December 14, 2026, 12:25:28 PM EET"
+   "section": "الإنتاج والمحتوى"
+  },
+  {
+   "title": "إعادة توزيع السلوتهات من فورتنايت لـGTA",
+   "owner": "user",
+   "section": "النشر والتوزيع"
+  },
+  {
+   "title": "أولجا — قسم العلاقات العامة: أهداف + بريز كيت + أول تواصل",
+   "owner": "agent",
+   "section": "العلاقات العامة"
+  },
+  {
+   "title": "Cairo Taxi 4.0 — بعد الإطلاق: LOD المشاة + تصادم الخصوم",
+   "owner": "agent",
+   "section": "التطوير"
+  },
+  {
+   "title": "اختبار أول ثانيتين — ٣ مواضيع GTA × نسختين",
+   "owner": "user",
+   "section": "التصميم"
+  },
+  {
+   "title": "قرار: نصوص مقالات الموقع ٥ لغات ولا ١١",
+   "owner": "user",
+   "section": "تكنولوجيا المعلومات"
+  },
+  {
+   "title": "سلسلة GAME PLAN — السلسلة الجديدة بعد GTA 6 GUIDE",
+   "owner": "agent",
+   "section": "إنتاج الفيديو"
+  },
+  {
+   "title": "فورتنايت #19–#30 — رفع وجدولة الـ١٢ الناقصين",
+   "owner": "agent",
+   "section": "النشر والتوزيع"
+  },
+  {
+   "title": "موود السباق وموود التحديات — تسليم ١٥/١٢ الضهر",
+   "owner": "agent",
+   "section": "التطوير"
+  },
+  {
+   "title": "تطوير موقع Zayro بمراجعة ChatGPT — ملاحظات مطبقة",
+   "owner": "agent",
+   "section": "تكنولوجيا المعلومات"
   }
  ]
 }
