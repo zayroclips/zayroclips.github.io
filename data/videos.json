@@ -1,14 +1,24 @@
 {
- "updatedAt": "2026-12-14T12:48:36.015Z",
+ "updatedAt": "2026-12-14T13:35:03.301Z",
  "source": "youtube-rss+public-status",
  "channelId": "UCbkBJHqhKCcBPc6uUTTG1fA",
  "channel": {
   "subscribers": 6,
   "views": 10642,
-  "videos": 47
+  "videos": 48
  },
- "statsUpdatedAt": "2026-12-14T12:48:36.015Z",
+ "statsUpdatedAt": "2026-12-14T13:35:03.298Z",
  "videos": [
+  {
+   "videoId": "hpUKyu6VL00",
+   "title": "FORTNITE GUIDE #17 | How to Win the Final Circle | FORTNITE",
+   "game": "Fortnite",
+   "publishedAt": "2026-12-14T13:00:01Z",
+   "thumbnail": "https://i.ytimg.com/vi/hpUKyu6VL00/maxresdefault.jpg",
+   "type": "SHORTS",
+   "views": 9,
+   "duration": "PT28S"
+  },
   {
    "videoId": "Lkdtm9GtOds",
    "title": "FORTNITE GUIDE #16 | How to Survive Getting Third-Parted | FORTNITE",
@@ -16,7 +26,7 @@
    "publishedAt": "2026-12-14T09:00:05Z",
    "thumbnail": "https://i.ytimg.com/vi/Lkdtm9GtOds/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 21,
+   "views": 39,
    "duration": "PT31S"
   },
   {
@@ -26,7 +36,7 @@
    "publishedAt": "2026-12-14T05:00:27Z",
    "thumbnail": "https://i.ytimg.com/vi/f1Z3_qDykIM/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 0,
+   "views": 1,
    "duration": "PT28S"
   },
   {
@@ -36,7 +46,7 @@
    "publishedAt": "2026-12-13T20:00:38Z",
    "thumbnail": "https://i.ytimg.com/vi/sVgT2LxyfVs/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 206,
+   "views": 232,
    "duration": "PT27S"
   },
   {
@@ -46,7 +56,7 @@
    "publishedAt": "2026-12-13T19:00:11Z",
    "thumbnail": "https://i.ytimg.com/vi/SIIlLMrFLHw/maxresdefault.jpg",
    "type": "LONG",
-   "views": 3,
+   "views": 4,
    "duration": "PT3M17S"
   },
   {
@@ -56,7 +66,7 @@
    "publishedAt": "2026-12-13T18:00:16Z",
    "thumbnail": "https://i.ytimg.com/vi/Wa28JJ7CtRM/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 625,
+   "views": 627,
    "duration": "PT29S"
   },
   {
@@ -66,7 +76,7 @@
    "publishedAt": "2026-12-13T16:00:09Z",
    "thumbnail": "https://i.ytimg.com/vi/LLuscZ74QhU/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 57,
+   "views": 68,
    "duration": "PT27S"
   },
   {
@@ -76,7 +86,7 @@
    "publishedAt": "2026-12-13T13:00:51Z",
    "thumbnail": "https://i.ytimg.com/vi/GEQhoaEnhdI/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 41,
+   "views": 42,
    "duration": "PT33S"
   },
   {
@@ -86,7 +96,7 @@
    "publishedAt": "2026-12-13T09:00:17Z",
    "thumbnail": "https://i.ytimg.com/vi/D8AxvBVl9-A/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 24,
+   "views": 29,
    "duration": "PT32S"
   },
   {
@@ -96,7 +106,7 @@
    "publishedAt": "2026-12-13T05:00:27Z",
    "thumbnail": "https://i.ytimg.com/vi/qGKywHAgqUU/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 34,
+   "views": 40,
    "duration": "PT34S"
   },
   {
@@ -136,7 +146,7 @@
    "publishedAt": "2026-12-12T09:00:36Z",
    "thumbnail": "https://i.ytimg.com/vi/cuOPhAVu91g/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 89,
+   "views": 90,
    "duration": "PT33S"
   },
   {
@@ -356,7 +366,7 @@
    "publishedAt": "2026-12-08T14:00:14Z",
    "thumbnail": "https://i.ytimg.com/vi/GUHhLx_bqjM/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 55,
+   "views": 56,
    "duration": "PT30S"
   },
   {
@@ -456,7 +466,7 @@
    "publishedAt": "2026-12-05T07:34:56Z",
    "thumbnail": "https://i.ytimg.com/vi/I1neQoJojNc/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 497,
+   "views": 498,
    "duration": "PT33S"
   },
   {
