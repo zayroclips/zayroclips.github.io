@@ -286,6 +286,17 @@ const statsPayload = {
 const nextStatsFile = JSON.stringify(statsPayload, null, 1) + "\n";
 const statsBefore = await readFile(statsFile, "utf8").catch(() => "");
 if (nextStatsFile !== statsBefore) await writeFile(statsFile, nextStatsFile);
+/* Keep the page's offline fallback honest: if data/videos.json cannot load,
+   the stats block shows these numbers with this stamp, so they must be the
+   latest ones and not a week-old copy. */
+if (channelStats) {
+  const cfgFile = new URL("../config.js", import.meta.url);
+  const cfgNow = await readFile(cfgFile, "utf8").catch(() => "");
+  const nextFallback = `statsFallback: { subscribers: ${channelStats.subscribers === null ? "null" : channelStats.subscribers}, views: ${channelStats.views}, videos: ${merged.length}, asOf: "${statsUpdatedAt || now}" },`;
+  const nextCfg = cfgNow.replace(/statsFallback: \{[^}]*\},/, nextFallback);
+  if (nextCfg !== cfgNow) await writeFile(cfgFile, nextCfg);
+}
+
 console.log(`Synced ${merged.length} videos (${fresh.length} in RSS, ${candidates.length - merged.length} no longer public), channel numbers ${channelStats ? "refreshed" : "kept"}, ${playlistCounts ? Object.keys(playlistCounts).length + " playlists" : "playlists kept"} for ${channelId}`);
 
 // The hosted workflow commits the staged files. Its checkout is shallow and

@@ -239,9 +239,18 @@
 
   async function loadFeed() {
     if (!state.videos.length) { state.videos = seedFromConfig(); state.feedSource = "config"; }
+    /* One retry: a single failed request on a phone should not drop the page
+       back to the saved numbers and a stale date. */
+    let res = null;
+    for (let attempt = 0; attempt < 2 && !res; attempt++) {
+      try {
+        const r = await fetch("data/videos.json", { cache: "no-store" });
+        if (r.ok) res = r;
+      } catch (e) { /* retry once */ }
+      if (!res && attempt === 0) await new Promise((r) => setTimeout(r, 900));
+    }
     try {
-      const res = await fetch("data/videos.json", { cache: "no-store" });
-      if (!res.ok) throw new Error("feed");
+      if (!res) throw new Error("feed");
       const data = await res.json();
       const list = (Array.isArray(data.videos) ? data.videos : []).filter((v) => v && v.videoId && (!v.publishedAt || new Date(v.publishedAt).getTime() <= Date.now()));
       if (list.length) {
@@ -286,7 +295,7 @@
     set("views", s.views === undefined ? "—" : compact(s.views));
     set("videos", s.videos === undefined ? "—" : fullNum(s.videos));
     const up = $("#updatedAt");
-    if (up) up.textContent = s.asOf || dateLabel(new Date().toISOString());
+    if (up) up.textContent = (s.asOf && dateLabel(s.asOf)) || s.asOf || dateLabel(new Date().toISOString());
     const note = $("#statsStatus");
     if (note) {
       note.hidden = !!s.live;
