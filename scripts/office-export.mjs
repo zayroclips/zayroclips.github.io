@@ -8,11 +8,15 @@
    الاستخدام:
      node scripts/office-export.mjs --todos /tmp/todos.json
      node scripts/office-export.mjs --todos /tmp/todos.json --reports data/reports_src.json
+     node scripts/office-export.mjs --todos /tmp/todos.json --board
      node scripts/office-export.mjs --check
 
    --todos   ملف تصدير المهام. يقبل شكل `tools todos query --json`
              ({todos:[{title, owner, ...}]}) أو الشكل الصريح
              ({updated_at, todos:[{title, section, owner}]}).
+   --board   يولّد لوحة مهام المكتب (office/office-db.enc) من نفس قائمة المهام،
+             بالقسم والمسؤول والمشروع من data/office-task-map.json. أي مهمة على
+             اللوحة مش موجودة في القائمة بتتقفل (done) — رقم واحد في كل حتة.
    --reports مصدر التقارير (نفس شكل reports_src.json) — بيتبني بـ office-reports.mjs.
    --check   ميعملش كتابة: بيطبع عمر كل ملف بيانات ويخرج بكود 1 لو أي ملف أقدم من حده.
 
@@ -78,6 +82,7 @@ if (check) {
 
 /* ---------- المهام ---------- */
 let wrote = [];
+let feedTodos = null;
 if (todosPath) {
   const raw = JSON.parse(fs.readFileSync(todosPath, 'utf8'));
   const list = Array.isArray(raw.todos) ? raw.todos : (Array.isArray(raw) ? raw : null);
@@ -100,6 +105,7 @@ if (todosPath) {
   }).filter(Boolean);
   if (bad.length) throw new Error('مهام مرفوضة (عنوان أو مسؤول ناقص):\n  ' + bad.join('\n  '));
 
+  feedTodos = todos;
   const updatedAt = raw.updated_at || raw.updatedAt || new Date().toISOString();
   encryptTo('office/tasks-live.enc', { updated_at: updatedAt, todos });
 
@@ -122,6 +128,48 @@ if (todosPath) {
 
   const sections = [...new Set(todos.map((t) => t.section))];
   wrote.push({ file: 'office/tasks-live.enc', todos: todos.length, needsYou: todos.filter((t) => t.needsUser || t.needsYou).length, sections });
+}
+
+/* ---------- لوحة المكتب ---------- */
+if (process.argv.includes('--board')) {
+  const map = JSON.parse(fs.readFileSync('data/office-task-map.json', 'utf8'));
+  const todos = feedTodos || JSON.parse(decrypt('office/tasks-live.enc').toString('utf8')).todos || [];
+  if (!todos.length) throw new Error('مفيش قائمة مهام أتولّد منها اللوحة');
+  const db = JSON.parse(decrypt('office/office-db.enc').toString('utf8'));
+  const byTitle = new Map((db.tasks || []).map((t) => [t.title, t]));
+  const aliasOf = new Map(Object.entries(map.aliases || {}));      // عنوان البند العربي -> عنوان المهمة
+  const aliasBack = new Map([...aliasOf].map(([board, todo]) => [todo, board]));
+  let nextId = Math.max(0, ...(db.tasks || []).map((t) => Number(String(t.id).replace(/\D/g, '')) || 0)) + 1;
+  const now = new Date().toISOString();
+  const out = [];
+  let created = 0, kept = 0, closed = 0;
+  for (const t of todos) {
+    const m = map.todos[t.title] || map.defaults;
+    const boardTitle = aliasBack.get(t.title);
+    const old = byTitle.get(t.title) || (boardTitle ? byTitle.get(boardTitle) : null);
+    if (old) {
+      byTitle.delete(old.title);
+      kept++;
+      out.push({ ...old, title: old.title, todoTitle: t.title, dept: m.dept, owner: m.owner, project: m.project,
+        status: old.status === 'done' ? 'done' : (old.status || 'doing'),
+        rev: (old.rev || 1) + 1, updated_at: now });
+    } else {
+      created++;
+      out.push({ id: 'lt-' + nextId++, title: t.title, todoTitle: t.title, project: m.project, dept: m.dept,
+        owner: m.owner, ownerLabel: '', due: null, status: 'doing', doneAt: null, output: '',
+        sample: false, createdAt: now, history: [], rev: 1, updated_at: now });
+    }
+  }
+  for (const [, old] of byTitle) {
+    if (old.status === 'done') { out.push(old); continue; }
+    closed++;
+    out.push({ ...old, status: 'done', doneAt: now, rev: (old.rev || 1) + 1, updated_at: now,
+      output: [old.output, 'اتقفلت في تصدير ' + now.slice(0, 10) + ' — مش موجودة في قائمة المهام المفتوحة'].filter(Boolean).join(' · ') });
+  }
+  db.tasks = out;
+  db.updated_at = now;
+  encryptTo('office/office-db.enc', db);
+  wrote.push({ file: 'office/office-db.enc', tasks: out.length, open: out.filter((t) => t.status !== 'done').length, created, kept, closed });
 }
 
 /* ---------- التقارير ---------- */
