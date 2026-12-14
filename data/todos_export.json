@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-14T06:46:50Z",
+ "updated_at": "2026-12-14T09:13:27Z",
  "source": "tools todos query --status open",
  "todos": [
   {
@@ -253,6 +253,13 @@
    "owner": "agent",
    "status": "open",
    "owner_since": "Monday, December 14, 2026, 12:52:11 AM EET"
+  },
+  {
+   "id": "todo-01M9STVE2JMHGMW5MQ0F3WZG69",
+   "title": "أرشيف أسبوعي — لقطة موثّقة للقاهرة والموقع على آخر main",
+   "owner": "agent",
+   "status": "open",
+   "owner_since": "Monday, December 14, 2026, 10:31:34 AM EET"
   }
  ]
 }

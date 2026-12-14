@@ -169,6 +169,9 @@ if (process.argv.includes('--board')) {
   db.updated_at = now;
   encryptTo('office/office-db.enc', db);
   wrote.push({ file: 'office/office-db.enc', tasks: out.length, open: out.filter((t) => t.status !== 'done').length, created, kept, closed });
+
+  /* البذرة اللي جوه الـinner هي اللي اللوحة بتقرا منها، فلازم تتحدّث هي كمان. */
+  execFileSync(process.execPath, ['scripts/office-board-seed.mjs'], { stdio: 'inherit', env: process.env });
 }
 
 /* ---------- التقارير ---------- */

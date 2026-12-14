@@ -21,6 +21,7 @@ OFFICE_PASS='…' node scripts/office-rule-banner.mjs
 | `office-tasks-stack.mjs` | يخلّي أقسام صفحة المهام فوق بعض بعرض كامل بدل ما كانت جنب بعض (v67). | مرة واحدة بعد `office-tasks-view-sections.mjs`. |
 | `office-3d-outfits.mjs` | يوزّع بدلات 3D: 17 لون مختلف + بادج القسم على الصدر (v62). | لما البدلات أو ألوان الأقسام تتغيّر. |
 | `office-shrink-labels.mjs` | يصغّر ليفلات أسماء المكاتب في مشهد 3D (v61). | لما الليفلات تخرج بره الكادر. |
+| `office-board-seed.mjs` | يخلّي بذرة اللوحة (`OFFICE_SEED.tasks` جوه الـinner المشفّر) مطابقة لـ`office/office-db.enc`، وبيغيّر رقم النسخة (هاش المهام) عشان سكربت الدمج يضيف الجديد على الأجهزة من غير ما يمسح شغل المالك. بينده `office-export.mjs --board` أوتوماتيك. | مع كل تصدير للوحة. |
 | `office-export.mjs` | خط التصدير الواحد: ياخد تصدير المهام (`tools todos query --json`) ويكتب `office/tasks-live.enc` + سطر في `office/live.enc`، و`--board` يولّد لوحة المكتب (`office/office-db.enc`) من نفس القائمة بالقسم والمسؤول من `data/office-task-map.json`، و`--reports` يبني `office/reports.enc` من `data/reports_src.json`. `--check` بيطبع عمر كل ملف بيانات ويخرج بكود 1 لو أي ملف أقدم من حده. | كل يوم قبل تقرير ١٠ص/١٠م، وقبل أي نشر للمكتب. |
 | `office-live-sync.mjs` | يخلّي `office/live.enc` المنشور متساوي مع المصدر `live.json` جوه `src.enc`. | بعد أي بناء كامل للصفحة. |
 | `office-reports.mjs` | يبني `office/reports.enc` من المصدر الثنائي اللغة ويرفض أي تقرير ناقص إنجليزي. | مع كل تقرير جديد. |
