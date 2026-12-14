@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-14T16:49:18.694Z",
+ "updatedAt": "2026-12-14T17:50:34.787Z",
  "source": "youtube-rss+public-status",
  "channelId": "UCbkBJHqhKCcBPc6uUTTG1fA",
  "channel": {
@@ -7,7 +7,7 @@
   "views": 10642,
   "videos": 49
  },
- "statsUpdatedAt": "2026-12-14T16:49:18.689Z",
+ "statsUpdatedAt": "2026-12-14T17:50:34.780Z",
  "videos": [
   {
    "videoId": "zeNep7R-z50",
@@ -16,7 +16,7 @@
    "publishedAt": "2026-12-14T16:00:06Z",
    "thumbnail": "https://i.ytimg.com/vi/zeNep7R-z50/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 5,
+   "views": 56,
    "duration": "PT27S"
   },
   {
@@ -36,7 +36,7 @@
    "publishedAt": "2026-12-14T09:00:05Z",
    "thumbnail": "https://i.ytimg.com/vi/Lkdtm9GtOds/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 73,
+   "views": 101,
    "duration": "PT31S"
   },
   {
@@ -56,7 +56,7 @@
    "publishedAt": "2026-12-13T20:00:38Z",
    "thumbnail": "https://i.ytimg.com/vi/sVgT2LxyfVs/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 314,
+   "views": 311,
    "duration": "PT27S"
   },
   {
@@ -106,7 +106,7 @@
    "publishedAt": "2026-12-13T09:00:17Z",
    "thumbnail": "https://i.ytimg.com/vi/D8AxvBVl9-A/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 29,
+   "views": 36,
    "duration": "PT32S"
   },
   {
@@ -116,7 +116,7 @@
    "publishedAt": "2026-12-13T05:00:27Z",
    "thumbnail": "https://i.ytimg.com/vi/qGKywHAgqUU/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 40,
+   "views": 47,
    "duration": "PT34S"
   },
   {
@@ -126,7 +126,7 @@
    "publishedAt": "2026-12-12T20:00:20Z",
    "thumbnail": "https://i.ytimg.com/vi/GDFkQ9fdfcE/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 307,
+   "views": 321,
    "duration": "PT33S"
   },
   {
@@ -136,7 +136,7 @@
    "publishedAt": "2026-12-12T18:00:04Z",
    "thumbnail": "https://i.ytimg.com/vi/foFAMNrKsio/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 474,
+   "views": 475,
    "duration": "PT30S"
   },
   {
@@ -176,7 +176,7 @@
    "publishedAt": "2026-12-12T04:00:04Z",
    "thumbnail": "https://i.ytimg.com/vi/R0gV6Z59KGs/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 42,
+   "views": 41,
    "duration": "PT30S"
   },
   {
@@ -386,7 +386,7 @@
    "publishedAt": "2026-12-07T20:00:15Z",
    "thumbnail": "https://i.ytimg.com/vi/YdzRuWqBk20/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 231,
+   "views": 232,
    "duration": "PT30S"
   },
   {
