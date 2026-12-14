@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-14T09:13:27Z",
+ "updated_at": "2026-12-14T10:28:44Z",
  "source": "tools todos query --status open",
  "todos": [
   {
@@ -248,18 +248,25 @@
    "owner_since": "Monday, December 14, 2026, 12:43:16 AM EET"
   },
   {
-   "id": "todo-01M9RSPHKZAHS8KHB2T0SZZBYQ",
-   "title": "مساعدة خارجية على Cairo Taxi من حساب كلود بتاع المالك",
-   "owner": "agent",
-   "status": "open",
-   "owner_since": "Monday, December 14, 2026, 12:52:11 AM EET"
-  },
-  {
    "id": "todo-01M9STVE2JMHGMW5MQ0F3WZG69",
    "title": "أرشيف أسبوعي — لقطة موثّقة للقاهرة والموقع على آخر main",
    "owner": "agent",
    "status": "open",
    "owner_since": "Monday, December 14, 2026, 10:31:34 AM EET"
+  },
+  {
+   "id": "todo-01M9T0QEXE0XZKG39ZY7XEB29V",
+   "title": "٤ أغاني مصرية مجانية للراديو في Cairo Taxi",
+   "owner": "user",
+   "status": "open",
+   "owner_since": "Monday, December 14, 2026, 12:22:53 PM EET"
+  },
+  {
+   "id": "todo-01M9T1C06D35H2ER4E9JX38NSQ",
+   "title": "فؤاد — الصوت والميديا: تحويل وقص وتجهيز أي ملف صوت أو فيديو",
+   "owner": "agent",
+   "status": "open",
+   "owner_since": "Monday, December 14, 2026, 12:25:28 PM EET"
   }
  ]
 }
