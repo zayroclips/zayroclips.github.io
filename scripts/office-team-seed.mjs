@@ -110,6 +110,7 @@ const nextPeople = team.map((m, i) => {
     name: m.name,
     title,
     dept: m.dept,
+    depts: undefined,   /* القسم واحد من الملف — مفيش أقسام قديمة زيادة */
     type: m.status === 'owner' ? 'owner' : (old.type || 'ai'),
     availability: AVAIL[m.status] || old.availability || 'available',
     color: old.color || dept.color || '#68e4ed',
@@ -138,7 +139,7 @@ if (empty.length) throw new Error('أقسام من غير حد في الملف: 
 put('departments', nextDepts);
 put('people', nextPeople);
 /* dataRev من الملف — من غيره الأجهزة اللي فاتحة المكتب مش هتاخد الفريق الجديد */
-const rev = 'team-' + String(src.updated_at || now).replace(/[^0-9]/g, '').slice(0, 12);
+const rev = 'team-' + crypto.createHash('sha1').update(JSON.stringify(nextPeople.map((p) => [p.id, p.name, p.dept, p.title, p.head ? 1 : 0])) + JSON.stringify(nextDepts.map((d) => [d.id, d.name]))).digest('hex').slice(0, 10);
 const revRe = /dataRev: '[^']*'/;
 if (!revRe.test(inner)) throw new Error('مفيش dataRev في البذرة');
 inner = inner.replace(revRe, "dataRev: '" + rev + "'");
