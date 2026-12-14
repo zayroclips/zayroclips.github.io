@@ -286,48 +286,5 @@
     "حسابات ريديت وديسكورد وفيسبوك": "حسابات ريديت وديسكورد وفيسبوك — جلسة مع المالك الاثنين 14 ديسمبر",
     "حسابات أدوات الذكاء الاصطناعي المجانية": "Accounts on the free AI tools created and connected"
   },
-  "extras": [
-    {
-      "id": "xt-sec",
-      "title": "مراجعة الصلاحيات المستنية وتسجيل مين طلبها وليه",
-      "dept": "security",
-      "owner": "p-tarek",
-      "project": "zayro"
-    },
-    {
-      "id": "xt-train",
-      "title": "مهارات الفريق — اقتراح النهاردة ومتابعة اللي اتعتمد",
-      "dept": "training",
-      "owner": "p-huda",
-      "project": "zayro"
-    },
-    {
-      "id": "xt-content",
-      "title": "تجهيز ملفات الصوت والأغلفة للفيديوهات الطويلة",
-      "dept": "content",
-      "owner": "p-ameen",
-      "project": "zayro"
-    },
-    {
-      "id": "xt-pr",
-      "title": "صوت الشركة على المنصات والتواصل مع المنشئين والشركاء",
-      "dept": "language",
-      "owner": "p-olga",
-      "project": "zayro"
-    },
-    {
-      "id": "xt-prod",
-      "title": "خطة المنتجات والأسعار — مراجعة وتحديث",
-      "dept": "products",
-      "owner": "p-shaer",
-      "project": "upwork"
-    },
-    {
-      "id": "xt-arch",
-      "title": "أرشيف أسبوعي — لقطة موثّقة والتحقق من النسخ",
-      "dept": "archive",
-      "owner": "p-kyrillos",
-      "project": "zayro"
-    }
-  ]
+  "extras": []
 }
