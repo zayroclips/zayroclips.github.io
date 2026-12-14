@@ -3,6 +3,7 @@
    checks every new and archived ID against the public YouTube Data API,
    and keeps the fields the site already shows (views, type, big thumbnails).
    Run it on a schedule; it is safe to run as often as you like. */
+import { createHash } from 'node:crypto';
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
@@ -158,6 +159,37 @@ try {
   console.warn(`public-status check failed (${e.message}); kept the archive and trusted RSS for ${merged.length} videos`);
 }
 merged.sort((a, b) => Date.parse(b.publishedAt || 0) - Date.parse(a.publishedAt || 0));
+
+/* ---------- thumbnail health ----------
+   The hero shows the newest clip, so a broken or reused cover becomes the first
+   thing a visitor sees. Check the newest few: a 404, YouTube's 120x90 grey
+   placeholder, or the exact same image as a newer video all mean "not usable".
+   Written into the feed so the page (and the edge renderer) never has to ask. */
+{
+  const CHECKED = 12;
+  const seenBytes = new Map();
+  for (const v of merged.slice(0, CHECKED)) {
+    const url = `https://i.ytimg.com/vi/${v.videoId}/maxresdefault.jpg`;
+    let ok = true, note = '';
+    try {
+      const r = await fetch(url, { signal: AbortSignal.timeout(10000) });
+      const buf = r.ok ? Buffer.from(await r.arrayBuffer()) : null;
+      if (!r.ok) { ok = false; note = 'missing'; }
+      else if (buf.length < 5000) { ok = false; note = 'placeholder'; }
+      else {
+        const digest = createHash('sha1').update(buf).digest('hex');
+        if (seenBytes.has(digest)) { ok = false; note = 'duplicate-of-' + seenBytes.get(digest); }
+        else seenBytes.set(digest, v.videoId);
+      }
+    } catch { ok = false; note = 'unreachable'; }
+    v.thumbOk = ok;
+    if (note) v.thumbNote = note; else delete v.thumbNote;
+  }
+  for (const v of merged.slice(CHECKED)) {
+    if (typeof v.thumbOk !== 'boolean') continue;   // keep what we already know
+  }
+}
+
 
 /* Length decides the label. YouTube Shorts top out at three minutes, so
    anything longer is a regular video and must not be shown as a short. */

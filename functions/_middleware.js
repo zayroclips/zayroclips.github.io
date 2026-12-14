@@ -1,4 +1,6 @@
 const SITE = 'https://zayroclips.pages.dev';
+/* Filled from config.js on each request that renders a page. */
+let HERO_SKIP = [];
 const LANGS = ['en', 'ar', 'es', 'pt', 'de', 'hi', 'id', 'ja', 'fr', 'it', 'ru'];
 const META = { '/': 'Home', '/videos': 'Videos', '/playlists': 'Playlists', '/games': 'Games', '/blog': 'Blog', '/community': 'Community', '/socials': 'Socials', '/about': 'About', '/contact': 'Contact', '/privacy': 'Privacy', '/terms': 'Terms', '/copyright': 'Copyright' };
 const pickLang = (header) => {
@@ -57,6 +59,16 @@ function cardHtml(v) {
     + '<a href="https://www.youtube.com/watch?v=' + esc(id) + '" target="_blank" rel="noopener">YOUTUBE ↗</a></span>'
     + '</span></article>';
 }
+/* The hero skip list lives in config.js so one file owns it. */
+async function readHeroSkip(context, url) {
+  try {
+    const r = await context.env.ASSETS.fetch(new Request(new URL('/config.js', url.origin)));
+    if (!r.ok) return [];
+    const m = (await r.text()).match(/heroSkip:\s*\[([^\]]*)\]/);
+    return m ? [...m[1].matchAll(/"([^"]+)"/g)].map((x) => x[1]) : [];
+  } catch { return []; }
+}
+
 /* When the feed is missing, broken or empty, the numbers must still be there for
    a crawler or a browser with JavaScript off. config.js already carries the
    last set of numbers the upload sync wrote, so read that and render it. */
@@ -76,6 +88,20 @@ async function readStatsFallback(context, url) {
     if (stats.subscribers === null && stats.views === null && stats.videos === null) return null;
     return { ...stats, asOf: grab('asOf') || null };
   } catch { return null; }
+}
+
+/* The hero never shows a clip whose cover is missing, grey or reused, and it
+   honours the skip list in config.js. The reason is written into the markup. */
+function heroPick(list) {
+  const skip = (HERO_SKIP || []).map(String);
+  const skipped = [];
+  for (const v of list) {
+    if (!v || !v.videoId) continue;
+    if (skip.includes(String(v.videoId))) { skipped.push(v.videoId + ':hero-skip'); continue; }
+    if (v.thumbOk === false) { skipped.push(v.videoId + ':' + (v.thumbNote || 'thumb')); continue; }
+    return { v, skipped };
+  }
+  return { v: list[0], skipped };
 }
 
 /* The newest clip in the hero: a stranger should see a clip before a subscribe
@@ -133,7 +159,7 @@ export const onRequest = async (context) => {
   /* The clip grid, the clip count and the channel numbers are rendered into the
      HTML here, so a crawler, a link preview or a browser with JavaScript off
      sees the same library the runtime shows. */
-  let cards = '', clipCount = '', stats = null, statsDate = '', itemList = '', heroClip = '', heroId = '';
+  let cards = '', clipCount = '', stats = null, statsDate = '', itemList = '', heroClip = '', heroId = '', heroSkipped = '';
   if (path === '/' || path === '/videos') {
     const feed = await readFeed(context, url);
     if (feed && Array.isArray(feed.videos)) {
@@ -145,7 +171,13 @@ export const onRequest = async (context) => {
         cards = shown.map(cardHtml).join('');
         clipCount = shown.length + ' ' + ((strings[lang] && strings[lang].clipsWord) || 'CLIPS');
       }
-      if (path === '/' && list.length) { heroClip = heroClipHtml(list[0], lang, strings); heroId = String(list[0].videoId || ''); }
+      if (path === '/' && list.length) {
+        HERO_SKIP = await readHeroSkip(context, url);
+        const pick = heroPick(list);
+        heroClip = heroClipHtml(pick.v, lang, strings);
+        heroId = String(pick.v.videoId || '');
+        heroSkipped = pick.skipped.join(' ');
+      }
       stats = feed.channel || null;
       statsDate = feed.statsUpdatedAt || feed.updatedAt || '';
       if (path === '/videos' && list.length) {
@@ -172,7 +204,13 @@ export const onRequest = async (context) => {
   const rw = new HTMLRewriter()
     .on('head', { element(e) { e.append('\n'+alternates+'\n' + (itemList ? '<script type="application/ld+json">'+itemList+'</script>' : '') + '\n', { html:true }); } })
     .on('#clipGrid', { element(e) { if (cards) e.setInnerContent(cards, { html: true }); } })
-    .on('#heroClip', { element(e) { if (heroClip) { e.setAttribute('href', 'https://www.youtube.com/watch?v=' + encodeURIComponent(heroId)); e.removeAttribute('hidden'); e.setInnerContent(heroClip, { html: true }); } } })
+    .on('#heroClip', { element(e) {
+      if (!heroClip) return;
+      e.setAttribute('href', 'https://www.youtube.com/watch?v=' + encodeURIComponent(heroId));
+      e.removeAttribute('hidden');
+      e.setInnerContent(heroClip, { html: true });
+      if (heroSkipped) { e.setAttribute('data-hero-skipped', heroSkipped); e.before('<!-- hero skipped: ' + heroSkipped + ' -->', { html: true }); }
+    } })
     .on('#clipCount', { element(e) { if (clipCount) e.setInnerContent(clipCount); } })
     .on('[data-stat="subscribers"]', { element(e) { if (stats && stats.subscribers != null) e.setInnerContent(compactNum(stats.subscribers)); } })
     .on('[data-stat="views"]', { element(e) { if (stats && stats.views != null) e.setInnerContent(compactNum(stats.views)); } })

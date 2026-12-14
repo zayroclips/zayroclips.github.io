@@ -1,14 +1,25 @@
 {
- "updatedAt": "2026-12-14T18:52:10.378Z",
+ "updatedAt": "2026-12-14T19:43:21.550Z",
  "source": "youtube-rss+public-status",
  "channelId": "UCbkBJHqhKCcBPc6uUTTG1fA",
  "channel": {
   "subscribers": 6,
   "views": 11070,
-  "videos": 50
+  "videos": 51
  },
- "statsUpdatedAt": "2026-12-14T18:52:10.371Z",
+ "statsUpdatedAt": "2026-12-14T19:43:21.549Z",
  "videos": [
+  {
+   "videoId": "40AzwJK4rGs",
+   "title": "GTA 6 HEISTS: 5 Rules Before You Start or You Lose It | GAME PLAN #01",
+   "game": "GTA VI",
+   "publishedAt": "2026-12-14T19:00:31Z",
+   "thumbnail": "https://i.ytimg.com/vi/40AzwJK4rGs/maxresdefault.jpg",
+   "type": "SHORTS",
+   "views": 0,
+   "duration": "PT39S",
+   "thumbOk": true
+  },
   {
    "videoId": "NR32h11gl7c",
    "title": "GTA 6 GUIDE #30 | Funny Moments: 6 Things Players Found | GTA VI",
@@ -17,7 +28,8 @@
    "thumbnail": "https://i.ytimg.com/vi/NR32h11gl7c/maxresdefault.jpg",
    "type": "SHORTS",
    "views": 2,
-   "duration": "PT28S"
+   "duration": "PT28S",
+   "thumbOk": true
   },
   {
    "videoId": "zeNep7R-z50",
@@ -26,8 +38,9 @@
    "publishedAt": "2026-12-14T16:00:06Z",
    "thumbnail": "https://i.ytimg.com/vi/zeNep7R-z50/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 125,
-   "duration": "PT27S"
+   "views": 150,
+   "duration": "PT27S",
+   "thumbOk": true
   },
   {
    "videoId": "hpUKyu6VL00",
@@ -36,8 +49,9 @@
    "publishedAt": "2026-12-14T13:00:01Z",
    "thumbnail": "https://i.ytimg.com/vi/hpUKyu6VL00/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 56,
-   "duration": "PT28S"
+   "views": 57,
+   "duration": "PT28S",
+   "thumbOk": true
   },
   {
    "videoId": "Lkdtm9GtOds",
@@ -46,8 +60,9 @@
    "publishedAt": "2026-12-14T09:00:05Z",
    "thumbnail": "https://i.ytimg.com/vi/Lkdtm9GtOds/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 105,
-   "duration": "PT31S"
+   "views": 119,
+   "duration": "PT31S",
+   "thumbOk": true
   },
   {
    "videoId": "f1Z3_qDykIM",
@@ -57,7 +72,8 @@
    "thumbnail": "https://i.ytimg.com/vi/f1Z3_qDykIM/maxresdefault.jpg",
    "type": "SHORTS",
    "views": 1,
-   "duration": "PT28S"
+   "duration": "PT28S",
+   "thumbOk": true
   },
   {
    "videoId": "sVgT2LxyfVs",
@@ -66,8 +82,9 @@
    "publishedAt": "2026-12-13T20:00:38Z",
    "thumbnail": "https://i.ytimg.com/vi/sVgT2LxyfVs/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 311,
-   "duration": "PT27S"
+   "views": 347,
+   "duration": "PT27S",
+   "thumbOk": true
   },
   {
    "videoId": "SIIlLMrFLHw",
@@ -77,7 +94,8 @@
    "thumbnail": "https://i.ytimg.com/vi/SIIlLMrFLHw/maxresdefault.jpg",
    "type": "LONG",
    "views": 4,
-   "duration": "PT3M17S"
+   "duration": "PT3M17S",
+   "thumbOk": true
   },
   {
    "videoId": "Wa28JJ7CtRM",
@@ -86,8 +104,9 @@
    "publishedAt": "2026-12-13T18:00:16Z",
    "thumbnail": "https://i.ytimg.com/vi/Wa28JJ7CtRM/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 693,
-   "duration": "PT29S"
+   "views": 695,
+   "duration": "PT29S",
+   "thumbOk": true
   },
   {
    "videoId": "LLuscZ74QhU",
@@ -96,8 +115,9 @@
    "publishedAt": "2026-12-13T16:00:09Z",
    "thumbnail": "https://i.ytimg.com/vi/LLuscZ74QhU/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 136,
-   "duration": "PT27S"
+   "views": 137,
+   "duration": "PT27S",
+   "thumbOk": true
   },
   {
    "videoId": "GEQhoaEnhdI",
@@ -106,8 +126,9 @@
    "publishedAt": "2026-12-13T13:00:51Z",
    "thumbnail": "https://i.ytimg.com/vi/GEQhoaEnhdI/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 48,
-   "duration": "PT33S"
+   "views": 51,
+   "duration": "PT33S",
+   "thumbOk": true
   },
   {
    "videoId": "D8AxvBVl9-A",
@@ -116,8 +137,9 @@
    "publishedAt": "2026-12-13T09:00:17Z",
    "thumbnail": "https://i.ytimg.com/vi/D8AxvBVl9-A/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 36,
-   "duration": "PT32S"
+   "views": 38,
+   "duration": "PT32S",
+   "thumbOk": true
   },
   {
    "videoId": "qGKywHAgqUU",

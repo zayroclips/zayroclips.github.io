@@ -306,10 +306,26 @@
 
   /* The newest clip sits in the hero so a first-time visitor sees the work
      before anything asks them to subscribe. */
+  function heroPick() {
+    const skip = (cfg.heroSkip || []).map(String);
+    const skipped = [];
+    for (const v of state.videos) {
+      if (!v || !v.videoId) continue;
+      if (skip.includes(String(v.videoId))) { skipped.push(v.videoId + ":hero-skip"); continue; }
+      if (v.thumbOk === false) { skipped.push(v.videoId + ":" + (v.thumbNote || "thumb")); continue; }
+      return { v, skipped };
+    }
+    return { v: null, skipped };
+  }
+
   function renderHeroClip() {
     const host = $("#heroClip");
     if (!host) return;
-    const v = state.videos[0];
+    const { v, skipped } = heroPick();
+    /* Leave a trail: whoever wonders in a month why the newest clip is not in
+       the hero should find the reason in the markup, not guess. */
+    if (skipped.length) host.setAttribute("data-hero-skipped", skipped.join(" "));
+    else host.removeAttribute("data-hero-skipped");
     if (!v || !v.videoId) return;
     const img = host.querySelector("img");
     if (img) {
