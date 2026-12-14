@@ -16,6 +16,7 @@ const pickLang = (header) => {
 };
 const pagePath = (p) => p === '/index.html' ? '/' : p.replace(/\.html$/, '');
 const urlFor = (path, lang) => SITE + path + (lang === 'en' ? '' : '?lang=' + lang);
+const LOCALE = { en: 'en_US', ar: 'ar_AR', es: 'es_ES', pt: 'pt_BR', de: 'de_DE', hi: 'hi_IN', id: 'id_ID', ja: 'ja_JP', fr: 'fr_FR', it: 'it_IT', ru: 'ru_RU' };
 const rtl = (s, lang) => lang === 'ar' ? s.replace(/↗/g, '↖').replace(/↘/g, '↙').replace(/→/g, '←') : s;
 const htmlAttr = (s) => s.replace(/[&"<>]/g, c => ({'&':'&amp;','"':'&quot;','<':'&lt;','>':'&gt;'}[c]));
 
@@ -27,6 +28,7 @@ const htmlAttr = (s) => s.replace(/[&"<>]/g, c => ({'&':'&amp;','"':'&quot;','<'
    The runtime still replaces the grid when it boots, so nothing goes stale. */
 const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const thumbFor = (id) => 'https://i.ytimg.com/vi/' + encodeURIComponent(id) + '/hqdefault.jpg';
+const small_thumbFor = (id) => 'https://i.ytimg.com/vi/' + encodeURIComponent(id) + '/mqdefault.jpg';
 const dayLabel = (iso) => { const d = new Date(iso); return Number.isNaN(d.getTime()) ? '' : d.toISOString().slice(0, 10); };
 const gameOf = (v) => {
   const g = String(v.game || '').toLowerCase();
@@ -50,7 +52,7 @@ function cardHtml(v) {
   const views = typeof v.views === 'number' ? compactNum(v.views) + ' VIEWS' : 'WATCH MOMENT';
   return '<article class="clip-card">'
     + '<a class="clip-thumb" href="https://www.youtube.com/watch?v=' + esc(id) + '" target="_blank" rel="noopener" aria-label="Watch ' + esc(title) + ' on YouTube">'
-    + '<img loading="lazy" width="480" height="360" src="' + esc(thumbFor(id)) + '" alt="' + esc(title) + '">'
+    + '<img loading="lazy" width="480" height="360" src="' + esc(thumbFor(id)) + '" srcset="' + esc(small_thumbFor(id)) + ' 320w, ' + esc(thumbFor(id)) + ' 480w" sizes="(max-width:720px) 92vw, 360px" alt="' + esc(title) + '">'
     + '<i class="play" aria-hidden="true">▶</i><small>' + esc(type) + '</small>'
     + '</a>'
     + '<span class="clip-info"><small>' + esc(gameOf(v)) + (when ? ' · ' + esc(when) : '') + '</small>'
@@ -234,6 +236,7 @@ export const onRequest = async (context) => {
     .on('html', { element(e) { e.setAttribute('lang',lang); e.setAttribute('dir',lang === 'ar' ? 'rtl' : 'ltr'); } })
     .on('link[rel="canonical"]', { element(e) { e.setAttribute('href',canonical); } })
     .on('meta[property="og:url"]', { element(e) { e.setAttribute('content',canonical); } })
+    .on('meta[property="og:locale"]', { element(e) { e.setAttribute('content',LOCALE[lang] || 'en_US'); } })
     .on('title', { element(e) { const text = META[path] && translate('metaTitle'+META[path]); if (text) e.setInnerContent(text); } })
     .on('#languageSelect option', { element(e) { if(e.getAttribute('value')===lang)e.setAttribute('selected',''); else e.removeAttribute('selected'); } })
     .on('[data-i18n]', { element(e) { const text = translate(e.getAttribute('data-i18n-shared') || e.getAttribute('data-i18n')); if (text) e.setInnerContent(text); } })

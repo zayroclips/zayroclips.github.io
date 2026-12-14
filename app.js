@@ -208,6 +208,7 @@
     catch (e) { return d.toISOString().slice(0, 10); }
   }
   const thumb = (id) => (id ? "https://i.ytimg.com/vi/" + encodeURIComponent(id) + "/hqdefault.jpg" : "");
+  const smallThumb = (id) => (id ? "https://i.ytimg.com/vi/" + encodeURIComponent(id) + "/mqdefault.jpg" : "");
   const bigThumb = (id) => (id ? "https://i.ytimg.com/vi/" + encodeURIComponent(id) + "/maxresdefault.jpg" : "");
   /* YouTube keeps the untouched poster of a Short at /oar2.jpg (1080x1920).
      maxresdefault is that poster padded into a 16:9 canvas, and the padding
@@ -374,7 +375,7 @@
     const title = v.title || t("untitledClip", "Gaming moment");
     return '<article class="clip-card">' +
       '<button class="clip-thumb" type="button" data-video="' + esc(id) + '" data-title="' + esc(title) + '" aria-label="' + esc(t("watchMoment", "Watch") + ": " + title) + '">' +
-        '<img loading="lazy" width="480" height="360" src="' + esc(thumb(id)) + '" alt="' + esc(title) + '" onerror="this.src=\'' + esc(thumb(id)) + '\'">' +
+        '<img loading="lazy" width="480" height="360" src="' + esc(thumb(id)) + '" srcset="' + esc(smallThumb(id)) + ' 320w, ' + esc(thumb(id)) + ' 480w" sizes="(max-width:720px) 92vw, 360px" alt="' + esc(title) + '" onerror="this.src=\'' + esc(thumb(id)) + '\'">' +
         '<i class="play" aria-hidden="true">▶</i><small>' + esc(typeLabel(v)) + '</small>' +
       '</button>' +
       '<span class="clip-info"><small>' + esc(game) + (when ? " · " + esc(when) : "") + '</small>' +
@@ -448,7 +449,7 @@
     if (featured) {
       featured.innerHTML = top
         ? '<a class="featured-shot" href="https://www.youtube.com/watch?v=' + esc(top.videoId) + '" target="_blank" rel="noopener">' +
-            '<img src="' + esc(bigThumb(top.videoId)) + '" alt="" onerror="this.src=\'' + esc(thumb(top.videoId)) + '\'">' +
+            '<img src="' + esc(bigThumb(top.videoId)) + '" alt="' + esc(top.title) + '" onerror="this.src=\'' + esc(thumb(top.videoId)) + '\'">' +
             '<span class="featured-play">▶</span><span class="featured-tag">' + esc(gameOf(top)) + '</span></a>' +
           '<div class="featured-copy"><p class="featured-title">' + esc(top.title) + '</p>' +
             '<p class="featured-meta">' + esc(dateLabel(top.publishedAt) || t("newDrop", "NEW")) +
@@ -765,7 +766,9 @@
     if (!video) return;
     const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const saveData = navigator.connection && navigator.connection.saveData;
-    if (reduce || saveData) {
+    /* a 270KB loop is a desktop nicety: the poster already carries the look */
+    const small = window.matchMedia && window.matchMedia("(max-width: 720px)").matches;
+    if (reduce || saveData || small) {
       video.remove();
       host.classList.add("poster-only");
       return;

@@ -13,6 +13,7 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const feed = JSON.parse(readFileSync(root + 'data/videos.json', 'utf8'));
 const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const thumb = (id) => 'https://i.ytimg.com/vi/' + encodeURIComponent(id) + '/hqdefault.jpg';
+const small_thumb = (id) => 'https://i.ytimg.com/vi/' + encodeURIComponent(id) + '/mqdefault.jpg';
 const day = (iso) => { const d = new Date(iso); return Number.isNaN(d.getTime()) ? '' : d.toISOString().slice(0, 10); };
 const compact = (n) => { try { return new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 }).format(Number(n)); } catch { return String(n); } };
 const gameOf = (v) => {
@@ -36,7 +37,7 @@ function card(v) {
   const views = typeof v.views === 'number' ? compact(v.views) + ' VIEWS' : 'WATCH MOMENT';
   return '<article class="clip-card">'
     + '<a class="clip-thumb" href="https://www.youtube.com/watch?v=' + esc(id) + '" target="_blank" rel="noopener" aria-label="Watch ' + esc(title) + ' on YouTube">'
-    + '<img loading="lazy" width="480" height="360" src="' + esc(thumb(id)) + '" alt="' + esc(title) + '">'
+    + '<img loading="lazy" width="480" height="360" src="' + esc(thumb(id)) + '" srcset="' + esc(small_thumb(id)) + ' 320w, ' + esc(thumb(id)) + ' 480w" sizes="(max-width:720px) 92vw, 360px" alt="' + esc(title) + '">'
     + '<i class="play" aria-hidden="true">▶</i><small>' + esc(type) + '</small></a>'
     + '<span class="clip-info"><small>' + esc(gameOf(v)) + (when ? ' · ' + esc(when) : '') + '</small>'
     + '<strong>' + esc(title) + '</strong>'
