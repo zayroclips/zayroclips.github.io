@@ -35,7 +35,10 @@ function decryptEnvelope(file) {
 const db = JSON.parse(decryptEnvelope('office/office-db.enc').toString('utf8'));
 const tasks = db.tasks || [];
 if (!tasks.length) { console.error('office-db.enc فيه صفر مهام — مش هكتب بذرة فاضية.'); process.exit(1); }
-const version = 'board-' + crypto.createHash('sha1').update(JSON.stringify(tasks)).digest('hex').slice(0, 10);
+/* الهاش على الحقول اللي بتفرق فعلًا — لو الـtimestamps بس اللي اتغيرت، النسخة متتحركش. */
+const version = 'board-' + crypto.createHash('sha1')
+  .update(JSON.stringify(tasks.map((t) => [t.id, t.title, t.status, t.dept, t.owner, t.project])))
+  .digest('hex').slice(0, 10);
 
 const dec = crypto.createDecipheriv('aes-256-gcm', outerKey, IV);
 dec.setAuthTag(CT.subarray(CT.length-16));
