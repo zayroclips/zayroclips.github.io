@@ -211,7 +211,12 @@ Object.assign(window.ZAYRO_I18N.ru = window.ZAYRO_I18N.ru || {}, {
   weeklyOpt1: "Погони в GTA VI",
   weeklyOpt2: "Клатчи в Fortnite",
   weeklyOpt3: "Сцены, сделанные ИИ",
-  weeklyOpt4: "Постройки в Minecraft"
+  weeklyOpt4: "Постройки в Minecraft",
+  weeklyOpt5: "GTA VI: концовки и секреты",
+  weeklyOpt6: "GTA VI: заработок",
+  weeklyOpt7: "Fortnite: тренировка прицела",
+  weeklyOpt8: "Fortnite: финальные бои",
+  weeklyClosed: "Следующий опрос откроется на следующей неделе. Новый вопрос каждую неделю."
 });
 Object.assign(window.ZAYRO_I18N.ru = window.ZAYRO_I18N.ru || {}, {
   communityLead: "Голосуй, оценивай и присылай идеи. Голоса, оценки и идеи пока хранятся только на этом устройстве.",

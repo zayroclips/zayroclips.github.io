@@ -212,7 +212,12 @@ Object.assign(window.ZAYRO_I18N.id = window.ZAYRO_I18N.id || {}, {
   weeklyOpt1: "Kejar-kejaran di GTA VI",
   weeklyOpt2: "Akhir clutch di Fortnite",
   weeklyOpt3: "Adegan buatan AI",
-  weeklyOpt4: "Bangunan Minecraft"
+  weeklyOpt4: "Bangunan Minecraft",
+  weeklyOpt5: "GTA VI: akhir cerita & rahasia",
+  weeklyOpt6: "GTA VI: cari uang",
+  weeklyOpt7: "Fortnite: latihan bidik",
+  weeklyOpt8: "Fortnite: pertarungan akhir",
+  weeklyClosed: "Polling berikutnya dibuka minggu depan. Pertanyaan baru tiap minggu."
 });
 Object.assign(window.ZAYRO_I18N.id = window.ZAYRO_I18N.id || {}, {
   communityLead: "Pilih, nilai, dan kirim ide. Suara, penilaian, dan ide disimpan di perangkat ini saja untuk sekarang.",

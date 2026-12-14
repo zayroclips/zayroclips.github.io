@@ -492,7 +492,9 @@
   const POLL_LABELS = {
     "Other": "pollOther", "Other Games": "pollOther", "AI Video": "pollAiVideo",
     "GTA VI police chases": "weeklyOpt1", "Fortnite clutch endings": "weeklyOpt2",
-    "AI-made cinematics": "weeklyOpt3", "Minecraft builds": "weeklyOpt4"
+    "AI-made cinematics": "weeklyOpt3", "Minecraft builds": "weeklyOpt4",
+    "GTA VI: endings & secrets": "weeklyOpt5", "GTA VI: money routes": "weeklyOpt6",
+    "Fortnite: aim drills": "weeklyOpt7", "Fortnite: late-game fights": "weeklyOpt8"
   };
   const pollLabel = (value) => (POLL_LABELS[value] ? t(POLL_LABELS[value], value) : value);
   const pollItems = (options) => options.map((o) => ({ value: o, label: pollLabel(o) }));
@@ -535,6 +537,17 @@
     };
   }
 
+  /* The weekly poll is keyed to the ISO week. When the config still names an
+     older week, the poll shows closed instead of running a stale question. */
+  function isoWeekKey(d) {
+    const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+    const day = t.getUTCDay() || 7;
+    t.setUTCDate(t.getUTCDate() + 4 - day);
+    const start = Date.UTC(t.getUTCFullYear(), 0, 1);
+    const week = Math.ceil(((t.getTime() - start) / 86400000 + 1) / 7);
+    return t.getUTCFullYear() + '-w' + String(week).padStart(2, '0');
+  }
+
   function renderPoll() {
     const host = $('#pollOptions');
     if (!host) return;
@@ -544,9 +557,14 @@
     const weekly = $('#weeklyOptions');
     if (weekly) {
       const id = community.weeklyPollId || community.weeklyPoll?.id || 'weekly';
-      pollButtons(weekly, pollItems(community.weeklyOptions || community.weeklyPoll?.options || []), {
-        key:'zayro-weekly-confirmed-'+id, type:'weekly', poll:id, note:'#weeklyNote'
-      });
+      const options = community.weeklyOptions || community.weeklyPoll?.options || [];
+      if (id !== 'weekly' && (id !== isoWeekKey(new Date()) || !options.length)) {
+        weekly.innerHTML = '<p class="local-note">' + esc(t('weeklyClosed', 'The next poll opens next week. A new question every week.')) + '</p>';
+      } else {
+        pollButtons(weekly, pollItems(options), {
+          key:'zayro-weekly-confirmed-'+id, type:'weekly', poll:id, note:'#weeklyNote'
+        });
+      }
     }
     if (connected()) loadResults();
   }

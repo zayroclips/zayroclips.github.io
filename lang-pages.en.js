@@ -164,7 +164,12 @@ Object.assign(window.ZAYRO_I18N.en = window.ZAYRO_I18N.en || {}, {
   weeklyOpt1: "GTA VI police chases",
   weeklyOpt2: "Fortnite clutch endings",
   weeklyOpt3: "AI-made cinematics",
-  weeklyOpt4: "Minecraft builds"
+  weeklyOpt4: "Minecraft builds",
+  weeklyOpt5: "GTA VI: endings & secrets",
+  weeklyOpt6: "GTA VI: money routes",
+  weeklyOpt7: "Fortnite: aim drills",
+  weeklyOpt8: "Fortnite: late-game fights",
+  weeklyClosed: "The next poll opens next week. A new question every week."
 });
 Object.assign(window.ZAYRO_I18N.en = window.ZAYRO_I18N.en || {}, {
   communityLead: "Vote, rate and send ideas. Votes, ratings and ideas are saved on this device only for now.",

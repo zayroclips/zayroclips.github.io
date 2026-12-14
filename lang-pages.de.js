@@ -211,7 +211,12 @@ Object.assign(window.ZAYRO_I18N.de = window.ZAYRO_I18N.de || {}, {
   weeklyOpt1: "Verfolgungsjagden in GTA VI",
   weeklyOpt2: "Fortnite-Clutch-Finals",
   weeklyOpt3: "KI-Szenen",
-  weeklyOpt4: "Minecraft-Bauten"
+  weeklyOpt4: "Minecraft-Bauten",
+  weeklyOpt5: "GTA VI: Enden & Geheimnisse",
+  weeklyOpt6: "GTA VI: Geld verdienen",
+  weeklyOpt7: "Fortnite: Zielübungen",
+  weeklyOpt8: "Fortnite: Endkämpfe",
+  weeklyClosed: "Die nächste Umfrage startet nächste Woche. Jede Woche eine neue Frage."
 });
 Object.assign(window.ZAYRO_I18N.de = window.ZAYRO_I18N.de || {}, {
   communityLead: "Abstimmen, bewerten, Ideen schicken. Stimmen, Bewertungen und Ideen liegen vorerst nur auf diesem Gerät.",

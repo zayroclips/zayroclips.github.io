@@ -183,7 +183,12 @@ Object.assign(window.ZAYRO_I18N.ar = window.ZAYRO_I18N.ar || {}, {
   weeklyOpt1: "مطاردات الشرطة في GTA VI",
   weeklyOpt2: "لحظات الكلتش في فورتنايت",
   weeklyOpt3: "مشاهد معمولة بالـ AI",
-  weeklyOpt4: "بنايات ماينكرافت"
+  weeklyOpt4: "بنايات ماينكرافت",
+  weeklyOpt5: "GTA VI: النهايات والأسرار",
+  weeklyOpt6: "GTA VI: طرق الفلوس",
+  weeklyOpt7: "فورتنايت: تدريب التصويب",
+  weeklyOpt8: "فورتنايت: فايتات آخر الماتش",
+  weeklyClosed: "الاستفتاء الجاي الأسبوع الجاي — سؤال جديد كل أسبوع."
 });
 Object.assign(window.ZAYRO_I18N.ar = window.ZAYRO_I18N.ar || {}, {
   communityLead: "صوّت، قيّم، وابعت أفكارك. الأصوات والتقييمات والأفكار بتتحفظ على الجهاز ده بس دلوقتي.",

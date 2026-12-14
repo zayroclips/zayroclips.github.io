@@ -212,7 +212,12 @@ Object.assign(window.ZAYRO_I18N.ja = window.ZAYRO_I18N.ja || {}, {
   weeklyOpt1: "GTA VI のカーチェイス",
   weeklyOpt2: "Fortnite のクラッチ",
   weeklyOpt3: "AIで作ったシーン",
-  weeklyOpt4: "Minecraft の建築"
+  weeklyOpt4: "Minecraft の建築",
+  weeklyOpt5: "GTA VI: エンディングと秘密",
+  weeklyOpt6: "GTA VI: 稼ぎ方",
+  weeklyOpt7: "Fortnite: エイム練習",
+  weeklyOpt8: "Fortnite: 終盤の戦い",
+  weeklyClosed: "次のアンケートは来週スタート。毎週新しい質問です。"
 });
 Object.assign(window.ZAYRO_I18N.ja = window.ZAYRO_I18N.ja || {}, {
   communityLead: "投票・評価・アイデア送信。投票と評価とアイデアは今のところこの端末にだけ保存されます。",

@@ -212,7 +212,12 @@ Object.assign(window.ZAYRO_I18N.hi = window.ZAYRO_I18N.hi || {}, {
   weeklyOpt1: "GTA VI में पुलिस का पीछा",
   weeklyOpt2: "Fortnite के क्लच फिनिश",
   weeklyOpt3: "AI से बने सीन",
-  weeklyOpt4: "Minecraft बिल्ड"
+  weeklyOpt4: "Minecraft बिल्ड",
+  weeklyOpt5: "GTA VI: अंत और रहस्य",
+  weeklyOpt6: "GTA VI: पैसे कमाना",
+  weeklyOpt7: "Fortnite: निशाना अभ्यास",
+  weeklyOpt8: "Fortnite: आखिरी मुकाबले",
+  weeklyClosed: "अगला पोल अगले हफ्ते खुलेगा। हर हफ्ते नया सवाल।"
 });
 Object.assign(window.ZAYRO_I18N.hi = window.ZAYRO_I18N.hi || {}, {
   communityLead: "वोट करें, रेट करें और आइडिया भेजें। वोट, रेटिंग और आइडिया फ़िलहाल सिर्फ इस डिवाइस पर सेव होते हैं।",

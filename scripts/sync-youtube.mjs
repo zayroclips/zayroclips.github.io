@@ -213,6 +213,17 @@ await writeFile(file, writtenFile);
 if (playlistCounts && nextPlaylists !== playlistsBefore) {
   await writeFile(playlistsFile, JSON.stringify({ updatedAt: now, playlists: playlistCounts }, null, 1) + "\n");
 }
+
+/* The office dashboard reads its channel numbers from this same-origin file,
+   so the site and the office can never show different figures. */
+const statsFile = new URL("../office/channel-stats.json", import.meta.url);
+const statsPayload = {
+  updatedAt: now,
+  subscribers: channelStats ? channelStats.subscribers : null,
+  views: channelStats ? channelStats.views : null,
+  videos: merged.length
+};
+await writeFile(statsFile, JSON.stringify(statsPayload, null, 1) + "\n");
 console.log(`Synced ${merged.length} videos (${fresh.length} in RSS, ${candidates.length - merged.length} no longer public), channel numbers ${channelStats ? "refreshed" : "kept"}, ${playlistCounts ? Object.keys(playlistCounts).length + " playlists" : "playlists kept"} for ${channelId}`);
 
 // The hosted workflow commits the staged files. Its checkout is shallow and
@@ -221,7 +232,7 @@ if (process.env.GITHUB_ACTIONS === 'true') {
   const cwd = fileURLToPath(new URL('../', import.meta.url));
   const git = (...args) => execFileSync('git', args, { cwd, encoding: 'utf8' }).trim();
   if (git('rev-parse', '--is-shallow-repository') === 'true') git('fetch', '--unshallow', 'origin');
-  git('add', '--', 'data/videos.json', 'data/playlists.json');
+  git('add', '--', 'data/videos.json', 'data/playlists.json', 'office/channel-stats.json');
   execFileSync(process.execPath, ['scripts/update-sitemap.mjs', '--staged'], { cwd, stdio: 'inherit' });
   git('add', '--', 'sitemap.xml');
 }

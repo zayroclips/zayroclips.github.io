@@ -349,6 +349,6 @@ window.ZAYRO_CONFIG = {
   community: {
     /* Google Apps Script web app bound to the owner's Sheet. Empty = not connected yet. */
     endpoint: "https://script.google.com/macros/s/AKfycby0pEmvgtfy1zeR7dncbqSOedYTz8kUiiaBaC5eQUtHQSWRTa5Yw19eFM4fjlhDS59h/exec",
-    weeklyPoll:{id:"2026-w49",options:["GTA VI police chases","Fortnite clutch endings","AI-made cinematics","Minecraft builds"]},poll: { question: "What should Zayro play next?", options: ["GTA VI","Fortnite","AI Video","Other"] }
+    weeklyPoll:{id:"2026-w51",options:["GTA VI: endings & secrets","GTA VI: money routes","Fortnite: aim drills","Fortnite: late-game fights"]},poll: { question: "What should Zayro play next?", options: ["GTA VI","Fortnite","AI Video","Other"] }
   }
 };
