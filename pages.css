@@ -367,3 +367,9 @@ html[lang="ko"] .hero h1{word-break:keep-all;overflow-wrap:normal}
 .cta-band{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-top:26px;padding:22px 24px;border:1px solid var(--line);background:var(--panel)}
 .cta-band p{margin:0;font:800 clamp(20px,3vw,30px)/1.05 var(--display);letter-spacing:.5px}
 @media(max-width:720px){.cta-band{padding:18px}.cta-band .btn{width:100%;justify-content:center}}
+
+/* The second hero line carries the search keywords, so it runs as a tighter
+   accent line instead of a second billboard - the subscribe and watch buttons
+   have to stay inside the first screen on a laptop and on a phone. */
+.hero h1 em{font-size:.46em;line-height:1.06;letter-spacing:0;margin-top:.1em}
+@media(max-width:720px){.hero h1 em{font-size:.42em;margin-top:.14em}}
