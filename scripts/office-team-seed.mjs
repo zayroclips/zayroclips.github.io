@@ -135,10 +135,16 @@ if (empty.length) throw new Error('أقسام من غير حد في الملف: 
 
 put('departments', nextDepts);
 put('people', nextPeople);
+/* dataRev من الملف — من غيره الأجهزة اللي فاتحة المكتب مش هتاخد الفريق الجديد */
+const rev = 'team-' + String(src.updated_at || now).replace(/[^0-9]/g, '').slice(0, 12);
+const revRe = /dataRev: '[^']*'/;
+if (!revRe.test(inner)) throw new Error('مفيش dataRev في البذرة');
+inner = inner.replace(revRe, "dataRev: '" + rev + "'");
 const changed = inner !== innerBefore;
+
 console.log(JSON.stringify({
   dry, changed, file: SRC, updated_at: src.updated_at,
-  members: nextPeople.length, depts: nextDepts.length,
+  members: nextPeople.length, depts: nextDepts.length, rev,
   added: nextPeople.filter((p) => !byName.has(p.name)).map((p) => p.name),
   removed: oldPeople.filter((p) => !team.some((m) => m.name === p.name) && !Object.values(RENAME).includes(p.name)).map((p) => p.name),
   heads: nextPeople.filter((p) => p.head).map((p) => p.name)
