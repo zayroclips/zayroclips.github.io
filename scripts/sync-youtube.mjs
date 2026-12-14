@@ -116,21 +116,102 @@ for (const v of merged) {
   if (s) v.type = s > 180 ? 'LONG' : 'SHORTS';
 }
 
-const before = JSON.stringify(existing.videos || []);
-const after = JSON.stringify(merged);
-if (before === after && existing.updatedAt && existing.source === "youtube-rss+public-status") {
-  console.log(`No change: ${merged.length} videos already current.`);
+/* ---------- channel numbers, per-video views, playlist counts ----------
+   The public site no longer calls the YouTube API from the browser: this run
+   writes everything the pages show into data/videos.json and data/playlists.json.
+   One hourly run costs a few quota units instead of three per visitor. */
+const apiGet = async (path, params) => {
+  const url = new URL(`https://www.googleapis.com/youtube/v3/${path}`);
+  url.search = new URLSearchParams({ ...params, key });
+  let res;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    res = await fetch(url, { signal: AbortSignal.timeout(15000), headers: { referer: 'https://zayroclips.github.io/' } }).catch(() => null);
+    if (res && res.status < 500 && res.status !== 429) break;
+    if (attempt < 2) await new Promise((r) => setTimeout(r, (attempt + 1) * 1000));
+  }
+  if (!res?.ok) throw new Error(`${path} ${res?.status || 'network'}`);
+  return res.json();
+};
+
+let channelStats = existing.channel || null;
+let statsUpdatedAt = existing.statsUpdatedAt || null;
+let playlistCounts = null;
+try {
+  const ch = await apiGet('channels', { part: 'statistics', id: channelId });
+  const st = ch.items?.[0]?.statistics || {};
+  channelStats = {
+    subscribers: st.hiddenSubscriberCount ? null : Number(st.subscriberCount || 0),
+    views: Number(st.viewCount || 0),
+    videos: Number(st.videoCount || 0)
+  };
+  const ids = merged.map((v) => v.videoId);
+  const viewsById = new Map();
+  for (let i = 0; i < ids.length; i += 50) {
+    const page = await apiGet('videos', { part: 'statistics', id: ids.slice(i, i + 50).join(',') });
+    for (const it of page.items || []) viewsById.set(it.id, Number(it.statistics?.viewCount || 0));
+  }
+  for (const v of merged) if (viewsById.has(v.videoId)) v.views = viewsById.get(v.videoId);
+
+  const cfgSrc = await readFile(new URL('../config.js', import.meta.url), 'utf8');
+  const playlistIds = [...new Set([...cfgSrc.matchAll(/id:\s*"(PL[\w-]+)"/g)].map((m) => m[1]))];
+  playlistCounts = {};
+  for (const playlistId of playlistIds) {
+    const videoIds = new Set();
+    let pageToken;
+    do {
+      const page = await apiGet('playlistItems', { part: 'contentDetails', maxResults: '50', playlistId, ...(pageToken ? { pageToken } : {}) });
+      (page.items || []).forEach((it) => { const vid = it.contentDetails?.videoId; if (vid) videoIds.add(vid); });
+      pageToken = page.nextPageToken;
+    } while (pageToken);
+    const all = [...videoIds];
+    let count = 0;
+    let newest = null;
+    for (let i = 0; i < all.length; i += 50) {
+      const page = await apiGet('videos', { part: 'snippet,status', id: all.slice(i, i + 50).join(',') });
+      for (const it of page.items || []) {
+        if (it.status?.privacyStatus !== 'public' || it.snippet?.channelId !== channelId) continue;
+        count++;
+        if (!newest || Date.parse(it.snippet.publishedAt) > Date.parse(newest.snippet.publishedAt)) newest = it;
+      }
+    }
+    const thumbs = (newest && newest.snippet.thumbnails) || {};
+    playlistCounts[playlistId] = { count, thumb: (thumbs.maxres || thumbs.high || thumbs.medium || thumbs.default || {}).url || '' };
+  }
+  statsUpdatedAt = new Date().toISOString();
+} catch (e) {
+  console.warn(`stats refresh skipped (${e.message}); keeping the previous numbers`);
+}
+
+const playlistsFile = new URL("../data/playlists.json", import.meta.url);
+let playlistsBefore = "";
+try { playlistsBefore = await readFile(playlistsFile, "utf8"); } catch (e) { /* first run */ }
+
+const now = new Date().toISOString();
+const payload = {
+  /* the stamp only moves when the numbers do, so a quiet hour writes nothing */
+  updatedAt: existing.updatedAt || now,
+  source: "youtube-rss+public-status",
+  channelId,
+  ...(channelStats ? { channel: channelStats } : {}),
+  ...(statsUpdatedAt ? { statsUpdatedAt } : {}),
+  videos: merged
+};
+const nextFile = JSON.stringify(payload, null, 1) + "\n";
+const nextPlaylists = playlistCounts ? JSON.stringify({ updatedAt: payload.updatedAt, playlists: playlistCounts }, null, 1) + "\n" : playlistsBefore;
+
+if (nextFile === (await readFile(file, "utf8").catch(() => "")) && nextPlaylists === playlistsBefore) {
+  console.log(`No change: ${merged.length} videos, numbers current.`);
   process.exit(0);
 }
 
+payload.updatedAt = now;
+const writtenFile = JSON.stringify(payload, null, 1) + "\n";
 await mkdir(new URL("../data/", import.meta.url), { recursive: true });
-await writeFile(file, JSON.stringify({
-  updatedAt: new Date().toISOString(),
-  source: "youtube-rss+public-status",
-  channelId,
-  videos: merged
-}, null, 1) + "\n");
-console.log(`Synced ${merged.length} videos (${fresh.length} in RSS, ${candidates.length - merged.length} no longer public) for ${channelId}`);
+await writeFile(file, writtenFile);
+if (playlistCounts && nextPlaylists !== playlistsBefore) {
+  await writeFile(playlistsFile, JSON.stringify({ updatedAt: now, playlists: playlistCounts }, null, 1) + "\n");
+}
+console.log(`Synced ${merged.length} videos (${fresh.length} in RSS, ${candidates.length - merged.length} no longer public), channel numbers ${channelStats ? "refreshed" : "kept"}, ${playlistCounts ? Object.keys(playlistCounts).length + " playlists" : "playlists kept"} for ${channelId}`);
 
 // The hosted workflow commits the staged files. Its checkout is shallow and
 // does not use the local publish hook, so stage the sitemap here as well.
@@ -138,7 +219,7 @@ if (process.env.GITHUB_ACTIONS === 'true') {
   const cwd = fileURLToPath(new URL('../', import.meta.url));
   const git = (...args) => execFileSync('git', args, { cwd, encoding: 'utf8' }).trim();
   if (git('rev-parse', '--is-shallow-repository') === 'true') git('fetch', '--unshallow', 'origin');
-  git('add', '--', 'data/videos.json');
+  git('add', '--', 'data/videos.json', 'data/playlists.json');
   execFileSync(process.execPath, ['scripts/update-sitemap.mjs', '--staged'], { cwd, stdio: 'inherit' });
   git('add', '--', 'sitemap.xml');
 }

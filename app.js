@@ -250,6 +250,18 @@
         state.videos = merged;
         state.feedSource = "feed";
         state.feedUpdated = data.updatedAt || null;
+        /* the hourly sync writes the channel numbers and each video's views into
+           this file, so the page never calls the YouTube API itself */
+        if (data.channel) {
+          state.stats = {
+            subscribers: data.channel.subscribers === null || data.channel.subscribers === undefined ? null : Number(data.channel.subscribers),
+            views: Number(data.channel.views || 0),
+            videos: Number(data.channel.videos || 0),
+            asOf: dateLabel(data.statsUpdatedAt || data.updatedAt),
+            live: true
+          };
+        }
+        list.forEach((v) => { if (typeof v.views === "number") state.views[v.videoId] = v.views; });
       }
     } catch (e) { /* the config list above is already on screen */ }
     sortVideos();
@@ -262,77 +274,6 @@
     state.videos.sort((a, b) => new Date(b.publishedAt || 0) - new Date(a.publishedAt || 0));
   }
 
-  async function loadYouTube() {
-    const key = channel.apiKey;
-    if (!key || !channel.handle) { renderStats(); return; }
-    const base = "https://www.googleapis.com/youtube/v3";
-    try {
-      const chRes = await fetch(base + "/channels?part=snippet,statistics,contentDetails&forHandle=" + encodeURIComponent(channel.handle) + "&key=" + key);
-      const chData = await chRes.json();
-      if (!chRes.ok || !chData.items || !chData.items.length) throw new Error("channel");
-      const ch = chData.items[0];
-      const st = ch.statistics || {};
-      state.stats = {
-        subscribers: st.hiddenSubscriberCount ? null : Number(st.subscriberCount),
-        views: Number(st.viewCount),
-        videos: Number(st.videoCount),
-        live: true
-      };
-      renderStats();
-
-      const uploads = ch.contentDetails && ch.contentDetails.relatedPlaylists && ch.contentDetails.relatedPlaylists.uploads;
-      if (uploads) {
-        const uploadUrl = base + "/playlistItems?part=snippet,contentDetails&maxResults=" + Math.min(50, channel.maxVideos || 30) + "&playlistId=" + uploads + "&key=" + key;
-        /* a cold start can lose the first call; one retry is enough */
-        let plRes = await fetch(uploadUrl).catch(() => null);
-        if (!plRes || !plRes.ok) {
-          await new Promise((r) => setTimeout(r, 900));
-          plRes = await fetch(uploadUrl).catch(() => null);
-        }
-        const plData = (plRes && await plRes.json().catch(() => ({}))) || {};
-        const items = (plRes && plRes.ok && plData.items) || [];
-        const live = items.map((it) => ({
-          videoId: it.contentDetails && it.contentDetails.videoId,
-          title: (it.snippet && it.snippet.title) || "",
-          publishedAt: (it.snippet && it.snippet.publishedAt) || (it.contentDetails && it.contentDetails.videoPublishTime) || null,
-          thumbnail: (it.snippet && it.snippet.thumbnails && ((it.snippet.thumbnails.high || it.snippet.thumbnails.medium) || {}).url) || "",
-          game: ""
-        })).filter((v) => v.videoId && (!v.publishedAt || new Date(v.publishedAt).getTime() <= Date.now()));
-        if (live.length) {
-          const known = {};
-          state.videos.forEach((v) => { known[v.videoId] = v; });
-          /* the playlist call knows nothing about length, so carry the feed's
-             type/duration across or every card would be labelled a short */
-          state.videos = live.map((v) => ({ ...v,
-            type: (known[v.videoId] && known[v.videoId].type) || v.type || "",
-            duration: (known[v.videoId] && known[v.videoId].duration) || v.duration || "",
-            title: (known[v.videoId] && known[v.videoId].title) || v.title,
-            game: (known[v.videoId] && known[v.videoId].game) || "" }));
-          state.feedSource = "api";
-          sortVideos();
-        }
-        await loadViews();
-      }
-    } catch (e) {
-      state.stats = state.stats || { ...(cfg.statsFallback || {}), live: false };
-      renderStats();
-    }
-    state.feedSettled = true;
-    renderClips();
-  }
-
-  async function loadViews() {
-    const key = channel.apiKey;
-    const ids = state.videos.map((v) => v.videoId).filter(Boolean).slice(0, 50);
-    if (!key || !ids.length) return;
-    try {
-      const res = await fetch("https://www.googleapis.com/youtube/v3/videos?part=statistics&id=" + ids.join(",") + "&key=" + key);
-      const data = await res.json();
-      if (!res.ok || !data.items) return;
-      data.items.forEach((it) => { state.views[it.id] = Number((it.statistics || {}).viewCount || 0); });
-    } catch (e) { /* views are a bonus */ }
-  }
-
   /* ---------- stats ---------- */
   function renderStats() {
     const s = state.stats || { ...(cfg.statsFallback || {}), live: false };
@@ -343,9 +284,10 @@
     const up = $("#updatedAt");
     if (up) up.textContent = s.asOf || dateLabel(new Date().toISOString());
     const note = $("#statsStatus");
-    if (note) note.textContent = s.live
-      ? t("statLiveNote", "Live channel statistics loaded from the YouTube Data API.")
-      : t("statOfflineNote", "Showing the last saved numbers; YouTube could not be reached.");
+    if (note) {
+      note.hidden = !!s.live;
+      if (!s.live) note.textContent = t("statOfflineNote", "Showing the last saved numbers.");
+    }
   }
 
   /* ---------- clip cards ---------- */
@@ -817,44 +759,24 @@
     return when > 0 && when <= Date.now() && v?.status?.privacyStatus === 'public';
   }
 
-  async function playlistApi(path, params, key) {
-    const query = new URLSearchParams({ ...params, key });
-    const response = await fetch('https://www.googleapis.com/youtube/v3/' + path + '?' + query, { cache: 'no-store', signal: AbortSignal.timeout(12000) });
-    if (!response.ok) throw new Error('YouTube playlist check failed');
-    const body = await response.json();
-    if (!Array.isArray(body.items)) throw new Error('Unexpected playlist response');
-    return body;
-  }
-
-  async function publishedPlaylistItems(playlistId, key) {
-    const ids = new Set();
-    let pageToken;
-    do {
-      const page = await playlistApi('playlistItems', { part: 'contentDetails', maxResults: '50', playlistId, ...(pageToken ? { pageToken } : {}) }, key);
-      page.items.forEach(it => { if (it.contentDetails?.videoId) ids.add(it.contentDetails.videoId); });
-      pageToken = page.nextPageToken;
-    } while (pageToken);
-    const allIds = [...ids];
-    const videos = [];
-    for (let i = 0; i < allIds.length; i += 50) {
-      const page = await playlistApi('videos', { part: 'snippet,status', id: allIds.slice(i, i + 50).join(',') }, key);
-      videos.push(...page.items.filter(isPublishedVideo));
-    }
-    videos.sort((x, y) => Date.parse(y.snippet.publishedAt) - Date.parse(x.snippet.publishedAt));
-    const thumbs = videos[0]?.snippet?.thumbnails || {};
-    return { count: videos.length, thumb: (thumbs.maxres || thumbs.high || thumbs.medium || thumbs.default || {}).url || '' };
-  }
-
-  // Never render an empty playlist or an unverified fallback card. On partial
-  // failures keep the playlists we did verify and show a neutral status.
+  /* Counts and covers come from data/playlists.json, written by the hourly sync;
+     the config keeps a saved fallback for the first load or a missing file. */
   async function loadPlaylists() {
     if (!$('#playlistGrid')) return;
     const configured = cfg.playlists || [];
-    const counted = await Promise.allSettled(configured.map(async (p) => ({
-      ...p, ...await publishedPlaylistItems(p.id, channel.apiKey || '')
-    })));
-    state.playlists = counted.flatMap(r => r.status === 'fulfilled' && r.value.count > 0 ? [r.value] : []);
-    state.playlistsLive = counted.every(r => r.status === 'fulfilled');
+    let counts = null;
+    try {
+      const res = await fetch("data/playlists.json", { cache: "no-store" });
+      if (res.ok) counts = (await res.json()).playlists || null;
+    } catch (e) { /* the saved numbers below still render */ }
+    state.playlists = configured.map((p) => {
+      const live = counts && counts[p.id];
+      const saved = p.fallback || {};
+      const count = live ? Number(live.count || 0) : Number(saved.count || 0);
+      const thumb = (live && live.thumb) || saved.thumb || "";
+      return { ...p, count, thumb };
+    }).filter((p) => p.count > 0);
+    state.playlistsLive = !!counts;
     renderPlaylists();
   }
 
@@ -866,11 +788,7 @@
     if (total) total.textContent = fullNum(state.playlists.length) + ' ' + t('playlistsLabel', 'PLAYLISTS');
     const status = $('#playlistStatus');
     const empty = $('#playlistEmpty');
-    if (status) {
-      status.hidden = !state.playlists.length;
-      status.textContent = state.playlistsLive ? t('playlistsLiveNote', 'Counts and covers load live from the channel.') : '';
-      if (!state.playlistsLive) status.hidden = true;
-    }
+    if (status) { status.hidden = true; status.textContent = ''; }
     if (empty) {
       empty.hidden = state.playlists.length > 0;
       empty.textContent = t('playlistsEmpty', 'Playlists could not be read right now. Open the channel on YouTube.');
@@ -935,10 +853,9 @@
       location.assign(url.href);
     });
     renderStats();
-    await loadYouTube();
-    /* always read the synced feed: it carries the length type, the dates and
-       any upload the playlist call has not listed yet */
+    /* one source for the page: the synced feed. No YouTube call from the browser. */
     await loadFeed();
+    renderStats();
     renderSocials();
     renderBest();
     initHeroLoop();

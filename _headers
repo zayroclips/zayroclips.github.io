@@ -1,0 +1,7 @@
+# Cloudflare Pages headers. Data files are rebuilt by the hourly sync, so they
+# may be cached briefly; everything else keeps the default revalidation.
+/data/videos.json
+  Cache-Control: public, max-age=600
+
+/data/playlists.json
+  Cache-Control: public, max-age=600
