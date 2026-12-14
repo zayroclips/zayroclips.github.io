@@ -49,7 +49,7 @@ function cardHtml(v) {
 /* The live feed first; if it is missing or broken in a deploy, the snapshot the
    upload sync keeps next to it, so a page never renders an empty library. */
 async function readFeed(context, url) {
-  for (const path of ['/data/videos.json', '/data/videos-snapshot.json']) {
+  for (const path of ['/data/videos.json', '/assets/videos-snapshot.json']) {
     try {
       const r = await context.env.ASSETS.fetch(new Request(new URL(path, url.origin)));
       if (!r.ok) continue;

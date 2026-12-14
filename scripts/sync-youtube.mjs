@@ -270,7 +270,7 @@ await mkdir(new URL("../data/", import.meta.url), { recursive: true });
 await writeFile(file, writtenFile);
 /* Same bytes next to the feed: the page falls back to this copy if the live
    file is ever missing from a deploy, so the library is never empty. */
-await writeFile(new URL("../data/videos-snapshot.json", import.meta.url), writtenFile);
+await writeFile(new URL("../assets/videos-snapshot.json", import.meta.url), writtenFile);
 if (playlistsMoved) {
   await writeFile(playlistsFile, nextPlaylists);
 }
@@ -308,7 +308,7 @@ if (process.env.GITHUB_ACTIONS === 'true') {
   const cwd = fileURLToPath(new URL('../', import.meta.url));
   const git = (...args) => execFileSync('git', args, { cwd, encoding: 'utf8' }).trim();
   if (git('rev-parse', '--is-shallow-repository') === 'true') git('fetch', '--unshallow', 'origin');
-  git('add', '--', 'data/videos.json', 'data/videos-snapshot.json', 'data/playlists.json', 'office/channel-stats.json');
+  git('add', '--', 'data/videos.json', 'assets/videos-snapshot.json', 'data/playlists.json', 'office/channel-stats.json');
   execFileSync(process.execPath, ['scripts/update-sitemap.mjs', '--staged'], { cwd, stdio: 'inherit' });
   git('add', '--', 'sitemap.xml');
 }

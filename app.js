@@ -244,7 +244,7 @@
     let res = null;
     /* data/videos-snapshot.json is the copy the upload sync commits beside the
        live feed; if the live one is missing or broken the page still has clips. */
-    for (const source of ["data/videos.json", "data/videos-snapshot.json"]) {
+    for (const source of ["data/videos.json", "assets/videos-snapshot.json"]) {
       for (let attempt = 0; attempt < 2 && !res; attempt++) {
         try {
           const r = await fetch(source, { cache: "no-store" });
