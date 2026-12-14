@@ -74,21 +74,34 @@ for (const old of existing.videos || []) {
 // Do not introduce an unrestricted CI key or print the public key in logs.
 const key = (await readFile(new URL('../config.js', import.meta.url), 'utf8')).match(/apiKey\s*:\s*["']([^"']+)["']/)?.[1];
 if (!key) throw new Error("Public YouTube API configuration missing; keeping the existing file.");
-const merged = await retainPublicUploads(candidates, channelId, async (ids) => {
-  const url = new URL('https://www.googleapis.com/youtube/v3/videos');
-  url.search = new URLSearchParams({ part: 'snippet,status,contentDetails', fields: 'kind,items(id,snippet(channelId,title,publishedAt),status(privacyStatus),contentDetails(duration))', id: ids.join(','), key });
-  let response;
-  for (let attempt = 0; attempt < 3; attempt++) {
-    response = await fetch(url, { signal: AbortSignal.timeout(15000), headers: { referer: 'https://zayroclips.github.io/' } }).catch(() => null);
-    if (response && response.status < 500 && response.status !== 429) break;
-    if (attempt < 2) await new Promise((r) => setTimeout(r, (attempt + 1) * 1000));
-  }
-  if (!response?.ok) throw new Error(`YouTube status check failed (${response?.status || 'network'}); keeping the existing file.`);
-  const body = await response.json();
-  if (body.kind !== 'youtube#videoListResponse') throw new Error('Unexpected YouTube status response; keeping the existing file.');
-  // YouTube can omit the items field when the list is empty and fields is set.
-  return body.items ?? [];
-});
+let merged;
+try {
+  merged = await retainPublicUploads(candidates, channelId, async (ids) => {
+    const url = new URL('https://www.googleapis.com/youtube/v3/videos');
+    url.search = new URLSearchParams({ part: 'snippet,status,contentDetails', fields: 'kind,items(id,snippet(channelId,title,publishedAt),status(privacyStatus),contentDetails(duration))', id: ids.join(','), key });
+    let response;
+    for (let attempt = 0; attempt < 3; attempt++) {
+      response = await fetch(url, { signal: AbortSignal.timeout(15000), headers: { referer: 'https://zayroclips.github.io/' } }).catch(() => null);
+      if (response && response.status < 500 && response.status !== 429) break;
+      if (attempt < 2) await new Promise((r) => setTimeout(r, (attempt + 1) * 1000));
+    }
+    if (!response?.ok) throw new Error(`YouTube status check failed (${response?.status || 'network'}); keeping the existing file.`);
+    const body = await response.json();
+    if (body.kind !== 'youtube#videoListResponse') throw new Error('Unexpected YouTube status response; keeping the existing file.');
+    // YouTube can omit the items field when the list is empty and fields is set.
+    return body.items ?? [];
+  });
+} catch (e) {
+  /* A quota-exhausted key (HTTP 403) must not freeze the feed. YouTube's uploads
+     feed only lists public uploads, so keep the archive as it is and add what RSS
+     just showed; the next successful check prunes anything that went private. */
+  const freshIds = new Set(fresh.map((v) => v.videoId));
+  /* keep the record we already published for known videos (its date format,
+     views and duration), and take RSS as-is only for the new ones */
+  merged = candidates.map((v) => previous.get(v.videoId) || v)
+    .filter((v) => previous.has(v.videoId) || freshIds.has(v.videoId));
+  console.warn(`public-status check failed (${e.message}); kept the archive and trusted RSS for ${merged.length} videos`);
+}
 merged.sort((a, b) => Date.parse(b.publishedAt || 0) - Date.parse(a.publishedAt || 0));
 
 /* Length decides the label. YouTube Shorts top out at three minutes, so
