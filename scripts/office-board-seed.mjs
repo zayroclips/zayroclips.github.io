@@ -44,18 +44,24 @@ const dec = crypto.createDecipheriv('aes-256-gcm', outerKey, IV);
 dec.setAuthTag(CT.subarray(CT.length-16));
 let inner = Buffer.concat([dec.update(CT.subarray(0, CT.length-16)), dec.final()]).toString('utf8');
 
+const innerBefore = inner;
 const V_RE = /var V = "[^"]*";/;
 const S_RE = /var SEED_TASKS = \[[\s\S]*?\];\n/;
 if (!V_RE.test(inner) || !S_RE.test(inner)) {
   console.error('بلوك الدمج مش موجود جوه الـinner — شغّل scripts/office-board-merge-install.mjs الأول.');
   process.exit(1);
 }
+/* نص الحالة الفاضية: «لسه» بتوحي إن حاجة بايظة — نقول مدة واضحة. */
+inner = inner.split('مفيش أنشطة مسجلة لسه.').join('مفيش نشاط في آخر ٢٤ ساعة.');
+inner = inner.split('"مفيش أنشطة مسجلة لسه.": "No activity recorded yet."').join('"مفيش نشاط في آخر ٢٤ ساعة.": "No activity in the last 24 hours."');
+
 const before = inner.match(V_RE)[0];
 inner = inner.replace(V_RE, `var V = ${JSON.stringify(version)};`);
 inner = inner.replace(S_RE, `var SEED_TASKS = ${JSON.stringify(tasks)};\n`);
-const changed = before !== `var V = ${JSON.stringify(version)};`;
+const versionChanged = before !== `var V = ${JSON.stringify(version)};`;
+const changed = versionChanged || inner !== innerBefore;
 
-console.log(JSON.stringify({ version, tasks: tasks.length, open: tasks.filter(t => t.status !== 'done').length, changed, dry }, null, 1));
+console.log(JSON.stringify({ version, tasks: tasks.length, open: tasks.filter(t => t.status !== 'done').length, versionChanged, innerChanged: inner !== innerBefore, changed, dry }, null, 1));
 if (!changed || dry) process.exit(0);
 
 const iv2 = crypto.randomBytes(12);

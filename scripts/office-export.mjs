@@ -167,6 +167,17 @@ if (process.argv.includes('--board')) {
   }
   db.tasks = out;
   db.updated_at = now;
+
+  /* بانل «آخر الأنشطة» بيقرا من activity جوه الداتابيز — بنملاها من نفس فيد الأنشطة
+     اللي الشريط بيقرا منه، من غير تكرار (مفتاح التسجيل: الوقت + النص). */
+  try {
+    const live = JSON.parse(decrypt('office/live.enc').toString('utf8'));
+    const seen = new Set((db.activity || []).map((a) => String(a.at) + '|' + String(a.text)));
+    const add = (live.events || []).slice(0, 12).filter((e) => e && e.ts && e.text && !seen.has(String(e.ts) + '|' + String(e.text)))
+      .map((e) => ({ at: e.ts, text: e.text, by: e.by || e.actor || '', kind: e.kind || 'note' }));
+    if (add.length) db.activity = add.concat(db.activity || []).slice(0, 30);
+  } catch (e) { console.error('تحذير: activity مش اتملت — ' + e.message); }
+
   encryptTo('office/office-db.enc', db);
   wrote.push({ file: 'office/office-db.enc', tasks: out.length, open: out.filter((t) => t.status !== 'done').length, created, kept, closed });
 
