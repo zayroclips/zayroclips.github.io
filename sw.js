@@ -4,7 +4,7 @@
      can never be pinned to an old copy of app.js or config.js;
    - images are cache-first (they never change under the same name);
    - the cache name carries a version, and activation deletes every other cache. */
-const VERSION = "2026-12-14-v99-21";
+const VERSION = "2026-12-14-v99-22";
 const CACHE = "zayro-clips-" + VERSION;
 const CORE = [
   "./", "./index.html", "./videos.html", "./playlists.html", "./games.html", "./blog.html",
@@ -48,7 +48,8 @@ self.addEventListener("fetch", (event) => {
   }
 
   const isDoc = req.mode === "navigate" || (req.headers.get("accept") || "").includes("text/html");
-  const isCode = /\.(js|css|json|webmanifest)$/.test(url.pathname);
+  /* .enc هي بيانات المكتب المشفّرة — لازم network-first زي أي بيانات، وإلا المكتب يفضل يوري نسخة قديمة. */
+  const isCode = /\.(js|css|json|webmanifest|enc)$/.test(url.pathname);
 
   if (isDoc || isCode) {
     event.respondWith((async () => {
