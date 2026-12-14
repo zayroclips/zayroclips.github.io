@@ -124,9 +124,10 @@ const nextPeople = team.map((m, i) => {
 });
 /* رئيس القسم: اللي كان معلّم قبل كده بيفضل، وبس لو لسه في نفس القسم */
 const oldHeadById = new Map(oldPeople.filter((p) => p.head).map((p) => [p.id, true]));
-const HEAD_EXTRA = new Set(['أولجا']);   /* رؤساء جداد لسه مالهمش سجل قديم */
+/* رؤساء الأقسام: قايمة واحدة واضحة — أي حد برّاها بيتشال منه العلم */
+const HEADS = new Set(['رفعت', 'رامي', 'هالة', 'ايلينا', 'أولجا']);
 nextPeople.forEach((p) => {
-  if (oldHeadById.get(p.id) || HEAD_EXTRA.has(p.name)) p.head = true;
+  if (HEADS.has(p.name) || oldHeadById.get(p.id) && HEADS.has(p.name)) p.head = true;
   else delete p.head;
 });
 
