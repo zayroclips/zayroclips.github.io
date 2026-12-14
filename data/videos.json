@@ -1,14 +1,24 @@
 {
- "updatedAt": "2026-12-14T15:41:54.870Z",
+ "updatedAt": "2026-12-14T16:49:18.694Z",
  "source": "youtube-rss+public-status",
  "channelId": "UCbkBJHqhKCcBPc6uUTTG1fA",
  "channel": {
   "subscribers": 6,
   "views": 10642,
-  "videos": 48
+  "videos": 49
  },
- "statsUpdatedAt": "2026-12-14T15:41:54.866Z",
+ "statsUpdatedAt": "2026-12-14T16:49:18.689Z",
  "videos": [
+  {
+   "videoId": "zeNep7R-z50",
+   "title": "GTA 6 GUIDE #29 | 100% Completion Guide: The Checklist | GTA VI",
+   "game": "GTA VI",
+   "publishedAt": "2026-12-14T16:00:06Z",
+   "thumbnail": "https://i.ytimg.com/vi/zeNep7R-z50/maxresdefault.jpg",
+   "type": "SHORTS",
+   "views": 5,
+   "duration": "PT27S"
+  },
   {
    "videoId": "hpUKyu6VL00",
    "title": "FORTNITE GUIDE #17 | How to Win the Final Circle | FORTNITE",
@@ -16,7 +26,7 @@
    "publishedAt": "2026-12-14T13:00:01Z",
    "thumbnail": "https://i.ytimg.com/vi/hpUKyu6VL00/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 53,
+   "views": 56,
    "duration": "PT28S"
   },
   {
@@ -26,7 +36,7 @@
    "publishedAt": "2026-12-14T09:00:05Z",
    "thumbnail": "https://i.ytimg.com/vi/Lkdtm9GtOds/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 72,
+   "views": 73,
    "duration": "PT31S"
   },
   {
@@ -46,7 +56,7 @@
    "publishedAt": "2026-12-13T20:00:38Z",
    "thumbnail": "https://i.ytimg.com/vi/sVgT2LxyfVs/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 299,
+   "views": 314,
    "duration": "PT27S"
   },
   {
@@ -76,7 +86,7 @@
    "publishedAt": "2026-12-13T16:00:09Z",
    "thumbnail": "https://i.ytimg.com/vi/LLuscZ74QhU/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 88,
+   "views": 113,
    "duration": "PT27S"
   },
   {
@@ -106,7 +116,7 @@
    "publishedAt": "2026-12-13T05:00:27Z",
    "thumbnail": "https://i.ytimg.com/vi/qGKywHAgqUU/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 47,
+   "views": 40,
    "duration": "PT34S"
   },
   {
@@ -126,7 +136,7 @@
    "publishedAt": "2026-12-12T18:00:04Z",
    "thumbnail": "https://i.ytimg.com/vi/foFAMNrKsio/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 475,
+   "views": 474,
    "duration": "PT30S"
   },
   {
@@ -376,7 +386,7 @@
    "publishedAt": "2026-12-07T20:00:15Z",
    "thumbnail": "https://i.ytimg.com/vi/YdzRuWqBk20/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 232,
+   "views": 231,
    "duration": "PT30S"
   },
   {

@@ -10,7 +10,7 @@ window.ZAYRO_CONFIG = {
     instagram: "https://www.instagram.com/zayroclips1/",
     x: "https://x.com/ZayroClips1",
     apiKey: "AIzaSyAbaJvPATFV2CbsUu48vKtPCkDIkAr6E1s", // Referrer-restricted YouTube Data API v3 key (https://zayroclips.github.io/* and https://zayroclips.pages.dev/*).
-    statsFallback: { subscribers: 6, views: 10642, videos: 48, asOf: "2026-12-14T15:41:54.866Z" },
+    statsFallback: { subscribers: 6, views: 10642, videos: 49, asOf: "2026-12-14T16:49:18.689Z" },
     maxVideos: 50
   },
 
