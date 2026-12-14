@@ -21,10 +21,14 @@ OFFICE_PASS='…' node scripts/office-rule-banner.mjs
 | `office-tasks-stack.mjs` | يخلّي أقسام صفحة المهام فوق بعض بعرض كامل بدل ما كانت جنب بعض (v67). | مرة واحدة بعد `office-tasks-view-sections.mjs`. |
 | `office-3d-outfits.mjs` | يوزّع بدلات 3D: 17 لون مختلف + بادج القسم على الصدر (v62). | لما البدلات أو ألوان الأقسام تتغيّر. |
 | `office-shrink-labels.mjs` | يصغّر ليفلات أسماء المكاتب في مشهد 3D (v61). | لما الليفلات تخرج بره الكادر. |
+| `office-export.mjs` | خط التصدير الواحد: ياخد تصدير المهام (`tools todos query --json`) ويكتب `office/tasks-live.enc` + سطر في `office/live.enc`، ويبني `office/reports.enc` من `data/reports_src.json` لو موجود. `--check` بيطبع عمر كل ملف بيانات ويخرج بكود 1 لو أي ملف أقدم من حده. | كل يوم قبل تقرير ١٠ص/١٠م، وقبل أي نشر للمكتب. |
 | `office-live-sync.mjs` | يخلّي `office/live.enc` المنشور متساوي مع المصدر `live.json` جوه `src.enc`. | بعد أي بناء كامل للصفحة. |
 | `office-reports.mjs` | يبني `office/reports.enc` من المصدر الثنائي اللغة ويرفض أي تقرير ناقص إنجليزي. | مع كل تقرير جديد. |
 | `office-footer-telegram.mjs` | يحط لينك قناة تيليجرام (`t.me/zayroclips`) في فوتر المكتب بنفس شكل لينكات الموقع الرئيسي، في الـ inner + `src.enc`، وبيرفع نسخة الـ sw. | مرة واحدة، أو لو الفوتر اتغيّر. |
 | `office-channel-stats-inline.mjs` | ينسخ سكريبت أرقام القناة من قشرة `office/index.html` جوه الـ inner المشفّر + `office-src/migrated/channel-stats.js`، عشان ما يضيعش لو القشرة اتبنت من جديد. | بعد أي تغيير في السكريبت ده. |
+
+## كروت أرقام القناة
+`office-src/channel-stats.js` هو مصدر السكريبت اللي بيرسم كروت (المشتركون/المشاهدات/الفيديوهات) في لوحة المكتب، وبيقرا `office/channel-stats.json` اللي بيتكتب من سكربت مزامنة يوتيوب. النسخة الشغالة متحقونة في آخر `office/index.html`.
 
 ## عام
 | السكربت | بيعمل إيه | إمتى يتشغّل |

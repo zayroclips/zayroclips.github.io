@@ -1,0 +1,138 @@
+#!/usr/bin/env node
+/* office-export — خط التصدير الواحد لبيانات المكتب المشفّرة.
+
+   بياخد مصدر واحد لكل نوع بيانات، ويتحقق منه، ويكتب ملفات .enc اللي المكتب
+   بيقراها بعد الدخول. لو المصدر ناقص أو قديم، بيرفض ويكتب السبب — مش بيكتب
+   صفر ولا بيسيب رقم قديم يعدّي.
+
+   الاستخدام:
+     node scripts/office-export.mjs --todos /tmp/todos.json
+     node scripts/office-export.mjs --todos /tmp/todos.json --reports data/reports_src.json
+     node scripts/office-export.mjs --check
+
+   --todos   ملف تصدير المهام. يقبل شكل `tools todos query --json`
+             ({todos:[{title, owner, ...}]}) أو الشكل الصريح
+             ({updated_at, todos:[{title, section, owner}]}).
+   --reports مصدر التقارير (نفس شكل reports_src.json) — بيتبني بـ office-reports.mjs.
+   --check   ميعملش كتابة: بيطبع عمر كل ملف بيانات ويخرج بكود 1 لو أي ملف أقدم من حده.
+
+   الباسورد: OFFICE_PASS أو ملف الفولت (OFFICE_PASS_FILE).
+*/
+import fs from 'node:fs';
+import crypto from 'node:crypto';
+import { execFileSync } from 'node:child_process';
+
+const PASS_FILE = process.env.OFFICE_PASS_FILE || '/home/sandbox/.vault/zayroclips-github-io-office-72c7a4/password';
+const pw = process.env.OFFICE_PASS || fs.readFileSync(PASS_FILE, 'utf8').trim();
+
+const arg = (name) => { const i = process.argv.indexOf(name); return i > -1 ? process.argv[i + 1] : null; };
+const check = process.argv.includes('--check');
+const todosPath = arg('--todos');
+const reportsPath = arg('--reports') || (fs.existsSync('data/reports_src.json') ? 'data/reports_src.json' : null);
+
+const outer = fs.readFileSync('office/index.html', 'utf8');
+const SALT = Buffer.from(/SALT=B\("([^"]+)"\)/.exec(outer)[1], 'base64');
+const ITER = Number(/ITER=(\d+)/.exec(outer)[1]);
+const outerKey = crypto.pbkdf2Sync(pw, SALT, ITER, 32, 'sha256');
+
+function decrypt(file) {
+  const env = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const key = (env.salt && env.iter)
+    ? crypto.pbkdf2Sync(pw, Buffer.from(env.salt, 'base64'), env.iter, 32, 'sha256')
+    : outerKey;
+  const d = crypto.createDecipheriv('aes-256-gcm', key, Buffer.from(env.iv, 'base64'));
+  const ct = Buffer.from(env.ct, 'base64');
+  d.setAuthTag(ct.subarray(ct.length - 16));
+  return Buffer.concat([d.update(ct.subarray(0, ct.length - 16)), d.final()]);
+}
+function encryptTo(file, payload) {
+  const iv = crypto.randomBytes(12);
+  const c = crypto.createCipheriv('aes-256-gcm', outerKey, iv);
+  const ct = Buffer.concat([c.update(Buffer.from(JSON.stringify(payload), 'utf8')), c.final(), c.getAuthTag()]);
+  fs.writeFileSync(file + '.tmp', JSON.stringify({ iv: iv.toString('base64'), ct: ct.toString('base64') }));
+  fs.renameSync(file + '.tmp', file);
+}
+const ageHours = (iso) => { const t = Date.parse(iso); return Number.isFinite(t) ? Math.round((Date.now() - t) / 36e5) : null; };
+
+/* ---------- فحص الطزاجة ---------- */
+if (check) {
+  const rows = [];
+  const read = (file, limit) => {
+    try {
+      const j = JSON.parse(decrypt(file).toString('utf8'));
+      const stamp = j.updated_at || j.updatedAt || null;
+      const age = stamp ? ageHours(stamp) : null;
+      const detail = file.includes('tasks-live') ? `${(j.todos || []).length} مهمة`
+        : file.includes('reports') ? `أحدث تقرير ${(j.daily && j.daily[0] && j.daily[0].date) || '—'}`
+        : `${(j.events || []).length} حدث`;
+      rows.push({ file, stamp, age, limit, detail, stale: age === null || age > limit });
+    } catch (e) { rows.push({ file, stamp: null, age: null, limit, detail: 'مش مقروء: ' + e.message, stale: true }); }
+  };
+  read('office/tasks-live.enc', 12);
+  read('office/reports.enc', 24);
+  read('office/live.enc', 12);
+  rows.forEach((r) => console.log(`${r.stale ? 'STALE' : 'ok   '} ${r.file.padEnd(22)} عمر ${String(r.age).padStart(4)}س (الحد ${r.limit}س) · ${r.detail}`));
+  if (rows.some((r) => r.stale)) { console.error('فيه ملفات بيانات قديمة — شغّل التصدير.'); process.exit(1); }
+  process.exit(0);
+}
+
+/* ---------- المهام ---------- */
+let wrote = [];
+if (todosPath) {
+  const raw = JSON.parse(fs.readFileSync(todosPath, 'utf8'));
+  const list = Array.isArray(raw.todos) ? raw.todos : (Array.isArray(raw) ? raw : null);
+  if (!list || !list.length) throw new Error('ملف المهام فاضي أو مش بالتنسيق المتوقع');
+
+  /* الأقسام بتتحفظ بالعنوان من الملف المنشور، عشان التصدير اليومي ميعيدش تصنيف الشغل. */
+  const sectionByTitle = new Map();
+  try {
+    const old = JSON.parse(decrypt('office/tasks-live.enc').toString('utf8'));
+    (old.todos || []).forEach((t) => { if (t.title && t.section) sectionByTitle.set(t.title, t.section.replace(/\s*\/\s*General$/, '')); });
+  } catch (e) { /* أول تصدير: مفيش ملف سابق */ }
+
+  const bad = [];
+  const todos = list.map((t) => {
+    const title = String(t.title || '').trim();
+    const owner = t.owner === 'user' ? 'user' : t.owner === 'agent' ? 'agent' : null;
+    if (!title || !owner) { bad.push(JSON.stringify(t).slice(0, 80)); return null; }
+    const section = String(t.section || sectionByTitle.get(title) || 'عام').trim();
+    return { title, section, status: 'open', needsYou: owner === 'user' };
+  }).filter(Boolean);
+  if (bad.length) throw new Error('مهام مرفوضة (عنوان أو مسؤول ناقص):\n  ' + bad.join('\n  '));
+
+  const updatedAt = raw.updated_at || raw.updatedAt || new Date().toISOString();
+  encryptTo('office/tasks-live.enc', { updated_at: updatedAt, todos });
+
+  /* شريط الأنشطة بياخد سطر حقيقي مع كل تصدير، بدل ما يقف عند آخر حدث قديم. */
+  try {
+    const live = JSON.parse(decrypt('office/live.enc').toString('utf8'));
+    const events = Array.isArray(live.events) ? live.events : [];
+    const needsYou = todos.filter((t) => t.needsYou).length;
+    events.unshift({
+      ts: new Date().toISOString(),
+      actor: 'عبده',
+      kind: 'export',
+      text: `تحديث مهام المكتب — ${todos.length} مهمة مفتوحة · ${needsYou} مستنية المالك`,
+      ref: '',
+      by: 'عبده'
+    });
+    encryptTo('office/live.enc', { updated_at: new Date().toISOString(), events: events.slice(0, 200) });
+    wrote.push({ file: 'office/live.enc', events: Math.min(events.length, 200) });
+  } catch (e) { console.error('تحذير: live.enc مش اتحدّث — ' + e.message); }
+
+  const sections = [...new Set(todos.map((t) => t.section))];
+  wrote.push({ file: 'office/tasks-live.enc', todos: todos.length, needsYou: todos.filter((t) => t.needsUser || t.needsYou).length, sections });
+}
+
+/* ---------- التقارير ---------- */
+if (reportsPath) {
+  if (!fs.existsSync(reportsPath)) throw new Error('مصدر التقارير مش موجود: ' + reportsPath);
+  execFileSync(process.execPath, ['scripts/office-reports.mjs', '--file', reportsPath], { stdio: 'inherit', env: process.env });
+  wrote.push({ file: 'office/reports.enc', from: reportsPath });
+}
+
+if (!wrote.length) {
+  console.error('مفيش مصدر اتحدد. استخدم --todos و/أو --reports، أو --check لفحص الطزاجة.');
+  process.exit(2);
+}
+console.log(JSON.stringify({ ok: true, wrote }, null, 1));
