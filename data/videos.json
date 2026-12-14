@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-14T14:07:52.346Z",
+ "updatedAt": "2026-12-14T14:35:38.855Z",
  "source": "youtube-rss+public-status",
  "channelId": "UCbkBJHqhKCcBPc6uUTTG1fA",
  "channel": {
@@ -7,7 +7,7 @@
   "views": 10642,
   "videos": 48
  },
- "statsUpdatedAt": "2026-12-14T14:07:52.346Z",
+ "statsUpdatedAt": "2026-12-14T14:35:38.850Z",
  "videos": [
   {
    "videoId": "hpUKyu6VL00",
@@ -46,7 +46,7 @@
    "publishedAt": "2026-12-13T20:00:38Z",
    "thumbnail": "https://i.ytimg.com/vi/sVgT2LxyfVs/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 245,
+   "views": 258,
    "duration": "PT27S"
   },
   {
@@ -66,7 +66,7 @@
    "publishedAt": "2026-12-13T18:00:16Z",
    "thumbnail": "https://i.ytimg.com/vi/Wa28JJ7CtRM/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 629,
+   "views": 633,
    "duration": "PT29S"
   },
   {
@@ -76,7 +76,7 @@
    "publishedAt": "2026-12-13T16:00:09Z",
    "thumbnail": "https://i.ytimg.com/vi/LLuscZ74QhU/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 78,
+   "views": 79,
    "duration": "PT27S"
   },
   {
@@ -86,7 +86,7 @@
    "publishedAt": "2026-12-13T13:00:51Z",
    "thumbnail": "https://i.ytimg.com/vi/GEQhoaEnhdI/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 43,
+   "views": 42,
    "duration": "PT33S"
   },
   {
@@ -106,7 +106,7 @@
    "publishedAt": "2026-12-13T05:00:27Z",
    "thumbnail": "https://i.ytimg.com/vi/qGKywHAgqUU/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 41,
+   "views": 40,
    "duration": "PT34S"
   },
   {
@@ -116,7 +116,7 @@
    "publishedAt": "2026-12-12T20:00:20Z",
    "thumbnail": "https://i.ytimg.com/vi/GDFkQ9fdfcE/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 306,
+   "views": 307,
    "duration": "PT33S"
   },
   {
@@ -141,7 +141,7 @@
   },
   {
    "videoId": "cuOPhAVu91g",
-   "title": "FORTNITE GUIDE  #11  Fortnite: Why High Ground Wins You Fights",
+   "title": "FORTNITE GUIDE #11 | Why High Ground Wins You Fights | FORTNITE",
    "game": "Fortnite",
    "publishedAt": "2026-12-12T09:00:36Z",
    "thumbnail": "https://i.ytimg.com/vi/cuOPhAVu91g/maxresdefault.jpg",
