@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-14T08:55:00+02:00",
+ "updated_at": "2026-12-14T15:15:00+02:00",
  "note_ar": "مصدر تقارير الفريق وأرقام السوشيال. أي رقم هنا محطوط بتاريخه ومصدره — الأرقام اللي مش لايف بتفضل بتاريخ آخر تحقق.",
  "note_en": "Source for team reports and social numbers. Every number carries its date and source; numbers that are not live stay at their last verified date.",
  "team": [
@@ -11,7 +11,9 @@
    "status": "owner",
    "note_ar": "بيوافق على التغييرات الكبيرة والوعود الجديدة.",
    "note_en": "Approves big changes and new promises.",
-   "as_of": "2026-12-11"
+   "as_of": "2026-12-11",
+   "dept_ar": "الإدارة",
+   "dept_en": "Management"
   },
   {
    "name": "عبده",
@@ -21,7 +23,9 @@
    "status": "working",
    "note_ar": "مكتب الشركة: مصادر التقارير والمهام بقت في الريبو، والتصدير بيتشغّل في جولته اليومية ١١ص.",
    "note_en": "Company office: report and task sources now live in the repo, and the export runs in his daily 11 AM round.",
-   "as_of": "2026-12-14"
+   "as_of": "2026-12-14",
+   "dept_ar": "تكنولوجيا المعلومات",
+   "dept_en": "IT"
   },
   {
    "name": "يوسف",
@@ -31,7 +35,9 @@
    "status": "working",
    "note_ar": "الموقع والتليجرام: الموقع ٤٦ مدخل وآخر تحديث ٨:٣٣ص · تليجرام بوست واحد النهاردة بفجوة ٦ دقايق و٣٦ ثانية.",
    "note_en": "Site and Telegram: the site has 46 entries, updated 8:33 AM · Telegram had one post today with a 6m36s gap.",
-   "as_of": "2026-12-14"
+   "as_of": "2026-12-14",
+   "dept_ar": "النشر والتوزيع",
+   "dept_en": "Publishing"
   },
   {
    "name": "محمود",
@@ -41,7 +47,9 @@
    "status": "working",
    "note_ar": "بوابة الكوفر: ١٥ كوفر مقبول من ١٥ · سجل الـ٤٨ ساعة جاهز وأول صفوفه الليلة · تقرير ١٠ص اتكتب.",
    "note_en": "Cover gate: 15 of 15 covers accepted · the 48-hour log is ready and its first rows land tonight · the 10 AM report is written.",
-   "as_of": "2026-12-14"
+   "as_of": "2026-12-14",
+   "dept_ar": "الجودة والمراجعة",
+   "dept_en": "QA & Review"
   },
   {
    "name": "سامح",
@@ -51,7 +59,9 @@
    "status": "working",
    "note_ar": "b319 لايف (بناء ١٤/١٢ ٤:١٠ص).",
    "note_en": "b319 live (14 Dec 4:10 AM build).",
-   "as_of": "2026-12-14"
+   "as_of": "2026-12-14",
+   "dept_ar": "التطوير",
+   "dept_en": "Development"
   },
   {
    "name": "صوفيا",
@@ -61,7 +71,9 @@
    "status": "idle",
    "note_ar": "قاموس 521 نص و42 تصحيح عربي اتسلّموا.",
    "note_en": "521-string dictionary and 42 Arabic corrections delivered.",
-   "as_of": "2026-12-11"
+   "as_of": "2026-12-11",
+   "dept_ar": "التدقيق اللغوي والعلاقات العامة",
+   "dept_en": "Language & PR"
   },
   {
    "name": "الشاعر",
@@ -71,17 +83,21 @@
    "status": "idle",
    "note_ar": "خطة المنتجات والقرارات.",
    "note_en": "Product plan and decisions.",
-   "as_of": "2026-12-10"
+   "as_of": "2026-12-10",
+   "dept_ar": "المنتجات",
+   "dept_en": "Products"
   },
   {
    "name": "رفعت",
    "role_ar": "المنتجات والمحتوى",
    "role_en": "Products and content",
-   "dept": "products",
+   "dept": "video",
    "status": "idle",
    "note_ar": "مفيش شغل جديد في إيده.",
    "note_en": "No new work assigned.",
-   "as_of": "2026-12-10"
+   "as_of": "2026-12-10",
+   "dept_ar": "إنتاج الفيديو",
+   "dept_en": "Video Production"
   },
   {
    "name": "مرتضى",
@@ -91,17 +107,21 @@
    "status": "working",
    "note_ar": "مراجعة الحقوق وإخلاء المسؤولية.",
    "note_en": "Rights review and disclaimers.",
-   "as_of": "2026-12-10"
+   "as_of": "2026-12-10",
+   "dept_ar": "المخاطر والقانوني",
+   "dept_en": "Risk & Legal"
   },
   {
    "name": "سبيد",
    "role_ar": "الإنتاج والمحتوى",
    "role_en": "Content production",
-   "dept": "content",
+   "dept": "video",
    "status": "working",
    "note_ar": "يوتيوب ٤٦ فيديو عام · تيك توك ٤ منشور و٢٦ مجدول (قراءة ١٤/١٢ ٨:٥٠ص).",
    "note_en": "YouTube 46 public videos · TikTok 4 published and 26 scheduled (read 14 Dec 8:50 AM).",
-   "as_of": "2026-12-14"
+   "as_of": "2026-12-14",
+   "dept_ar": "إنتاج الفيديو",
+   "dept_en": "Video Production"
   },
   {
    "name": "كريم",
@@ -111,7 +131,9 @@
    "status": "working",
    "note_ar": "ملف Upwork v5 وعرض التعاون.",
    "note_en": "Upwork profile v5 and the collaboration pitch.",
-   "as_of": "2026-12-11"
+   "as_of": "2026-12-11",
+   "dept_ar": "المبيعات والعملاء",
+   "dept_en": "Sales & Clients"
   },
   {
    "name": "مينا",
@@ -121,7 +143,117 @@
    "status": "working",
    "note_ar": "بتلعب وتختبر كل 10–20 دقيقة.",
    "note_en": "Playing and testing every 10-20 minutes.",
-   "as_of": "2026-12-10"
+   "as_of": "2026-12-10",
+   "dept_ar": "الجودة والمراجعة",
+   "dept_en": "QA & Review"
+  },
+  {
+   "name": "نور",
+   "role_ar": "مترجمة",
+   "role_en": "Translator",
+   "dept": "translation",
+   "dept_ar": "الترجمة",
+   "dept_en": "Translation",
+   "status": "working",
+   "note_ar": "ترجمة كل نص بينشر عربي وإنجليزي قبل النشر.",
+   "note_en": "Translates every text published in Arabic and English before release.",
+   "as_of": "2026-12-14"
+  },
+  {
+   "name": "رامي",
+   "role_ar": "مصمم",
+   "role_en": "Designer",
+   "dept": "design",
+   "dept_ar": "التصميم",
+   "dept_en": "Design",
+   "status": "working",
+   "note_ar": "الكوفرات والثامبنيل والهوية البصرية لكل المحتوى.",
+   "note_en": "Covers, thumbnails and the visual identity for all content.",
+   "as_of": "2026-12-14"
+  },
+  {
+   "name": "هالة",
+   "role_ar": "التسويق",
+   "role_en": "Marketing",
+   "dept": "marketing",
+   "dept_ar": "التسويق",
+   "dept_en": "Marketing",
+   "status": "working",
+   "note_ar": "خطة التسويق والقنوات والمؤثرين والحملات.",
+   "note_en": "Marketing plan, channels, influencers and campaigns.",
+   "as_of": "2026-12-14"
+  },
+  {
+   "name": "كيرلس",
+   "role_ar": "مسؤول المراجع والمصادر والأرشيف",
+   "role_en": "References, Sources & Archive Officer",
+   "dept": "archive",
+   "dept_ar": "المراجع والمصادر والأرشيف",
+   "dept_en": "References, Sources & Archive",
+   "status": "working",
+   "note_ar": "الأرشيف والمراجع والتراخيص وسجل المخاطر.",
+   "note_en": "Archive, references, licences and the risk log.",
+   "as_of": "2026-12-14"
+  },
+  {
+   "name": "طارق",
+   "role_ar": "الأمن والصلاحيات",
+   "role_en": "Security & Permissions",
+   "dept": "security",
+   "dept_ar": "الأمن والصلاحيات",
+   "dept_en": "Security & Permissions",
+   "status": "idle",
+   "note_ar": "صلاحيات الحسابات والأمان.",
+   "note_en": "Account permissions and security.",
+   "as_of": "2026-12-14"
+  },
+  {
+   "name": "هدى",
+   "role_ar": "التدريب والمهارات",
+   "role_en": "Training & Skills",
+   "dept": "training",
+   "dept_ar": "التدريب والمهارات",
+   "dept_en": "Training & Skills",
+   "status": "idle",
+   "note_ar": "تدريب الفريق ومهاراته.",
+   "note_en": "Team training and skills.",
+   "as_of": "2026-12-14"
+  },
+  {
+   "name": "الوكيل",
+   "role_ar": "إدارة وتوزيع الشغل",
+   "role_en": "Operations",
+   "dept": "mgmt",
+   "dept_ar": "الإدارة",
+   "dept_en": "Management",
+   "status": "working",
+   "note_ar": "توزيع الشغل ومتابعة التسليم والتقرير اليومي.",
+   "note_en": "Work distribution, delivery follow-up and the daily report.",
+   "as_of": "2026-12-14"
+  },
+  {
+   "name": "سامح ٦",
+   "role_ar": "مسؤول تطوير",
+   "role_en": "Dev",
+   "dept": "dev",
+   "dept_ar": "التطوير",
+   "dept_en": "Development",
+   "status": "working",
+   "note_ar": "تطوير داخل فريق سامح.",
+   "note_en": "Development inside Sameh's team.",
+   "as_of": "2026-12-14"
+  },
+  {
+   "name": "أمين",
+   "role_ar": "مساعد تنفيذ",
+   "role_en": "Execution Assistant",
+   "dept": "content",
+   "dept_ar": "الإنتاج والمحتوى",
+   "dept_en": "Content",
+   "status": "working",
+   "note_ar": "تنفيذ داخل قسم الإنتاج والمحتوى.",
+   "note_en": "Execution inside the content department.",
+   "as_of": "2026-12-14"
   }
  ],
  "socials": [
