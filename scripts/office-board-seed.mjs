@@ -37,12 +37,31 @@ const tasks = db.tasks || [];
 if (!tasks.length) { console.error('office-db.enc فيه صفر مهام — مش هكتب بذرة فاضية.'); process.exit(1); }
 /* الهاش على الحقول اللي بتفرق فعلًا — لو الـtimestamps بس اللي اتغيرت، النسخة متتحركش. */
 const version = 'board-' + crypto.createHash('sha1')
-  .update(JSON.stringify(tasks.map((t) => [t.id, t.title, t.status, t.dept, t.owner, t.project])))
+  .update(JSON.stringify([tasks.map((t) => [t.id, t.title, t.status, t.dept, t.owner, t.project]), (db.activity || []).slice(0, 12).map((a) => [a.at, a.text])]))
   .digest('hex').slice(0, 10);
 
 const dec = crypto.createDecipheriv('aes-256-gcm', outerKey, IV);
 dec.setAuthTag(CT.subarray(CT.length-16));
 let inner = Buffer.concat([dec.update(CT.subarray(0, CT.length-16)), dec.final()]).toString('utf8');
+
+const activity = (db.activity || []).slice(0, 20);
+const actVersion = 'act-' + crypto.createHash('sha1').update(JSON.stringify(activity.map((a) => [a.at, a.text]))).digest('hex').slice(0, 10);
+const ACT_RE = /<script>\/\* activity-merge \*\/[\s\S]*?<\/script>/;
+const actBlock = '<script>/* activity-merge */\n' +
+  '(function(){var V=' + JSON.stringify(actVersion) + ',K="zayro.office.activity.version";' +
+  'var SEED=' + JSON.stringify(activity) + ';' +
+  'try{if(localStorage.getItem(K)===V)return;}catch(e){return;}' +
+  'var raw=null;try{raw=localStorage.getItem("zayro.office.v1");}catch(e){return;}' +
+  'if(!raw){try{localStorage.setItem(K,V);}catch(e){}return;}' +
+  'var st;try{st=JSON.parse(raw);}catch(e){return;}' +
+  'if(!st||!Array.isArray(st.tasks)){try{localStorage.setItem(K,V);}catch(e){}return;}' +
+  'st.activity=Array.isArray(st.activity)?st.activity:[];' +
+  'var seen={};st.activity.forEach(function(a){if(a&&a.at)seen[a.at+"|"+a.text]=1;});' +
+  'var added=0;SEED.forEach(function(a){if(!a||!a.at)return;if(seen[a.at+"|"+a.text])return;st.activity.push(a);added++;});' +
+  'try{if(added){st.activity.sort(function(a,b){return String(b.at||"").localeCompare(String(a.at||""));});st.activity=st.activity.slice(0,30);' +
+  'localStorage.setItem("zayro.office.v1",JSON.stringify(st));}localStorage.setItem(K,V);}catch(e){return;}' +
+  'if(added)location.reload();' +
+  '})();\n<\/script>';
 
 const innerBefore = inner;
 const V_RE = /var V = "[^"]*";/;
@@ -54,6 +73,9 @@ if (!V_RE.test(inner) || !S_RE.test(inner)) {
 /* نص الحالة الفاضية: «لسه» بتوحي إن حاجة بايظة — نقول مدة واضحة. */
 inner = inner.split('مفيش أنشطة مسجلة لسه.').join('مفيش نشاط في آخر ٢٤ ساعة.');
 inner = inner.split('"مفيش أنشطة مسجلة لسه.": "No activity recorded yet."').join('"مفيش نشاط في آخر ٢٤ ساعة.": "No activity in the last 24 hours."');
+
+if (ACT_RE.test(inner)) inner = inner.replace(ACT_RE, actBlock);
+else { const bc = inner.lastIndexOf('</body>'); inner = bc < 0 ? inner + actBlock : inner.slice(0, bc) + actBlock + inner.slice(bc); }
 
 const before = inner.match(V_RE)[0];
 inner = inner.replace(V_RE, `var V = ${JSON.stringify(version)};`);
