@@ -1,7 +1,12 @@
 {
- "updatedAt": "2026-12-13T20:12:33.215Z",
+ "updatedAt": "2026-12-14T03:30:32.117Z",
  "source": "youtube-rss+public-status",
  "channelId": "UCbkBJHqhKCcBPc6uUTTG1fA",
+ "channel": {
+  "subscribers": 6,
+  "views": 10642,
+  "videos": 45
+ },
  "videos": [
   {
    "videoId": "sVgT2LxyfVs",
