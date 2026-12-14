@@ -46,6 +46,27 @@ function cardHtml(v) {
     + '<a href="https://www.youtube.com/watch?v=' + esc(id) + '" target="_blank" rel="noopener">YOUTUBE ↗</a></span>'
     + '</span></article>';
 }
+/* When the feed is missing, broken or empty, the numbers must still be there for
+   a crawler or a browser with JavaScript off. config.js already carries the
+   last set of numbers the upload sync wrote, so read that and render it. */
+async function readStatsFallback(context, url) {
+  try {
+    const r = await context.env.ASSETS.fetch(new Request(new URL('/config.js', url.origin)));
+    if (!r.ok) return null;
+    const src = await r.text();
+    const block = src.match(/statsFallback:\s*\{([^}]*)\}/);
+    if (!block) return null;
+    const grab = (k) => {
+      const m = block[1].match(new RegExp(k + '\\s*:\\s*"?([^",}]+)"?'));
+      return m ? m[1].trim() : null;
+    };
+    const num = (v) => (v === null || v === 'null' || v === '' ? null : Number(v));
+    const stats = { subscribers: num(grab('subscribers')), views: num(grab('views')), videos: num(grab('videos')) };
+    if (stats.subscribers === null && stats.views === null && stats.videos === null) return null;
+    return { ...stats, asOf: grab('asOf') || null };
+  } catch { return null; }
+}
+
 /* The live feed first; if it is missing or broken in a deploy, the snapshot the
    upload sync keeps next to it, so a page never renders an empty library. */
 async function readFeed(context, url) {
@@ -114,6 +135,11 @@ export const onRequest = async (context) => {
         });
       }
     }
+  }
+  /* No feed numbers (broken, empty or missing file): the saved ones still print. */
+  if (!stats) {
+    const saved = await readStatsFallback(context, url);
+    if (saved) { stats = saved; statsDate = saved.asOf || statsDate; }
   }
   const canonical = urlFor(path, lang);  const alternates = [...LANGS, 'x-default'].map(locale => '<link rel="alternate" hreflang="'+locale+'" href="'+urlFor(path, locale === 'x-default' ? 'en' : locale)+'">').join('\n');
   const rw = new HTMLRewriter()
