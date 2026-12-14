@@ -276,7 +276,8 @@
 
   /* ---------- stats ---------- */
   function renderStats() {
-    const s = state.stats || { ...(cfg.statsFallback || {}), live: false };
+    const saved = (cfg.channel && cfg.channel.statsFallback) || {};
+    const s = state.stats || { ...saved, live: false };
     const set = (k, v) => { const el = $('[data-stat="' + k + '"]'); if (el) el.textContent = v; };
     set("subscribers", s.subscribers === null || s.subscribers === undefined ? "—" : compact(s.subscribers));
     set("views", s.views === undefined ? "—" : compact(s.views));
