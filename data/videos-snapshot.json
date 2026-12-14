@@ -1,14 +1,24 @@
 {
- "updatedAt": "2026-12-14T17:50:34.787Z",
+ "updatedAt": "2026-12-14T18:39:32.395Z",
  "source": "youtube-rss+public-status",
  "channelId": "UCbkBJHqhKCcBPc6uUTTG1fA",
  "channel": {
   "subscribers": 6,
-  "views": 10642,
-  "videos": 49
+  "views": 11070,
+  "videos": 50
  },
- "statsUpdatedAt": "2026-12-14T17:50:34.780Z",
+ "statsUpdatedAt": "2026-12-14T18:39:32.395Z",
  "videos": [
+  {
+   "videoId": "NR32h11gl7c",
+   "title": "GTA 6 GUIDE #30 | Funny Moments: 6 Things Players Found | GTA VI",
+   "game": "GTA VI",
+   "publishedAt": "2026-12-14T18:00:11Z",
+   "thumbnail": "https://i.ytimg.com/vi/NR32h11gl7c/maxresdefault.jpg",
+   "type": "SHORTS",
+   "views": 2,
+   "duration": "PT28S"
+  },
   {
    "videoId": "zeNep7R-z50",
    "title": "GTA 6 GUIDE #29 | 100% Completion Guide: The Checklist | GTA VI",
@@ -16,7 +26,7 @@
    "publishedAt": "2026-12-14T16:00:06Z",
    "thumbnail": "https://i.ytimg.com/vi/zeNep7R-z50/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 56,
+   "views": 120,
    "duration": "PT27S"
   },
   {
@@ -36,7 +46,7 @@
    "publishedAt": "2026-12-14T09:00:05Z",
    "thumbnail": "https://i.ytimg.com/vi/Lkdtm9GtOds/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 101,
+   "views": 96,
    "duration": "PT31S"
   },
   {
@@ -56,7 +66,7 @@
    "publishedAt": "2026-12-13T20:00:38Z",
    "thumbnail": "https://i.ytimg.com/vi/sVgT2LxyfVs/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 311,
+   "views": 314,
    "duration": "PT27S"
   },
   {
@@ -76,7 +86,7 @@
    "publishedAt": "2026-12-13T18:00:16Z",
    "thumbnail": "https://i.ytimg.com/vi/Wa28JJ7CtRM/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 633,
+   "views": 680,
    "duration": "PT29S"
   },
   {
@@ -86,7 +96,7 @@
    "publishedAt": "2026-12-13T16:00:09Z",
    "thumbnail": "https://i.ytimg.com/vi/LLuscZ74QhU/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 113,
+   "views": 104,
    "duration": "PT27S"
   },
   {
@@ -96,7 +106,7 @@
    "publishedAt": "2026-12-13T13:00:51Z",
    "thumbnail": "https://i.ytimg.com/vi/GEQhoaEnhdI/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 42,
+   "views": 48,
    "duration": "PT33S"
   },
   {
@@ -116,7 +126,7 @@
    "publishedAt": "2026-12-13T05:00:27Z",
    "thumbnail": "https://i.ytimg.com/vi/qGKywHAgqUU/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 47,
+   "views": 54,
    "duration": "PT34S"
   },
   {
@@ -126,7 +136,7 @@
    "publishedAt": "2026-12-12T20:00:20Z",
    "thumbnail": "https://i.ytimg.com/vi/GDFkQ9fdfcE/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 321,
+   "views": 322,
    "duration": "PT33S"
   },
   {
@@ -136,7 +146,7 @@
    "publishedAt": "2026-12-12T18:00:04Z",
    "thumbnail": "https://i.ytimg.com/vi/foFAMNrKsio/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 475,
+   "views": 482,
    "duration": "PT30S"
   },
   {
@@ -146,7 +156,7 @@
    "publishedAt": "2026-12-12T16:00:14Z",
    "thumbnail": "https://i.ytimg.com/vi/wnY7DsmybsI/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 315,
+   "views": 321,
    "duration": "PT31S"
   },
   {
@@ -176,7 +186,7 @@
    "publishedAt": "2026-12-12T04:00:04Z",
    "thumbnail": "https://i.ytimg.com/vi/R0gV6Z59KGs/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 41,
+   "views": 42,
    "duration": "PT30S"
   },
   {
@@ -376,7 +386,7 @@
    "publishedAt": "2026-12-08T14:00:14Z",
    "thumbnail": "https://i.ytimg.com/vi/GUHhLx_bqjM/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 56,
+   "views": 58,
    "duration": "PT30S"
   },
   {
@@ -456,7 +466,7 @@
    "publishedAt": "2026-12-05T18:00:28Z",
    "thumbnail": "https://i.ytimg.com/vi/hGjiKWguDUQ/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 969,
+   "views": 971,
    "duration": "PT30S"
   },
   {
@@ -466,12 +476,12 @@
    "publishedAt": "2026-12-05T15:00:37Z",
    "thumbnail": "https://i.ytimg.com/vi/7o-TfIRgQVc/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 1266,
+   "views": 1268,
    "duration": "PT31S"
   },
   {
    "videoId": "I1neQoJojNc",
-   "title": "GTA 6 GUIDE #01 | Everything You Need to Know Before You Play GTA 6",
+   "title": "GTA 6 GUIDE #01 | Everything You Need to Know Before You Play GTA 6 | GTA VI",
    "game": "GTA VI",
    "publishedAt": "2026-12-05T07:34:56Z",
    "thumbnail": "https://i.ytimg.com/vi/I1neQoJojNc/maxresdefault.jpg",
