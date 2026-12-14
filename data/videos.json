@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-14T05:31:14.986Z",
+ "updatedAt": "2026-12-14T06:33:42.486Z",
  "source": "youtube-rss+public-status",
  "channelId": "UCbkBJHqhKCcBPc6uUTTG1fA",
  "channel": {
@@ -7,7 +7,7 @@
   "views": 10642,
   "videos": 46
  },
- "statsUpdatedAt": "2026-12-14T05:31:14.983Z",
+ "statsUpdatedAt": "2026-12-14T06:33:42.483Z",
  "videos": [
   {
    "videoId": "f1Z3_qDykIM",
@@ -26,7 +26,7 @@
    "publishedAt": "2026-12-13T20:00:38Z",
    "thumbnail": "https://i.ytimg.com/vi/sVgT2LxyfVs/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 60,
+   "views": 64,
    "duration": "PT27S"
   },
   {
@@ -96,7 +96,7 @@
    "publishedAt": "2026-12-12T20:00:20Z",
    "thumbnail": "https://i.ytimg.com/vi/GDFkQ9fdfcE/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 300,
+   "views": 301,
    "duration": "PT33S"
   },
   {
@@ -392,12 +392,12 @@
   {
    "videoId": "FIBE9PU2rwA",
    "title": "GTA 6 GUIDE #06 | Map Explained: Every Region of Leonida | GTA VI",
-   "publishedAt": "2026-12-06T18:00:33Z",
-   "thumbnail": "https://i.ytimg.com/vi/FIBE9PU2rwA/hqdefault.jpg",
    "game": "GTA VI",
-   "duration": "PT30S",
+   "publishedAt": "2026-12-06T18:00:33Z",
+   "thumbnail": "https://i.ytimg.com/vi/FIBE9PU2rwA/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 47
+   "views": 47,
+   "duration": "PT30S"
   },
   {
    "videoId": "_FZhZ2BNdmk",

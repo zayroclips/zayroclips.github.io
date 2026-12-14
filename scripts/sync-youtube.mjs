@@ -31,19 +31,74 @@ try {
 } catch (e) { /* first run: no file yet */ }
 const previous = new Map((existing.videos || []).map((v) => [v.videoId, v]));
 
+// This is the site's existing HTTP-referrer-restricted public browser key.
+// Do not introduce an unrestricted CI key or print the public key in logs.
+const key = (await readFile(new URL('../config.js', import.meta.url), 'utf8')).match(/apiKey\s*:\s*["']([^"']+)["']/)?.[1];
+if (!key) throw new Error("Public YouTube API configuration missing; keeping the existing file.");
+
+const apiGet = async (path, params) => {
+  const url = new URL(`https://www.googleapis.com/youtube/v3/${path}`);
+  url.search = new URLSearchParams({ ...params, key });
+  let res;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    res = await fetch(url, { signal: AbortSignal.timeout(15000), headers: { referer: 'https://zayroclips.github.io/' } }).catch(() => null);
+    if (res && res.status < 500 && res.status !== 429) break;
+    if (attempt < 2) await new Promise((r) => setTimeout(r, (attempt + 1) * 1000));
+  }
+  if (!res?.ok) throw new Error(`${path} ${res?.status || 'network'}`);
+  return res.json();
+};
+
+
 let res;
 for (let attempt = 0; attempt < 3; attempt++) {
   res = await fetch(feedUrl, { signal: AbortSignal.timeout(15000), headers: { "user-agent": "ZayroClipsFeedBot/1.0 (+https://zayroclips.github.io/)" } }).catch(() => null);
   if (res && res.status < 500 && res.status !== 429) break;
   if (attempt < 2) await new Promise((r) => setTimeout(r, (attempt + 1) * 1000));
 }
-if (!res) throw new Error("YouTube RSS was unreachable; keeping the existing file.");
-const xml = await res.text();
-if (!res.ok || !xml.includes("<feed") || !xml.includes("youtube.com")) {
-  throw new Error(`YouTube feed was not valid (status ${res.status}); keeping the existing file.`);
-}
+let xml = "";
+if (res?.ok) xml = await res.text();
+const feedOk = !!res?.ok && xml.includes("<feed") && xml.includes("youtube.com");
 
-const fresh = [...xml.matchAll(/<entry>([\s\S]*?)<\/entry>/g)].map(([, entry]) => {
+/* YouTube sometimes answers the public feed with 503 to a given address. The
+   uploads playlist from the Data API carries the same information, so fall back
+   to it rather than freezing the site until the feed behaves again. */
+async function freshFromApi() {
+  const ch = await apiGet('channels', { part: 'contentDetails', id: channelId });
+  const uploads = ch.items?.[0]?.contentDetails?.relatedPlaylists?.uploads;
+  if (!uploads) throw new Error('the channel has no uploads playlist');
+  const entries = [];
+  let pageToken;
+  do {
+    const page = await apiGet('playlistItems', { part: 'contentDetails', maxResults: '50', playlistId: uploads, ...(pageToken ? { pageToken } : {}) });
+    for (const it of page.items || []) if (it.contentDetails?.videoId) entries.push({ id: it.contentDetails.videoId, publishedAt: it.contentDetails.videoPublishedAt || null });
+    pageToken = page.nextPageToken;
+  } while (pageToken && entries.length < 50);
+  const details = new Map();
+  const ids = entries.map((e) => e.id);
+  for (let i = 0; i < ids.length; i += 50) {
+    const page = await apiGet('videos', { part: 'snippet,status,contentDetails', id: ids.slice(i, i + 50).join(',') });
+    for (const it of page.items || []) details.set(it.id, it);
+  }
+  return entries.map(({ id, publishedAt }) => {
+    const item = details.get(id);
+    if (!item || item.status?.privacyStatus !== 'public') return null;
+    const old = previous.get(id) || {};
+    return {
+      videoId: id,
+      title: item.snippet?.title || '',
+      game: old.game || gameFor(`${item.snippet?.title || ''} ${item.snippet?.description || ''}`),
+      publishedAt: item.snippet?.publishedAt || publishedAt,
+      thumbnail: `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`,
+      type: old.type || "SHORTS",
+      views: typeof old.views === "number" ? old.views : null,
+      duration: item.contentDetails?.duration || old.duration
+    };
+  }).filter(Boolean);
+}
+let fresh = [];
+if (feedOk) {
+  fresh = [...xml.matchAll(/<entry>([\s\S]*?)<\/entry>/g)].map(([, entry]) => {
   const tag = (name) => {
     const m = entry.match(new RegExp(`<${name}[^>]*>([\\s\\S]*?)</${name}>`));
     return m ? decode(m[1]) : "";
@@ -63,17 +118,17 @@ const fresh = [...xml.matchAll(/<entry>([\s\S]*?)<\/entry>/g)].map(([, entry]) =
     views: typeof old.views === "number" ? old.views : null
   };
 }).filter((v) => v.videoId);
+} else {
+  console.warn(`YouTube feed unavailable (${res?.status || 'network'}); reading the uploads playlist instead`);
+  fresh = await freshFromApi();
+}
 
-if (!fresh.length) throw new Error("The feed parsed but held no videos; keeping the existing file.");
+if (!fresh.length) throw new Error("Neither the feed nor the uploads playlist returned videos; keeping the existing file.");
 
 const candidates = [...fresh];
 for (const old of existing.videos || []) {
   if (!candidates.some((v) => v.videoId === old.videoId)) candidates.push(old);
 }
-// This is the site's existing HTTP-referrer-restricted public browser key.
-// Do not introduce an unrestricted CI key or print the public key in logs.
-const key = (await readFile(new URL('../config.js', import.meta.url), 'utf8')).match(/apiKey\s*:\s*["']([^"']+)["']/)?.[1];
-if (!key) throw new Error("Public YouTube API configuration missing; keeping the existing file.");
 let merged;
 try {
   merged = await retainPublicUploads(candidates, channelId, async (ids) => {
@@ -120,18 +175,6 @@ for (const v of merged) {
    The public site no longer calls the YouTube API from the browser: this run
    writes everything the pages show into data/videos.json and data/playlists.json.
    One hourly run costs a few quota units instead of three per visitor. */
-const apiGet = async (path, params) => {
-  const url = new URL(`https://www.googleapis.com/youtube/v3/${path}`);
-  url.search = new URLSearchParams({ ...params, key });
-  let res;
-  for (let attempt = 0; attempt < 3; attempt++) {
-    res = await fetch(url, { signal: AbortSignal.timeout(15000), headers: { referer: 'https://zayroclips.github.io/' } }).catch(() => null);
-    if (res && res.status < 500 && res.status !== 429) break;
-    if (attempt < 2) await new Promise((r) => setTimeout(r, (attempt + 1) * 1000));
-  }
-  if (!res?.ok) throw new Error(`${path} ${res?.status || 'network'}`);
-  return res.json();
-};
 
 let channelStats = existing.channel || null;
 let statsUpdatedAt = existing.statsUpdatedAt || null;
