@@ -179,21 +179,31 @@ for (const v of merged) {
 let channelStats = existing.channel || null;
 let statsUpdatedAt = existing.statsUpdatedAt || null;
 let playlistCounts = null;
+/* A quiet hour must write nothing: the stamp only moves when a number does,
+   so a run that finds the same figures leaves updatedAt and statsUpdatedAt alone. */
+let numbersMoved = false;
 try {
   const ch = await apiGet('channels', { part: 'statistics', id: channelId });
   const st = ch.items?.[0]?.statistics || {};
-  channelStats = {
+  const nextChannel = {
     subscribers: st.hiddenSubscriberCount ? null : Number(st.subscriberCount || 0),
     views: Number(st.viewCount || 0),
     videos: Number(st.videoCount || 0)
   };
+  if (JSON.stringify(nextChannel) !== JSON.stringify(existing.channel || null)) numbersMoved = true;
+  channelStats = nextChannel;
   const ids = merged.map((v) => v.videoId);
   const viewsById = new Map();
   for (let i = 0; i < ids.length; i += 50) {
     const page = await apiGet('videos', { part: 'statistics', id: ids.slice(i, i + 50).join(',') });
     for (const it of page.items || []) viewsById.set(it.id, Number(it.statistics?.viewCount || 0));
   }
-  for (const v of merged) if (viewsById.has(v.videoId)) v.views = viewsById.get(v.videoId);
+  for (const v of merged) {
+    if (!viewsById.has(v.videoId)) continue;
+    const next = viewsById.get(v.videoId);
+    if (next !== v.views) numbersMoved = true;
+    v.views = next;
+  }
 
   const cfgSrc = await readFile(new URL('../config.js', import.meta.url), 'utf8');
   const playlistIds = [...new Set([...cfgSrc.matchAll(/id:\s*"(PL[\w-]+)"/g)].map((m) => m[1]))];
@@ -222,7 +232,7 @@ try {
     builtPlaylists[playlistId] = { count, thumb: (thumbs.maxres || thumbs.high || thumbs.medium || thumbs.default || {}).url || '' };
   }
   playlistCounts = builtPlaylists;
-  statsUpdatedAt = new Date().toISOString();
+  if (numbersMoved || !statsUpdatedAt) statsUpdatedAt = new Date().toISOString();
 } catch (e) {
   console.warn(`stats refresh skipped (${e.message}); keeping the previous numbers`);
 }
@@ -230,6 +240,11 @@ try {
 const playlistsFile = new URL("../data/playlists.json", import.meta.url);
 let playlistsBefore = "";
 try { playlistsBefore = await readFile(playlistsFile, "utf8"); } catch (e) { /* first run */ }
+let playlistsBeforeMap = null;
+try { playlistsBeforeMap = JSON.parse(playlistsBefore).playlists || {}; } catch (e) { /* first run */ }
+/* Only the counts decide whether the playlists file moves: its own stamp follows
+   the numbers, not the clock, so an hour with the same counts writes nothing. */
+const playlistsMoved = !!playlistCounts && JSON.stringify(playlistsBeforeMap) !== JSON.stringify(playlistCounts);
 
 const now = new Date().toISOString();
 const payload = {
@@ -242,7 +257,7 @@ const payload = {
   videos: merged
 };
 const nextFile = JSON.stringify(payload, null, 1) + "\n";
-const nextPlaylists = playlistCounts ? JSON.stringify({ updatedAt: payload.updatedAt, playlists: playlistCounts }, null, 1) + "\n" : playlistsBefore;
+const nextPlaylists = playlistsMoved ? JSON.stringify({ updatedAt: statsUpdatedAt || payload.updatedAt, playlists: playlistCounts }, null, 1) + "\n" : playlistsBefore;
 
 if (nextFile === (await readFile(file, "utf8").catch(() => "")) && nextPlaylists === playlistsBefore) {
   console.log(`No change: ${merged.length} videos, numbers current.`);
@@ -253,20 +268,24 @@ payload.updatedAt = now;
 const writtenFile = JSON.stringify(payload, null, 1) + "\n";
 await mkdir(new URL("../data/", import.meta.url), { recursive: true });
 await writeFile(file, writtenFile);
-if (playlistCounts && nextPlaylists !== playlistsBefore) {
-  await writeFile(playlistsFile, JSON.stringify({ updatedAt: now, playlists: playlistCounts }, null, 1) + "\n");
+if (playlistsMoved) {
+  await writeFile(playlistsFile, nextPlaylists);
 }
 
 /* The office dashboard reads its channel numbers from this same-origin file,
    so the site and the office can never show different figures. */
 const statsFile = new URL("../office/channel-stats.json", import.meta.url);
 const statsPayload = {
-  updatedAt: now,
+  /* the office shows these numbers, so the stamp is when they were refreshed,
+     not when this run happened */
+  updatedAt: statsUpdatedAt || null,
   subscribers: channelStats ? channelStats.subscribers : null,
   views: channelStats ? channelStats.views : null,
   videos: merged.length
 };
-await writeFile(statsFile, JSON.stringify(statsPayload, null, 1) + "\n");
+const nextStatsFile = JSON.stringify(statsPayload, null, 1) + "\n";
+const statsBefore = await readFile(statsFile, "utf8").catch(() => "");
+if (nextStatsFile !== statsBefore) await writeFile(statsFile, nextStatsFile);
 console.log(`Synced ${merged.length} videos (${fresh.length} in RSS, ${candidates.length - merged.length} no longer public), channel numbers ${channelStats ? "refreshed" : "kept"}, ${playlistCounts ? Object.keys(playlistCounts).length + " playlists" : "playlists kept"} for ${channelId}`);
 
 // The hosted workflow commits the staged files. Its checkout is shallow and
