@@ -4,7 +4,7 @@
    والسكربت بيرفض أي تقرير ناقص نسخة إنجليزية، عشان مفيش ترجمة بعد النشر.
 
    الاستخدام:
-     node scripts/office-reports.mjs            # من /home/sandbox/zcstate/reports_src.json
+     node scripts/office-reports.mjs            # من data/reports_src.json (المصدر الوحيد في الريبو)
      node scripts/office-reports.mjs --file X   # من ملف تاني
    الباسورد: OFFICE_PASS أو ملف الـvault الافتراضي.
 */
@@ -13,7 +13,7 @@ import crypto from 'crypto';
 
 const PASS_FILE = process.env.OFFICE_PASS_FILE || '/home/sandbox/.vault/zayroclips-github-io-office-72c7a4/password';
 const pw = process.env.OFFICE_PASS || fs.readFileSync(PASS_FILE, 'utf8').trim();
-const srcPath = (() => { const i = process.argv.indexOf('--file'); return i > -1 ? process.argv[i + 1] : '/home/sandbox/zcstate/reports_src.json'; })();
+const srcPath = (() => { const i = process.argv.indexOf('--file'); return i > -1 ? process.argv[i + 1] : 'data/reports_src.json'; })();
 
 const src = JSON.parse(fs.readFileSync(srcPath, 'utf8'));
 const missing = [];

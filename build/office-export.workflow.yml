@@ -1,0 +1,48 @@
+name: Office export
+
+# يبني ملفات المكتب المشفّرة (.enc) من مصادرها في الريبو نفسها.
+# المصادر: data/reports_src.json (تقارير محمود) · data/todos_export.json (قائمة المهام)
+#         · data/office-task-map.json (القسم والمسؤول لكل مهمة على اللوحة)
+# مفيش مصدر جوه ساندبوكس وكيل، ومفيش ملف بيتكتب بإيد.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'data/reports_src.json'
+      - 'data/todos_export.json'
+      - 'data/office-task-map.json'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: office-export
+  cancel-in-progress: true
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Rebuild the encrypted office data
+        env:
+          OFFICE_PASS: ${{ secrets.OFFICE_PASS }}
+        run: |
+          if [ -z "$OFFICE_PASS" ]; then
+            echo "::error::السر OFFICE_PASS مش مضاف على الريبو (Settings → Secrets → Actions)"
+            exit 1
+          fi
+          node scripts/office-export.mjs --board --reports data/reports_src.json
+          node scripts/office-export.mjs --check
+      - name: Commit the rebuilt files
+        run: |
+          git config user.name 'office-export[bot]'
+          git config user.email 'office-export@users.noreply.github.com'
+          git add office/reports.enc office/tasks-live.enc office/office-db.enc office/live.enc
+          git diff --cached --quiet || git commit -m "chore: rebuild office data from the repo sources"
+          git push

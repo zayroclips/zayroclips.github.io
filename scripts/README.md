@@ -30,6 +30,14 @@ OFFICE_PASS='…' node scripts/office-rule-banner.mjs
 ## كروت أرقام القناة
 `office-src/channel-stats.js` هو مصدر السكريبت اللي بيرسم كروت (المشتركون/المشاهدات/الفيديوهات) في لوحة المكتب، وبيقرا `office/channel-stats.json` اللي بيتكتب من سكربت مزامنة يوتيوب. النسخة الشغالة متحقونة في آخر `office/index.html`.
 
+## التقارير — المصدر والشكل
+`data/reports_src.json` هو المصدر الوحيد للتقارير. كل تقرير لازم يكون عربي + إنجليزي من الأول
+(`title_en`/`body_en` للتقرير اليومي والأسبوعي، `area_en`/`status_en`/`note_en` للتفاعلي والمكسور)،
+وإلا `office-reports.mjs` بيرفض البناء. أقسام الفريق والسوشيال بتيجي من `data/team-reports.json`.
+
+البناء بيشتغل أوتوماتيك على push لـ`data/reports_src.json` أو `data/todos_export.json`
+(`.github/workflows/office-export.yml`) — محتاج سر `OFFICE_PASS` على الريبو. مفيش مصدر في ساندبوكس وكيل.
+
 ## عام
 | السكربت | بيعمل إيه | إمتى يتشغّل |
 | --- | --- | --- |

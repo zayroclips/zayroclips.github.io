@@ -7,11 +7,10 @@
 
    الاستخدام:
      node scripts/office-export.mjs --todos /tmp/todos.json
-     node scripts/office-export.mjs --todos /tmp/todos.json --reports data/reports_src.json
-     node scripts/office-export.mjs --todos /tmp/todos.json --board
+          node scripts/office-export.mjs --board    # + يولّد لوحة المكتب
      node scripts/office-export.mjs --check
 
-   --todos   ملف تصدير المهام. يقبل شكل `tools todos query --json`
+   --todos   ملف تصدير المهام (افتراضي: data/todos_export.json). يقبل شكل `tools todos query --json`
              ({todos:[{title, owner, ...}]}) أو الشكل الصريح
              ({updated_at, todos:[{title, section, owner}]}).
    --board   يولّد لوحة مهام المكتب (office/office-db.enc) من نفس قائمة المهام،
@@ -31,7 +30,7 @@ const pw = process.env.OFFICE_PASS || fs.readFileSync(PASS_FILE, 'utf8').trim();
 
 const arg = (name) => { const i = process.argv.indexOf(name); return i > -1 ? process.argv[i + 1] : null; };
 const check = process.argv.includes('--check');
-const todosPath = arg('--todos');
+const todosPath = arg('--todos') || (fs.existsSync('data/todos_export.json') ? 'data/todos_export.json' : null);
 const reportsPath = arg('--reports') || (fs.existsSync('data/reports_src.json') ? 'data/reports_src.json' : null);
 
 const outer = fs.readFileSync('office/index.html', 'utf8');
