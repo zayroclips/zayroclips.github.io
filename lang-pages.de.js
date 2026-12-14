@@ -153,7 +153,7 @@ Object.assign(window.ZAYRO_I18N.de = window.ZAYRO_I18N.de || {}, {
   priv1h: "Was diese Seite auf deinem Gerät speichert",
   priv1p: "Sprache, Design, Sound-Einstellung und deine Stimme oder Bewertung werden im lokalen Speicher deines Browsers gesichert, damit die Seite sie behält. Löschst du deine Browserdaten, sind sie weg.",
   priv2h: "Was an den Kanal geht",
-  priv2p: "Wenn du abstimmst, einen Clip bewertest, die Wochenumfrage beantwortest, eine Idee oder eine Kontaktnachricht schickst, wird diese Antwort an eine Tabelle geschickt, die ZAYRO CLIPS gehört. Stimmen und Bewertungen werden ohne deinen Namen gespeichert. Das Kontaktformular speichert Name, E-Mail und Nachricht, die du eintippst.",
+  priv2p: "Wenn du abstimmst, einen Clip bewertest, die Wochenumfrage beantwortest, eine Idee, eine Kontaktnachricht oder einen Kommentar schickst, wird das, was du eingibst, an einen Formulardienst geschickt, der ZAYRO CLIPS gehört, damit es den Kanal erreicht. Stimmen, Bewertungen, Umfrageantworten und Ideen werden ohne deinen Namen gespeichert. Das Kontaktformular speichert Name, E-Mail und Nachricht, Kommentare speichern den Namen und den Kommentar. Kommentare speichern außerdem eine zufällige Besucher-ID und die Seite, auf der du geschrieben hast.",
   priv3h: "Dritte",
   priv3p: "Die Seite lädt Schriften von Google Fonts, Vorschaubilder und Player von YouTube und nutzt Google Apps Script zum Senden und Abrufen von Kommentaren. Diese Dienste erhalten deine IP-Adresse und übliche Anfragedaten nach ihren eigenen Datenschutzregeln. Die Kanalzahlen kommen aus der YouTube Data API.",
   priv4h: "Analyse und Werbung",

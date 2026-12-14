@@ -154,7 +154,7 @@ Object.assign(window.ZAYRO_I18N.id = window.ZAYRO_I18N.id || {}, {
   priv1h: "Yang disimpan situs ini di perangkatmu",
   priv1p: "Bahasa, tema, pengaturan suara, dan suara atau penilaianmu disimpan di penyimpanan lokal browser supaya situs mengingatnya. Kalau kamu hapus data browser, semuanya hilang.",
   priv2h: "Yang dikirim ke kanal",
-  priv2p: "Saat kamu memilih, menilai klip, menjawab polling mingguan, mengirim ide atau pesan kontak, jawaban itu dikirim ke spreadsheet milik ZAYRO CLIPS. Suara dan penilaian disimpan tanpa namamu. Formulir kontak menyimpan nama, email, dan pesan yang kamu tulis.",
+  priv2p: "Saat kamu memilih, menilai klip, menjawab polling mingguan, mengirim ide, pesan kontak atau komentar, yang kamu tulis dikirim ke layanan formulir milik ZAYRO CLIPS supaya sampai ke channel. Suara, penilaian, jawaban polling dan ide disimpan tanpa namamu. Formulir kontak menyimpan nama, email dan pesan; komentar menyimpan nama dan komentar. Komentar juga menyimpan ID pengunjung acak dan halaman tempat kamu menulis.",
   priv3h: "Pihak ketiga",
   priv3p: "Situs memuat font dari Google Fonts, thumbnail dan pemutar dari YouTube, dan menggunakan Google Apps Script untuk mengirim dan mengambil komentar. Layanan itu menerima alamat IP dan data permintaan biasa sesuai kebijakan privasi mereka. Angka kanal berasal dari YouTube Data API.",
   priv4h: "Analitik dan iklan",

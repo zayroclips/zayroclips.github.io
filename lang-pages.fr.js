@@ -153,7 +153,7 @@ Object.assign(window.ZAYRO_I18N.fr = window.ZAYRO_I18N.fr || {}, {
   priv1h: "Ce que ce site stocke sur ton appareil",
   priv1p: "Ta langue, le thème, le réglage du son et ton vote ou ta note sont enregistrés dans le stockage local du navigateur pour que le site s'en souvienne. Si tu effaces les données du navigateur, ils disparaissent.",
   priv2h: "Ce qui est envoyé à la chaîne",
-  priv2p: "Quand tu votes, notes un clip, réponds au sondage de la semaine, envoies une idée ou un message de contact, cette réponse part vers une feuille de calcul appartenant à ZAYRO CLIPS. Les votes et les notes sont stockés sans ton nom. Le formulaire de contact enregistre le nom, l'e-mail et le message que tu écris.",
+  priv2p: "Quand tu votes, notes un clip, réponds au sondage de la semaine, envoies une idée, un message de contact ou un commentaire, ce que tu écris part vers un service de formulaires appartenant à ZAYRO CLIPS pour arriver jusqu'à la chaîne. Les votes, les notes, les réponses au sondage et les idées sont stockés sans ton nom. Le formulaire de contact enregistre le nom, l'e-mail et le message ; les commentaires enregistrent le nom et le commentaire. Les commentaires enregistrent aussi un identifiant de visiteur aléatoire et la page sur laquelle tu as écrit.",
   priv3h: "Tiers",
   priv3p: "Le site charge des polices depuis Google Fonts, des miniatures et des lecteurs depuis YouTube et utilise Google Apps Script pour envoyer et récupérer les commentaires. Ces services reçoivent ton adresse IP et les données de requête habituelles selon leurs propres politiques de confidentialité. Les totaux de la chaîne viennent de l'API YouTube Data.",
   priv4h: "Statistiques et publicité",

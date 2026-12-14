@@ -106,7 +106,7 @@ Object.assign(window.ZAYRO_I18N.en = window.ZAYRO_I18N.en || {}, {
   priv1h: "What this site stores on your device",
   priv1p: "Your language, theme, sound setting and your vote or rating are saved in your browser's local storage so the site remembers them. Clearing your browser data removes them.",
   priv2h: "What is sent to the channel",
-  priv2p: "When you vote, rate a clip, answer the weekly poll, send an idea or send a contact message, that answer is sent to a spreadsheet owned by ZAYRO CLIPS. Votes and ratings are stored without your name. The contact form stores the name, email and message you type.",
+  priv2p: "When you vote, rate a clip, answer the weekly poll, send an idea, a contact message or a comment, what you type is sent to a form service owned by ZAYRO CLIPS so it can reach the channel. Votes, ratings, poll answers and ideas are stored without your name. The contact form stores the name, email and message; comments store the name and the comment. Comments also store a random visitor ID and the page you wrote on.",
   priv3h: "Third parties",
   priv3p: "The site loads fonts from Google Fonts, thumbnails and players from YouTube and uses Google Apps Script to send and retrieve comments. Those services receive your IP address and standard request data under their own privacy policies. Channel totals come from the YouTube Data API.",
   priv4h: "Analytics and ads",

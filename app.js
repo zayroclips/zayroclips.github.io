@@ -18,6 +18,9 @@
   };
 
   const PAGE = document.body.dataset.page || "home";
+  /* Community text has an offline set (no endpoint) and a live set (endpoint
+     present). The live meta description must not claim votes stay on the device. */
+  const PAGE_META_SHARED = { community: "metaDescCommunityShared" };
   const PAGE_META = {
     home: ["metaTitleHome", "metaDescHome"], videos: ["metaTitleVideos", "metaDescVideos"],
     playlists: ["metaTitlePlaylists", "metaDescPlaylists"],
@@ -97,7 +100,7 @@
     if (meta) {
       const title = t(meta[0], document.title);
       if (title) document.title = title;
-      const desc = t(meta[1], "");
+      const desc = t((shared && PAGE_META_SHARED[PAGE]) || meta[1], "");
       const tag = $('meta[name="description"]');
       if (desc && tag) tag.setAttribute("content", desc);
     }
