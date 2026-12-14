@@ -120,7 +120,8 @@ function heroClipHtml(v, lang, strings) {
   const when = dayLabel(v.publishedAt);
   const meta = [gameOf(v), when].filter(Boolean).join(' · ');
   const play = (strings[lang] && strings[lang].watchMoment) || 'WATCH MOMENT ↗';
-  const poster = heroType === 'SHORTS';
+  /* The frame follows the source: a Short ships a vertical poster, a long video a 16:9 one. */
+  const poster = String(v.type || 'SHORTS') !== 'LONG';
   return '<img alt="' + esc(title) + '" width="' + (poster ? 720 : 1280) + '" height="' + (poster ? 1280 : 720) + '" loading="eager" src="' + esc(poster ? posterThumbFor(id) : bigThumbFor(id)) + '">'
     + '<i class="play" aria-hidden="true">▶</i>'
     + '<span class="hero-clip-meta"><small>' + esc(meta) + '</small><strong>' + esc(shortTitle(title, 64)) + '</strong></span>';
