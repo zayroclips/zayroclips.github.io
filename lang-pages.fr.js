@@ -189,7 +189,7 @@ Object.assign(window.ZAYRO_I18N.fr = window.ZAYRO_I18N.fr || {}, {
   metaDescVideos: "Parcourez les vidéos ZAYRO CLIPS : moments GTA VI, temps forts Fortnite et scènes IA. Filtrez les Shorts, choisissez un clip et regardez-le sur YouTube.",
   metaTitleGames: "Vidéos GTA VI, Fortnite et IA | ZAYRO CLIPS",
   metaDescGames: "Explorez les mondes ZAYRO CLIPS : GTA VI, Fortnite et scènes générées par IA. Choisissez une catégorie et regardez les derniers clips sur YouTube.",
-  metaTitleBlog: "Guides GTA VI et astuces Fortnite | ZAYRO CLIPS",
+  metaTitleBlog: "Guides GTA VI et astuces Fortnite | ZAYRO CLIPS Blog",
   metaDescBlog: "Lisez des guides GTA VI pratiques, des astuces Fortnite et les coulisses de ZAYRO CLIPS. Profitez bien plus de chaque jeu et de chaque Short du canal.",
   metaTitleCommunity: "Communauté — ZAYRO CLIPS",
   metaDescCommunity: "Vote pour le prochain jeu, note les clips, réponds au sondage de la semaine et envoie des idées. Chaque réponse arrive au propriétaire de la chaîne.",

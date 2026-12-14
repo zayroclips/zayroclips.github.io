@@ -1,6 +1,17 @@
 const SITE = 'https://zayroclips.pages.dev';
 const LANGS = ['en', 'ar', 'es', 'pt', 'de', 'hi', 'id', 'ja', 'fr', 'it', 'ru'];
 const META = { '/': 'Home', '/videos': 'Videos', '/playlists': 'Playlists', '/games': 'Games', '/blog': 'Blog', '/community': 'Community', '/socials': 'Socials', '/about': 'About', '/contact': 'Contact', '/privacy': 'Privacy', '/terms': 'Terms', '/copyright': 'Copyright' };
+const pickLang = (header) => {
+  const parts = header.split(',').map((part) => {
+    const [tag, q] = part.trim().split(';q=');
+    return { tag: String(tag || '').toLowerCase(), q: q ? Number(q) : 1 };
+  }).filter((p) => p.tag).sort((a, b) => b.q - a.q);
+  for (const { tag } of parts) {
+    const base = tag.split('-')[0];
+    if (LANGS.includes(base)) return base;
+  }
+  return 'en';
+};
 const pagePath = (p) => p === '/index.html' ? '/' : p.replace(/\.html$/, '');
 const urlFor = (path, lang) => SITE + path + (lang === 'en' ? '' : '?lang=' + lang);
 const rtl = (s, lang) => lang === 'ar' ? s.replace(/↗/g, '↖').replace(/↘/g, '↙').replace(/→/g, '←') : s;
@@ -67,6 +78,19 @@ async function readStatsFallback(context, url) {
   } catch { return null; }
 }
 
+/* The newest clip in the hero: a stranger should see a clip before a subscribe
+   button. Same markup the runtime builds, so nothing shifts when JS boots. */
+function heroClipHtml(v, lang, strings) {
+  const id = String(v.videoId || '');
+  const title = String(v.title || '');
+  const when = dayLabel(v.publishedAt);
+  const meta = [gameOf(v), when].filter(Boolean).join(' · ');
+  const play = (strings[lang] && strings[lang].watchMoment) || 'WATCH MOMENT ↗';
+  return '<img alt="' + esc(title) + '" width="640" height="360" loading="eager" src="' + esc(bigThumbFor(id)) + '">'
+    + '<i class="play" aria-hidden="true">▶</i>'
+    + '<span class="hero-clip-meta"><small>' + esc(meta) + '</small><strong>' + esc(title) + '</strong></span>';
+}
+const bigThumbFor = (id) => 'https://i.ytimg.com/vi/' + encodeURIComponent(id) + '/maxresdefault.jpg';
 /* The live feed first; if it is missing or broken in a deploy, the snapshot the
    upload sync keeps next to it, so a page never renders an empty library. */
 async function readFeed(context, url) {
@@ -96,8 +120,10 @@ export const onRequest = async (context) => {
   const path = pagePath(url.pathname);
   if (!Object.hasOwn(META, path) || response.status !== 200 || !response.headers.get('content-type')?.includes('text/html')) return response;
   const requested = url.searchParams.get('lang');
-  const lang = LANGS.includes(requested) ? requested : 'en';
-  // No cookies or Accept-Language negotiation: each URL always has one language.
+  /* A URL with ?lang= always wins, so links and crawlers stay unambiguous.
+     Without it, the visitor's browser decides: an Arabic phone in Cairo lands
+     on the Arabic page instead of an English one they have to switch. */
+  const lang = LANGS.includes(requested) ? requested : pickLang(context.request.headers.get('accept-language') || '');
   const strings = lang === 'en' ? {} : await context.env.ASSETS.fetch(new Request(new URL('/assets/i18n-pages.json', url.origin))).then(r => {
     if (!r.ok) throw new Error('Missing language strings');
     return r.json();
@@ -107,7 +133,7 @@ export const onRequest = async (context) => {
   /* The clip grid, the clip count and the channel numbers are rendered into the
      HTML here, so a crawler, a link preview or a browser with JavaScript off
      sees the same library the runtime shows. */
-  let cards = '', clipCount = '', stats = null, statsDate = '', itemList = '';
+  let cards = '', clipCount = '', stats = null, statsDate = '', itemList = '', heroClip = '', heroId = '';
   if (path === '/' || path === '/videos') {
     const feed = await readFeed(context, url);
     if (feed && Array.isArray(feed.videos)) {
@@ -119,6 +145,7 @@ export const onRequest = async (context) => {
         cards = shown.map(cardHtml).join('');
         clipCount = shown.length + ' ' + ((strings[lang] && strings[lang].clipsWord) || 'CLIPS');
       }
+      if (path === '/' && list.length) { heroClip = heroClipHtml(list[0], lang, strings); heroId = String(list[0].videoId || ''); }
       stats = feed.channel || null;
       statsDate = feed.statsUpdatedAt || feed.updatedAt || '';
       if (path === '/videos' && list.length) {
@@ -145,6 +172,7 @@ export const onRequest = async (context) => {
   const rw = new HTMLRewriter()
     .on('head', { element(e) { e.append('\n'+alternates+'\n' + (itemList ? '<script type="application/ld+json">'+itemList+'</script>' : '') + '\n', { html:true }); } })
     .on('#clipGrid', { element(e) { if (cards) e.setInnerContent(cards, { html: true }); } })
+    .on('#heroClip', { element(e) { if (heroClip) { e.setAttribute('href', 'https://www.youtube.com/watch?v=' + encodeURIComponent(heroId)); e.removeAttribute('hidden'); e.setInnerContent(heroClip, { html: true }); } } })
     .on('#clipCount', { element(e) { if (clipCount) e.setInnerContent(clipCount); } })
     .on('[data-stat="subscribers"]', { element(e) { if (stats && stats.subscribers != null) e.setInnerContent(compactNum(stats.subscribers)); } })
     .on('[data-stat="views"]', { element(e) { if (stats && stats.views != null) e.setInnerContent(compactNum(stats.views)); } })
@@ -173,6 +201,7 @@ export const onRequest = async (context) => {
   const headers = new Headers(response.headers);
   for (const name of ['etag','content-length','content-encoding','last-modified']) headers.delete(name);
   headers.set('content-language',lang);
+  headers.set('vary','Accept-Language');
   headers.set('cache-control','no-cache');
   return rw.transform(new Response(response.body,{status:response.status, headers}));
 };

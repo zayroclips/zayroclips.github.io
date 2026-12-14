@@ -279,6 +279,7 @@
     sortVideos();
     state.feedSettled = true;
     renderClips();
+    renderHeroClip();
   }
 
   function sortVideos() {
@@ -301,6 +302,26 @@
       note.hidden = !!s.live;
       if (!s.live) note.textContent = t("statOfflineNote", "Showing the last saved numbers.");
     }
+  }
+
+  /* The newest clip sits in the hero so a first-time visitor sees the work
+     before anything asks them to subscribe. */
+  function renderHeroClip() {
+    const host = $("#heroClip");
+    if (!host) return;
+    const v = state.videos[0];
+    if (!v || !v.videoId) return;
+    const img = host.querySelector("img");
+    if (img) {
+      img.src = bigThumb(v.videoId);
+      img.alt = v.title || "";
+    }
+    host.href = "https://www.youtube.com/watch?v=" + encodeURIComponent(v.videoId);
+    const small = host.querySelector("small");
+    const strong = host.querySelector("strong");
+    if (small) small.textContent = [gameOf(v), v.publishedAt ? dateLabel(v.publishedAt) : ""].filter(Boolean).join(" · ");
+    if (strong) strong.textContent = v.title || "";
+    host.hidden = false;
   }
 
   /* ---------- clip cards ---------- */
@@ -879,7 +900,11 @@
     initTheme(); initSound(); initMenu(); initFilters(); initClicks(); initCommunity(); initPwa();
     const url = new URL(location.href);
     const requested = url.searchParams.get("lang");
-    setLanguage(Object.hasOwn(DICT(), requested) ? requested : (document.documentElement.lang || "en"));
+    /* The server picks a language from Accept-Language when the URL has none.
+       A language the visitor chose by hand is stored and must win over that. */
+    const stored = store.get("zayro-language", "");
+    const fallback = (stored && Object.hasOwn(DICT(), stored)) ? stored : (document.documentElement.lang || "en");
+    setLanguage(Object.hasOwn(DICT(), requested) ? requested : fallback);
     const sel = $("#languageSelect");
     if (sel) sel.addEventListener("change", () => {
       if (sel.value === "en") url.searchParams.delete("lang");
@@ -887,6 +912,7 @@
       location.assign(url.href);
     });
     renderStats();
+    renderHeroClip();
     /* one source for the page: the synced feed. No YouTube call from the browser. */
     await loadFeed();
     renderStats();
