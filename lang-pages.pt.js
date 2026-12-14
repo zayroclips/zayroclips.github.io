@@ -190,7 +190,7 @@ Object.assign(window.ZAYRO_I18N.pt = window.ZAYRO_I18N.pt || {}, {
   metaTitleGames: "Vídeos de GTA VI, Fortnite e IA | ZAYRO CLIPS",
   metaDescGames: "Explore os mundos do ZAYRO CLIPS: GTA VI, Fortnite e cenas geradas por IA. Escolha uma categoria e veja os clipes mais recentes do canal no YouTube.",
   metaTitleBlog: "Guias de GTA VI e dicas de Fortnite | ZAYRO CLIPS",
-  metaDescBlog: "Leia guias práticos de GTA VI, dicas de Fortnite e os bastidores do ZAYRO CLIPS. Aproveite muito mais cada jogo, cada Short e cada vídeo do canal.",
+  metaDescBlog: "Leia guias práticos de GTA VI, dicas de Fortnite e os bastidores do ZAYRO CLIPS. Aproveite muito mais de cada jogo e cada Short.",
   metaTitleCommunity: "Comunidade — ZAYRO CLIPS",
   metaDescCommunity: "Vote no próximo jogo, avalie os clipes, responda à enquete da semana e mande ideias. Cada resposta chega ao dono do canal.",
   metaTitleSocials: "Redes — ZAYRO CLIPS",
