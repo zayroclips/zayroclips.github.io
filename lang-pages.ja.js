@@ -134,7 +134,7 @@ Object.assign(window.ZAYRO_I18N.ja = window.ZAYRO_I18N.ja || {}, {
   factWhereTitle: "どこで",
   factWhereBody: "YouTube、TikTok、Instagram",
   factLangTitle: "11の言語",
-  factLangBody: "すべてのページ、すべての記事",
+  factLangBody: "全ページが11言語、記事は5言語。",
   aboutCalloutTitle: "クリップにする価値のある瞬間がある？",
   aboutCalloutBody: "送ってください。いいアイデアはチャンネルに載ります。",
   contactFormTitle: "チャンネルにメッセージ",

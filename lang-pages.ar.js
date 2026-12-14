@@ -18,7 +18,7 @@ Object.assign(window.ZAYRO_I18N.ar = window.ZAYRO_I18N.ar || {}, {
   articlesEmpty: "المقالات مش راضية تتحمل.",
   videosTitleA: "كل المقاطع.",
   videosTitleB: "مكتبة واحدة.",
-  videosLead: "صور مصغرة، مشاهدات، تواريخ النشر، وتصنيف اللعبة على كل مقطع. دوس تشغيل عشان تتفرج على YouTube.",
+  videosLead: "صور مصغرة، مشاهدات، تواريخ النشر، وتصنيف اللعبة على كل مقطع. دوس على تشغيل عشان تتفرج على YouTube.",
   sendUnconfirmed: "ماقدرناش نأكد إن الإرسال وصل. جرّب تاني.",
   gamesPageLead: "أربع عوالم وأربع أشكال. كل لعبة ليها قسمها ولونها ومقاطعها.",
   blogPageLead: "أي مقال بيفتح جوه الصفحة وبيتقرا بلغتك. مفيش تحويل ولا نوافذ.",
@@ -85,8 +85,8 @@ Object.assign(window.ZAYRO_I18N.ar = window.ZAYRO_I18N.ar || {}, {
   factGamesBody: "GTA VI وFortnite وفيديو AI وMinecraft",
   factWhereTitle: "فين",
   factWhereBody: "يوتيوب وتيك توك وانستجرام",
-  factLangTitle: "إحدى عشر لغة",
-  factLangBody: "كل صفحة وكل مقال",
+  factLangTitle: "إحدى عشرة لغة",
+  factLangBody: "كل صفحة بـ11 لغة، والمقالات بـ5 لغات",
   aboutCalloutTitle: "عندك لحظة تستاهل مقطع؟",
   aboutCalloutBody: "ابعتها. أحسن الأفكار بتوصل للقناة.",
   contactFormTitle: "ابعت للقناة",
@@ -162,8 +162,8 @@ Object.assign(window.ZAYRO_I18N.ar = window.ZAYRO_I18N.ar || {}, {
   scrollCue: "انزل واستكشف ↓",
   clipsIndex: "الأرشيف",
   clipsLabel: "جديد من القناة",
-  viceA: "المدينة",
-  viceB: "مبتنامش.",
+  viceA: "ZAYRO",
+  viceB: "بعد نص الليل",
   viceSmall: "ثقافة جيمنج / 2026",
   blogIndex: "المدونة",
   blogLabel: "اقرأها هنا",
@@ -179,7 +179,7 @@ Object.assign(window.ZAYRO_I18N.ar = window.ZAYRO_I18N.ar || {}, {
   commentsLabel: "مفتوح للكل"
 });
 Object.assign(window.ZAYRO_I18N.ar = window.ZAYRO_I18N.ar || {}, {
-  pollOther: "غير كده",
+  pollOther: "تاني",
   pollAiVideo: "فيديو AI",
   weeklyOpt1: "مطاردات الشرطة في GTA VI",
   weeklyOpt2: "لحظات الكلتش في فورتنايت",
@@ -201,15 +201,15 @@ Object.assign(window.ZAYRO_I18N.ar = window.ZAYRO_I18N.ar || {}, {
   commIntro: "اختار اللعبة الجاية أو ابعت فكرة لمقطع جديد. الأصوات بتتحفظ على الجهاز ده دلوقتي.",
   communityLeadShared: "صوّت، قيّم، وابعت أفكارك. كل إجابة بتوصل لصاحب القناة، مش على جهازك بس.",
   metaDescCommunityShared: "صوّت على اللعبة الجاية، قيّم المقاطع، جاوب على استطلاع الأسبوع، وابعت أفكارك. كل إجابة بتوصل لصاحب القناة.",
-  voteNoteShared: "صوت واحد لكل متصفح.",
+  voteNoteShared: "صوت واحد لكل شخص. النتايج بتتحدث مع كل تصويت.",
   bestNoteShared: "اختار اللحظة اللي تستاهل الضوء. اختيارك بيتحفظ على الجهاز ده، وصاحب القناة بيقرأ الإجمالي كل أسبوع.",
   weeklyNoteShared: "سؤال جديد كل أسبوع. النتايج بيجمعها صاحب القناة.",
   ideaNoteShared: "فكرتك بتتبعت لصاحب القناة. مش محتاج حساب.",
-  commIntroShared: "اختار اللعبة الجاية أو ابعت فكرة لمقطع جديد.",
+  commIntroShared: "صوّت لأحسن مقطع، اقترح لعبة، قيّم الفيديوهات، واختار لحظة الأسبوع. كل حاجة بتبعتها بتروح لشيت القناة.",
 });
 Object.assign(window.ZAYRO_I18N.ar = window.ZAYRO_I18N.ar || {}, {
   heroIndex: "01 / طاقة ڤايس سيتي",
-  ticker: "GTA VI　✦　مفيش إعادة　✦　FORTNITE　✦　شوية فوضى　✦　أقوى اللحظات　✦　مشاهد AI　✦　GTA VI　✦　مفيش إعادة　✦　",
+  ticker: "GTA VI　✦　مفيش إعادة　✦　FORTNITE　✦　فوضى مطلقة　✦　أقوى اللحظات　✦　مشاهد AI　✦　GTA VI　✦　مفيش إعادة　✦　",
   gameLabel: "لعبة",
   languageLabel: "اللغة"
 });
@@ -247,7 +247,7 @@ Object.assign(window.ZAYRO_I18N.ar = window.ZAYRO_I18N.ar || {}, {
   playEyebrow: "العب في المتصفح",
   playTitle: "تاكسي القاهرة",
   playSoon: "قريبًا",
-  playSub: "/ Cairo Taxi",
+  playSub: "/ ميدان التحرير",
   playDesc: "لعبتنا على المتصفح: سوّق في شوارع القاهرة، شيل الزباين، وخلّص المشاوير. بتفتح على الموبايل والكمبيوتر من غير تحميل.",
   playBtn: "العب دلوقتي ↗",
   skipToContent: "تخطَّ إلى المحتوى",

@@ -133,7 +133,7 @@ Object.assign(window.ZAYRO_I18N.de = window.ZAYRO_I18N.de || {}, {
   factWhereTitle: "WO",
   factWhereBody: "YouTube, TikTok und Instagram",
   factLangTitle: "ELF SPRACHEN",
-  factLangBody: "Jede Seite, jeder Artikel",
+  factLangBody: "Jede Seite in 11 Sprachen; Artikel in 5.",
   aboutCalloutTitle: "EIN MOMENT, DER EINEN CLIP VERDIENT?",
   aboutCalloutBody: "Schick ihn rein. Die besten Ideen landen im Kanal.",
   contactFormTitle: "DEM KANAL SCHREIBEN",

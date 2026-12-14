@@ -134,7 +134,7 @@ Object.assign(window.ZAYRO_I18N.id = window.ZAYRO_I18N.id || {}, {
   factWhereTitle: "DI MANA",
   factWhereBody: "YouTube, TikTok, dan Instagram",
   factLangTitle: "SEBELAS BAHASA",
-  factLangBody: "Setiap halaman, setiap artikel",
+  factLangBody: "Setiap halaman dalam 11 bahasa; artikel dalam 5.",
   aboutCalloutTitle: "PUNYA MOMEN YANG LAYAK JADI KLIP?",
   aboutCalloutBody: "Kirim. Ide terbaik berakhir di kanal.",
   contactFormTitle: "KIRIM PESAN KE KANAL",
