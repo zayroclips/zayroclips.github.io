@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-14T15:15:00+02:00",
+ "updated_at": "2026-12-14T15:20:00+02:00",
  "note_ar": "مصدر تقارير الفريق وأرقام السوشيال. أي رقم هنا محطوط بتاريخه ومصدره — الأرقام اللي مش لايف بتفضل بتاريخ آخر تحقق.",
  "note_en": "Source for team reports and social numbers. Every number carries its date and source; numbers that are not live stay at their last verified date.",
  "team": [
@@ -115,13 +115,13 @@
    "name": "سبيد",
    "role_ar": "الإنتاج والمحتوى",
    "role_en": "Content production",
-   "dept": "video",
+   "dept": "publish",
    "status": "working",
    "note_ar": "يوتيوب ٤٦ فيديو عام · تيك توك ٤ منشور و٢٦ مجدول (قراءة ١٤/١٢ ٨:٥٠ص).",
    "note_en": "YouTube 46 public videos · TikTok 4 published and 26 scheduled (read 14 Dec 8:50 AM).",
    "as_of": "2026-12-14",
-   "dept_ar": "إنتاج الفيديو",
-   "dept_en": "Video Production"
+   "dept_ar": "النشر والتوزيع",
+   "dept_en": "Publishing"
   },
   {
    "name": "كريم",
@@ -253,6 +253,18 @@
    "status": "working",
    "note_ar": "تنفيذ داخل قسم الإنتاج والمحتوى.",
    "note_en": "Execution inside the content department.",
+   "as_of": "2026-12-14"
+  },
+  {
+   "name": "فادي",
+   "role_ar": "وكيل الرفع",
+   "role_en": "Upload agent",
+   "dept": "video",
+   "dept_ar": "إنتاج الفيديو",
+   "dept_en": "Video Production",
+   "status": "working",
+   "note_ar": "رفع الفيديوهات الطويلة على يوتيوب، تحت رفعت.",
+   "note_en": "Uploads long videos to YouTube, under Refaat.",
    "as_of": "2026-12-14"
   }
  ],
