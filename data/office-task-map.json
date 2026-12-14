@@ -249,6 +249,20 @@
       "dept": "language",
       "owner": "p-olga",
       "project": "zayro"
+    },
+    {
+      "id": "xt-prod",
+      "title": "خطة المنتجات والأسعار — مراجعة وتحديث",
+      "dept": "products",
+      "owner": "p-shaer",
+      "project": "upwork"
+    },
+    {
+      "id": "xt-arch",
+      "title": "أرشيف أسبوعي — لقطة موثّقة والتحقق من النسخ",
+      "dept": "archive",
+      "owner": "p-kyrillos",
+      "project": "zayro"
     }
   ]
 }
