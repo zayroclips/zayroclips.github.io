@@ -73,7 +73,16 @@ const team = src.team || [];
 if (!team.length) throw new Error(SRC + ' فيه صفر أعضاء');
 
 /* ---------- الأقسام: من الملف، والاسم العربي والإنجليزي من dept_ar/dept_en ---------- */
+const now = new Date().toISOString();
 const deptById = new Map(depts.map((d) => [d.id, d]));
+/* قسم جديد في الملف ومش في الهيكل: بيتضاف بالاسم اللي في الملف */
+const PALETTE = ['#68e4ed', '#ff4d9d', '#8b7bff', '#ff936d', '#ffd166', '#7ee787', '#4dd0e1', '#ffb86b'];
+for (const m of team) {
+  if (m.dept && !deptById.has(m.dept) && m.dept_ar) {
+    const nd = { id: m.dept, name: m.dept_ar, nameEn: m.dept_en || m.dept, color: PALETTE[deptById.size % PALETTE.length], desc: m.note_ar || '', descEn: m.note_en || '', rev: 1, updated_at: now, by: 'عبده' };
+    depts.push(nd); deptById.set(nd.id, nd);
+  }
+}
 const seenDeptNames = new Map();
 for (const m of team) {
   if (!m.dept) throw new Error('عضو من غير قسم في الملف: ' + m.name);
@@ -83,8 +92,8 @@ for (const m of team) {
     seenDeptNames.set(m.dept, m.dept_ar);
   }
 }
-const now = new Date().toISOString();
-const nextDepts = depts.map((d) => {
+const usedDepts = new Set(team.map((m) => m.dept));
+const nextDepts = depts.filter((d) => usedDepts.has(d.id)).map((d) => {
   const ar = seenDeptNames.get(d.id);
   if (!ar) return d;
   const en = (team.filter((m) => m.dept === d.id && m.dept_en)[0] || {}).dept_en || d.nameEn;

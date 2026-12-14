@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T15:25:00+02:00",
+  "updated_at": "2026-12-14T17:10:00+02:00",
   "note_ar": "مصدر تقارير الفريق وأرقام السوشيال. أي رقم هنا محطوط بتاريخه ومصدره — الأرقام اللي مش لايف بتفضل بتاريخ آخر تحقق.",
   "note_en": "Source for team reports and social numbers. Every number carries its date and source; numbers that are not live stay at their last verified date.",
   "team": [
@@ -67,13 +67,13 @@
       "name": "صوفيا",
       "role_ar": "تدقيق لغوي وترجمة",
       "role_en": "Proofing & translation",
-      "dept": "translation",
+      "dept": "language",
       "status": "idle",
       "note_ar": "قاموس 521 نص و42 تصحيح عربي اتسلّموا.",
       "note_en": "521-string dictionary and 42 Arabic corrections delivered.",
       "as_of": "2026-12-11",
-      "dept_ar": "الترجمة",
-      "dept_en": "Translation"
+      "dept_ar": "الترجمة والتدقيق اللغوي",
+      "dept_en": "Translation & Language"
     },
     {
       "name": "الشاعر",
@@ -151,9 +151,9 @@
       "name": "ايلينا",
       "role_ar": "مترجمة",
       "role_en": "Translator",
-      "dept": "translation",
-      "dept_ar": "الترجمة",
-      "dept_en": "Translation",
+      "dept": "language",
+      "dept_ar": "الترجمة والتدقيق اللغوي",
+      "dept_en": "Translation & Language",
       "status": "working",
       "note_ar": "ترجمة كل نص بينشر عربي وإنجليزي قبل النشر.",
       "note_en": "Translates every text published in Arabic and English before release.",
@@ -271,13 +271,13 @@
       "name": "أولجا",
       "role_ar": "العلاقات العامة",
       "role_en": "Public relations",
-      "dept": "language",
+      "dept": "pr",
       "status": "working",
       "note_ar": "صوت الشركة على المنصات والتواصل مع المنشئين والشركاء.",
       "note_en": "Owns the company voice on platforms and talks to creators and partners.",
       "as_of": "2026-12-14",
       "dept_ar": "العلاقات العامة",
-      "dept_en": "Language & PR"
+      "dept_en": "Public Relations"
     }
   ],
   "socials": [
