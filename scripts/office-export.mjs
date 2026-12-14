@@ -159,8 +159,20 @@ if (process.argv.includes('--board')) {
         sample: false, createdAt: now, history: [], rev: 1, updated_at: now });
     }
   }
+  /* مهام الأقسام اللي مالهاش بنود في قائمة المهام (extras في الخريطة) — بتفضل على اللوحة */
+  const extras = Array.isArray(map.extras) ? map.extras : [];
+  const extraIds = new Set(extras.map((e) => e.id));
+  for (const e of extras) {
+    const cur = (db.tasks || []).filter((t) => t.id === e.id)[0];
+    const merged = cur
+      ? { ...cur, title: e.title, dept: e.dept, owner: e.owner, project: e.project, rev: (cur.rev || 1) + 1, updated_at: now }
+      : { id: e.id, title: e.title, todoTitle: e.title, project: e.project, dept: e.dept, owner: e.owner,
+          ownerLabel: '', due: null, status: 'doing', doneAt: null, output: '', sample: false, createdAt: now, history: [], rev: 1, updated_at: now };
+    out.push(merged);
+    byTitle.delete(e.title);
+  }
   for (const [, old] of byTitle) {
-    if (old.status === 'done') { out.push(old); continue; }
+    if (old.status === 'done' || extraIds.has(old.id)) { out.push(old); continue; }
     closed++;
     out.push({ ...old, status: 'done', doneAt: now, rev: (old.rev || 1) + 1, updated_at: now,
       output: [old.output, 'اتقفلت في تصدير ' + now.slice(0, 10) + ' — مش موجودة في قائمة المهام المفتوحة'].filter(Boolean).join(' · ') });

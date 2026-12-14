@@ -1,325 +1,337 @@
 {
- "updated_at": "2026-12-14T15:20:00+02:00",
- "note_ar": "مصدر تقارير الفريق وأرقام السوشيال. أي رقم هنا محطوط بتاريخه ومصدره — الأرقام اللي مش لايف بتفضل بتاريخ آخر تحقق.",
- "note_en": "Source for team reports and social numbers. Every number carries its date and source; numbers that are not live stay at their last verified date.",
- "team": [
-  {
-   "name": "المالك",
-   "role_ar": "المالك",
-   "role_en": "Owner",
-   "dept": "mgmt",
-   "status": "owner",
-   "note_ar": "بيوافق على التغييرات الكبيرة والوعود الجديدة.",
-   "note_en": "Approves big changes and new promises.",
-   "as_of": "2026-12-11",
-   "dept_ar": "الإدارة",
-   "dept_en": "Management"
-  },
-  {
-   "name": "عبده",
-   "role_ar": "مدير تكنولوجيا المعلومات",
-   "role_en": "IT director",
-   "dept": "it",
-   "status": "working",
-   "note_ar": "مكتب الشركة: مصادر التقارير والمهام بقت في الريبو، والتصدير بيتشغّل في جولته اليومية ١١ص.",
-   "note_en": "Company office: report and task sources now live in the repo, and the export runs in his daily 11 AM round.",
-   "as_of": "2026-12-14",
-   "dept_ar": "تكنولوجيا المعلومات",
-   "dept_en": "IT"
-  },
-  {
-   "name": "يوسف",
-   "role_ar": "الموقع وتيليجرام",
-   "role_en": "Site and Telegram",
-   "dept": "publish",
-   "status": "working",
-   "note_ar": "الموقع والتليجرام: الموقع ٤٦ مدخل وآخر تحديث ٨:٣٣ص · تليجرام بوست واحد النهاردة بفجوة ٦ دقايق و٣٦ ثانية.",
-   "note_en": "Site and Telegram: the site has 46 entries, updated 8:33 AM · Telegram had one post today with a 6m36s gap.",
-   "as_of": "2026-12-14",
-   "dept_ar": "النشر والتوزيع",
-   "dept_en": "Publishing"
-  },
-  {
-   "name": "محمود",
-   "role_ar": "مراجعة الجودة",
-   "role_en": "QA review",
-   "dept": "qa",
-   "status": "working",
-   "note_ar": "بوابة الكوفر: ١٥ كوفر مقبول من ١٥ · سجل الـ٤٨ ساعة جاهز وأول صفوفه الليلة · تقرير ١٠ص اتكتب.",
-   "note_en": "Cover gate: 15 of 15 covers accepted · the 48-hour log is ready and its first rows land tonight · the 10 AM report is written.",
-   "as_of": "2026-12-14",
-   "dept_ar": "الجودة والمراجعة",
-   "dept_en": "QA & Review"
-  },
-  {
-   "name": "سامح",
-   "role_ar": "تطوير Cairo Taxi",
-   "role_en": "Cairo Taxi development",
-   "dept": "dev",
-   "status": "working",
-   "note_ar": "b319 لايف (بناء ١٤/١٢ ٤:١٠ص).",
-   "note_en": "b319 live (14 Dec 4:10 AM build).",
-   "as_of": "2026-12-14",
-   "dept_ar": "التطوير",
-   "dept_en": "Development"
-  },
-  {
-   "name": "صوفيا",
-   "role_ar": "التدقيق اللغوي والعلاقات العامة",
-   "role_en": "Language & PR",
-   "dept": "language",
-   "status": "idle",
-   "note_ar": "قاموس 521 نص و42 تصحيح عربي اتسلّموا.",
-   "note_en": "521-string dictionary and 42 Arabic corrections delivered.",
-   "as_of": "2026-12-11",
-   "dept_ar": "التدقيق اللغوي والعلاقات العامة",
-   "dept_en": "Language & PR"
-  },
-  {
-   "name": "الشاعر",
-   "role_ar": "المنتجات",
-   "role_en": "Products",
-   "dept": "products",
-   "status": "idle",
-   "note_ar": "خطة المنتجات والقرارات.",
-   "note_en": "Product plan and decisions.",
-   "as_of": "2026-12-10",
-   "dept_ar": "المنتجات",
-   "dept_en": "Products"
-  },
-  {
-   "name": "رفعت",
-   "role_ar": "المنتجات والمحتوى",
-   "role_en": "Products and content",
-   "dept": "video",
-   "status": "idle",
-   "note_ar": "مفيش شغل جديد في إيده.",
-   "note_en": "No new work assigned.",
-   "as_of": "2026-12-10",
-   "dept_ar": "إنتاج الفيديو",
-   "dept_en": "Video Production"
-  },
-  {
-   "name": "مرتضى",
-   "role_ar": "المخاطر والقانوني",
-   "role_en": "Risk & legal",
-   "dept": "risk",
-   "status": "working",
-   "note_ar": "مراجعة الحقوق وإخلاء المسؤولية.",
-   "note_en": "Rights review and disclaimers.",
-   "as_of": "2026-12-10",
-   "dept_ar": "المخاطر والقانوني",
-   "dept_en": "Risk & Legal"
-  },
-  {
-   "name": "سبيد",
-   "role_ar": "الإنتاج والمحتوى",
-   "role_en": "Content production",
-   "dept": "publish",
-   "status": "working",
-   "note_ar": "يوتيوب ٤٦ فيديو عام · تيك توك ٤ منشور و٢٦ مجدول (قراءة ١٤/١٢ ٨:٥٠ص).",
-   "note_en": "YouTube 46 public videos · TikTok 4 published and 26 scheduled (read 14 Dec 8:50 AM).",
-   "as_of": "2026-12-14",
-   "dept_ar": "النشر والتوزيع",
-   "dept_en": "Publishing"
-  },
-  {
-   "name": "كريم",
-   "role_ar": "المبيعات والعملاء",
-   "role_en": "Sales & clients",
-   "dept": "sales",
-   "status": "working",
-   "note_ar": "ملف Upwork v5 وعرض التعاون.",
-   "note_en": "Upwork profile v5 and the collaboration pitch.",
-   "as_of": "2026-12-11",
-   "dept_ar": "المبيعات والعملاء",
-   "dept_en": "Sales & Clients"
-  },
-  {
-   "name": "مينا",
-   "role_ar": "اختبار اللعب",
-   "role_en": "Playtesting",
-   "dept": "qa",
-   "status": "working",
-   "note_ar": "بتلعب وتختبر كل 10–20 دقيقة.",
-   "note_en": "Playing and testing every 10-20 minutes.",
-   "as_of": "2026-12-10",
-   "dept_ar": "الجودة والمراجعة",
-   "dept_en": "QA & Review"
-  },
-  {
-   "name": "نور",
-   "role_ar": "مترجمة",
-   "role_en": "Translator",
-   "dept": "translation",
-   "dept_ar": "الترجمة",
-   "dept_en": "Translation",
-   "status": "working",
-   "note_ar": "ترجمة كل نص بينشر عربي وإنجليزي قبل النشر.",
-   "note_en": "Translates every text published in Arabic and English before release.",
-   "as_of": "2026-12-14"
-  },
-  {
-   "name": "رامي",
-   "role_ar": "مصمم",
-   "role_en": "Designer",
-   "dept": "design",
-   "dept_ar": "التصميم",
-   "dept_en": "Design",
-   "status": "working",
-   "note_ar": "الكوفرات والثامبنيل والهوية البصرية لكل المحتوى.",
-   "note_en": "Covers, thumbnails and the visual identity for all content.",
-   "as_of": "2026-12-14"
-  },
-  {
-   "name": "هالة",
-   "role_ar": "التسويق",
-   "role_en": "Marketing",
-   "dept": "marketing",
-   "dept_ar": "التسويق",
-   "dept_en": "Marketing",
-   "status": "working",
-   "note_ar": "خطة التسويق والقنوات والمؤثرين والحملات.",
-   "note_en": "Marketing plan, channels, influencers and campaigns.",
-   "as_of": "2026-12-14"
-  },
-  {
-   "name": "كيرلس",
-   "role_ar": "مسؤول المراجع والمصادر والأرشيف",
-   "role_en": "References, Sources & Archive Officer",
-   "dept": "archive",
-   "dept_ar": "المراجع والمصادر والأرشيف",
-   "dept_en": "References, Sources & Archive",
-   "status": "working",
-   "note_ar": "الأرشيف والمراجع والتراخيص وسجل المخاطر.",
-   "note_en": "Archive, references, licences and the risk log.",
-   "as_of": "2026-12-14"
-  },
-  {
-   "name": "طارق",
-   "role_ar": "الأمن والصلاحيات",
-   "role_en": "Security & Permissions",
-   "dept": "security",
-   "dept_ar": "الأمن والصلاحيات",
-   "dept_en": "Security & Permissions",
-   "status": "idle",
-   "note_ar": "صلاحيات الحسابات والأمان.",
-   "note_en": "Account permissions and security.",
-   "as_of": "2026-12-14"
-  },
-  {
-   "name": "هدى",
-   "role_ar": "التدريب والمهارات",
-   "role_en": "Training & Skills",
-   "dept": "training",
-   "dept_ar": "التدريب والمهارات",
-   "dept_en": "Training & Skills",
-   "status": "idle",
-   "note_ar": "تدريب الفريق ومهاراته.",
-   "note_en": "Team training and skills.",
-   "as_of": "2026-12-14"
-  },
-  {
-   "name": "الوكيل",
-   "role_ar": "إدارة وتوزيع الشغل",
-   "role_en": "Operations",
-   "dept": "mgmt",
-   "dept_ar": "الإدارة",
-   "dept_en": "Management",
-   "status": "working",
-   "note_ar": "توزيع الشغل ومتابعة التسليم والتقرير اليومي.",
-   "note_en": "Work distribution, delivery follow-up and the daily report.",
-   "as_of": "2026-12-14"
-  },
-  {
-   "name": "سامح ٦",
-   "role_ar": "مسؤول تطوير",
-   "role_en": "Dev",
-   "dept": "dev",
-   "dept_ar": "التطوير",
-   "dept_en": "Development",
-   "status": "working",
-   "note_ar": "تطوير داخل فريق سامح.",
-   "note_en": "Development inside Sameh's team.",
-   "as_of": "2026-12-14"
-  },
-  {
-   "name": "أمين",
-   "role_ar": "مساعد تنفيذ",
-   "role_en": "Execution Assistant",
-   "dept": "content",
-   "dept_ar": "الإنتاج والمحتوى",
-   "dept_en": "Content",
-   "status": "working",
-   "note_ar": "تنفيذ داخل قسم الإنتاج والمحتوى.",
-   "note_en": "Execution inside the content department.",
-   "as_of": "2026-12-14"
-  },
-  {
-   "name": "فادي",
-   "role_ar": "وكيل الرفع",
-   "role_en": "Upload agent",
-   "dept": "video",
-   "dept_ar": "إنتاج الفيديو",
-   "dept_en": "Video Production",
-   "status": "working",
-   "note_ar": "رفع الفيديوهات الطويلة على يوتيوب، تحت رفعت.",
-   "note_en": "Uploads long videos to YouTube, under Refaat.",
-   "as_of": "2026-12-14"
-  }
- ],
- "socials": [
-  {
-   "platform": "YouTube",
-   "metrics": {
-    "videos_published": 46,
-    "channel_views_total": 10642,
-    "subscribers": 6,
-    "videos_scheduled": null,
-    "views_last_28d": null,
-    "new_subscribers_28d": null,
-    "views_last_48h": null
-   },
-   "as_of": "2026-12-14T08:33:00+02:00",
-   "source": "YouTube Studio + zayroclips.pages.dev/data/videos.json · قراءة ١٤/١٢ ٨:٣٣ص",
-   "note_ar": "٤٦ فيديو عام · إجمالي مشاهدات القناة ١٠,٦٤٢ · ٦ مشتركين (قراءة ١٤/١٢ ٨:٣٣ص من بيانات الموقع وعدّاد القناة). المجدول على يوتيوب وآخر ٢٨ يوم مش مقروئين النهاردة.",
-   "note_en": "46 public videos · channel total 10,642 views · 6 subscribers (read 14 Dec 8:33 AM from the site data and the channel counter). YouTube scheduled count and last 28 days were not read today."
-  },
-  {
-   "platform": "TikTok",
-   "metrics": {
-    "posts": 4,
-    "scheduled": 26,
-    "best_views": 733,
-    "best_video": "#02"
-   },
-   "as_of": "2026-12-14T08:50:00+02:00",
-   "source": "TikTok Studio Content · قراءة ١٤/١٢ ٨:٥٠ص",
-   "note_ar": "٤ منشور و٢٦ مجدول · أعلى فيديو #02 بـ٧٣٣ مشاهدة و٤٦ لايك (قراءة ١٤/١٢ ٨:٥٠ص).",
-   "note_en": "4 published and 26 scheduled · best video #02 at 733 views and 46 likes (read 14 Dec 8:50 AM)."
-  },
-  {
-   "platform": "Telegram",
-   "metrics": {
-    "subscribers": 2,
-    "total_posts": 47
-   },
-   "as_of": "2026-12-12T00:00:00+02:00",
-   "source": "قناة تليجرام — قراءة 12 ديسمبر",
-   "note_ar": "2 مشتركين، حوالي 47 بوست.",
-   "note_en": "2 subscribers, about 47 posts."
-  },
-  {
-   "platform": "X",
-   "metrics": {
-    "posts": 15
-   },
-   "as_of": "2026-12-14T08:51:00+02:00",
-   "source": "x.com/ZayroClips1 · قراءة ١٤/١٢ ٨:٥١ص",
-   "note_ar": "١٥ بوست من ١٢/١٢، مفيش جديد · النشر يدوي بيد المالك (قراءة ١٤/١٢ ٨:٥١ص).",
-   "note_en": "15 posts since 12 Dec, nothing new · posting is manual by Owner (read 14 Dec 8:51 AM)."
-  }
- ],
- "rule_ar": "كل رقم جنبه تاريخ القراءة والمصدر. مفيش رقم من غير تاريخ. الرقم اللي لسه متقاسش بيتسجل null مش تخمين.",
- "rule_en": "Every number carries its read date and source. No number without a date. Anything not measured yet is null, never a guess."
+  "updated_at": "2026-12-14T15:25:00+02:00",
+  "note_ar": "مصدر تقارير الفريق وأرقام السوشيال. أي رقم هنا محطوط بتاريخه ومصدره — الأرقام اللي مش لايف بتفضل بتاريخ آخر تحقق.",
+  "note_en": "Source for team reports and social numbers. Every number carries its date and source; numbers that are not live stay at their last verified date.",
+  "team": [
+    {
+      "name": "المالك",
+      "role_ar": "المالك",
+      "role_en": "Owner",
+      "dept": "mgmt",
+      "status": "owner",
+      "note_ar": "بيوافق على التغييرات الكبيرة والوعود الجديدة.",
+      "note_en": "Approves big changes and new promises.",
+      "as_of": "2026-12-11",
+      "dept_ar": "الإدارة",
+      "dept_en": "Management"
+    },
+    {
+      "name": "عبده",
+      "role_ar": "مدير تكنولوجيا المعلومات",
+      "role_en": "IT director",
+      "dept": "it",
+      "status": "working",
+      "note_ar": "مكتب الشركة: مصادر التقارير والمهام بقت في الريبو، والتصدير بيتشغّل في جولته اليومية ١١ص.",
+      "note_en": "Company office: report and task sources now live in the repo, and the export runs in his daily 11 AM round.",
+      "as_of": "2026-12-14",
+      "dept_ar": "تكنولوجيا المعلومات",
+      "dept_en": "IT"
+    },
+    {
+      "name": "يوسف",
+      "role_ar": "الموقع وتيليجرام",
+      "role_en": "Site and Telegram",
+      "dept": "publish",
+      "status": "working",
+      "note_ar": "الموقع والتليجرام: الموقع ٤٦ مدخل وآخر تحديث ٨:٣٣ص · تليجرام بوست واحد النهاردة بفجوة ٦ دقايق و٣٦ ثانية.",
+      "note_en": "Site and Telegram: the site has 46 entries, updated 8:33 AM · Telegram had one post today with a 6m36s gap.",
+      "as_of": "2026-12-14",
+      "dept_ar": "النشر والتوزيع",
+      "dept_en": "Publishing"
+    },
+    {
+      "name": "محمود",
+      "role_ar": "مراجعة الجودة",
+      "role_en": "QA review",
+      "dept": "qa",
+      "status": "working",
+      "note_ar": "بوابة الكوفر: ١٥ كوفر مقبول من ١٥ · سجل الـ٤٨ ساعة جاهز وأول صفوفه الليلة · تقرير ١٠ص اتكتب.",
+      "note_en": "Cover gate: 15 of 15 covers accepted · the 48-hour log is ready and its first rows land tonight · the 10 AM report is written.",
+      "as_of": "2026-12-14",
+      "dept_ar": "الجودة والمراجعة",
+      "dept_en": "QA & Review"
+    },
+    {
+      "name": "سامح",
+      "role_ar": "تطوير Cairo Taxi",
+      "role_en": "Cairo Taxi development",
+      "dept": "dev",
+      "status": "working",
+      "note_ar": "b319 لايف (بناء ١٤/١٢ ٤:١٠ص).",
+      "note_en": "b319 live (14 Dec 4:10 AM build).",
+      "as_of": "2026-12-14",
+      "dept_ar": "التطوير",
+      "dept_en": "Development"
+    },
+    {
+      "name": "صوفيا",
+      "role_ar": "تدقيق لغوي وترجمة",
+      "role_en": "Proofing & translation",
+      "dept": "translation",
+      "status": "idle",
+      "note_ar": "قاموس 521 نص و42 تصحيح عربي اتسلّموا.",
+      "note_en": "521-string dictionary and 42 Arabic corrections delivered.",
+      "as_of": "2026-12-11",
+      "dept_ar": "الترجمة",
+      "dept_en": "Translation"
+    },
+    {
+      "name": "الشاعر",
+      "role_ar": "المنتجات",
+      "role_en": "Products",
+      "dept": "products",
+      "status": "idle",
+      "note_ar": "خطة المنتجات والقرارات.",
+      "note_en": "Product plan and decisions.",
+      "as_of": "2026-12-10",
+      "dept_ar": "المنتجات",
+      "dept_en": "Products"
+    },
+    {
+      "name": "رفعت",
+      "role_ar": "إنتاج الفيديو",
+      "role_en": "Video Production",
+      "dept": "video",
+      "status": "idle",
+      "note_ar": "مفيش شغل جديد في إيده.",
+      "note_en": "No new work assigned.",
+      "as_of": "2026-12-10",
+      "dept_ar": "إنتاج الفيديو",
+      "dept_en": "Video Production"
+    },
+    {
+      "name": "مرتضى",
+      "role_ar": "المخاطر والقانوني",
+      "role_en": "Risk & legal",
+      "dept": "risk",
+      "status": "working",
+      "note_ar": "مراجعة الحقوق وإخلاء المسؤولية.",
+      "note_en": "Rights review and disclaimers.",
+      "as_of": "2026-12-10",
+      "dept_ar": "المخاطر والقانوني",
+      "dept_en": "Risk & Legal"
+    },
+    {
+      "name": "سبيد",
+      "role_ar": "النشر والتوزيع",
+      "role_en": "Publishing",
+      "dept": "publish",
+      "status": "working",
+      "note_ar": "يوتيوب ٤٦ فيديو عام · تيك توك ٤ منشور و٢٦ مجدول (قراءة ١٤/١٢ ٨:٥٠ص).",
+      "note_en": "YouTube 46 public videos · TikTok 4 published and 26 scheduled (read 14 Dec 8:50 AM).",
+      "as_of": "2026-12-14",
+      "dept_ar": "النشر والتوزيع",
+      "dept_en": "Publishing"
+    },
+    {
+      "name": "كريم",
+      "role_ar": "المبيعات والعملاء",
+      "role_en": "Sales & clients",
+      "dept": "sales",
+      "status": "working",
+      "note_ar": "ملف Upwork v5 وعرض التعاون.",
+      "note_en": "Upwork profile v5 and the collaboration pitch.",
+      "as_of": "2026-12-11",
+      "dept_ar": "المبيعات والعملاء",
+      "dept_en": "Sales & Clients"
+    },
+    {
+      "name": "مينا",
+      "role_ar": "اختبار اللعب",
+      "role_en": "Playtesting",
+      "dept": "qa",
+      "status": "working",
+      "note_ar": "بتلعب وتختبر كل 10–20 دقيقة.",
+      "note_en": "Playing and testing every 10-20 minutes.",
+      "as_of": "2026-12-10",
+      "dept_ar": "الجودة والمراجعة",
+      "dept_en": "QA & Review"
+    },
+    {
+      "name": "ايلينا",
+      "role_ar": "مترجمة",
+      "role_en": "Translator",
+      "dept": "translation",
+      "dept_ar": "الترجمة",
+      "dept_en": "Translation",
+      "status": "working",
+      "note_ar": "ترجمة كل نص بينشر عربي وإنجليزي قبل النشر.",
+      "note_en": "Translates every text published in Arabic and English before release.",
+      "as_of": "2026-12-14"
+    },
+    {
+      "name": "رامي",
+      "role_ar": "مصمم",
+      "role_en": "Designer",
+      "dept": "design",
+      "dept_ar": "التصميم",
+      "dept_en": "Design",
+      "status": "working",
+      "note_ar": "الكوفرات والثامبنيل والهوية البصرية لكل المحتوى.",
+      "note_en": "Covers, thumbnails and the visual identity for all content.",
+      "as_of": "2026-12-14"
+    },
+    {
+      "name": "هالة",
+      "role_ar": "التسويق",
+      "role_en": "Marketing",
+      "dept": "marketing",
+      "dept_ar": "التسويق",
+      "dept_en": "Marketing",
+      "status": "working",
+      "note_ar": "خطة التسويق والقنوات والمؤثرين والحملات.",
+      "note_en": "Marketing plan, channels, influencers and campaigns.",
+      "as_of": "2026-12-14"
+    },
+    {
+      "name": "كيرلس",
+      "role_ar": "مسؤول المراجع والمصادر والأرشيف",
+      "role_en": "References, Sources & Archive Officer",
+      "dept": "archive",
+      "dept_ar": "المراجع والمصادر والأرشيف",
+      "dept_en": "References, Sources & Archive",
+      "status": "working",
+      "note_ar": "الأرشيف والمراجع والتراخيص وسجل المخاطر.",
+      "note_en": "Archive, references, licences and the risk log.",
+      "as_of": "2026-12-14"
+    },
+    {
+      "name": "طارق",
+      "role_ar": "الأمن والصلاحيات",
+      "role_en": "Security & Permissions",
+      "dept": "security",
+      "dept_ar": "الأمن والصلاحيات",
+      "dept_en": "Security & Permissions",
+      "status": "idle",
+      "note_ar": "صلاحيات الحسابات والأمان.",
+      "note_en": "Account permissions and security.",
+      "as_of": "2026-12-14"
+    },
+    {
+      "name": "هدى",
+      "role_ar": "التدريب والمهارات",
+      "role_en": "Training & Skills",
+      "dept": "training",
+      "dept_ar": "التدريب والمهارات",
+      "dept_en": "Training & Skills",
+      "status": "idle",
+      "note_ar": "تدريب الفريق ومهاراته.",
+      "note_en": "Team training and skills.",
+      "as_of": "2026-12-14"
+    },
+    {
+      "name": "الوكيل",
+      "role_ar": "إدارة وتوزيع الشغل",
+      "role_en": "Operations",
+      "dept": "mgmt",
+      "dept_ar": "الإدارة",
+      "dept_en": "Management",
+      "status": "working",
+      "note_ar": "توزيع الشغل ومتابعة التسليم والتقرير اليومي.",
+      "note_en": "Work distribution, delivery follow-up and the daily report.",
+      "as_of": "2026-12-14"
+    },
+    {
+      "name": "سامح ٦",
+      "role_ar": "مسؤول تطوير",
+      "role_en": "Dev",
+      "dept": "dev",
+      "dept_ar": "التطوير",
+      "dept_en": "Development",
+      "status": "working",
+      "note_ar": "تطوير داخل فريق سامح.",
+      "note_en": "Development inside Sameh's team.",
+      "as_of": "2026-12-14"
+    },
+    {
+      "name": "أمين",
+      "role_ar": "مساعد تنفيذ",
+      "role_en": "Execution Assistant",
+      "dept": "content",
+      "dept_ar": "الإنتاج والمحتوى",
+      "dept_en": "Content",
+      "status": "working",
+      "note_ar": "تنفيذ داخل قسم الإنتاج والمحتوى.",
+      "note_en": "Execution inside the content department.",
+      "as_of": "2026-12-14"
+    },
+    {
+      "name": "فادي",
+      "role_ar": "وكيل الرفع",
+      "role_en": "Upload agent",
+      "dept": "video",
+      "dept_ar": "إنتاج الفيديو",
+      "dept_en": "Video Production",
+      "status": "working",
+      "note_ar": "رفع الفيديوهات الطويلة على يوتيوب، تحت رفعت.",
+      "note_en": "Uploads long videos to YouTube, under Refaat.",
+      "as_of": "2026-12-14"
+    },
+    {
+      "name": "أولجا",
+      "role_ar": "العلاقات العامة",
+      "role_en": "Public relations",
+      "dept": "language",
+      "status": "working",
+      "note_ar": "صوت الشركة على المنصات والتواصل مع المنشئين والشركاء.",
+      "note_en": "Owns the company voice on platforms and talks to creators and partners.",
+      "as_of": "2026-12-14",
+      "dept_ar": "العلاقات العامة",
+      "dept_en": "Language & PR"
+    }
+  ],
+  "socials": [
+    {
+      "platform": "YouTube",
+      "metrics": {
+        "videos_published": 46,
+        "channel_views_total": 10642,
+        "subscribers": 6,
+        "videos_scheduled": null,
+        "views_last_28d": null,
+        "new_subscribers_28d": null,
+        "views_last_48h": null
+      },
+      "as_of": "2026-12-14T08:33:00+02:00",
+      "source": "YouTube Studio + zayroclips.pages.dev/data/videos.json · قراءة ١٤/١٢ ٨:٣٣ص",
+      "note_ar": "٤٦ فيديو عام · إجمالي مشاهدات القناة ١٠,٦٤٢ · ٦ مشتركين (قراءة ١٤/١٢ ٨:٣٣ص من بيانات الموقع وعدّاد القناة). المجدول على يوتيوب وآخر ٢٨ يوم مش مقروئين النهاردة.",
+      "note_en": "46 public videos · channel total 10,642 views · 6 subscribers (read 14 Dec 8:33 AM from the site data and the channel counter). YouTube scheduled count and last 28 days were not read today."
+    },
+    {
+      "platform": "TikTok",
+      "metrics": {
+        "posts": 4,
+        "scheduled": 26,
+        "best_views": 733,
+        "best_video": "#02"
+      },
+      "as_of": "2026-12-14T08:50:00+02:00",
+      "source": "TikTok Studio Content · قراءة ١٤/١٢ ٨:٥٠ص",
+      "note_ar": "٤ منشور و٢٦ مجدول · أعلى فيديو #02 بـ٧٣٣ مشاهدة و٤٦ لايك (قراءة ١٤/١٢ ٨:٥٠ص).",
+      "note_en": "4 published and 26 scheduled · best video #02 at 733 views and 46 likes (read 14 Dec 8:50 AM)."
+    },
+    {
+      "platform": "Telegram",
+      "metrics": {
+        "subscribers": 2,
+        "total_posts": 47
+      },
+      "as_of": "2026-12-12T00:00:00+02:00",
+      "source": "قناة تليجرام — قراءة 12 ديسمبر",
+      "note_ar": "2 مشتركين، حوالي 47 بوست.",
+      "note_en": "2 subscribers, about 47 posts."
+    },
+    {
+      "platform": "X",
+      "metrics": {
+        "posts": 15
+      },
+      "as_of": "2026-12-14T08:51:00+02:00",
+      "source": "x.com/ZayroClips1 · قراءة ١٤/١٢ ٨:٥١ص",
+      "note_ar": "١٥ بوست من ١٢/١٢، مفيش جديد · النشر يدوي بيد المالك (قراءة ١٤/١٢ ٨:٥١ص).",
+      "note_en": "15 posts since 12 Dec, nothing new · posting is manual by Owner (read 14 Dec 8:51 AM)."
+    }
+  ],
+  "rule_ar": "كل رقم جنبه تاريخ القراءة والمصدر. مفيش رقم من غير تاريخ. الرقم اللي لسه متقاسش بيتسجل null مش تخمين.",
+  "rule_en": "Every number carries its read date and source. No number without a date. Anything not measured yet is null, never a guess."
 }
