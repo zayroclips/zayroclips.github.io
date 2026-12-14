@@ -32,7 +32,19 @@ for (const path of tracked) {
   urls.set(canonical, day(stamp));
 }
 if (!urls.has(origin + '/')) throw new Error('Missing required canonical pages');
-const xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + [...urls].sort(([a],[b])=>a.localeCompare(b)).map(([url,date]) => `  <url><loc>${url}</loc><lastmod>${date}</lastmod><changefreq>weekly</changefreq></url>`).join('\n')+'\n</urlset>\n';
+/* Every page exists in eleven languages at the same path with ?lang=, so each
+   <url> carries the full alternate set (and x-default pointing at English).
+   Search engines need the return links in the sitemap to match the hreflang
+   links the pages send in their heads. */
+const LANGS = ['en','ar','es','pt','de','hi','id','ja','fr','it','ru'];
+const alternates = (url) => {
+  const u = new URL(url);
+  const base = u.origin + u.pathname;
+  const link = (hreflang, href) => `    <xhtml:link rel="alternate" hreflang="${hreflang}" href="${href}"/>`;
+  return LANGS.map(l => link(l, l === 'en' ? base : `${base}?lang=${l}`))
+    .concat(link('x-default', base)).join('\n');
+};
+const xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + [...urls].sort(([a],[b])=>a.localeCompare(b)).map(([url,date]) => `  <url><loc>${url}</loc>\n${alternates(url)}\n    <lastmod>${date}</lastmod><changefreq>weekly</changefreq></url>`).join('\n')+'\n</urlset>\n';
 const out = new URL('../sitemap.xml', import.meta.url);
 if (readFileSync(out,'utf8') !== xml) writeFileSync(out,xml);
 console.log(`Sitemap generated: ${urls.size} URLs`);

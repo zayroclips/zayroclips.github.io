@@ -361,3 +361,9 @@ html[lang="ko"] .hero h1{word-break:keep-all;overflow-wrap:normal}
 /* على الموبايل زرار المحادثة العائم بيغطي أول سطر من ديسكليمر Epic،
    فبنسيبه مساحة تحته عشان النص القانوني يفضل مقروء بالكامل. */
 @media(max-width:720px){.footer-epic{margin-bottom:84px}}
+
+/* Subscribe band between the clip library and the blog: the second of the
+   three subscribe moments on the home page (hero, here, final CTA). */
+.cta-band{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-top:26px;padding:22px 24px;border:1px solid var(--line);background:var(--panel)}
+.cta-band p{margin:0;font:800 clamp(20px,3vw,30px)/1.05 var(--display);letter-spacing:.5px}
+@media(max-width:720px){.cta-band{padding:18px}.cta-band .btn{width:100%;justify-content:center}}

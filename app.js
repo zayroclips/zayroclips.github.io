@@ -318,8 +318,8 @@
     const when = dateLabel(v.publishedAt);
     const title = v.title || t("untitledClip", "Gaming moment");
     return '<article class="clip-card">' +
-      '<button class="clip-thumb" type="button" data-video="' + esc(id) + '" data-title="' + esc(title) + '" aria-label="' + esc(t("watchMoment", "Watch")) + '">' +
-        '<img loading="lazy" src="' + esc(v.thumbnail || thumb(id)) + '" alt="" onerror="this.src=\'' + esc(thumb(id)) + '\'">' +
+      '<button class="clip-thumb" type="button" data-video="' + esc(id) + '" data-title="' + esc(title) + '" aria-label="' + esc(t("watchMoment", "Watch") + ": " + title) + '">' +
+        '<img loading="lazy" width="480" height="360" src="' + esc(thumb(id)) + '" alt="' + esc(title) + '" onerror="this.src=\'' + esc(thumb(id)) + '\'">' +
         '<i class="play" aria-hidden="true">▶</i><small>' + esc(typeLabel(v)) + '</small>' +
       '</button>' +
       '<span class="clip-info"><small>' + esc(game) + (when ? " · " + esc(when) : "") + '</small>' +

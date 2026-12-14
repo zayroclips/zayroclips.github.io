@@ -1,15 +1,171 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://zayroclips.pages.dev/</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq></url>
-  <url><loc>https://zayroclips.pages.dev/about</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq></url>
-  <url><loc>https://zayroclips.pages.dev/blog</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq></url>
-  <url><loc>https://zayroclips.pages.dev/community</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq></url>
-  <url><loc>https://zayroclips.pages.dev/contact</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq></url>
-  <url><loc>https://zayroclips.pages.dev/copyright</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq></url>
-  <url><loc>https://zayroclips.pages.dev/games</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq></url>
-  <url><loc>https://zayroclips.pages.dev/playlists</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq></url>
-  <url><loc>https://zayroclips.pages.dev/privacy</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq></url>
-  <url><loc>https://zayroclips.pages.dev/socials</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq></url>
-  <url><loc>https://zayroclips.pages.dev/terms</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq></url>
-  <url><loc>https://zayroclips.pages.dev/videos</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://zayroclips.pages.dev/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zayroclips.pages.dev/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://zayroclips.pages.dev/?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://zayroclips.pages.dev/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://zayroclips.pages.dev/?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://zayroclips.pages.dev/?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://zayroclips.pages.dev/?lang=hi"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://zayroclips.pages.dev/?lang=id"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://zayroclips.pages.dev/?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://zayroclips.pages.dev/?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://zayroclips.pages.dev/?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://zayroclips.pages.dev/?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zayroclips.pages.dev/"/>
+    <lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://zayroclips.pages.dev/about</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zayroclips.pages.dev/about"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://zayroclips.pages.dev/about?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://zayroclips.pages.dev/about?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://zayroclips.pages.dev/about?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://zayroclips.pages.dev/about?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://zayroclips.pages.dev/about?lang=hi"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://zayroclips.pages.dev/about?lang=id"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://zayroclips.pages.dev/about?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://zayroclips.pages.dev/about?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://zayroclips.pages.dev/about?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://zayroclips.pages.dev/about?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zayroclips.pages.dev/about"/>
+    <lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://zayroclips.pages.dev/blog</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zayroclips.pages.dev/blog"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://zayroclips.pages.dev/blog?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://zayroclips.pages.dev/blog?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://zayroclips.pages.dev/blog?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://zayroclips.pages.dev/blog?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://zayroclips.pages.dev/blog?lang=hi"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://zayroclips.pages.dev/blog?lang=id"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://zayroclips.pages.dev/blog?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://zayroclips.pages.dev/blog?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://zayroclips.pages.dev/blog?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://zayroclips.pages.dev/blog?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zayroclips.pages.dev/blog"/>
+    <lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://zayroclips.pages.dev/community</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zayroclips.pages.dev/community"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://zayroclips.pages.dev/community?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://zayroclips.pages.dev/community?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://zayroclips.pages.dev/community?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://zayroclips.pages.dev/community?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://zayroclips.pages.dev/community?lang=hi"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://zayroclips.pages.dev/community?lang=id"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://zayroclips.pages.dev/community?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://zayroclips.pages.dev/community?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://zayroclips.pages.dev/community?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://zayroclips.pages.dev/community?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zayroclips.pages.dev/community"/>
+    <lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://zayroclips.pages.dev/contact</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zayroclips.pages.dev/contact"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://zayroclips.pages.dev/contact?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://zayroclips.pages.dev/contact?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://zayroclips.pages.dev/contact?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://zayroclips.pages.dev/contact?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://zayroclips.pages.dev/contact?lang=hi"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://zayroclips.pages.dev/contact?lang=id"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://zayroclips.pages.dev/contact?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://zayroclips.pages.dev/contact?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://zayroclips.pages.dev/contact?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://zayroclips.pages.dev/contact?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zayroclips.pages.dev/contact"/>
+    <lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://zayroclips.pages.dev/copyright</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zayroclips.pages.dev/copyright"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://zayroclips.pages.dev/copyright?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://zayroclips.pages.dev/copyright?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://zayroclips.pages.dev/copyright?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://zayroclips.pages.dev/copyright?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://zayroclips.pages.dev/copyright?lang=hi"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://zayroclips.pages.dev/copyright?lang=id"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://zayroclips.pages.dev/copyright?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://zayroclips.pages.dev/copyright?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://zayroclips.pages.dev/copyright?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://zayroclips.pages.dev/copyright?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zayroclips.pages.dev/copyright"/>
+    <lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://zayroclips.pages.dev/games</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zayroclips.pages.dev/games"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://zayroclips.pages.dev/games?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://zayroclips.pages.dev/games?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://zayroclips.pages.dev/games?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://zayroclips.pages.dev/games?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://zayroclips.pages.dev/games?lang=hi"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://zayroclips.pages.dev/games?lang=id"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://zayroclips.pages.dev/games?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://zayroclips.pages.dev/games?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://zayroclips.pages.dev/games?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://zayroclips.pages.dev/games?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zayroclips.pages.dev/games"/>
+    <lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://zayroclips.pages.dev/playlists</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zayroclips.pages.dev/playlists"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://zayroclips.pages.dev/playlists?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://zayroclips.pages.dev/playlists?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://zayroclips.pages.dev/playlists?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://zayroclips.pages.dev/playlists?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://zayroclips.pages.dev/playlists?lang=hi"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://zayroclips.pages.dev/playlists?lang=id"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://zayroclips.pages.dev/playlists?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://zayroclips.pages.dev/playlists?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://zayroclips.pages.dev/playlists?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://zayroclips.pages.dev/playlists?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zayroclips.pages.dev/playlists"/>
+    <lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://zayroclips.pages.dev/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zayroclips.pages.dev/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://zayroclips.pages.dev/privacy?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://zayroclips.pages.dev/privacy?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://zayroclips.pages.dev/privacy?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://zayroclips.pages.dev/privacy?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://zayroclips.pages.dev/privacy?lang=hi"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://zayroclips.pages.dev/privacy?lang=id"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://zayroclips.pages.dev/privacy?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://zayroclips.pages.dev/privacy?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://zayroclips.pages.dev/privacy?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://zayroclips.pages.dev/privacy?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zayroclips.pages.dev/privacy"/>
+    <lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://zayroclips.pages.dev/socials</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zayroclips.pages.dev/socials"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://zayroclips.pages.dev/socials?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://zayroclips.pages.dev/socials?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://zayroclips.pages.dev/socials?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://zayroclips.pages.dev/socials?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://zayroclips.pages.dev/socials?lang=hi"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://zayroclips.pages.dev/socials?lang=id"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://zayroclips.pages.dev/socials?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://zayroclips.pages.dev/socials?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://zayroclips.pages.dev/socials?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://zayroclips.pages.dev/socials?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zayroclips.pages.dev/socials"/>
+    <lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://zayroclips.pages.dev/terms</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zayroclips.pages.dev/terms"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://zayroclips.pages.dev/terms?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://zayroclips.pages.dev/terms?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://zayroclips.pages.dev/terms?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://zayroclips.pages.dev/terms?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://zayroclips.pages.dev/terms?lang=hi"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://zayroclips.pages.dev/terms?lang=id"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://zayroclips.pages.dev/terms?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://zayroclips.pages.dev/terms?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://zayroclips.pages.dev/terms?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://zayroclips.pages.dev/terms?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zayroclips.pages.dev/terms"/>
+    <lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://zayroclips.pages.dev/videos</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zayroclips.pages.dev/videos"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://zayroclips.pages.dev/videos?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://zayroclips.pages.dev/videos?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://zayroclips.pages.dev/videos?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://zayroclips.pages.dev/videos?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://zayroclips.pages.dev/videos?lang=hi"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://zayroclips.pages.dev/videos?lang=id"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://zayroclips.pages.dev/videos?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://zayroclips.pages.dev/videos?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://zayroclips.pages.dev/videos?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://zayroclips.pages.dev/videos?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zayroclips.pages.dev/videos"/>
+    <lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq></url>
 </urlset>

@@ -54,7 +54,7 @@
   };
 
   var SITE = "https://zayroclips.pages.dev/";
-  var YT = "https://youtube.com/@zayroclips-w5o";
+  var YT = "https://youtube.com/@zayroclips-w5o?sub_confirmation=1";
   var X = "https://x.com/ZayroClips1";
   var TT = "https://www.tiktok.com/@zayro.clips1";
   var IG = "https://www.instagram.com/zayroclips1/";

@@ -5,7 +5,7 @@ window.ZAYRO_CONFIG = {
   channel: {
     id: "UCbkBJHqhKCcBPc6uUTTG1fA",
     handle: "@zayroclips-w5o",
-    youtube: "https://youtube.com/@zayroclips-w5o",
+    youtube: "https://youtube.com/@zayroclips-w5o?sub_confirmation=1",
     tiktok: "https://www.tiktok.com/@zayro.clips1",
     instagram: "https://www.instagram.com/zayroclips1/",
     x: "https://x.com/ZayroClips1",
@@ -31,7 +31,7 @@ window.ZAYRO_CONFIG = {
      icon and label are defined once and never guessed per list. */
   platforms: {
     youtube: {
-      name: "YouTube", handle: "@zayroclips-w5o", url: "https://youtube.com/@zayroclips-w5o",
+      name: "YouTube", handle: "@zayroclips-w5o", url: "https://youtube.com/@zayroclips-w5o?sub_confirmation=1",
       labelKey: "subscribe", descKey: "accountYoutube",
       desc: "Every full clip, every guide and every short. The main channel.",
       icon: '<path fill="#FF0000" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8Z"/><path fill="#fff" d="M9.6 15.6 15.8 12 9.6 8.4v7.2Z"/>',

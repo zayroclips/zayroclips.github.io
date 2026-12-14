@@ -6,6 +6,54 @@ const urlFor = (path, lang) => SITE + path + (lang === 'en' ? '' : '?lang=' + la
 const rtl = (s, lang) => lang === 'ar' ? s.replace(/↗/g, '↖').replace(/↘/g, '↙').replace(/→/g, '←') : s;
 const htmlAttr = (s) => s.replace(/[&"<>]/g, c => ({'&':'&amp;','"':'&quot;','<':'&lt;','>':'&gt;'}[c]));
 
+/* ---------- server-rendered video library ----------
+   The pages build their cards with JavaScript, so a crawler or a link preview
+   that does not run JS saw an empty grid. The feed the site already publishes
+   (data/videos.json, rewritten by the upload sync) is rendered into the HTML
+   here, at the edge, so the markup carries the same 49 clips the browser shows.
+   The runtime still replaces the grid when it boots, so nothing goes stale. */
+const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const thumbFor = (id) => 'https://i.ytimg.com/vi/' + encodeURIComponent(id) + '/hqdefault.jpg';
+const dayLabel = (iso) => { const d = new Date(iso); return Number.isNaN(d.getTime()) ? '' : d.toISOString().slice(0, 10); };
+const gameOf = (v) => {
+  const g = String(v.game || '').toLowerCase();
+  if (g.includes('gta')) return 'GTA VI';
+  if (g.includes('fortnite')) return 'Fortnite';
+  if (g.includes('minecraft')) return 'Minecraft';
+  if (g.includes('ai')) return 'AI Video';
+  const s = String(v.title || '').toLowerCase();
+  if (/gta|grand theft|lucia/.test(s)) return 'GTA VI';
+  if (/fortnite/.test(s)) return 'Fortnite';
+  if (/minecraft/.test(s)) return 'Minecraft';
+  if (/\bai\b|generated|cinematic/.test(s)) return 'AI Video';
+  return 'Other';
+};
+const compactNum = (n) => { try { return new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 }).format(Number(n)); } catch { return String(n); } };
+function cardHtml(v) {
+  const id = String(v.videoId || '');
+  const title = String(v.title || 'Gaming moment');
+  const when = dayLabel(v.publishedAt);
+  const type = String(v.type || 'SHORTS') === 'LONG' ? 'VIDEO' : String(v.type || 'SHORTS');
+  const views = typeof v.views === 'number' ? compactNum(v.views) + ' VIEWS' : 'WATCH MOMENT';
+  return '<article class="clip-card">'
+    + '<a class="clip-thumb" href="https://www.youtube.com/watch?v=' + esc(id) + '" target="_blank" rel="noopener" aria-label="Watch ' + esc(title) + ' on YouTube">'
+    + '<img loading="lazy" width="480" height="360" src="' + esc(thumbFor(id)) + '" alt="' + esc(title) + '">'
+    + '<i class="play" aria-hidden="true">▶</i><small>' + esc(type) + '</small>'
+    + '</a>'
+    + '<span class="clip-info"><small>' + esc(gameOf(v)) + (when ? ' · ' + esc(when) : '') + '</small>'
+    + '<strong>' + esc(title) + '</strong>'
+    + '<span class="clip-foot"><span class="clip-views">' + esc(views) + '</span>'
+    + '<a href="https://www.youtube.com/watch?v=' + esc(id) + '" target="_blank" rel="noopener">YOUTUBE ↗</a></span>'
+    + '</span></article>';
+}
+async function readFeed(context, url) {
+  try {
+    const r = await context.env.ASSETS.fetch(new Request(new URL('/data/videos.json', url.origin)));
+    if (!r.ok) return null;
+    return await r.json();
+  } catch { return null; }
+}
+
 export const onRequest = async (context) => {
   const url = new URL(context.request.url);
   let assetPath;
@@ -29,10 +77,47 @@ export const onRequest = async (context) => {
   });
   if (lang !== 'en' && !strings[lang]) throw new Error('Missing requested language');
   const translate = key => key && strings[lang]?.[key] ? rtl(strings[lang][key], lang) : '';
-  const canonical = urlFor(path, lang);
-  const alternates = [...LANGS, 'x-default'].map(locale => '<link rel="alternate" hreflang="'+locale+'" href="'+urlFor(path, locale === 'x-default' ? 'en' : locale)+'">').join('\n');
+  /* The clip grid, the clip count and the channel numbers are rendered into the
+     HTML here, so a crawler, a link preview or a browser with JavaScript off
+     sees the same library the runtime shows. */
+  let cards = '', clipCount = '', stats = null, statsDate = '', itemList = '';
+  if (path === '/' || path === '/videos') {
+    const feed = await readFeed(context, url);
+    if (feed && Array.isArray(feed.videos)) {
+      const list = feed.videos
+        .filter(v => v && v.videoId && (!v.publishedAt || new Date(v.publishedAt).getTime() <= Date.now()))
+        .sort((a, b) => new Date(b.publishedAt || 0) - new Date(a.publishedAt || 0));
+      const shown = path === '/videos' ? list : list.slice(0, 4);
+      if (shown.length) {
+        cards = shown.map(cardHtml).join('');
+        clipCount = shown.length + ' ' + ((strings[lang] && strings[lang].clipsWord) || 'CLIPS');
+      }
+      stats = feed.channel || null;
+      statsDate = feed.statsUpdatedAt || feed.updatedAt || '';
+      if (path === '/videos' && list.length) {
+        itemList = JSON.stringify({
+          '@context': 'https://schema.org',
+          '@type': 'ItemList',
+          name: 'ZAYRO CLIPS Gaming Shorts',
+          numberOfItems: list.length,
+          itemListElement: list.slice(0, 50).map((v, i) => ({
+            '@type': 'ListItem', position: i + 1,
+            name: String(v.title || ''),
+            url: 'https://www.youtube.com/watch?v=' + v.videoId
+          }))
+        });
+      }
+    }
+  }
+  const canonical = urlFor(path, lang);  const alternates = [...LANGS, 'x-default'].map(locale => '<link rel="alternate" hreflang="'+locale+'" href="'+urlFor(path, locale === 'x-default' ? 'en' : locale)+'">').join('\n');
   const rw = new HTMLRewriter()
-    .on('head', { element(e) { e.append('\n'+alternates+'\n', { html:true }); } })
+    .on('head', { element(e) { e.append('\n'+alternates+'\n' + (itemList ? '<script type="application/ld+json">'+itemList+'</script>' : '') + '\n', { html:true }); } })
+    .on('#clipGrid', { element(e) { if (cards) e.setInnerContent(cards, { html: true }); } })
+    .on('#clipCount', { element(e) { if (clipCount) e.setInnerContent(clipCount); } })
+    .on('[data-stat="subscribers"]', { element(e) { if (stats && stats.subscribers != null) e.setInnerContent(compactNum(stats.subscribers)); } })
+    .on('[data-stat="views"]', { element(e) { if (stats && stats.views != null) e.setInnerContent(compactNum(stats.views)); } })
+    .on('[data-stat="videos"]', { element(e) { if (stats && stats.videos != null) e.setInnerContent(String(stats.videos)); } })
+    .on('#updatedAt', { element(e) { const d = dayLabel(statsDate); if (d) e.setInnerContent(d); } })
     .on('html', { element(e) { e.setAttribute('lang',lang); e.setAttribute('dir',lang === 'ar' ? 'rtl' : 'ltr'); } })
     .on('link[rel="canonical"]', { element(e) { e.setAttribute('href',canonical); } })
     .on('meta[property="og:url"]', { element(e) { e.setAttribute('content',canonical); } })
