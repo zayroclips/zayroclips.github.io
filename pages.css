@@ -373,3 +373,7 @@ html[lang="ko"] .hero h1{word-break:keep-all;overflow-wrap:normal}
    have to stay inside the first screen on a laptop and on a phone. */
 .hero h1 em{font-size:.46em;line-height:1.06;letter-spacing:0;margin-top:.1em}
 @media(max-width:720px){.hero h1 em{font-size:.42em;margin-top:.14em}}
+/* Long compound words (German, Russian) must wrap inside the hero instead of
+   running past the screen edge at 390px. The clamp keeps the size, this keeps
+   the line box. */
+.hero h1 span,.hero h1 em{overflow-wrap:break-word;hyphens:auto}
