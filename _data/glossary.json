@@ -1,10 +1,10 @@
 {
  "name": "ZAYRO OFFICE — القاموس الرسمي / Official glossary",
- "version": "1.4",
- "date": "2026-12-12",
+ "version": "1.5",
+ "date": "2026-12-14",
  "owner": "عبده — المحتوى والمواصفة",
- "source": "office/office-db.enc (البيانات اللايف) — 10 أقسام و13 عضو",
- "rule": "المرجع الوحيد للنصوص في الكود. أي نص جديد في /office/ يستخدم ar/en من هنا بالحرف. مفيش مصطلح بصيغتين.",
+ "source": "office/office-db.enc (البيانات اللايف) — 17 قسم و23 عضو",
+ "rule": "المرجع الوحيد للنصوص في الكود. أي نص جديد في /office/ يستخدم ar/en من هنا بالحرف. مفيش مصطلح بصيغتين. أسماء البراندات لاتيني في كل لغة — مش بتترجم ومش بتتكتب بحروف عربية، عشان البحث؛ الكلمات العادية تفضل بلغة الواجهة.",
  "changelog": [
   "1.2: مبنية على القايمة الرسمية من office-db.enc — قسم risk بدل legal، قسم المنتجات، مينا اتضافت (qa)، مساعد الدعم الفني اتشال، وأقسام المكتبة القديمة اتسجلت كممنوعة.",
   "1.1: قسم products بقى المنتجات.",
@@ -12,7 +12,8 @@
   "1.3a (12/12 10:06): لقب عبده بقى مدير تكنولوجيا المعلومات / IT Manager، و«الموقع والنشر / IT & Deploy» اتشال.",
   "1.3b (12/12 11:19، مواصفة عبده): اتشال term.owner-assignee المكرر (الفلتر على field.owner)، «المسؤول» اتضافت للممنوعين، dept اتضاف لطارق/هدى/أمين، إنجليزي place.decision-centre/place.desk-map/report.unread بقى Title Case، وrole.p-admin عربي بشرطة واحدة.",
   "1.3c (12/12 11:30، قرار عبده): role.p-admin إنجليزي «The Agent — Operations»، وملاحظة role.p-ameen اتظبطت (قسمه content والتبعية للمشروع).",
-  "1.4 (12/12 12:15، مواصفة عبده): قسم archive (المراجع والمصادر والأرشيف / References, Sources & Archive، #8fbc5a) وrole.p-kyrillos مع dept. مفيش ممنوعات جديدة."
+  "1.4 (12/12 12:15، مواصفة عبده): قسم archive (المراجع والمصادر والأرشيف / References, Sources & Archive، #8fbc5a) وrole.p-kyrillos مع dept. مفيش ممنوعات جديدة.",
+  "1.5 (14/12، مواصفة المالك): role.p-speed عربي بقى «سبيد — YouTube وTikTok»، dept.language اتصحح لـ«الترجمة والتدقيق اللغوي / Translation & Language» والعلاقات العامة بقت dept.pr، role.p-sophia اتصحح، اتضاف role.p-nour وrole.p-olga وdept.marketing/design/video/pr، term.shorts بقى «Shorts»، وقاعدة جديدة: أسماء البراندات لاتيني في كل لغة (بحث) — والكلمات العادية تفضل بلغة الواجهة."
  ],
  "terms": [
   {
@@ -38,6 +39,14 @@
    "group": "status",
    "where": "كارت المهمة",
    "note": "المعتمد بكلام المالك؛ «بانتظار المراجعة» ممنوعة."
+  },
+  {
+   "key": "status.blocked",
+   "ar": "متوقفة — مستنية قرار",
+   "en": "Blocked — waiting on a decision",
+   "group": "status",
+   "where": "كارت المهمة",
+   "note": "سبب الانتظار في note المهمة."
   },
   {
    "key": "status.done",
@@ -129,11 +138,11 @@
   },
   {
    "key": "dept.language",
-   "ar": "التدقيق اللغوي والعلاقات العامة",
-   "en": "Language & PR",
+   "ar": "الترجمة والتدقيق اللغوي",
+   "en": "Translation & Language",
    "group": "department",
    "where": "الأقسام / 3D / المهام",
-   "note": ""
+   "note": "العلاقات العامة اتشالت من القسم ده 14/12 وانتقلت لأولجا (dept.pr)."
   },
   {
    "key": "dept.it",
@@ -189,7 +198,7 @@
   },
   {
    "key": "role.p-speed",
-   "ar": "سبيد — يوتيوب وتيك توك",
+   "ar": "سبيد — YouTube وTikTok",
    "en": "Speed — YouTube & TikTok",
    "group": "role",
    "dept": "content",
@@ -207,8 +216,8 @@
   },
   {
    "key": "role.p-sophia",
-   "ar": "صوفيا — التدقيق اللغوي والعلاقات العامة",
-   "en": "Sophia — Language & PR",
+   "ar": "صوفيا — التدقيق اللغوي (قسم الترجمة)",
+   "en": "Sophia — Proofreading (Translation)",
    "group": "role",
    "dept": "language",
    "where": "الفريق / 3D / مالك المهمة",
@@ -592,11 +601,11 @@
   },
   {
    "key": "term.shorts",
-   "ar": "شورتس",
+   "ar": "Shorts",
    "en": "Shorts",
    "group": "term",
    "where": "النشر / المشاريع",
-   "note": "زي الدليل: ممنوع Reels لفيديو يوتيوب رأسي."
+   "note": "اسم براند (YouTube Shorts) — لاتيني في كل لغة. زي الدليل: ممنوع Reels لفيديو YouTube رأسي."
   },
   {
    "key": "term.live",
@@ -751,6 +760,56 @@
    "dept": "archive",
    "where": "بطاقة كيرلس",
    "note": ""
+  },
+  {
+   "key": "dept.pr",
+   "ar": "العلاقات العامة",
+   "en": "Public Relations",
+   "group": "department",
+   "where": "الأقسام / 3D / المهام",
+   "note": "قسم مستقل من 14/12 — أولجا. قبل كده كان مدموج مع language."
+  },
+  {
+   "key": "dept.marketing",
+   "ar": "التسويق",
+   "en": "Marketing",
+   "group": "department",
+   "where": "الأقسام / 3D / المهام",
+   "note": "موجود في office-db (id: marketing)."
+  },
+  {
+   "key": "dept.design",
+   "ar": "التصميم",
+   "en": "Design",
+   "group": "department",
+   "where": "الأقسام / 3D / المهام",
+   "note": "موجود في office-db (id: design)."
+  },
+  {
+   "key": "dept.video",
+   "ar": "إنتاج الفيديو",
+   "en": "Video Production",
+   "group": "department",
+   "where": "الأقسام / 3D / المهام",
+   "note": "موجود في office-db (id: video) — رفعت وفادي."
+  },
+  {
+   "key": "role.p-nour",
+   "ar": "ايلينا — رئيسة قسم الترجمة",
+   "en": "Elena — Head of Translation",
+   "group": "role",
+   "dept": "language",
+   "where": "الفريق / 3D / مالك المهمة",
+   "note": "مالكة جلوساري الترجمة والمراجع النهائي على الموقع بلغاته."
+  },
+  {
+   "key": "role.p-olga",
+   "ar": "أولجا — العلاقات العامة",
+   "en": "Olga — Public Relations",
+   "group": "role",
+   "dept": "pr",
+   "where": "الفريق / 3D / مالك المهمة",
+   "note": "انتقلت للعلاقات العامة 14/12 بعد ما كانت مع صوفيا."
   }
  ],
  "retired": [
@@ -868,7 +927,45 @@
    "wrong": "المسؤول",
    "canonical": "المالك",
    "why": "الواجهة بتقول «المالك»؛ «المسؤول» ممنوعة في أي نص جديد."
+  },
+  {
+   "wrong": "يوتيوب",
+   "canonical": "YouTube",
+   "why": "اسم براند — لاتيني في كل لغة، عشان البحث."
+  },
+  {
+   "wrong": "تيك توك",
+   "canonical": "TikTok",
+   "why": "اسم براند — لاتيني في كل لغة، عشان البحث."
+  },
+  {
+   "wrong": "إنستجرام",
+   "canonical": "Instagram",
+   "why": "اسم براند — لاتيني في كل لغة، عشان البحث."
+  },
+  {
+   "wrong": "فورتنايت",
+   "canonical": "Fortnite",
+   "why": "اسم براند — لاتيني في كل لغة، عشان البحث."
+  },
+  {
+   "wrong": "شورتس",
+   "canonical": "Shorts",
+   "why": "اسم براند (YouTube Shorts) — لاتيني في كل لغة."
+  },
+  {
+   "wrong": "روكستار / تيك تو",
+   "canonical": "Rockstar Games / Take-Two Interactive",
+   "why": "العلامات لاتيني في كل لغة."
   }
  ],
- "count": 90
+ "count": 97,
+ "brandRule": "أسماء البراندات لاتيني في كل لغة: YouTube · TikTok · Instagram · Fortnite · Shorts. مش بيترجموا ومش بيتكتبوا بحروف عربية — السبب: البحث (حد بيدوّر على Fortnite مش «فورتنايت»). ده مش «كل كلمة إنجليزية تتكتب لاتيني»: الكلمات العادية تفضل بلغة الواجهة («دوس» تفضل «دوس»، «اتفرج» تفضل «اتفرج»). البراندات بس هي الاستثناء لأنها أسماء علم.",
+ "brandNames": [
+  "YouTube",
+  "TikTok",
+  "Instagram",
+  "Fortnite",
+  "Shorts"
+ ]
 }
