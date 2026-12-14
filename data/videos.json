@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-14T09:33:10.284Z",
+ "updatedAt": "2026-12-14T10:33:34.168Z",
  "source": "youtube-rss+public-status",
  "channelId": "UCbkBJHqhKCcBPc6uUTTG1fA",
  "channel": {
@@ -7,7 +7,7 @@
   "views": 10642,
   "videos": 47
  },
- "statsUpdatedAt": "2026-12-14T09:33:10.282Z",
+ "statsUpdatedAt": "2026-12-14T10:33:34.166Z",
  "videos": [
   {
    "videoId": "Lkdtm9GtOds",
@@ -36,7 +36,7 @@
    "publishedAt": "2026-12-13T20:00:38Z",
    "thumbnail": "https://i.ytimg.com/vi/sVgT2LxyfVs/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 64,
+   "views": 77,
    "duration": "PT27S"
   },
   {
@@ -56,7 +56,7 @@
    "publishedAt": "2026-12-13T18:00:16Z",
    "thumbnail": "https://i.ytimg.com/vi/Wa28JJ7CtRM/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 617,
+   "views": 615,
    "duration": "PT29S"
   },
   {
@@ -66,7 +66,7 @@
    "publishedAt": "2026-12-13T16:00:09Z",
    "thumbnail": "https://i.ytimg.com/vi/LLuscZ74QhU/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 47,
+   "views": 51,
    "duration": "PT27S"
   },
   {
@@ -96,7 +96,7 @@
    "publishedAt": "2026-12-13T05:00:27Z",
    "thumbnail": "https://i.ytimg.com/vi/qGKywHAgqUU/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 33,
+   "views": 34,
    "duration": "PT34S"
   },
   {
@@ -106,7 +106,7 @@
    "publishedAt": "2026-12-12T20:00:20Z",
    "thumbnail": "https://i.ytimg.com/vi/GDFkQ9fdfcE/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 302,
+   "views": 304,
    "duration": "PT33S"
   },
   {
@@ -126,17 +126,17 @@
    "publishedAt": "2026-12-12T16:00:14Z",
    "thumbnail": "https://i.ytimg.com/vi/wnY7DsmybsI/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 313,
+   "views": 315,
    "duration": "PT31S"
   },
   {
    "videoId": "cuOPhAVu91g",
-   "title": "FORTNITE GUIDE #11 | Why High Ground Wins You Fights | FORTNITE",
+   "title": "FORTNITE GUIDE  #11  Fortnite: Why High Ground Wins You Fights",
    "game": "Fortnite",
    "publishedAt": "2026-12-12T09:00:36Z",
    "thumbnail": "https://i.ytimg.com/vi/cuOPhAVu91g/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 85,
+   "views": 89,
    "duration": "PT33S"
   },
   {
