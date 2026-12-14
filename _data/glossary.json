@@ -13,7 +13,8 @@
   "1.3b (12/12 11:19، مواصفة عبده): اتشال term.owner-assignee المكرر (الفلتر على field.owner)، «المسؤول» اتضافت للممنوعين، dept اتضاف لطارق/هدى/أمين، إنجليزي place.decision-centre/place.desk-map/report.unread بقى Title Case، وrole.p-admin عربي بشرطة واحدة.",
   "1.3c (12/12 11:30، قرار عبده): role.p-admin إنجليزي «The Agent — Operations»، وملاحظة role.p-ameen اتظبطت (قسمه content والتبعية للمشروع).",
   "1.4 (12/12 12:15، مواصفة عبده): قسم archive (المراجع والمصادر والأرشيف / References, Sources & Archive، #8fbc5a) وrole.p-kyrillos مع dept. مفيش ممنوعات جديدة.",
-  "1.5 (14/12، مواصفة المالك): role.p-speed عربي بقى «سبيد — YouTube وTikTok»، dept.language اتصحح لـ«الترجمة والتدقيق اللغوي / Translation & Language» والعلاقات العامة بقت dept.pr، role.p-sophia اتصحح، اتضاف role.p-nour وrole.p-olga وdept.marketing/design/video/pr، term.shorts بقى «Shorts»، وقاعدة جديدة: أسماء البراندات لاتيني في كل لغة (بحث) — والكلمات العادية تفضل بلغة الواجهة."
+  "1.5 (14/12، مواصفة المالك): role.p-speed عربي بقى «سبيد — YouTube و TikTok»، dept.language اتصحح لـ«الترجمة والتدقيق اللغوي / Translation & Language» والعلاقات العامة بقت dept.pr، role.p-sophia اتصحح، اتضاف role.p-nour وrole.p-olga وdept.marketing/design/video/pr، term.shorts بقى «Shorts»، وقاعدة جديدة: أسماء البراندات لاتيني في كل لغة (بحث) — والكلمات العادية تفضل بلغة الواجهة.",
+  "1.5a (14/12، ملاحظة المالك على اللقطة): الواو العاطفة قبل كلمة لاتينية بمسافة قبلها وبعدها («YouTube و TikTok» مش «YouTube وTikTok») — عشان الكلمتين ميتبقوش كلمة واحدة واتجاه العرض ميقلبش. اتظبطت في القاموس وفي نصوص الفريق والأقسام والمشاريع."
  ],
  "terms": [
   {
@@ -198,7 +199,7 @@
   },
   {
    "key": "role.p-speed",
-   "ar": "سبيد — YouTube وTikTok",
+   "ar": "سبيد — YouTube و TikTok",
    "en": "Speed — YouTube & TikTok",
    "group": "role",
    "dept": "content",
@@ -957,10 +958,15 @@
    "wrong": "روكستار / تيك تو",
    "canonical": "Rockstar Games / Take-Two Interactive",
    "why": "العلامات لاتيني في كل لغة."
+  },
+  {
+   "wrong": "وTikTok (واو لازقة في كلمة لاتينية)",
+   "canonical": "و TikTok",
+   "why": "الواو العاطفة قبل لاتيني بتتكتب بمسافة قبلها وبعدها — الاتجاه والقراءة."
   }
  ],
  "count": 97,
- "brandRule": "أسماء البراندات لاتيني في كل لغة: YouTube · TikTok · Instagram · Fortnite · Shorts. مش بيترجموا ومش بيتكتبوا بحروف عربية — السبب: البحث (حد بيدوّر على Fortnite مش «فورتنايت»). ده مش «كل كلمة إنجليزية تتكتب لاتيني»: الكلمات العادية تفضل بلغة الواجهة («دوس» تفضل «دوس»، «اتفرج» تفضل «اتفرج»). البراندات بس هي الاستثناء لأنها أسماء علم.",
+ "brandRule": "أسماء البراندات لاتيني في كل لغة: YouTube · TikTok · Instagram · Fortnite · Shorts. مش بيترجموا ومش بيتكتبوا بحروف عربية — السبب: البحث (حد بيدوّر على Fortnite مش «فورتنايت»). ده مش «كل كلمة إنجليزية تتكتب لاتيني»: الكلمات العادية تفضل بلغة الواجهة («دوس» تفضل «دوس»، «اتفرج» تفضل «اتفرج»). البراندات بس هي الاستثناء لأنها أسماء علم. والواو العاطفة قبل أي كلمة لاتينية بتتكتب بمسافة قبلها وبعدها: YouTube و TikTok — مش وTikTok؛ الواو اللازقة بتخلط العربي باللاتيني وبتقلب اتجاه العرض.",
  "brandNames": [
   "YouTube",
   "TikTok",
