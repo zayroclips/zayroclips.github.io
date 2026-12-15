@@ -208,9 +208,22 @@ for (const v of merged) {
    writes everything the pages show into data/videos.json and data/playlists.json.
    One hourly run costs a few quota units instead of three per visitor. */
 
+/* The published playlist counts are read before the stats block: a playlist that
+   was deleted from the channel answers 404, and its card must keep the numbers
+   it last had instead of losing them. */
+const playlistsFile = new URL("../data/playlists.json", import.meta.url);
+let playlistsBefore = "";
+try { playlistsBefore = await readFile(playlistsFile, "utf8"); } catch (e) { /* first run */ }
+let playlistsBeforeMap = null;
+try { playlistsBeforeMap = JSON.parse(playlistsBefore).playlists || {}; } catch (e) { /* first run */ }
+
 let channelStats = existing.channel || null;
 let statsUpdatedAt = existing.statsUpdatedAt || null;
 let playlistCounts = null;
+/* A failed refresh used to keep the old numbers and still exit green, so the
+   site could sit on stale figures for hours with nothing to show for it. The
+   feed is still written, then the run is marked failed at the end. */
+let statsError = null;
 /* A quiet hour must write nothing: the stamp only moves when a number does,
    so a run that finds the same figures leaves updatedAt and statsUpdatedAt alone. */
 let numbersMoved = false;
@@ -242,38 +255,42 @@ try {
   /* build the whole map first: a half-read list would drop playlist cards */
   const builtPlaylists = {};
   for (const playlistId of playlistIds) {
-    const videoIds = new Set();
-    let pageToken;
-    do {
-      const page = await apiGet('playlistItems', { part: 'contentDetails', maxResults: '50', playlistId, ...(pageToken ? { pageToken } : {}) });
-      (page.items || []).forEach((it) => { const vid = it.contentDetails?.videoId; if (vid) videoIds.add(vid); });
-      pageToken = page.nextPageToken;
-    } while (pageToken);
-    const all = [...videoIds];
-    let count = 0;
-    let newest = null;
-    for (let i = 0; i < all.length; i += 50) {
-      const page = await apiGet('videos', { part: 'snippet,status', id: all.slice(i, i + 50).join(',') });
-      for (const it of page.items || []) {
-        if (it.status?.privacyStatus !== 'public' || it.snippet?.channelId !== channelId) continue;
-        count++;
-        if (!newest || Date.parse(it.snippet.publishedAt) > Date.parse(newest.snippet.publishedAt)) newest = it;
+    try {
+      const videoIds = new Set();
+      let pageToken;
+      do {
+        const page = await apiGet('playlistItems', { part: 'contentDetails', maxResults: '50', playlistId, ...(pageToken ? { pageToken } : {}) });
+        (page.items || []).forEach((it) => { const vid = it.contentDetails?.videoId; if (vid) videoIds.add(vid); });
+        pageToken = page.nextPageToken;
+      } while (pageToken);
+      const all = [...videoIds];
+      let count = 0;
+      let newest = null;
+      for (let i = 0; i < all.length; i += 50) {
+        const page = await apiGet('videos', { part: 'snippet,status', id: all.slice(i, i + 50).join(',') });
+        for (const it of page.items || []) {
+          if (it.status?.privacyStatus !== 'public' || it.snippet?.channelId !== channelId) continue;
+          count++;
+          if (!newest || Date.parse(it.snippet.publishedAt) > Date.parse(newest.snippet.publishedAt)) newest = it;
+        }
       }
+      const thumbs = (newest && newest.snippet.thumbnails) || {};
+      builtPlaylists[playlistId] = { count, thumb: (thumbs.maxres || thumbs.high || thumbs.medium || thumbs.default || {}).url || '' };
+    } catch (e) {
+      /* One playlist that no longer exists must not cost the channel numbers
+         and every view count in the same run. It keeps its last published card. */
+      if (!/ 404$/.test(String(e.message))) throw e;
+      const last = playlistsBeforeMap && playlistsBeforeMap[playlistId];
+      if (last) builtPlaylists[playlistId] = last;
+      console.warn(`playlist ${playlistId} is no longer on the channel (404); keeping its last published card`);
     }
-    const thumbs = (newest && newest.snippet.thumbnails) || {};
-    builtPlaylists[playlistId] = { count, thumb: (thumbs.maxres || thumbs.high || thumbs.medium || thumbs.default || {}).url || '' };
   }
   playlistCounts = builtPlaylists;
   if (numbersMoved || !statsUpdatedAt) statsUpdatedAt = new Date().toISOString();
 } catch (e) {
+  statsError = e;
   console.warn(`stats refresh skipped (${e.message}); keeping the previous numbers`);
 }
-
-const playlistsFile = new URL("../data/playlists.json", import.meta.url);
-let playlistsBefore = "";
-try { playlistsBefore = await readFile(playlistsFile, "utf8"); } catch (e) { /* first run */ }
-let playlistsBeforeMap = null;
-try { playlistsBeforeMap = JSON.parse(playlistsBefore).playlists || {}; } catch (e) { /* first run */ }
 /* Only the counts decide whether the playlists file moves: its own stamp follows
    the numbers, not the clock, so an hour with the same counts writes nothing. */
 const playlistsMoved = !!playlistCounts && JSON.stringify(playlistsBeforeMap) !== JSON.stringify(playlistCounts);
@@ -344,4 +361,11 @@ if (process.env.GITHUB_ACTIONS === 'true') {
   git('add', '--', 'data/videos.json', 'data/playlists.json', 'office/channel-stats.json', 'index.html', 'videos.html');
   execFileSync(process.execPath, ['scripts/update-sitemap.mjs', '--staged'], { cwd, stdio: 'inherit' });
   git('add', '--', 'sitemap.xml');
+}
+
+/* The feed and the files above are written, so the site keeps working, but a
+   refresh that failed must never look like a green run again. */
+if (statsError) {
+  console.error(`::error::YouTube stats refresh failed (${statsError.message}); the channel numbers were kept and are now stale.`);
+  process.exitCode = 1;
 }
