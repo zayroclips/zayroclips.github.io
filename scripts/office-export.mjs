@@ -71,9 +71,12 @@ if (check) {
       rows.push({ file, stamp, age, limit, detail, stale: age === null || age > limit });
     } catch (e) { rows.push({ file, stamp: null, age: null, limit, detail: 'مش مقروء: ' + e.message, stale: true }); }
   };
-  read('office/tasks-live.enc', 12);
+  /* الحد 24 ساعة زي التصدير نفسه: التصدير اليومي 8م، فأي حاجة أقدم من يوم كامل
+     معناها تصدير فات، مش مجرد إن النهاردة لسه ماوصلش 8م. الحد 12 كان بيولّع
+     أحمر كل يوم من 8 الصبح لـ8 بالليل من غير ما يكون فيه غلط. */
+  read('office/tasks-live.enc', 24);
   read('office/reports.enc', 24);
-  read('office/live.enc', 12);
+  read('office/live.enc', 24);
   rows.forEach((r) => console.log(`${r.stale ? 'STALE' : 'ok   '} ${r.file.padEnd(22)} عمر ${String(r.age).padStart(4)}س (الحد ${r.limit}س) · ${r.detail}`));
   if (rows.some((r) => r.stale)) { console.error('فيه ملفات بيانات قديمة — شغّل التصدير.'); process.exit(1); }
   process.exit(0);
