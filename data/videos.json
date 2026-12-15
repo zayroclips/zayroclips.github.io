@@ -1,14 +1,25 @@
 {
- "updatedAt": "2026-12-15T18:35:13.031Z",
+ "updatedAt": "2026-12-15T19:42:43.728Z",
  "source": "youtube-rss+public-status",
  "channelId": "UCbkBJHqhKCcBPc6uUTTG1fA",
  "channel": {
   "subscribers": 6,
   "views": 12411,
-  "videos": 52
+  "videos": 53
  },
- "statsUpdatedAt": "2026-12-15T18:28:28.536Z",
+ "statsUpdatedAt": "2026-12-15T19:42:43.728Z",
  "videos": [
+  {
+   "videoId": "fj03DH2exeA",
+   "title": "How to Survive Your First Night in Minecraft (6 Steps Before Sunrise)",
+   "game": "Minecraft",
+   "publishedAt": "2026-12-15T19:00:22Z",
+   "thumbnail": "https://i.ytimg.com/vi/fj03DH2exeA/maxresdefault.jpg",
+   "type": "SHORTS",
+   "views": 2,
+   "duration": "PT2M28S",
+   "thumbOk": true
+  },
   {
    "videoId": "Xwo6jGEhMTk",
    "title": "FORTNITE GUIDE #18 | The Most Dangerous Healing Mistake | FORTNITE",
@@ -16,7 +27,7 @@
    "publishedAt": "2026-12-15T05:00:26Z",
    "thumbnail": "https://i.ytimg.com/vi/Xwo6jGEhMTk/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 26,
+   "views": 28,
    "duration": "PT29S",
    "thumbOk": true
   },
@@ -38,7 +49,7 @@
    "publishedAt": "2026-12-14T18:00:11Z",
    "thumbnail": "https://i.ytimg.com/vi/NR32h11gl7c/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 51,
+   "views": 52,
    "duration": "PT28S",
    "thumbOk": true
   },
@@ -49,7 +60,7 @@
    "publishedAt": "2026-12-14T16:00:06Z",
    "thumbnail": "https://i.ytimg.com/vi/zeNep7R-z50/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 383,
+   "views": 375,
    "duration": "PT27S",
    "thumbOk": true
   },
@@ -71,7 +82,7 @@
    "publishedAt": "2026-12-14T09:00:05Z",
    "thumbnail": "https://i.ytimg.com/vi/Lkdtm9GtOds/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 166,
+   "views": 167,
    "duration": "PT31S",
    "thumbOk": true
   },
@@ -93,7 +104,7 @@
    "publishedAt": "2026-12-13T20:00:38Z",
    "thumbnail": "https://i.ytimg.com/vi/sVgT2LxyfVs/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 457,
+   "views": 460,
    "duration": "PT27S",
    "thumbOk": true
   },
@@ -126,7 +137,7 @@
    "publishedAt": "2026-12-13T16:00:09Z",
    "thumbnail": "https://i.ytimg.com/vi/LLuscZ74QhU/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 192,
+   "views": 193,
    "duration": "PT27S",
    "thumbOk": true
   },
@@ -138,8 +149,7 @@
    "thumbnail": "https://i.ytimg.com/vi/GEQhoaEnhdI/maxresdefault.jpg",
    "type": "SHORTS",
    "views": 52,
-   "duration": "PT33S",
-   "thumbOk": true
+   "duration": "PT33S"
   },
   {
    "videoId": "D8AxvBVl9-A",
