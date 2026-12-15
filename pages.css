@@ -378,14 +378,16 @@ html[lang="ko"] .hero h1{word-break:keep-all;overflow-wrap:normal}
    the line box. */
 .hero h1 span,.hero h1 em{overflow-wrap:break-word;hyphens:auto}
 
-/* Epic's Fan Content Policy asks for its disclaimer on any page carrying the
-   content, so it sits in the page body at a readable size instead of the
-   small print. The Arabic line is Epic's own Arabic policy text, shown when
-   the page is in Arabic; the English line is the authoritative wording. */
-.epic-notice{grid-column:1/-1;box-sizing:border-box;margin:0 0 26px;padding:16px 20px;border:1px solid rgba(148,163,184,.55);border-inline-start:4px solid #8fd8ff;border-radius:12px;background:#101923;color:#f1f5f9}
-.epic-notice p{margin:0;font-size:clamp(14.5px,1.15vw,16.5px);font-weight:500;line-height:1.7;letter-spacing:0;max-width:92ch;text-align:start;overflow-wrap:anywhere}
-.epic-notice p[lang="ar"]{display:none;font-family:var(--arabic,inherit)}
-html[lang="ar"] .epic-notice p[lang="en"]{display:none}
-html[lang="ar"] .epic-notice p[lang="ar"]{display:block;line-height:1.75}
-.epic-notice-wrap{padding-bottom:26px}
-@media(max-width:720px){.epic-notice{padding:14px 16px;margin-bottom:20px}.epic-notice p{font-size:14px}}
+/* Epic's Fan Content Policy and Mojang's usage guidelines both ask for their
+   disclaimer on any page carrying the content, so the notices sit in the page
+   body at a readable size instead of the small print. Epic's Arabic line is
+   Epic's own Arabic policy text, shown when the page is in Arabic; Epic's
+   English line and Mojang's English line are the authoritative wording. */
+.game-notice{grid-column:1/-1;box-sizing:border-box;margin:0 0 26px;padding:16px 20px;border:1px solid rgba(148,163,184,.55);border-inline-start:4px solid #8fd8ff;border-radius:12px;background:#101923;color:#f1f5f9}
+.game-notice p{margin:0;font-size:clamp(14.5px,1.15vw,16.5px);font-weight:500;line-height:1.7;letter-spacing:0;max-width:92ch;text-align:start;overflow-wrap:anywhere}
+.game-notice .notice-epic[lang="ar"]{display:none;font-family:var(--arabic,inherit)}
+html[lang="ar"] .game-notice .notice-epic[lang="en"]{display:none}
+html[lang="ar"] .game-notice .notice-epic[lang="ar"]{display:block;line-height:1.75}
+.game-notice .notice-mojang{margin-top:12px;padding-top:12px;border-top:1px solid rgba(148,163,184,.35);font-size:clamp(13.5px,1.05vw,15px);letter-spacing:.01em}
+.game-notice-wrap{padding-bottom:26px}
+@media(max-width:720px){.game-notice{padding:14px 16px;margin-bottom:20px}.game-notice p{font-size:14px}.game-notice .notice-mojang{font-size:12.5px}}
