@@ -16,7 +16,7 @@ Object.assign(window.ZAYRO_I18N.en = window.ZAYRO_I18N.en || {}, {
   allLanguages: "READABLE IN EVERY LANGUAGE",
   articlesWord: "ARTICLES",
   articlesEmpty: "Articles could not be loaded.",
-  videosTitleA: "ALL ZAYRO CLIPS",
+  videosTitleA: "ZAYRO CLIPS",
   videosTitleB: "GAMING SHORTS.",
   videosLead: "Thumbnails, views, publish dates and a game tag on every clip. Press play to watch on YouTube.",
   sendUnconfirmed: "Could not confirm receipt. Please try again.",

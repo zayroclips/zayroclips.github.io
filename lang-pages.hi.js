@@ -66,7 +66,7 @@ Object.assign(window.ZAYRO_I18N.hi = window.ZAYRO_I18N.hi || {}, {
   allLanguages: "हर भाषा में पढ़ने लायक",
   articlesWord: "लेख",
   articlesEmpty: "लेख लोड नहीं हो सके।",
-  videosTitleA: "सारे ZAYRO CLIPS",
+  videosTitleA: "ZAYRO CLIPS",
   videosTitleB: "गेमिंग Shorts।",
   videosLead: "हर क्लिप पर थंबनेल, व्यू, पब्लिश डेट और गेम टैग। YouTube पर देखने के लिए प्ले दबाएँ।",
   sendUnconfirmed: "भेजे गए संदेश की पुष्टि नहीं हो सकी। फिर से कोशिश करें।",

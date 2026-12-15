@@ -66,7 +66,7 @@ Object.assign(window.ZAYRO_I18N.ja = window.ZAYRO_I18N.ja || {}, {
   allLanguages: "すべての言語で読める",
   articlesWord: "記事",
   articlesEmpty: "記事を読み込めませんでした。",
-  videosTitleA: "ZAYRO CLIPSのすべて",
+  videosTitleA: "ZAYRO CLIPS",
   videosTitleB: "ゲーミングShorts。",
   videosLead: "サムネイル、再生回数、公開日、そして各クリップにゲームタグ。再生を押すとYouTubeで視聴できます。",
   sendUnconfirmed: "受信を確認できませんでした。もう一度お試しください。",

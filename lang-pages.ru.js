@@ -65,7 +65,7 @@ Object.assign(window.ZAYRO_I18N.ru = window.ZAYRO_I18N.ru || {}, {
   allLanguages: "ЧИТАЕТСЯ НА ВСЕХ ЯЗЫКАХ",
   articlesWord: "СТАТЬИ",
   articlesEmpty: "Не удалось загрузить статьи.",
-  videosTitleA: "ВЕСЬ ZAYRO CLIPS",
+  videosTitleA: "ZAYRO CLIPS",
   videosTitleB: "ГЕЙМИНГ-SHORTS.",
   videosLead: "Обложки, просмотры, даты публикации и метка игры на каждом клипе. Нажми кнопку воспроизведения, чтобы посмотреть ролик на YouTube.",
   sendUnconfirmed: "Не удалось подтвердить получение. Попробуйте ещё раз.",

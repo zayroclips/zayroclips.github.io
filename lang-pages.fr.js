@@ -65,7 +65,7 @@ Object.assign(window.ZAYRO_I18N.fr = window.ZAYRO_I18N.fr || {}, {
   allLanguages: "LISIBLE DANS TOUTES LES LANGUES",
   articlesWord: "ARTICLES",
   articlesEmpty: "Impossible de charger les articles.",
-  videosTitleA: "TOUT ZAYRO CLIPS",
+  videosTitleA: "ZAYRO CLIPS",
   videosTitleB: "SHORTS GAMING.",
   videosLead: "Miniatures, vues, dates de publication et une étiquette de jeu sur chaque clip. Lance la lecture pour regarder sur YouTube.",
   sendUnconfirmed: "La réception n’a pas pu être confirmée. Réessaie.",

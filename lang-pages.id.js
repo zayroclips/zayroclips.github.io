@@ -66,7 +66,7 @@ Object.assign(window.ZAYRO_I18N.id = window.ZAYRO_I18N.id || {}, {
   allLanguages: "TERBACA DALAM SEMUA BAHASA",
   articlesWord: "ARTIKEL",
   articlesEmpty: "Artikel gagal dimuat.",
-  videosTitleA: "SEMUA ZAYRO CLIPS",
+  videosTitleA: "ZAYRO CLIPS",
   videosTitleB: "SHORTS GAMING.",
   videosLead: "Thumbnail, tayangan, tanggal unggah, dan label game di setiap klip. Tekan putar untuk menonton di YouTube.",
   sendUnconfirmed: "Penerimaan belum bisa dikonfirmasi. Silakan coba lagi.",
