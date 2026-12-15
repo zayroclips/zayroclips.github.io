@@ -2,7 +2,20 @@
    Additive only: everything here builds on the tokens and components already in
    styles.css (v3 design system) and enhance.css. Nothing in those files changes. */
 
-/* ---------- navigation for eight pages ---------- */
+/* ---------- navigation for eight pages ----------
+   A nav link is one word, and Japanese has no spaces to break on: left to
+   wrap, "ホーム" splits into "ホー" and "ム". Every link stays on one line, and
+   the row tightens as the window narrows instead of folding inside a word. */
+.main-nav{flex:1 1 auto;min-width:0;justify-content:flex-end}
+.main-nav a{white-space:nowrap}
+@media(max-width:1600px){
+  .main-nav{gap:16px}
+  .main-nav a{font-size:11px;letter-spacing:.6px}
+}
+@media(max-width:1400px){
+  .main-nav{gap:11px}
+  .main-nav a{font-size:10px;letter-spacing:.3px}
+}
 .main-nav a.is-current{color:var(--pink)}
 .main-nav a.is-current:after{content:"";display:block;height:2px;margin-top:6px;background:var(--pink)}
 @media(max-width:1180px){
