@@ -177,6 +177,11 @@ if (process.argv.includes('--board')) {
     out.push({ ...old, status: 'done', doneAt: now, rev: (old.rev || 1) + 1, updated_at: now,
       output: [old.output, 'اتقفلت في تصدير ' + now.slice(0, 10) + ' — مش موجودة في قائمة المهام المفتوحة'].filter(Boolean).join(' · ') });
   }
+  /* مفيش مسؤول مش موجود في الفريق: أي owner مش من الأعضاء الحاليين بيبقى غير مُسنَد.
+     (موظف اتلغى أو اتشال — المهام بتفضل ظاهرة تحت «غير مُسنَد» لحد ما حد ياخدها.) */
+  const aliveIds = new Set((db.people || []).map((x) => x && x.id).filter(Boolean));
+  let unassignedCount = 0;
+  out.forEach((t) => { if (t && t.owner && !aliveIds.has(t.owner)) { t.owner = ''; t.ownerLabel = ''; unassignedCount++; } });
   db.tasks = out;
   db.updated_at = now;
 
@@ -192,7 +197,7 @@ if (process.argv.includes('--board')) {
   } catch (e) { console.error('تحذير: activity مش اتملت — ' + e.message); }
 
   encryptTo('office/office-db.enc', db);
-  wrote.push({ file: 'office/office-db.enc', tasks: out.length, open: out.filter((t) => t.status !== 'done').length, created, kept, closed });
+  wrote.push({ file: 'office/office-db.enc', tasks: out.length, open: out.filter((t) => t.status !== 'done').length, created, kept, closed, unassigned: unassignedCount });
 
   /* البذرة اللي جوه الـinner هي اللي اللوحة بتقرا منها، فلازم تتحدّث هي كمان. */
   execFileSync(process.execPath, ['scripts/office-board-seed.mjs'], { stdio: 'inherit', env: process.env });
