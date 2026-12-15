@@ -1,290 +1,325 @@
 {
- "_note": "خريطة المهام: كل مهمة مفتوحة في نظام المهام بتتقابل مع بند على لوحة المكتب. 'aliases' بيربط عنوان البند العربي القديم بعنوان المهمة الحالي عشان السجل والقسم والمسؤول يتحفظوا. أي مهمة مش موجودة هنا بتاخد defaults.",
- "defaults": {
-  "dept": "mgmt",
-  "owner": "p-owner",
-  "project": "zayro"
- },
- "todos": {
-  "Link hub page for all his accounts": {
-   "dept": "it",
-   "owner": "p-abdou",
-   "project": "site"
+  "_note": "خريطة المهام: كل مهمة مفتوحة في نظام المهام بتتقابل مع بند على لوحة المكتب. 'aliases' بيربط عنوان البند العربي القديم بعنوان المهمة الحالي عشان السجل والقسم والمسؤول يتحفظوا. أي مهمة مش موجودة هنا بتاخد defaults.",
+  "defaults": {
+    "dept": "mgmt",
+    "owner": "p-owner",
+    "project": "zayro"
   },
-  "Accounts on the free AI tools created and connected": {
-   "dept": "mgmt",
-   "owner": "p-owner",
-   "project": "zayro"
+  "todos": {
+    "Link hub page for all his accounts": {
+      "dept": "it",
+      "owner": "p-abdou",
+      "project": "site"
+    },
+    "Accounts on the free AI tools created and connected": {
+      "dept": "mgmt",
+      "owner": "p-owner",
+      "project": "zayro"
+    },
+    "Daily social posting schedule covering YouTube and TikTok, running": {
+      "dept": "publish",
+      "owner": "p-youssef",
+      "project": "zayro"
+    },
+    "Silent: 30 GTA VI / Fortnite influencers followed, daily share running": {
+      "dept": "marketing",
+      "owner": "p-hala",
+      "project": "zayro"
+    },
+    "Independent reviewer checking the team every day": {
+      "dept": "qa",
+      "owner": "p-mahmoud",
+      "project": "zayro"
+    },
+    "Mahmoud reviews the team every day": {
+      "dept": "qa",
+      "owner": "p-mahmoud",
+      "project": "zayro"
+    },
+    "Telegram channel at 100 followers within a week": {
+      "dept": "marketing",
+      "owner": "p-hala",
+      "project": "zayro"
+    },
+    "Permanent legal researcher in the Speedy team": {
+      "dept": "risk",
+      "owner": "p-mortada",
+      "project": "zayro"
+    },
+    "Permanent legal researcher in the Youssef team": {
+      "dept": "risk",
+      "owner": "p-mortada",
+      "project": "zayro"
+    },
+    "باحث قانوني دائم في فريق الشاعر": {
+      "dept": "risk",
+      "owner": "p-mortada",
+      "project": "upwork"
+    },
+    "مراجع شامل يراجع فريق الشاعر يوميًا": {
+      "dept": "qa",
+      "owner": "p-mahmoud",
+      "project": "upwork"
+    },
+    "مشروع «فيديوهات طويلة» — خطة وتقرير شامل من رفعت": {
+      "dept": "video",
+      "owner": "p-refaat",
+      "project": "zayro"
+    },
+    "Cairo Taxi 4.0 — إعادة بناء على Babylon.js + Rapier": {
+      "dept": "dev",
+      "owner": "p-sameh",
+      "project": "cairo"
+    },
+    "تقارير محمود اليومية والأسبوعية (مع الموقع)": {
+      "dept": "qa",
+      "owner": "p-mahmoud",
+      "project": "site"
+    },
+    "مراقب مواقع أوتوماتيك كل 6 ساعات على كل مشاريع المالك": {
+      "dept": "it",
+      "owner": "p-abdou",
+      "project": "site"
+    },
+    "صوفيا — تدقيق لغوي وعلاقات عامة للشركة كلها": {
+      "dept": "language",
+      "owner": "p-sophia",
+      "project": "zayro"
+    },
+    "اسم شامل لشركة Zayro (تطوير مواقع + إنتاج مشاريع + نشر محتوى)": {
+      "dept": "mgmt",
+      "owner": "p-owner",
+      "project": "zayro"
+    },
+    "مينا بيلعب ويختبر Cairo Taxi ويبعت تقارير أخطاء": {
+      "dept": "qa",
+      "owner": "p-mina",
+      "project": "cairo"
+    },
+    "تغيير اسم Zayro Gaming — الجزء المجاني": {
+      "dept": "mgmt",
+      "owner": "p-owner",
+      "project": "zayro"
+    },
+    "قاعدة المالك: أي موظف واقف ساعة يراجع القسم ومهامه ويصلح أخطاءه": {
+      "dept": "mgmt",
+      "owner": "p-owner",
+      "project": "zayro"
+    },
+    "تيك توك: الرفع اليومي تحت إدارة Instinct": {
+      "dept": "publish",
+      "owner": "p-youssef",
+      "project": "zayro"
+    },
+    "حسابات ريديت وديسكورد وفيسبوك — جلسة مع المالك الاثنين 14 ديسمبر": {
+      "dept": "marketing",
+      "owner": "p-hala",
+      "project": "zayro"
+    },
+    "تقرير صبح 9 قصير يومي": {
+      "dept": "qa",
+      "owner": "p-mahmoud",
+      "project": "zayro"
+    },
+    "Cairo Taxi على منصات الويب (CrazyGames/itch.io) — حزمة رفع + إعلانات": {
+      "dept": "dev",
+      "owner": "p-sameh",
+      "project": "cairo"
+    },
+    "Cairo Taxi — يوم الجرافيك: صورة بصرية + تكسير وتقطيع وفريمات": {
+      "dept": "design",
+      "owner": "p-rami",
+      "project": "cairo"
+    },
+    "صفحة مهام المكتب بتعرض الواقع — تحديث يومي": {
+      "dept": "it",
+      "owner": "p-abdou",
+      "project": "site"
+    },
+    "تقرير vidIQ أسبوعي — 5 outliers + 3 بريفات": {
+      "dept": "marketing",
+      "owner": "p-hala",
+      "project": "zayro"
+    },
+    "مستقل — خطة وحساب وأول 10 عروض": {
+      "dept": "sales",
+      "owner": "p-karim",
+      "project": "upwork"
+    },
+    "كوفرات GTA بتصميم صورة الولد + اسم اللعبة نص بدون لوجو": {
+      "dept": "design",
+      "owner": "p-rami",
+      "project": "zayro"
+    },
+    "فحص موقع Zayro كل ساعتين + إصلاح صامت": {
+      "dept": "it",
+      "owner": "p-abdou",
+      "project": "site"
+    },
+    "كفرات شورتس GTA — 24 اتركبوا والباقي يترفع 2:30": {
+      "dept": "design",
+      "owner": "p-rami",
+      "project": "zayro"
+    },
+    "حساب GitHub بتاع zayroclips ميسرّبش الاسم في البورتفوليو": {
+      "dept": "it",
+      "owner": "p-abdou",
+      "project": "site"
+    },
+    "عبده — وكيل جديد بدل اللي وقف": {
+      "dept": "it",
+      "owner": "p-abdou",
+      "project": "site"
+    },
+    "باحث قانوني دائم — حقوق وتراخيص الفيديوهات الطويلة": {
+      "dept": "risk",
+      "owner": "p-mortada",
+      "project": "zayro"
+    },
+    "المعيار البصري: احترافي واقعي — كروت و كوفرات": {
+      "dept": "design",
+      "owner": "p-rami",
+      "project": "zayro"
+    },
+    "مساعدة خارجية على Cairo Taxi من حساب كلود بتاع المالك": {
+      "dept": "dev",
+      "owner": "p-sameh",
+      "project": "cairo"
+    },
+    "صوفيا — قسم الترجمة والتدقيق اللغوي (تحت ايلينا)": {
+      "dept": "language",
+      "owner": "p-sophia",
+      "project": "zayro"
+    },
+    "أرشيف أسبوعي — لقطة موثّقة للقاهرة والموقع على آخر main": {
+      "dept": "archive",
+      "owner": "p-kyrillos",
+      "project": "site"
+    },
+    "فؤاد — الصوت والميديا: تحويل وقص وتجهيز أي ملف صوت أو فيديو": {
+      "dept": "content",
+      "owner": "p-ameen",
+      "project": "zayro"
+    },
+    "إعادة توزيع السلوتهات من فورتنايت لـGTA": {
+      "dept": "publish",
+      "owner": "",
+      "project": "zayro"
+    },
+    "أولجا — قسم العلاقات العامة: أهداف + بريز كيت + أول تواصل": {
+      "dept": "pr",
+      "owner": "p-olga",
+      "project": "zayro"
+    },
+    "Cairo Taxi 4.0 — بعد الإطلاق: LOD المشاة + تصادم الخصوم": {
+      "dept": "dev",
+      "owner": "p-sameh",
+      "project": "cairo"
+    },
+    "اختبار أول ثانيتين — ٣ مواضيع GTA × نسختين": {
+      "dept": "design",
+      "owner": "p-rami",
+      "project": "zayro"
+    },
+    "قرار: نصوص مقالات الموقع ٥ لغات ولا ١١": {
+      "dept": "it",
+      "owner": "p-abdou",
+      "project": "site"
+    },
+    "سلسلة GAME PLAN — السلسلة الجديدة بعد GTA 6 AI": {
+      "dept": "video",
+      "owner": "p-refaat",
+      "project": "zayro"
+    },
+    "سلسلة GAME PLAN — السلسلة الجديدة بعد GTA 6 GUIDE": {
+      "dept": "video",
+      "owner": "p-refaat",
+      "project": "zayro"
+    },
+    "فورتنايت #19–#30 — رفع وجدولة الـ١٢ الناقصين": {
+      "dept": "publish",
+      "owner": "",
+      "project": "zayro"
+    },
+    "موود السباق وموود التحديات — تسليم ١٥/١٢ الضهر": {
+      "dept": "dev",
+      "owner": "p-sameh",
+      "project": "cairo"
+    },
+    "تطوير موقع Zayro بمراجعة ChatGPT — ملاحظات مطبقة": {
+      "dept": "it",
+      "owner": "p-abdou",
+      "project": "site"
+    },
+    "تسليم مهام يوتيوب لبديل سبيد — ٩ص ١٥/١٢": {
+      "dept": "publish",
+      "owner": "p-youssef",
+      "project": "zayro"
+    },
+    "تيك توك تحت شاكر — حذف GTA #06–#30 ثم جدولة بكره": {
+      "dept": "publish",
+      "owner": "p-shaer",
+      "project": "zayro"
+    },
+    "تيك توك — جدولة سلسلة GTA بالكوفرات الجديدة من ١٥/١٢ ٥م": {
+      "dept": "publish",
+      "owner": "p-shaer",
+      "project": "zayro"
+    },
+    "كوفر V05 — القديم فيه مشهد مش في الفيديو، والبديل جاهز": {
+      "dept": "design",
+      "owner": "p-rami",
+      "project": "zayro"
+    },
+    "إصلاحات على فيديوهات يوتيوب منشورة — محتاجة قرار المالك": {
+      "dept": "publish",
+      "owner": "p-youssef",
+      "project": "zayro"
+    },
+    "صفحة northstar تتشال من surge": {
+      "dept": "it",
+      "owner": "p-abdou",
+      "project": "site"
+    },
+    "موود السباق في Cairo Taxi — خطة كلود ثم تنفيذ": {
+      "dept": "dev",
+      "owner": "p-sameh",
+      "project": "cairo"
+    }
   },
-  "Daily social posting schedule covering YouTube and TikTok, running": {
-   "dept": "publish",
-   "owner": "p-youssef",
-   "project": "zayro"
+  "close": [
+    "معرض وورشة وشاشة رئيسية — Cairo Taxi",
+    "٣٠ تحدي يومي + بونص إعلان مضاعف",
+    "لماذا شورتس تيك توك بدون مشاهدات",
+    "مراجعة الكوفرات قبل النشر",
+    "مراجعة حقوق الأمثلة والتراخيص",
+    "تحديث موقع ZAYRO CLIPS",
+    "ملف أب ورك كامل",
+    "خطة منتجات الشركة والقرارات",
+    "مراجعة أسعار أب ورك",
+    "قسم المراجع والمصادر والأرشيف"
+  ],
+  "aliases": {
+    "لعبة Cairo Taxi — تطوير مستمر (4.0)": "Cairo Taxi 4.0 — إعادة بناء على Babylon.js + Rapier",
+    "حزمة CrazyGames — رفع وإعلانات": "Cairo Taxi على منصات الويب (CrazyGames/itch.io) — حزمة رفع + إعلانات",
+    "يوم الجرافيك: صورة بصرية + تكسير وتقطيع": "Cairo Taxi — يوم الجرافيك: صورة بصرية + تكسير وتقطيع وفريمات",
+    "أغلفة الشورتس — ستايل واحد للكل": "المعيار البصري: احترافي واقعي — كروت و كوفرات",
+    "الرفع اليومي على تيك توك": "تيك توك: الرفع اليومي تحت إدارة Instinct",
+    "جدول النشر اليومي على يوتيوب وتيك توك": "Daily social posting schedule covering YouTube and TikTok, running",
+    "٣٠ مؤثر GTA وفورتنايت — متابعة يومية": "Silent: 30 GTA VI / Fortnite influencers followed, daily share running",
+    "قناة تليجرام — ١٠٠ مشترك": "Telegram channel at 100 followers within a week",
+    "تقارير محمود اليومية والأسبوعية": "تقارير محمود اليومية والأسبوعية (مع الموقع)",
+    "تقرير صبح 9 القصير": "تقرير صبح 9 قصير يومي",
+    "مراجع مستقل يراجع الفريق كل يوم": "Independent reviewer checking the team every day",
+    "قاعدة الموظف الواقف ساعة — مراجعة وإصلاح": "قاعدة المالك: أي موظف واقف ساعة يراجع القسم ومهامه ويصلح أخطاءه",
+    "مراقب مواقع أوتوماتيك كل 6 ساعات": "مراقب مواقع أوتوماتيك كل 6 ساعات على كل مشاريع المالك",
+    "صفحة روابط كل الحسابات": "Link hub page for all his accounts",
+    "تدقيق لغوي وترجمة للشركة كلها": "صوفيا — تدقيق لغوي وعلاقات عامة للشركة كلها",
+    "مشروع الفيديوهات الطويلة": "مشروع «فيديوهات طويلة» — خطة وتقرير شامل من رفعت",
+    "اسم شامل لشركة Zayro": "اسم شامل لشركة Zayro (تطوير مواقع + إنتاج مشاريع + نشر محتوى)",
+    "تغيير اسم Zayro Gaming": "تغيير اسم Zayro Gaming — الجزء المجاني",
+    "حسابات ريديت وديسكورد وفيسبوك": "حسابات ريديت وديسكورد وفيسبوك — جلسة مع المالك الاثنين 14 ديسمبر",
+    "حسابات أدوات الذكاء الاصطناعي المجانية": "Accounts on the free AI tools created and connected"
   },
-  "Silent: 30 GTA VI / Fortnite influencers followed, daily share running": {
-   "dept": "marketing",
-   "owner": "p-hala",
-   "project": "zayro"
-  },
-  "Independent reviewer checking the team every day": {
-   "dept": "qa",
-   "owner": "p-mahmoud",
-   "project": "zayro"
-  },
-  "Mahmoud reviews the team every day": {
-   "dept": "qa",
-   "owner": "p-mahmoud",
-   "project": "zayro"
-  },
-  "Telegram channel at 100 followers within a week": {
-   "dept": "marketing",
-   "owner": "p-hala",
-   "project": "zayro"
-  },
-  "Permanent legal researcher in the Speedy team": {
-   "dept": "risk",
-   "owner": "p-mortada",
-   "project": "zayro"
-  },
-  "Permanent legal researcher in the Youssef team": {
-   "dept": "risk",
-   "owner": "p-mortada",
-   "project": "zayro"
-  },
-  "باحث قانوني دائم في فريق الشاعر": {
-   "dept": "risk",
-   "owner": "p-mortada",
-   "project": "upwork"
-  },
-  "مراجع شامل يراجع فريق الشاعر يوميًا": {
-   "dept": "qa",
-   "owner": "p-mahmoud",
-   "project": "upwork"
-  },
-  "مشروع «فيديوهات طويلة» — خطة وتقرير شامل من رفعت": {
-   "dept": "video",
-   "owner": "p-refaat",
-   "project": "zayro"
-  },
-  "Cairo Taxi 4.0 — إعادة بناء على Babylon.js + Rapier": {
-   "dept": "dev",
-   "owner": "p-sameh",
-   "project": "cairo"
-  },
-  "تقارير محمود اليومية والأسبوعية (مع الموقع)": {
-   "dept": "qa",
-   "owner": "p-mahmoud",
-   "project": "site"
-  },
-  "مراقب مواقع أوتوماتيك كل 6 ساعات على كل مشاريع المالك": {
-   "dept": "it",
-   "owner": "p-abdou",
-   "project": "site"
-  },
-  "صوفيا — تدقيق لغوي وعلاقات عامة للشركة كلها": {
-   "dept": "language",
-   "owner": "p-sophia",
-   "project": "zayro"
-  },
-  "اسم شامل لشركة Zayro (تطوير مواقع + إنتاج مشاريع + نشر محتوى)": {
-   "dept": "mgmt",
-   "owner": "p-owner",
-   "project": "zayro"
-  },
-  "مينا بيلعب ويختبر Cairo Taxi ويبعت تقارير أخطاء": {
-   "dept": "qa",
-   "owner": "p-mina",
-   "project": "cairo"
-  },
-  "تغيير اسم Zayro Gaming — الجزء المجاني": {
-   "dept": "mgmt",
-   "owner": "p-owner",
-   "project": "zayro"
-  },
-  "قاعدة المالك: أي موظف واقف ساعة يراجع القسم ومهامه ويصلح أخطاءه": {
-   "dept": "mgmt",
-   "owner": "p-owner",
-   "project": "zayro"
-  },
-  "تيك توك: الرفع اليومي تحت إدارة Instinct": {
-   "dept": "publish",
-   "owner": "p-youssef",
-   "project": "zayro"
-  },
-  "حسابات ريديت وديسكورد وفيسبوك — جلسة مع المالك الاثنين 14 ديسمبر": {
-   "dept": "marketing",
-   "owner": "p-hala",
-   "project": "zayro"
-  },
-  "تقرير صبح 9 قصير يومي": {
-   "dept": "qa",
-   "owner": "p-mahmoud",
-   "project": "zayro"
-  },
-  "Cairo Taxi على منصات الويب (CrazyGames/itch.io) — حزمة رفع + إعلانات": {
-   "dept": "dev",
-   "owner": "p-sameh",
-   "project": "cairo"
-  },
-  "Cairo Taxi — يوم الجرافيك: صورة بصرية + تكسير وتقطيع وفريمات": {
-   "dept": "design",
-   "owner": "p-rami",
-   "project": "cairo"
-  },
-  "صفحة مهام المكتب بتعرض الواقع — تحديث يومي": {
-   "dept": "it",
-   "owner": "p-abdou",
-   "project": "site"
-  },
-  "تقرير vidIQ أسبوعي — 5 outliers + 3 بريفات": {
-   "dept": "marketing",
-   "owner": "p-hala",
-   "project": "zayro"
-  },
-  "مستقل — خطة وحساب وأول 10 عروض": {
-   "dept": "sales",
-   "owner": "p-karim",
-   "project": "upwork"
-  },
-  "كوفرات GTA بتصميم صورة الولد + اسم اللعبة نص بدون لوجو": {
-   "dept": "design",
-   "owner": "p-rami",
-   "project": "zayro"
-  },
-  "فحص موقع Zayro كل ساعتين + إصلاح صامت": {
-   "dept": "it",
-   "owner": "p-abdou",
-   "project": "site"
-  },
-  "كفرات شورتس GTA — 24 اتركبوا والباقي يترفع 2:30": {
-   "dept": "design",
-   "owner": "p-rami",
-   "project": "zayro"
-  },
-  "حساب GitHub بتاع zayroclips ميسرّبش الاسم في البورتفوليو": {
-   "dept": "it",
-   "owner": "p-abdou",
-   "project": "site"
-  },
-  "عبده — وكيل جديد بدل اللي وقف": {
-   "dept": "it",
-   "owner": "p-abdou",
-   "project": "site"
-  },
-  "باحث قانوني دائم — حقوق وتراخيص الفيديوهات الطويلة": {
-   "dept": "risk",
-   "owner": "p-mortada",
-   "project": "zayro"
-  },
-  "المعيار البصري: احترافي واقعي — كروت و كوفرات": {
-   "dept": "design",
-   "owner": "p-rami",
-   "project": "zayro"
-  },
-  "مساعدة خارجية على Cairo Taxi من حساب كلود بتاع المالك": {
-   "dept": "dev",
-   "owner": "p-sameh",
-   "project": "cairo"
-  },
-  "صوفيا — قسم الترجمة والتدقيق اللغوي (تحت ايلينا)": {
-   "dept": "language",
-   "owner": "p-sophia",
-   "project": "zayro"
-  },
-  "أرشيف أسبوعي — لقطة موثّقة للقاهرة والموقع على آخر main": {
-   "dept": "archive",
-   "owner": "p-kyrillos",
-   "project": "site"
-  },
-  "فؤاد — الصوت والميديا: تحويل وقص وتجهيز أي ملف صوت أو فيديو": {
-   "dept": "content",
-   "owner": "p-ameen",
-   "project": "zayro"
-  },
-  "إعادة توزيع السلوتهات من فورتنايت لـGTA": {
-   "dept": "publish",
-   "owner": "",
-   "project": "zayro"
-  },
-  "أولجا — قسم العلاقات العامة: أهداف + بريز كيت + أول تواصل": {
-   "dept": "pr",
-   "owner": "p-olga",
-   "project": "zayro"
-  },
-  "Cairo Taxi 4.0 — بعد الإطلاق: LOD المشاة + تصادم الخصوم": {
-   "dept": "dev",
-   "owner": "p-sameh",
-   "project": "cairo"
-  },
-  "اختبار أول ثانيتين — ٣ مواضيع GTA × نسختين": {
-   "dept": "design",
-   "owner": "p-rami",
-   "project": "zayro"
-  },
-  "قرار: نصوص مقالات الموقع ٥ لغات ولا ١١": {
-   "dept": "it",
-   "owner": "p-abdou",
-   "project": "site"
-  },
-  "سلسلة GAME PLAN — السلسلة الجديدة بعد GTA 6 AI": {
-   "dept": "video",
-   "owner": "p-refaat",
-   "project": "zayro"
-  },
-  "سلسلة GAME PLAN — السلسلة الجديدة بعد GTA 6 GUIDE": {
-   "dept": "video",
-   "owner": "p-refaat",
-   "project": "zayro"
-  },
-  "فورتنايت #19–#30 — رفع وجدولة الـ١٢ الناقصين": {
-   "dept": "publish",
-   "owner": "",
-   "project": "zayro"
-  },
-  "موود السباق وموود التحديات — تسليم ١٥/١٢ الضهر": {
-   "dept": "dev",
-   "owner": "p-sameh",
-   "project": "cairo"
-  },
-  "تطوير موقع Zayro بمراجعة ChatGPT — ملاحظات مطبقة": {
-   "dept": "it",
-   "owner": "p-abdou",
-   "project": "site"
-  }
- },
- "close": [
-  "معرض وورشة وشاشة رئيسية — Cairo Taxi",
-  "٣٠ تحدي يومي + بونص إعلان مضاعف",
-  "لماذا شورتس تيك توك بدون مشاهدات",
-  "مراجعة الكوفرات قبل النشر",
-  "مراجعة حقوق الأمثلة والتراخيص",
-  "تحديث موقع ZAYRO CLIPS",
-  "ملف أب ورك كامل",
-  "خطة منتجات الشركة والقرارات",
-  "مراجعة أسعار أب ورك",
-  "قسم المراجع والمصادر والأرشيف"
- ],
- "aliases": {
-  "لعبة Cairo Taxi — تطوير مستمر (4.0)": "Cairo Taxi 4.0 — إعادة بناء على Babylon.js + Rapier",
-  "حزمة CrazyGames — رفع وإعلانات": "Cairo Taxi على منصات الويب (CrazyGames/itch.io) — حزمة رفع + إعلانات",
-  "يوم الجرافيك: صورة بصرية + تكسير وتقطيع": "Cairo Taxi — يوم الجرافيك: صورة بصرية + تكسير وتقطيع وفريمات",
-  "أغلفة الشورتس — ستايل واحد للكل": "المعيار البصري: احترافي واقعي — كروت و كوفرات",
-  "الرفع اليومي على تيك توك": "تيك توك: الرفع اليومي تحت إدارة Instinct",
-  "جدول النشر اليومي على يوتيوب وتيك توك": "Daily social posting schedule covering YouTube and TikTok, running",
-  "٣٠ مؤثر GTA وفورتنايت — متابعة يومية": "Silent: 30 GTA VI / Fortnite influencers followed, daily share running",
-  "قناة تليجرام — ١٠٠ مشترك": "Telegram channel at 100 followers within a week",
-  "تقارير محمود اليومية والأسبوعية": "تقارير محمود اليومية والأسبوعية (مع الموقع)",
-  "تقرير صبح 9 القصير": "تقرير صبح 9 قصير يومي",
-  "مراجع مستقل يراجع الفريق كل يوم": "Independent reviewer checking the team every day",
-  "قاعدة الموظف الواقف ساعة — مراجعة وإصلاح": "قاعدة المالك: أي موظف واقف ساعة يراجع القسم ومهامه ويصلح أخطاءه",
-  "مراقب مواقع أوتوماتيك كل 6 ساعات": "مراقب مواقع أوتوماتيك كل 6 ساعات على كل مشاريع المالك",
-  "صفحة روابط كل الحسابات": "Link hub page for all his accounts",
-  "تدقيق لغوي وترجمة للشركة كلها": "صوفيا — تدقيق لغوي وعلاقات عامة للشركة كلها",
-  "مشروع الفيديوهات الطويلة": "مشروع «فيديوهات طويلة» — خطة وتقرير شامل من رفعت",
-  "اسم شامل لشركة Zayro": "اسم شامل لشركة Zayro (تطوير مواقع + إنتاج مشاريع + نشر محتوى)",
-  "تغيير اسم Zayro Gaming": "تغيير اسم Zayro Gaming — الجزء المجاني",
-  "حسابات ريديت وديسكورد وفيسبوك": "حسابات ريديت وديسكورد وفيسبوك — جلسة مع المالك الاثنين 14 ديسمبر",
-  "حسابات أدوات الذكاء الاصطناعي المجانية": "Accounts on the free AI tools created and connected"
- },
- "extras": []
+  "extras": []
 }
