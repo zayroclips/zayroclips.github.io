@@ -300,15 +300,17 @@
     {
       "platform": "TikTok",
       "metrics": {
-        "posts": null,
-        "scheduled": null,
+        "posts": 4,
+        "scheduled": 4,
+        "account_views_365d": "3.7K",
+        "current_videos_views": 1483,
         "best_views": 733,
         "best_video": "#02"
       },
-      "as_of": "2026-12-14T08:50:00+02:00",
-      "source": "TikTok Studio Content · آخر قراءة ١٤/١٢ ٨:٥٠ص",
-      "note_ar": "عدد المنشور والمجدول بقى «مش مقروء»: النهاردة اتحذف GTA #06–#30 واتعادت الجدولة، فالرقم القديم (٤ منشور و٢٦ مجدول) مبقاش صح. محتاج قراءة جديدة من TikTok Studio.",
-      "note_en": "Posts and scheduled counts are now 'not read': GTA #06–#30 were deleted and rescheduled today, so the old figures (4 posts, 26 scheduled) are no longer true. Needs a fresh read from TikTok Studio."
+      "as_of": "2026-12-15T15:20:00+02:00",
+      "source": "TikTok Studio Content · قراءة شاكر ١٥/١٢ ٣:٢٠م",
+      "note_ar": "٤ منشور (#01–#04) و٤ مجدول (#05–#08) — المجدول ممكن ينزل لـ٢ مؤقتًا وهو بيعيد رفع #07/#08. إجمالي مشاهدات الحساب 3.7K ده «آخر ٣٦٥ يوم» ومش مقياس الفيديوهات الحالية: الأربعة الموجودين مجموعهم 1,483، والباقي (~2.2K) من فيديوهات اتحذفت ولسه محسوبة في إجمالي الحساب.",
+      "note_en": "4 posts (#01–#04) and 4 scheduled (#05–#08) — the scheduled count may dip to 2 while #07/#08 are re-uploaded. The 3.7K account views figure is 'last 365 days' and is not the current videos' metric: the four live videos total 1,483, and the rest (~2.2K) comes from deleted videos still counted in the account total."
     },
     {
       "platform": "Telegram",
