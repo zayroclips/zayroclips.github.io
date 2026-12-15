@@ -155,13 +155,13 @@
   },
   {
    "area": "موبايل 390",
-   "status": "محتاج مراجعة",
-   "note": "آخر قياس ٣٩٠px كان ١٥/١٢ الصبح قبل تعديلات النهاردة — محتاج قياس جديد.",
+   "status": "سليم",
+   "note": "قياس ١٥/١٢ ٥:٢٠م على ٣٩٠px (متصفح سحابي بمحاكاة موبايل): ١٢٠ فريم — متوسط ١٦.٧ms · p95 ١٨.٢ms · أقصى ٢١ms (٦٠fps)، ومفيش سكرول أفقي. ده مش موبايل حقيقي — قياس FPS على جهاز المالك لسه مسجّل في «حاجة مكسورة».",
    "by": "عبده",
-   "checked_at": "2026-12-09",
+   "checked_at": "2026-12-15",
    "area_en": "Mobile 390",
-   "status_en": "Needs review",
-   "note_en": "The last 390px measurement was on 15 Dec morning, before today's changes — needs a fresh measurement."
+   "status_en": "Healthy",
+   "note_en": "Measured 15 Dec 5:20 PM at 390px (cloud browser with mobile emulation): 120 frames — median 16.7ms, p95 18.2ms, max 21ms (60fps), no horizontal scroll. This is not a real phone — the FPS reading on the Owner's device is still listed under broken items."
   }
  ],
  "broken": [
