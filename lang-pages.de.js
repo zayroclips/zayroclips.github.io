@@ -11,7 +11,7 @@ Object.assign(window.ZAYRO_I18N.de = window.ZAYRO_I18N.de || {}, {
   clipsIntro: "Kurze Hits, große Reaktionen und Momente, die man zweimal sehen will. Such dir den nächsten Clip.",
   filterOther: "ANDERE SPIELE",
   loadingVideos: "Kanalvideos werden geladen…",
-  noMatch: "Keine Clips zu deiner Suche.",
+  noMatch: "Keine Clips passen zu deiner Suche.",
   viewAllYt: "ALLE AUF YOUTUBE ANSEHEN ↗",
   clipsWord: "CLIPS",
   watchMoment: "MOMENT ANSEHEN ↗",
