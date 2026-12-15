@@ -26,7 +26,6 @@ Object.assign(window.ZAYRO_I18N.ar = window.ZAYRO_I18N.ar || {}, {
   plDescGamePlan: "سلسلة GAME PLAN: القواعد اللي لازم تعرفها قبل أي موقف كبير في اللعبة، خطة كل مرة.",
   plDescMinecraftGuide: "دليل Minecraft: بنايات وردستون وخطط بتبوظ أحلى بوظان.",
   blogPageLead: "أي مقال بيفتح جوه الصفحة وبيتقرا بلغتك. مفيش تحويل ولا نوافذ.",
-  communityLead: "صوّت، قيّم، وابعت أفكارك. كل إجابة بتوصل لصاحب القناة، مش على جهازك بس.",
   socialsPageTitleA: "كل الحسابات.",
   socialsPageTitleB: "مكان واحد.",
   socialsPageLead: "تابع القناة على المكان اللي بتقعد فيه أصلاً. نفس المقاطع ونفس الطاقة.",
@@ -49,8 +48,6 @@ Object.assign(window.ZAYRO_I18N.ar = window.ZAYRO_I18N.ar || {}, {
   featuredEmpty: "النزول الجاي في السكة.",
   featuredEyebrow2: "تحت الضوء / لحظة مختارة",
   featuredLabel: "أحدث حاجة من القناة",
-  gameGtaSub: "المدينة ملكك ↗",
-  gameFortniteSub: "انزل وخلّي الكل يشوفك ↗",
   gameAiSub: "مصنوع بالآلة ↗",
   gameMinecraftSub: "ابنيه بطريقتك ↗",
   gameGtaCopy: "فايس سيتي بأعلى صوت: شروح نظام المطلوبين، مطاردات الشرطة، التفاصيل اللي محدش واخد باله منها، والأخطاء اللي بتيجي بعدها.",
@@ -124,7 +121,6 @@ Object.assign(window.ZAYRO_I18N.ar = window.ZAYRO_I18N.ar || {}, {
   term1h: "استخدام الموقع",
   term1p: "تقدر تتصفح وتتفرج وتشير لينك الموقع لاستخدام شخصي غير تجاري. ممنوع تحاول تعطّل الموقع أو تسحب بياناته بكميات كبيرة أو تعيد استخدام كوده أو رسوماته كأنها بتاعتك.",
   term2h: "المحتوى",
-  term2p: "المقاطع والرسومات وشخصية ZAYRO والنصوص على الموقع دي ملك ZAYRO CLIPS إلا لو مكتوب غير كده. الصور في مقاطعنا رسومات معمولة بـ AI ومشاهد معاد إنتاجها بأسلوب فني، مش لقطات مسجّلة من اللعب. أسماء الألعاب وعلاماتها ملك أصحابها وبتتستخدم للتعريف والتعليق بس.",
   term3h: "إجابات المجتمع",
   term3p: "التصويتات والتقييمات والاستطلاعات والأفكار اللي بتبعتها ممكن تظهر على القناة أو تتستخدم لتحديد اللي جاي. ممنوع تبعت أي حاجة غير قانونية أو مسيئة أو ملك حد تاني.",
   term4h: "التوفر",
@@ -135,7 +131,6 @@ Object.assign(window.ZAYRO_I18N.ar = window.ZAYRO_I18N.ar || {}, {
   copy1h: "شغلنا",
   copy1p: "شخصية ZAYRO وتصميم الموقع والرسومات الأصلية والمقالات المكتوبة على الموقع دي © ZAYRO CLIPS. كل الحقوق محفوظة.",
   copy2h: "الصور والعلامات",
-  copy2p: "GTA وGrand Theft Auto وVice City وRockstar Games علامات تجارية لـ Take-Two Interactive. Fortnite علامة تجارية لـ Epic Games. Minecraft علامة تجارية لـ Mojang Studios. الصور في مقاطعنا رسومات معمولة بـ AI ومشاهد معاد إنتاجها بأسلوب فني، مش لقطات مسجّلة من اللعب. أسماء الألعاب وعلاماتها ملك أصحابها وبتتستخدم للتعريف والتعليق بس. ZAYRO CLIPS مش تابع لأي ناشر ألعاب، ولا برعايته، ولا بتأييده.",
   copy3h: "الموسيقى والأصول الخارجية",
   copy3p: "أي موسيقى أو خطوط أو أصول خارجية مستخدمة في الكليب تفضل ملك أصحابها. كريدت الموسيقى بيتكتب حيث يكون معروف.",
   copy4h: "الطلبات",
@@ -149,7 +144,6 @@ Object.assign(window.ZAYRO_I18N.ar = window.ZAYRO_I18N.ar || {}, {
   metaTitleBlog: "شروح GTA VI ونصايح Fortnite | مدونة ZAYRO CLIPS",
   metaDescBlog: "شروح عملية لـGTA VI ونصايح Fortnite وملاحظات من ورا الكواليس في ZAYRO CLIPS. استفيد أكتر من كل لعبة وكل شورت.",
   metaTitleCommunity: "المجتمع — ZAYRO CLIPS",
-  metaDescCommunity: "صوّت على اللعبة الجاية، قيّم المقاطع، جاوب على استطلاع الأسبوع، وابعت أفكارك. كل إجابة بتوصل لصاحب القناة.",
   metaTitleSocials: "حساباتنا — ZAYRO CLIPS",
   metaDescSocials: "كل حسابات ZAYRO CLIPS في مكان واحد: YouTube وTikTok وInstagram، مع لينكات مباشرة وأحدث الفيديوهات.",
   metaTitleAbout: "عن ZAYRO CLIPS | Shorts جيمنج ومشاهد AI",
@@ -240,7 +234,7 @@ Object.assign(window.ZAYRO_I18N.ar = window.ZAYRO_I18N.ar || {}, {
 });
 Object.assign(window.ZAYRO_I18N.ar = window.ZAYRO_I18N.ar || {}, {
   footerNote: "ZAYRO CLIPS مش تابع ولا مدعوم ولا معتمد من أي ناشر ألعاب.",
-  copy2p: "GTA وGrand Theft Auto وVice City وRockstar Games علامات تجارية لشركة Take-Two Interactive. Fortnite علامة تجارية لشركة Epic Games. Minecraft علامة تجارية لشركة Mojang Studios. الصور في مقاطعنا رسومات معمولة بـ AI ومشاهد معاد إنتاجها بأسلوب فني، مش لقطات مسجّلة من اللعب. أسماء الألعاب وعلاماتها ملك أصحابها وبتتستخدم للتعريف والتعليق بس. ZAYRO CLIPS مش تابع لأي ناشر ألعاب، ولا برعايته، ولا بتأييده.",
+  copy2p: "GTA وGrand Theft Auto وVice City وRockstar Games علامات تجارية لشركة Take-Two Interactive. Fortnite علامة تجارية لشركة Epic Games. Minecraft علامة تجارية لشركة Mojang Studios. الصور في مقاطعنا رسومات معمولة بـ AI ومشاهد معاد إنتاجها بأسلوب فني، مش لقطات مسجّلة من اللعب. أسماء الألعاب وعلاماتها ملك أصحابها وبتتستخدم للتعريف والتعليق بس. ZAYRO CLIPS مش تابع ولا مدعوم ولا معتمد من أي ناشر ألعاب.",
   term6h: "مفيش منتجات ولا إعلانات",
   term6p: "الموقع مش بيبيع أي حاجة: مفيش منتجات مدفوعة ولا بيع ولا اشتراكات ولا إعلانات على الصفحات دي. أي دعم للقناة بيحصل على منصات تانية ووفق شروطها."
 });
