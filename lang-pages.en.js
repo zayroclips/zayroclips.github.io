@@ -86,7 +86,7 @@ Object.assign(window.ZAYRO_I18N.en = window.ZAYRO_I18N.en || {}, {
   factWhereTitle: "WHERE",
   factWhereBody: "YouTube, TikTok and Instagram",
   factLangTitle: "ELEVEN LANGUAGES",
-  factLangBody: "Every page in 11 languages; articles in 5.",
+  factLangBody: "Every page and every article in 11 languages.",
   aboutCalloutTitle: "GOT A MOMENT WORTH CLIPPING?",
   aboutCalloutBody: "Send it in. The best ideas end up on the channel.",
   contactFormTitle: "MESSAGE THE CHANNEL",

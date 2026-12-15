@@ -134,7 +134,7 @@ Object.assign(window.ZAYRO_I18N.hi = window.ZAYRO_I18N.hi || {}, {
   factWhereTitle: "कहाँ",
   factWhereBody: "YouTube, TikTok और Instagram",
   factLangTitle: "ग्यारह भाषाएँ",
-  factLangBody: "हर पेज 11 भाषाओं में; लेख 5 भाषाओं में।",
+  factLangBody: "हर पेज और हर लेख 11 भाषाओं में।",
   aboutCalloutTitle: "कोई पल जो क्लिप लायक है?",
   aboutCalloutBody: "भेज दें। सबसे अच्छे आइडिया चैनल पर पहुँचते हैं।",
   contactFormTitle: "चैनल को मैसेज करें",

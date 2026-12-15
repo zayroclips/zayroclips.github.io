@@ -86,7 +86,7 @@ Object.assign(window.ZAYRO_I18N.ar = window.ZAYRO_I18N.ar || {}, {
   factWhereTitle: "فين",
   factWhereBody: "YouTube وTikTok وInstagram",
   factLangTitle: "إحدى عشرة لغة",
-  factLangBody: "كل صفحة بـ11 لغة، والمقالات بـ5 لغات",
+  factLangBody: "كل صفحة وكل مقال بـ11 لغة",
   aboutCalloutTitle: "عندك لحظة تستاهل مقطع؟",
   aboutCalloutBody: "ابعتها. أحسن الأفكار بتوصل للقناة.",
   contactFormTitle: "ابعت للقناة",
