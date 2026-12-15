@@ -285,6 +285,26 @@
       "dept": "dev",
       "owner": "p-sameh",
       "project": "cairo"
+    },
+    "متابعة شات كلود على claude.ai — Cairo Taxi": {
+      "dept": "dev",
+      "owner": "p-sameh",
+      "project": "cairo"
+    },
+    "قراءة شات كلود كاملة واستخراج ملاحظات Cairo Taxi": {
+      "dept": "dev",
+      "owner": "p-sameh",
+      "project": "cairo"
+    },
+    "فورتنايت #19 نزل لايف صح": {
+      "dept": "publish",
+      "owner": "p-saad",
+      "project": "zayro"
+    },
+    "توليد ٣٠ صورة كوفر من شات Gemini": {
+      "dept": "design",
+      "owner": "p-rami",
+      "project": "zayro"
     }
   },
   "close": [
