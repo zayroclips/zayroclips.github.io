@@ -7,7 +7,7 @@ if (!source || !process.env.OFFICE_PASS) throw new Error('Usage: set OFFICE_PASS
 const data = JSON.parse(fs.readFileSync(source, 'utf8'));
 if (!Array.isArray(data.todos) || !Number.isFinite(Date.parse(data.updated_at))) throw new Error('Invalid todo export');
 const todos = data.todos.map(({ title, section, status, owner }) => {
-  if (typeof title !== 'string' || !title.trim() || typeof section !== 'string' || !section.trim() || status !== 'open' || !['user', 'agent'].includes(owner)) throw new Error('Invalid open todo');
+  if (typeof title !== 'string' || !title.trim() || typeof section !== 'string' || !section.trim() || status !== 'open' || !['user', 'agent', 'world'].includes(owner)) throw new Error('Invalid open todo');
   return { title, section, status, needsYou: owner === 'user' };
 });
 const html = fs.readFileSync('office/index.html', 'utf8');

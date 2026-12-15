@@ -100,7 +100,9 @@ if (todosPath) {
   const bad = [];
   const todos = list.map((t) => {
     const title = String(t.title || '').trim();
-    const owner = t.owner === 'user' ? 'user' : t.owner === 'agent' ? 'agent' : null;
+    /* نظام المهام عنده تلات ملاك: user وagent وworld. الـworld كان بيترفض
+       والتصدير كله يقع عشانه — world معناه شغل في الدنيا مش مستني المالك. */
+    const owner = t.owner === 'user' ? 'user' : t.owner === 'agent' ? 'agent' : t.owner === 'world' ? 'world' : null;
     if (!title || !owner) { bad.push(JSON.stringify(t).slice(0, 80)); return null; }
     const section = String(t.section || sectionByTitle.get(title) || 'عام').trim();
     return { title, section, status: 'open', needsYou: owner === 'user' };
