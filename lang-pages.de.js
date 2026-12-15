@@ -72,6 +72,8 @@ Object.assign(window.ZAYRO_I18N.de = window.ZAYRO_I18N.de || {}, {
   gamesPageTitleA: "GTA VI, FORTNITE, MINECRAFT & KI ENTDECKEN",
   gamesPageLead: "Vier Welten, vier Looks. Jedes Spiel hat seinen eigenen Bereich und seine eigene Farbe.",
   noGameClips: "Noch keine {game}-Clips.",
+  plDescGamePlan: "Die GAME-PLAN-Reihe: die Regeln, die du vor einem großen Moment im Spiel kennen musst, ein Plan nach dem anderen.",
+  plDescMinecraftGuide: "Minecraft-Guides: Bauten, Redstone und Pläne, die auf die beste Art schiefgehen.",
   blogPageLead: "Jeder Artikel öffnet sich auf der Seite und liest sich in deiner Sprache. Keine Weiterleitungen, keine Pop-ups.",
   communityLead: "Abstimmen, bewerten, Ideen schicken. Jede Antwort wird für den Kanalinhaber gespeichert, nicht nur auf deinem Gerät.",
   socialsPageTitleA: "JEDES KONTO.",

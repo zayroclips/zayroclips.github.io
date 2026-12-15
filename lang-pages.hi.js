@@ -73,6 +73,8 @@ Object.assign(window.ZAYRO_I18N.hi = window.ZAYRO_I18N.hi || {}, {
   gamesPageTitleA: "GTA VI, FORTNITE, MINECRAFT और AI देखें",
   gamesPageLead: "चार दुनियाएँ, चार अंदाज़। हर गेम का अपना सेक्शन और अपना रंग।",
   noGameClips: "{game} की क्लिप अभी नहीं हैं।",
+  plDescGamePlan: "GAME PLAN सीरीज़: गेम के बड़े पल से पहले जानने वाले नियम, एक-एक प्लान।",
+  plDescMinecraftGuide: "Minecraft गाइड: बिल्ड, रेडस्टोन और ऐसे प्लान जो सबसे अच्छे तरीके से बिगड़ते हैं।",
   blogPageLead: "हर लेख पेज में खुलता है और आपकी भाषा में पढ़ा जाता है। कोई रीडायरेक्ट नहीं, कोई पॉप-अप नहीं।",
   communityLead: "वोट करें, रेट करें और आइडिया भेजें। हर जवाब चैनल मालिक के लिए सेव होता है, सिर्फ आपके डिवाइस पर नहीं।",
   socialsPageTitleA: "हर अकाउंट।",

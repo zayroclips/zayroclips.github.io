@@ -14,7 +14,7 @@ window.ZAYRO_CONFIG = {
        Add an id here when its cover is wrong; fix the cover on YouTube too,
        because this list hides the symptom, not the cause. */
     heroSkip: ["NR32h11gl7c"],
-    statsFallback: { subscribers: 6, views: 12093, videos: 52, asOf: "2026-12-15T09:04:33.432Z" },
+    statsFallback: { subscribers: 6, views: 12411, videos: 52, asOf: "2026-12-15T18:28:28.536Z" },
     maxVideos: 50
   },
 
@@ -22,11 +22,12 @@ window.ZAYRO_CONFIG = {
      Counts and covers are read live from the YouTube Data API on every page
      load; these numbers are only the fallback for when the API cannot be reached. */
   playlists: [
-    { id: "PLJQUALycfenc", name: "GTA VI", descKey: "plDescGta", desc: "Featured GTA VI clips from the channel: missions, secrets and the moments in between.", fallback: { count: 4, thumb: "https://i.ytimg.com/vi/I1neQoJojNc/maxresdefault.jpg" } },
+    { id: "PLGBPGmx6uZwc", name: "GAME PLAN", descKey: "plDescGamePlan", desc: "The GAME PLAN series: the rules to know before a big moment in a game, one plan at a time.", fallback: { count: 1, thumb: "https://i.ytimg.com/vi/40AzwJK4rGs/maxresdefault.jpg" } },
     { id: "PLBSUxIbWbE28", name: "Fortnite", descKey: "plDescFortnite", desc: "Featured Fortnite clips and guides, from the drop to the win.", fallback: { count: 1, thumb: "https://i.ytimg.com/vi/LD427o0Z5Ag/maxresdefault.jpg" } },
     { id: "PLAIJytfvoeQg", name: "AI Scenes", descKey: "plDescAi", desc: "AI-generated illustrative scenes inspired by the games, not captured footage.", fallback: { count: 1, thumb: "https://i.ytimg.com/vi/cKNuy3MdQqQ/maxresdefault.jpg" } },
     { id: "PLUS6CCyV-k2o", name: "GTA 6 – The Ultimate Guide", descKey: "plDescGtaGuide", desc: "The full GTA VI walkthrough, mission by mission.", fallback: { count: 30, thumb: "https://i.ytimg.com/vi/I1neQoJojNc/maxresdefault.jpg" } },
-    { id: "PLMeJ5HhOiWdY", name: "Fortnite – The Ultimate Guide", descKey: "plDescFortniteGuide", desc: "Fortnite guides: the mistakes to avoid and the tips that keep you alive.", fallback: { count: 10, thumb: "https://i.ytimg.com/vi/GUHhLx_bqjM/maxresdefault.jpg" } }
+    { id: "PLMeJ5HhOiWdY", name: "Fortnite – The Ultimate Guide", descKey: "plDescFortniteGuide", desc: "Fortnite guides: the mistakes to avoid and the tips that keep you alive.", fallback: { count: 10, thumb: "https://i.ytimg.com/vi/GUHhLx_bqjM/maxresdefault.jpg" } },
+    { id: "PLTBbxIwfdTgc", name: "Minecraft – The Ultimate Guide", descKey: "plDescMinecraftGuide", desc: "Minecraft guides: builds, redstone and the plans that go wrong in the best way.", fallback: { count: 0, thumb: "" } }
   ],
   /* These are your known uploads and remain visible if the API is not configured. */
   /* One source for every platform: its name, handle, link, icons and the

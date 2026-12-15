@@ -23,6 +23,8 @@ Object.assign(window.ZAYRO_I18N.ar = window.ZAYRO_I18N.ar || {}, {
   gamesPageTitleA: "اتفرج على GTA VI، Fortnite، Minecraft، AI",
   gamesPageLead: "أربع عوالم وأربع أشكال. كل لعبة ليها قسمها ولونها.",
   noGameClips: "مفيش مقاطع {game} لسه.",
+  plDescGamePlan: "سلسلة GAME PLAN: القواعد اللي لازم تعرفها قبل أي موقف كبير في اللعبة، خطة كل مرة.",
+  plDescMinecraftGuide: "دليل Minecraft: بنايات وردستون وخطط بتبوظ أحلى بوظان.",
   blogPageLead: "أي مقال بيفتح جوه الصفحة وبيتقرا بلغتك. مفيش تحويل ولا نوافذ.",
   communityLead: "صوّت، قيّم، وابعت أفكارك. كل إجابة بتوصل لصاحب القناة، مش على جهازك بس.",
   socialsPageTitleA: "كل الحسابات.",

@@ -23,6 +23,8 @@ Object.assign(window.ZAYRO_I18N.en = window.ZAYRO_I18N.en || {}, {
   gamesPageTitleA: "EXPLORE GTA VI, FORTNITE, MINECRAFT & AI",
   gamesPageLead: "Four worlds, four looks. Each game has its own section and its own colour.",
   noGameClips: "No {game} clips yet.",
+  plDescGamePlan: "The GAME PLAN series: the rules to know before a big moment in a game, one plan at a time.",
+  plDescMinecraftGuide: "Minecraft guides: builds, redstone and the plans that go wrong in the best way.",
   blogPageLead: "Every article opens in the page and reads in your language. No redirects, no pop-ups.",
   communityLead: "Vote, rate and send ideas. Every answer is saved for the channel owner, not just on your device.",
   socialsPageTitleA: "EVERY ACCOUNT.",

@@ -72,6 +72,8 @@ Object.assign(window.ZAYRO_I18N.fr = window.ZAYRO_I18N.fr || {}, {
   gamesPageTitleA: "EXPLOREZ GTA VI, FORTNITE, MINECRAFT ET IA",
   gamesPageLead: "Quatre mondes, quatre styles. Chaque jeu a sa section et sa couleur.",
   noGameClips: "Pas encore de clips {game}.",
+  plDescGamePlan: "La série GAME PLAN : les règles à connaître avant un grand moment de jeu, un plan à la fois.",
+  plDescMinecraftGuide: "Guides Minecraft : constructions, redstone et plans qui tournent mal pour le mieux.",
   blogPageLead: "Chaque article s'ouvre dans la page et se lit dans ta langue. Sans redirection, sans pop-up.",
   communityLead: "Vote, note et envoie des idées. Chaque réponse est enregistrée pour le propriétaire de la chaîne, pas seulement sur ton appareil.",
   socialsPageTitleA: "TOUS LES COMPTES.",

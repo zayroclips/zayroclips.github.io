@@ -73,6 +73,8 @@ Object.assign(window.ZAYRO_I18N.ja = window.ZAYRO_I18N.ja || {}, {
   gamesPageTitleA: "GTA VI・FORTNITE・MINECRAFT・AIを探す",
   gamesPageLead: "4つの世界、4つの表情。各ゲームに専用のセクションと色があります。",
   noGameClips: "{game}のクリップはまだありません。",
+  plDescGamePlan: "GAME PLANシリーズ：ゲームの大事な場面の前に知っておきたいルールを、1回1プランで。",
+  plDescMinecraftGuide: "Minecraftガイド：建築、レッドストーン、そして最高の形で失敗する計画。",
   blogPageLead: "どの記事もページ内で開き、あなたの言語で読めます。リダイレクトもポップアップもなし。",
   communityLead: "投票、評価、アイデア送信。すべての回答はあなたの端末だけでなくチャンネル所有者のために保存されます。",
   socialsPageTitleA: "すべてのアカウント。",

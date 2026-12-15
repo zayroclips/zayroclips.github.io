@@ -73,6 +73,8 @@ Object.assign(window.ZAYRO_I18N.id = window.ZAYRO_I18N.id || {}, {
   gamesPageTitleA: "JELAJAHI GTA VI, FORTNITE, MINECRAFT & AI",
   gamesPageLead: "Empat dunia, empat gaya. Setiap game punya bagian dan warnanya sendiri.",
   noGameClips: "Belum ada klip {game}.",
+  plDescGamePlan: "Seri GAME PLAN: aturan yang perlu kamu tahu sebelum momen besar di game, satu rencana setiap kali.",
+  plDescMinecraftGuide: "Panduan Minecraft: build, redstone, dan rencana yang gagal dengan cara terbaik.",
   blogPageLead: "Setiap artikel terbuka di halaman dan terbaca dalam bahasamu. Tanpa pengalihan, tanpa pop-up.",
   communityLead: "Pilih, nilai, dan kirim ide. Setiap jawaban disimpan untuk pemilik kanal, bukan cuma di perangkatmu.",
   socialsPageTitleA: "SEMUA AKUN.",
