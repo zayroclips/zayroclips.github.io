@@ -46,13 +46,14 @@ const published = new Set(walk(out));
 /* Repo files that are deliberately not part of the public site. A path here is a
    statement ("this is not shipped, on purpose"), so it needs no allowlist entry. */
 const IGNORE = [
-  /^\.git\//, /^node_modules\//, /^dist\//,
+  /^\.git\//, /^node_modules\//, /^dist\//, /^\.wrangler\//, /^\.cache\//,
   /^office\//, /^office-src\//, /^reports\//, /^scripts\//, /^tools\//, /^tests\//,
   /^build\//, /^functions\//, /^_data\//, /^\.github\//, /^\.githooks\//,
   /^assets\/models\//,
   /^data\/(?!posts-i18n\.js$|videos\.json$|playlists\.json$)/,
   /^[^/]+\.md$/, /^[^/]+\.patch$/, /^[^/]+\.json\.bak$/,
   /^\.gitignore$/, /^\.gitattributes$/, /^\.editorconfig$/, /^\.gates\.local$/,
+  /^\.DS_Store$/, /^[^/]+\.log$/,
   /^test\.sh$/, /^package(-lock)?\.json$/,
 ];
 
