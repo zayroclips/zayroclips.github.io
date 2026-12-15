@@ -18,7 +18,7 @@
   },
   "Daily social posting schedule covering YouTube and TikTok, running": {
    "dept": "publish",
-   "owner": "p-shaker",
+   "owner": "p-saad",
    "project": "zayro"
   },
   "Silent: 30 GTA VI / Fortnite influencers followed, daily share running": {
@@ -339,9 +339,39 @@
   "اسم شامل لشركة Zayro": "اسم شامل لشركة Zayro (تطوير مواقع + إنتاج مشاريع + نشر محتوى)",
   "تغيير اسم Zayro Gaming": "تغيير اسم Zayro Gaming — الجزء المجاني",
   "حسابات ريديت وديسكورد وفيسبوك": "حسابات ريديت وديسكورد وفيسبوك — جلسة مع المالك الاثنين 14 ديسمبر",
-  "حسابات أدوات الذكاء الاصطناعي المجانية": "Accounts on the free AI tools created and connected"
+  "حسابات أدوات الذكاء الاصطناعي المجانية": "Accounts on the free AI tools created and connected",
+  "جدولة يوتيوب اليومية": "Daily social posting schedule covering YouTube and TikTok, running"
  },
- "extras": [],
+ "extras": [
+  {
+   "id": "lt-201",
+   "title": "جدولة تيك توك اليومية",
+   "dept": "publish",
+   "owner": "p-shaker",
+   "project": "zayro"
+  },
+  {
+   "id": "lt-202",
+   "title": "تطوير موقع القناة على كلود فلير — تحديثات ومراجعة",
+   "dept": "publish",
+   "owner": "p-youssef",
+   "project": "site"
+  },
+  {
+   "id": "lt-203",
+   "title": "فحص موقع القناة كل ساعتين + إصلاح صامت",
+   "dept": "publish",
+   "owner": "p-youssef",
+   "project": "site"
+  },
+  {
+   "id": "lt-204",
+   "title": "إكس وتيليجرام القناة — إعداد البوستات",
+   "dept": "publish",
+   "owner": "p-youssef",
+   "project": "site"
+  }
+ ],
  "_exclude": [
   "مراجع مستقل يراجع الفريق كل يوم",
   "Permanent legal researcher in the Speedy team",
