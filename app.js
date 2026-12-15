@@ -402,6 +402,7 @@
   function clipCard(v) {
     const id = v.videoId;
     const game = gameOf(v);
+    const gameLabel = game === "AI Video" ? t("pollAiVideo", game) : game;
     const views = state.views[id];
     const when = dateLabel(v.publishedAt);
     const title = v.title || t("untitledClip", "Gaming moment");
@@ -410,7 +411,7 @@
         '<img loading="lazy" width="480" height="360" src="' + esc(thumb(id)) + '" srcset="' + esc(smallThumb(id)) + ' 320w, ' + esc(thumb(id)) + ' 480w" sizes="(max-width:720px) 92vw, 360px" alt="' + esc(title) + '" onerror="this.src=\'' + esc(thumb(id)) + '\'">' +
         '<i class="play" aria-hidden="true">▶</i><small>' + esc(typeLabel(v)) + '</small>' +
       '</button>' +
-      '<span class="clip-info"><small>' + esc(game) + (when ? " · " + esc(when) : "") + '</small>' +
+      '<span class="clip-info"><small>' + esc(gameLabel) + (when ? " · " + esc(when) : "") + '</small>' +
         '<strong>' + esc(title) + '</strong>' +
         '<span class="clip-foot"><span class="clip-views">' + (views === undefined ? esc(t("watchMoment", "WATCH MOMENT")) : esc(compact(views)) + " " + esc(t("viewsLabel", "VIEWS"))) + '</span>' +
         '<a href="https://www.youtube.com/watch?v=' + esc(id) + '" target="_blank" rel="noopener">YOUTUBE ↗</a></span>' +
