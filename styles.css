@@ -55,6 +55,11 @@
   /* A 9:16 poster at full width runs past the fold; cap it so the whole card
      still reads in the first screen. */
   .hero-clip[data-type="SHORTS"]{max-width:min(100%,280px)}
+  /* Capping the width is not enough on a phone: a 9:16 poster at 280 wide is
+     still 494px tall (and a 16:9 one is 157px), which pushes WATCH LATEST CLIP
+     and SUBSCRIBE ON YOUTUBE past the first screen. Cap the poster's height so
+     both buttons stay visible; object-fit:cover keeps the frame centred. */
+  .hero-clip img{height:140px}
   /* Keep the buttons clear of the floating chat launcher. */
   .hero-content{padding-bottom:150px}
 }

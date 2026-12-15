@@ -150,3 +150,43 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", safeBuild);
   else safeBuild();
 })();
+
+/* The launcher is fixed to the bottom-right corner. On a phone that corner is
+   exactly where SUBSCRIBE ON YOUTUBE sits, so the bubble swallows the tap on
+   the site's main money button. Nudge the bubble up until it is clear of any
+   hero button it would cover, and put it back when they scroll away. The
+   buttons themselves never move. */
+(function () {
+  var root = null, btn = null, frame = 0;
+  function lift() {
+    frame = 0;
+    if (!btn) return;
+    root.style.transform = "";
+    var acts = document.querySelector(".hero-actions");
+    if (!acts) return;
+    var a = acts.getBoundingClientRect();
+    var b = btn.getBoundingClientRect();
+    if (b.bottom <= a.top || b.top >= a.bottom || b.right <= a.left || b.left >= a.right) return;
+    var shift = Math.round(b.bottom - a.top + 10);
+    if (shift > 0) root.style.transform = "translateY(-" + shift + "px)";
+  }
+  function queue() { if (!frame) frame = requestAnimationFrame(lift); }
+  function attach() {
+    root = document.querySelector(".zb-root");
+    btn = root && root.querySelector(".zb-btn");
+    if (!btn) return false;
+    addEventListener("scroll", queue, { passive: true });
+    addEventListener("resize", queue);
+    queue();
+    setTimeout(queue, 400);
+    setTimeout(queue, 1200);
+    return true;
+  }
+  function wait() {
+    if (attach()) return;
+    var tries = 0;
+    var t = setInterval(function () { if (attach() || ++tries > 40) clearInterval(t); }, 250);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", wait);
+  else wait();
+})();

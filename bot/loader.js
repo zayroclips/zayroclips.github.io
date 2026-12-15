@@ -7,7 +7,7 @@
     var css = document.createElement("link");
     css.rel = "stylesheet"; css.href = "bot/bot.css?v=20261214a";
     document.head.appendChild(css);
-    var chain = ["bot/kb.js?v=20261211a", "bot/engine.js?v=20261211a", "bot/bot.js?v=20261211a"];
+    var chain = ["bot/kb.js?v=20261211a", "bot/engine.js?v=20261211a", "bot/bot.js?v=20261215a"];
     (function next() {
       var src = chain.shift();
       if (!src) return;
