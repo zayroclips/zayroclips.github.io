@@ -248,7 +248,7 @@ export const onRequest = async (context) => {
     } })
     .on('a[href]', { element(e) {
       const href = e.getAttribute('href');
-      if (lang === 'en' || !href || href.startsWith('#')) return;
+      if ((lang === 'en' && requested !== 'en') || !href || href.startsWith('#')) return;
       const to = new URL(href, url);
       if (to.origin !== url.origin || !Object.hasOwn(META,pagePath(to.pathname))) return;
       to.searchParams.set('lang',lang);

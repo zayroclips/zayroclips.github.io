@@ -72,11 +72,28 @@
     });
   }
 
+  // An unqualified URL may be rendered in the browser language by the edge.
+  // If a saved choice wins on this device, update the edge-rendered links too.
+  function alignPageLinks(lang) {
+    $("body").querySelectorAll("a[href]").forEach((link) => {
+      const href = link.getAttribute("href");
+      if (!href || href.startsWith("#") || link.hasAttribute("download")) return;
+      let to;
+      try { to = new URL(href, location.href); } catch { return; }
+      if (to.origin !== location.origin) return;
+      const page = to.pathname.replace(/^\//, "").replace(/\.html$/, "");
+      if (page && page !== "index" && (page === "legal" || !Object.hasOwn(PAGE_META, page))) return;
+      to.searchParams.set("lang", lang);
+      link.setAttribute("href", to.pathname + to.search + to.hash);
+    });
+  }
+
   function setLanguage(next) {
     const d = DICT();
     state.lang = d[next] ? next : "en";
     store.set("zayro-language", state.lang);
     const html = document.documentElement;
+    if (html.lang !== state.lang) alignPageLinks(state.lang);
     html.lang = state.lang;
     html.dir = state.lang === "ar" ? "rtl" : "ltr";
     document.body.dir = state.lang === "ar" ? "rtl" : "ltr";
@@ -963,8 +980,8 @@
     setLanguage(Object.hasOwn(DICT(), requested) ? requested : fallback);
     const sel = $("#languageSelect");
     if (sel) sel.addEventListener("change", () => {
-      if (sel.value === "en") url.searchParams.delete("lang");
-      else url.searchParams.set("lang", sel.value);
+      // English is an explicit choice, not a return to automatic detection.
+      url.searchParams.set("lang", sel.value);
       location.assign(url.href);
     });
     renderStats();
