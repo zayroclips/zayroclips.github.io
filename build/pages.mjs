@@ -123,7 +123,7 @@ ${body}
         <a href="copyright.html" data-i18n="footerCopyright">Copyright</a>
       </div>
     </div>
-        <aside class="game-notice"><p class="notice-epic" lang="en" dir="ltr">Portions of the materials used are trademarks and/or copyrighted works of Epic Games, Inc. All rights reserved by Epic. This material is not official and is not endorsed by Epic.</p><p class="notice-epic" lang="ar" dir="rtl">إن أجزاء من المواد المستخدمة هي علامات تجارية و/أو أعمال محمية بحقوق الطبع والنشر لشركة Epic Games, Inc، جميع الحقوق محفوظة لشركة Epic. هذه المادة ليست رسمية ولم تعتمدها شركة Epic.</p><p class="notice-mojang" lang="en" dir="ltr">NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT</p></aside>
+        <aside class="game-notice"><p class="notice-epic" lang="en" dir="ltr">Portions of the materials used are trademarks and/or copyrighted works of Epic Games, Inc. All rights reserved by Epic. This material is not official and is not endorsed by Epic.</p><p class="notice-epic" lang="ar" dir="rtl">إن أجزاء من المواد المستخدمة هي علامات تجارية و/أو أعمال محمية بحقوق الطبع والنشر لشركة Epic Games, Inc. جميع الحقوق محفوظة لشركة Epic. هذه المادة ليست رسمية ولم تعتمدها شركة Epic.</p><p class="notice-mojang" lang="en" dir="ltr">NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT</p></aside>
     <div class="footer-bottom">© <span id="year"></span> ZAYRO CLIPS · <span data-i18n="footerNote">ZAYRO CLIPS is not affiliated with, sponsored by or endorsed by any game publisher.</span></div>
   </footer>
 
@@ -261,7 +261,7 @@ pages.push({
           <a class="game-card gta" href="games.html#gta"><small><span data-i18n="gameLabel">GAME</span> / 01</small><strong>GTA <em>VI</em></strong><span data-i18n="gameGtaSub">THE CITY IS YOURS ↗</span></a>
           <a class="game-card fortnite" href="games.html#fortnite"><small><span data-i18n="gameLabel">GAME</span> / 02</small><strong>FORTNITE</strong><span data-i18n="gameFortniteSub">DROP IN. STAND OUT. ↗</span></a>
           <a class="game-card ai" href="games.html#ai"><small><span data-i18n="gameLabel">GAME</span> / 03</small><strong>AI <em>VIDEO</em></strong><span data-i18n="gameAiSub">MADE BY MACHINE ↗</span></a>
-          <a class="game-card minecraft" href="games.html#minecraft"><small><span data-i18n="gameLabel">GAME</span> / 04+</small><strong>MINECRAFT</strong><span data-i18n="gameMinecraftSub">BUILD IT YOUR WAY ↗</span></a>
+          <a class="game-card minecraft" href="games.html#minecraft"><small><span data-i18n="gameLabel">GAME</span> / 04+</small><strong>MINECRAFT</strong><span data-i18n="playSoon">Coming soon</span></a>
         </div>
       </div>
     </section>
@@ -328,7 +328,7 @@ pages.push({
   file: "games.html", page: "games", path: "games.html",
   title: "Games — ZAYRO CLIPS", desc: "The ZAYRO CLIPS game library: GTA VI, Fortnite, AI video and Minecraft, each with its own look and its own clips.",
   titleKey: "metaTitleGames", descKey: "metaDescGames",
-  body: `${pageHead("gamesIndex", "THE PLAYGROUND", "gamesTitleA", "CHOOSE YOUR", "gamesTitleB", "WORLD.", "gamesPageLead", "Four worlds, four looks. Each game has its own section, its own colour and its own clips.")}
+  body: `${pageHead("gamesIndex", "THE PLAYGROUND", "gamesPageTitleA", "EXPLORE GTA VI, FORTNITE, MINECRAFT &amp; AI", "gamesTitleB", "WORLD.", "gamesPageLead", "Four worlds, four looks. Each game has its own section, its own colour and its own clips.")}
     <section class="section wrap play-band" aria-labelledby="taxi-coming-title">
       <div class="play-inner">
         <div class="play-copy">
@@ -342,7 +342,7 @@ pages.push({
         <a class="game-card gta" href="#gta"><small><span data-i18n="gameLabel">GAME</span> / 01</small><strong>GTA <em>VI</em></strong><span data-i18n="gameGtaSub">THE CITY IS YOURS ↗</span><b class="game-count" id="gameCount-gta"></b></a>
         <a class="game-card fortnite" href="#fortnite"><small><span data-i18n="gameLabel">GAME</span> / 02</small><strong>FORTNITE</strong><span data-i18n="gameFortniteSub">DROP IN. STAND OUT. ↗</span><b class="game-count" id="gameCount-fortnite"></b></a>
         <a class="game-card ai" href="#ai"><small><span data-i18n="gameLabel">GAME</span> / 03</small><strong>AI <em>VIDEO</em></strong><span data-i18n="gameAiSub">MADE BY MACHINE ↗</span><b class="game-count" id="gameCount-ai"></b></a>
-        <a class="game-card minecraft" href="#minecraft"><small><span data-i18n="gameLabel">GAME</span> / 04</small><strong>MINECRAFT</strong><span data-i18n="gameMinecraftSub">BUILD IT YOUR WAY ↗</span><b class="game-count" id="gameCount-minecraft"></b></a>
+        <a class="game-card minecraft" href="#minecraft"><small><span data-i18n="gameLabel">GAME</span> / 04</small><strong>MINECRAFT</strong><span data-i18n="playSoon">Coming soon</span><b class="game-count" id="gameCount-minecraft"></b></a>
       </div>
     </section>
 
@@ -356,7 +356,7 @@ pages.push({
       <div class="wrap game-world-inner">
         <div class="game-world-copy"><p class="eyebrow"><span data-i18n="gameLabel">GAME</span> / 02</p><h2>FORTNITE</h2><p data-i18n="gameFortniteCopy">Drop in, build fast, clutch harder. Event coverage, clutch endings and the moments that decide a match in the last three seconds.</p><a class="text-link" href="videos.html" data-i18n="watchGame">WATCH THE CLIPS ↗</a></div>
         <div class="clip-grid game-clips" id="gameGrid-fortnite"></div>
-        <aside class="game-notice"><p class="notice-epic" lang="en" dir="ltr">Portions of the materials used are trademarks and/or copyrighted works of Epic Games, Inc. All rights reserved by Epic. This material is not official and is not endorsed by Epic.</p><p class="notice-epic" lang="ar" dir="rtl">إن أجزاء من المواد المستخدمة هي علامات تجارية و/أو أعمال محمية بحقوق الطبع والنشر لشركة Epic Games, Inc، جميع الحقوق محفوظة لشركة Epic. هذه المادة ليست رسمية ولم تعتمدها شركة Epic.</p><p class="notice-mojang" lang="en" dir="ltr">NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT</p></aside>
+        <aside class="game-notice"><p class="notice-epic" lang="en" dir="ltr">Portions of the materials used are trademarks and/or copyrighted works of Epic Games, Inc. All rights reserved by Epic. This material is not official and is not endorsed by Epic.</p><p class="notice-epic" lang="ar" dir="rtl">إن أجزاء من المواد المستخدمة هي علامات تجارية و/أو أعمال محمية بحقوق الطبع والنشر لشركة Epic Games, Inc. جميع الحقوق محفوظة لشركة Epic. هذه المادة ليست رسمية ولم تعتمدها شركة Epic.</p></aside>
       </div>
     </section>
     <section class="game-world ai" id="ai">
@@ -368,6 +368,7 @@ pages.push({
     <section class="game-world minecraft" id="minecraft">
       <div class="wrap game-world-inner">
         <div class="game-world-copy"><p class="eyebrow"><span data-i18n="gameLabel">GAME</span> / 04</p><h2>MINECRAFT</h2><p data-i18n="gameMinecraftCopy">Builds, redstone and the kind of plans that go wrong in the best way. The calmer world in the ZAYRO universe, until it isn't.</p><a class="text-link" href="videos.html" data-i18n="watchGame">WATCH THE CLIPS ↗</a></div>
+      <aside class="game-notice game-notice--mojang"><p class="notice-mojang" lang="en" dir="ltr">NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT</p></aside>
         <div class="clip-grid game-clips" id="gameGrid-minecraft"></div>
       </div>
     </section>

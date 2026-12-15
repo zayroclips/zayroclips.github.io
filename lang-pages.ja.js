@@ -70,6 +70,7 @@ Object.assign(window.ZAYRO_I18N.ja = window.ZAYRO_I18N.ja || {}, {
   videosTitleB: "ゲーミングShorts。",
   videosLead: "サムネイル、再生回数、公開日、そして各クリップにゲームタグ。再生を押すとYouTubeで視聴できます。",
   sendUnconfirmed: "受信を確認できませんでした。もう一度お試しください。",
+  gamesPageTitleA: "GTA VI・FORTNITE・MINECRAFT・AIを探す",
   gamesPageLead: "4つの世界、4つの表情。各ゲームに専用のセクション、色、クリップがあります。",
   blogPageLead: "どの記事もページ内で開き、あなたの言語で読めます。リダイレクトもポップアップもなし。",
   communityLead: "投票、評価、アイデア送信。すべての回答はあなたの端末だけでなくチャンネル所有者のために保存されます。",
@@ -179,7 +180,7 @@ Object.assign(window.ZAYRO_I18N.ja = window.ZAYRO_I18N.ja || {}, {
   copy1h: "自社の制作物",
   copy1p: "ZAYROキャラクター、サイトデザイン、オリジナルアート、このサイトの記事は© ZAYRO CLIPSです。すべての権利を留保します。",
   copy2h: "映像と商標",
-  copy2p: "GTA、Grand Theft Auto、Vice City、Rockstar GamesはTake-Two Interactiveの商標です。FortniteはEpic Gamesの商標です。MinecraftはMojang Studiosの商標です。 私たちのクリップの映像はAIで生成したイラストと様式化した再現であり、実際に撮影したゲームプレイではありません。ゲーム名および商標は各所有者に帰属し、識別と解説の目的でのみ使用しています。 ZAYRO CLIPSはいかなるゲームパブリッシャーとも提携、スポンサー、承認関係にありません。",
+  copy2p: "GTA、Grand Theft Auto、Vice City、Rockstar GamesはTake-Two Interactiveの商標です。FortniteはEpic Gamesの商標です。MinecraftはMojang Studiosの商標です。私たちのクリップの映像はAIで生成したイラストと様式化した再現であり、実際に撮影したゲームプレイではありません。ゲーム名および商標は各所有者に帰属し、識別と解説の目的でのみ使用しています。ZAYRO CLIPSはいかなるゲームパブリッシャーとも提携、スポンサー、承認関係にありません。",
   copy3h: "音楽と第三者の素材",
   copy3p: "クリップで使用している第三者の音楽、フォント、素材の権利は各権利者に帰属します。音楽のクレジットは判明している場合に記載しています。",
   copy4h: "削除のご依頼",
@@ -257,7 +258,7 @@ Object.assign(window.ZAYRO_I18N.ja = window.ZAYRO_I18N.ja || {}, {
 });
 Object.assign(window.ZAYRO_I18N.ja = window.ZAYRO_I18N.ja || {}, {
   footerNote: "ZAYRO CLIPSはいかなるゲームパブリッシャーとも提携、スポンサー、承認関係にありません。",
-  copy2p: "GTA、Grand Theft Auto、Vice City、Rockstar GamesはTake-Two Interactiveの商標です。FortniteはEpic Gamesの商標です。MinecraftはMojang Studiosの商標です。 私たちのクリップの映像はAIで生成したイラストと様式化した再現であり、実際に撮影したゲームプレイではありません。ゲーム名および商標は各所有者に帰属し、識別と解説の目的でのみ使用しています。 ZAYRO CLIPSはどのゲームパブリッシャーとも提携・スポンサー・承認関係にありません。",
+  copy2p: "GTA、Grand Theft Auto、Vice City、Rockstar GamesはTake-Two Interactiveの商標です。FortniteはEpic Gamesの商標です。MinecraftはMojang Studiosの商標です。私たちのクリップの映像はAIで生成したイラストと様式化した再現であり、実際に撮影したゲームプレイではありません。ゲーム名および商標は各所有者に帰属し、識別と解説の目的でのみ使用しています。ZAYRO CLIPSはどのゲームパブリッシャーとも提携・スポンサー・承認関係にありません。",
   term6h: "製品・広告はありません",
   term6p: "このサイトは何も販売していません。有料製品、販売、サブスクリプション、広告はこれらのページにありません。チャンネルへの支援は他のプラットフォームで、その規約に従って行われます。"
 });

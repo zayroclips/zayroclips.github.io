@@ -390,6 +390,7 @@ html[lang="ko"] .hero h1{word-break:keep-all;overflow-wrap:normal}
 .game-notice .notice-epic[lang="ar"]{display:none;font-family:var(--arabic,inherit)}
 html[lang="ar"] .game-notice .notice-epic[lang="ar"]{display:block;margin-top:10px;line-height:1.75}
 .game-notice .notice-mojang{margin-top:12px;padding-top:12px;border-top:1px solid rgba(148,163,184,.35);font-size:clamp(13.5px,1.05vw,15px);letter-spacing:.01em}
+.game-notice--mojang .notice-mojang{margin-top:0;padding-top:0;border-top:0}
 .game-notice-wrap{padding-bottom:26px}
 @media(max-width:720px){.game-notice{padding:14px 16px;margin-bottom:20px}.game-notice p{font-size:14px}.game-notice .notice-mojang{font-size:12.5px}}
 

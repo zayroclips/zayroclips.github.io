@@ -70,6 +70,7 @@ Object.assign(window.ZAYRO_I18N.id = window.ZAYRO_I18N.id || {}, {
   videosTitleB: "SHORTS GAMING.",
   videosLead: "Thumbnail, tayangan, tanggal unggah, dan label game di setiap klip. Tekan putar untuk menonton di YouTube.",
   sendUnconfirmed: "Penerimaan belum bisa dikonfirmasi. Silakan coba lagi.",
+  gamesPageTitleA: "JELAJAHI GTA VI, FORTNITE, MINECRAFT & AI",
   gamesPageLead: "Empat dunia, empat gaya. Setiap game punya bagian, warna, dan klipnya sendiri.",
   blogPageLead: "Setiap artikel terbuka di halaman dan terbaca dalam bahasamu. Tanpa pengalihan, tanpa pop-up.",
   communityLead: "Pilih, nilai, dan kirim ide. Setiap jawaban disimpan untuk pemilik kanal, bukan cuma di perangkatmu.",

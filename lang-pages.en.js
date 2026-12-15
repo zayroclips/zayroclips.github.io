@@ -20,6 +20,7 @@ Object.assign(window.ZAYRO_I18N.en = window.ZAYRO_I18N.en || {}, {
   videosTitleB: "GAMING SHORTS.",
   videosLead: "Thumbnails, views, publish dates and a game tag on every clip. Press play to watch on YouTube.",
   sendUnconfirmed: "Could not confirm receipt. Please try again.",
+  gamesPageTitleA: "EXPLORE GTA VI, FORTNITE, MINECRAFT & AI",
   gamesPageLead: "Four worlds, four looks. Each game has its own section, its own colour and its own clips.",
   blogPageLead: "Every article opens in the page and reads in your language. No redirects, no pop-ups.",
   communityLead: "Vote, rate and send ideas. Every answer is saved for the channel owner, not just on your device.",

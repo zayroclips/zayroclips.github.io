@@ -69,6 +69,7 @@ Object.assign(window.ZAYRO_I18N.fr = window.ZAYRO_I18N.fr || {}, {
   videosTitleB: "SHORTS GAMING.",
   videosLead: "Miniatures, vues, dates de publication et une étiquette de jeu sur chaque clip. Lance la lecture pour regarder sur YouTube.",
   sendUnconfirmed: "La réception n’a pas pu être confirmée. Réessaie.",
+  gamesPageTitleA: "EXPLOREZ GTA VI, FORTNITE, MINECRAFT ET IA",
   gamesPageLead: "Quatre mondes, quatre styles. Chaque jeu a sa section, sa couleur et ses clips.",
   blogPageLead: "Chaque article s'ouvre dans la page et se lit dans ta langue. Sans redirection, sans pop-up.",
   communityLead: "Vote, note et envoie des idées. Chaque réponse est enregistrée pour le propriétaire de la chaîne, pas seulement sur ton appareil.",
