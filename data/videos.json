@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-15T10:05:10.521Z",
+ "updatedAt": "2026-12-15T11:05:37.330Z",
  "source": "youtube-rss+public-status",
  "channelId": "UCbkBJHqhKCcBPc6uUTTG1fA",
  "channel": {
@@ -27,7 +27,7 @@
    "publishedAt": "2026-12-14T19:00:31Z",
    "thumbnail": "https://i.ytimg.com/vi/40AzwJK4rGs/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 0,
+   "views": 1,
    "duration": "PT39S",
    "thumbOk": true
   },
@@ -38,7 +38,7 @@
    "publishedAt": "2026-12-14T18:00:11Z",
    "thumbnail": "https://i.ytimg.com/vi/NR32h11gl7c/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 39,
+   "views": 42,
    "duration": "PT28S",
    "thumbOk": true
   },
@@ -71,7 +71,7 @@
    "publishedAt": "2026-12-14T09:00:05Z",
    "thumbnail": "https://i.ytimg.com/vi/Lkdtm9GtOds/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 160,
+   "views": 161,
    "duration": "PT31S",
    "thumbOk": true
   },
@@ -115,7 +115,7 @@
    "publishedAt": "2026-12-13T18:00:16Z",
    "thumbnail": "https://i.ytimg.com/vi/Wa28JJ7CtRM/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 739,
+   "views": 740,
    "duration": "PT29S",
    "thumbOk": true
   },
@@ -158,7 +158,7 @@
    "publishedAt": "2026-12-13T05:00:27Z",
    "thumbnail": "https://i.ytimg.com/vi/qGKywHAgqUU/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 58,
+   "views": 59,
    "duration": "PT34S"
   },
   {
@@ -378,7 +378,7 @@
    "publishedAt": "2026-12-08T21:00:22Z",
    "thumbnail": "https://i.ytimg.com/vi/Le6mEr5aZBE/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 460,
+   "views": 461,
    "duration": "PT28S"
   },
   {
@@ -418,7 +418,7 @@
    "publishedAt": "2026-12-08T14:00:14Z",
    "thumbnail": "https://i.ytimg.com/vi/GUHhLx_bqjM/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 58,
+   "views": 59,
    "duration": "PT30S"
   },
   {
@@ -478,7 +478,7 @@
    "publishedAt": "2026-12-06T16:00:30Z",
    "thumbnail": "https://i.ytimg.com/vi/_FZhZ2BNdmk/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 648,
+   "views": 649,
    "duration": "PT30S"
   },
   {
