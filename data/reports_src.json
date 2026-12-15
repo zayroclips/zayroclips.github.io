@@ -56,102 +56,112 @@
   {
    "area": "الرئيسية (Dashboard)",
    "status": "سليم",
-   "note": "داشبورد تنفيذي: مشاريع/مهام/متأخر/موافقات",
+   "note": "مراجعة ١٥/١٢: كل رقم على الداشبورد من مصدر واحد — المهام من الملف المشترك (٤٨ مفتوحة من ٧٢)، الموافقات من نظام المهام (١٢)، والمشاهدات من الصفحة العامة للقناة (١٢,٠٩٣ · قراءة ٩:٠٤ص).",
    "by": "عبده",
-   "checked_at": "2026-12-09",
+   "checked_at": "2026-12-15",
    "area_en": "Dashboard (home)",
    "status_en": "Healthy",
-   "note_en": "Executive dashboard: projects/tasks/overdue/approvals"
+   "note_en": "Reviewed 15 Dec: every dashboard number has one source — tasks from the shared file (48 open of 72), approvals from the task system (12), views from the public channel page (12,093 · read 9:04 AM)."
+  },
+  {
+   "area": "المهام / اليوم / الفريق",
+   "status": "سليم",
+   "note": "مراجعة ١٥/١٢: تاب المهام والفريق اتشافوا على اللايف — ٢٣ شخص (سعد اتضاف)، ٤٨ مهمة مفتوحة، وشريط المهام المحلية بقى أرشيف مش محسوب.",
+   "by": "عبده",
+   "checked_at": "2026-12-15",
+   "area_en": "Tasks / Today / Team",
+   "status_en": "Healthy",
+   "note_en": "Reviewed 15 Dec: the tasks and team tabs were checked live — 23 people (Saad added), 48 open tasks, and the device-only strip is now an archive that is not counted."
   },
   {
    "area": "المكتب 3D",
-   "status": "سليم",
-   "note": "12 مكان، 10 شخصيات، حركة وتفاعل",
+   "status": "محتاج مراجعة",
+   "note": "آخر مراجعة ٩/١٢ — لسه ما اتراجعش النهاردة.",
    "by": "عبده",
    "checked_at": "2026-12-09",
    "area_en": "3D office",
-   "status_en": "Healthy",
-   "note_en": "12 places, 10 characters, movement and interaction"
+   "status_en": "Needs review",
+   "note_en": "Last reviewed 9 Dec — not re-reviewed today."
   },
   {
    "area": "المكتب 2D",
-   "status": "سليم",
-   "note": "لوحة الطابق للموبايل",
+   "status": "محتاج مراجعة",
+   "note": "آخر مراجعة ٩/١٢ — لسه ما اتراجعش النهاردة.",
    "by": "عبده",
    "checked_at": "2026-12-09",
    "area_en": "2D office",
-   "status_en": "Healthy",
-   "note_en": "Floor plan for mobile"
-  },
-  {
-   "area": "المهام / اليوم / الفريق / العملاء",
-   "status": "سليم",
-   "note": "كانبان بـ4 حالات، تسليم بين الأقسام، لوحة يوم، سجل عملاء",
-   "by": "عبده",
-   "checked_at": "2026-12-09",
-   "area_en": "Tasks / Today / Team / Clients",
-   "status_en": "Healthy",
-   "note_en": "Kanban with 4 states, hand-off between departments, day board, client log"
+   "status_en": "Needs review",
+   "note_en": "Last reviewed 9 Dec — not re-reviewed today."
   },
   {
    "area": "الأعمال (وحدات + إدارات + مشاريع)",
-   "status": "سليم",
-   "note": "إضافة وحدة/قسم/مشروع اتجربت على اللايف",
+   "status": "محتاج مراجعة",
+   "note": "آخر مراجعة ٩/١٢ — الإضافة على اللايف ما اتعادتش النهاردة.",
    "by": "عبده",
    "checked_at": "2026-12-09",
    "area_en": "Business (units + departments + projects)",
-   "status_en": "Healthy",
-   "note_en": "Adding a unit/department/project tested on the live site"
+   "status_en": "Needs review",
+   "note_en": "Last reviewed 9 Dec — the live add flow was not retested today."
   },
   {
    "area": "المالية",
-   "status": "سليم",
-   "note": "إيراد/مصروف بـEGP/USD/EUR، كل عملة لوحدها",
+   "status": "محتاج مراجعة",
+   "note": "آخر مراجعة ٩/١٢ — لسه ما اتراجعش النهاردة.",
    "by": "عبده",
    "checked_at": "2026-12-09",
    "area_en": "Finance",
+   "status_en": "Needs review",
+   "note_en": "Last reviewed 9 Dec — not re-reviewed today."
+  },
+  {
+   "area": "التقارير وأرقام السوشيال",
+   "status": "سليم",
+   "note": "مراجعة ١٥/١٢: أرقام السوشيال بقت من مصادر لايف — YouTube من الصفحة العامة (٥٢ فيديو · ١٢,٠٩٣ · ٦ مشتركين، قراءة ٩:٠٤ص)، Telegram من صفحة القناة (٢ مشتركين، ١:١٠م)، وTikTok بقى «مش مقروء» بعد حذف #06–#30 بدل رقم قديم.",
+   "by": "عبده",
+   "checked_at": "2026-12-15",
+   "area_en": "Reports and social numbers",
    "status_en": "Healthy",
-   "note_en": "Income/expense in EGP/USD/EUR, each currency on its own"
+   "note_en": "Reviewed 15 Dec: social numbers now come from live sources — YouTube from the public page (52 videos · 12,093 · 6 subscribers, read 9:04 AM), Telegram from the channel page (2 subscribers, 1:10 PM), and TikTok is marked not-read after the #06–#30 deletion instead of showing an old figure."
+  },
+  {
+   "area": "العملاء",
+   "status": "محتاج مراجعة",
+   "note": "آخر مراجعة ٩/١٢ — لسه ما اتراجعش النهاردة.",
+   "by": "عبده",
+   "checked_at": "2026-12-09",
+   "area_en": "Clients",
+   "status_en": "Needs review",
+   "note_en": "Last reviewed 9 Dec — not re-reviewed today."
   },
   {
    "area": "القرارات والموافقات",
    "status": "سليم",
-   "note": "تسجيل قرار واعتماد/رفض مع سجل",
+   "note": "مراجعة ١٥/١٢: كارت الموافقات بقى رقم واحد (١٢) من نفس مصدر سطر الأنشطة، ومفيش ٠ قصاد ١٢.",
    "by": "عبده",
-   "checked_at": "2026-12-09",
-   "area_en": "Decisions and approvals",
+   "checked_at": "2026-12-15",
+   "area_en": "Approvals",
    "status_en": "Healthy",
-   "note_en": "Record a decision and approve/reject with a log"
-  },
-  {
-   "area": "التقارير + الأنشطة الحية",
-   "status": "سليم",
-   "note": "reports.json و live.json بيقروا كل تحميل، وفشل التحميل مبيوقفش التطبيق",
-   "by": "عبده",
-   "checked_at": "2026-12-09",
-   "area_en": "Reports + live activity",
-   "status_en": "Healthy",
-   "note_en": "reports.json and live.json load on every visit, and a failed load does not stop the app"
+   "note_en": "Reviewed 15 Dec: the approvals card is now one number (12) from the same source as the activity line; no more 0 against 12."
   },
   {
    "area": "التصدير / الاستيراد",
    "status": "سليم",
-   "note": "باك أب قديم بقى يشتغل بعد إصلاح ensureShape",
+   "note": "مراجعة ١٥/١٢: التصدير اشتغل على ٤٨ مهمة، و`--check` التلات ملفات ok، والاختبارات ١٥/٠.",
    "by": "عبده",
-   "checked_at": "2026-12-09",
+   "checked_at": "2026-12-15",
    "area_en": "Export / import",
    "status_en": "Healthy",
-   "note_en": "An old backup loads again after the ensureShape fix"
+   "note_en": "Reviewed 15 Dec: the export ran on 48 tasks, `--check` is green on all three files, tests 15/0."
   },
   {
    "area": "موبايل 390",
-   "status": "سليم",
-   "note": "مفيش overflow، النافيجيشن بيمرر أفقي",
+   "status": "محتاج مراجعة",
+   "note": "آخر قياس ٣٩٠px كان ١٥/١٢ الصبح قبل تعديلات النهاردة — محتاج قياس جديد.",
    "by": "عبده",
    "checked_at": "2026-12-09",
    "area_en": "Mobile 390",
-   "status_en": "Healthy",
-   "note_en": "No overflow, the navigation scrolls horizontally"
+   "status_en": "Needs review",
+   "note_en": "The last 390px measurement was on 15 Dec morning, before today's changes — needs a fresh measurement."
   }
  ],
  "broken": [
