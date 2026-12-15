@@ -466,11 +466,19 @@
     }
     /* games page: one grid per world */
     const worlds = { gta: "GTA VI", fortnite: "Fortnite", ai: "AI Video", minecraft: "Minecraft" };
+    /* Until the feed is in, every count is zero: wait for it before hiding a
+       link, or the first paint flickers the links off and back on. */
+    const worldsSettled = state.videos.length > 0 || state.feedSettled;
     Object.keys(worlds).forEach((key) => {
       const box = $("#gameGrid-" + key);
       const badge = $("#gameCount-" + key);
       const list = state.videos.filter((v) => gameOf(v) === worlds[key]);
       if (badge) badge.textContent = clipsCount(list.length);
+      /* A world with nothing in it drops its WATCH THE CLIPS link: a button
+         that opens an empty grid is worse than no button. */
+      const world = document.getElementById(key);
+      const watch = world ? world.querySelector(".game-world-copy .text-link") : null;
+      if (watch && worldsSettled) watch.style.display = list.length ? "" : "none";
       if (box) box.innerHTML = list.length ? list.slice(0, 3).map(clipCard).join("") : '<p class="feed-status">' + esc(t("gameNoClips", "No clips for this world yet - it is on the list.")) + '</p>';
     });
     /* socials page: newest three */
