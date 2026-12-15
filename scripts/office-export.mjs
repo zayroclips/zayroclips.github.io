@@ -87,7 +87,10 @@ let wrote = [];
 let feedTodos = null;
 if (todosPath) {
   const raw = JSON.parse(fs.readFileSync(todosPath, 'utf8'));
-  const list = Array.isArray(raw.todos) ? raw.todos : (Array.isArray(raw) ? raw : null);
+  let list = Array.isArray(raw.todos) ? raw.todos : (Array.isArray(raw) ? raw : null);
+  /* مهمات ملغاة بقرار المالك: بتتشال من اللوحة ومش بتتقفل في نظام المهام. */
+  const EXCLUDE_TITLES = new Set((() => { try { return JSON.parse(fs.readFileSync('data/office-task-map.json','utf8'))._exclude || []; } catch (e) { return []; } })());
+  if (list && EXCLUDE_TITLES.size) { const before = list.length; list = list.filter((t) => !EXCLUDE_TITLES.has(String((t && t.title) || '').trim())); console.log('مستبعد بقرار المالك: ' + (before - list.length)); }
   if (!list || !list.length) throw new Error('ملف المهام فاضي أو مش بالتنسيق المتوقع');
 
   /* الأقسام بتتحفظ بالعنوان من الملف المنشور، عشان التصدير اليومي ميعيدش تصنيف الشغل. */
