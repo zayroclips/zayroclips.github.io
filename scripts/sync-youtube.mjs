@@ -160,37 +160,6 @@ try {
 }
 merged.sort((a, b) => Date.parse(b.publishedAt || 0) - Date.parse(a.publishedAt || 0));
 
-/* ---------- thumbnail health ----------
-   The hero shows the newest clip, so a broken or reused cover becomes the first
-   thing a visitor sees. Check the newest few: a 404, YouTube's 120x90 grey
-   placeholder, or the exact same image as a newer video all mean "not usable".
-   Written into the feed so the page (and the edge renderer) never has to ask. */
-{
-  const CHECKED = 12;
-  const seenBytes = new Map();
-  for (const v of merged.slice(0, CHECKED)) {
-    const url = `https://i.ytimg.com/vi/${v.videoId}/maxresdefault.jpg`;
-    let ok = true, note = '';
-    try {
-      const r = await fetch(url, { signal: AbortSignal.timeout(10000) });
-      const buf = r.ok ? Buffer.from(await r.arrayBuffer()) : null;
-      if (!r.ok) { ok = false; note = 'missing'; }
-      else if (buf.length < 5000) { ok = false; note = 'placeholder'; }
-      else {
-        const digest = createHash('sha1').update(buf).digest('hex');
-        if (seenBytes.has(digest)) { ok = false; note = 'duplicate-of-' + seenBytes.get(digest); }
-        else seenBytes.set(digest, v.videoId);
-      }
-    } catch { ok = false; note = 'unreachable'; }
-    v.thumbOk = ok;
-    if (note) v.thumbNote = note; else delete v.thumbNote;
-  }
-  for (const v of merged.slice(CHECKED)) {
-    if (typeof v.thumbOk !== 'boolean') continue;   // keep what we already know
-  }
-}
-
-
 /* Length decides the label. YouTube Shorts top out at three minutes, so
    anything longer is a regular video and must not be shown as a short. */
 const durationSeconds = (iso) => {
@@ -201,6 +170,49 @@ const durationSeconds = (iso) => {
 for (const v of merged) {
   const s = durationSeconds(v.duration);
   if (s) v.type = s > 180 ? 'LONG' : 'SHORTS';
+}
+
+/* ---------- thumbnail health ----------
+   The hero shows the newest clip, so a broken or reused cover becomes the first
+   thing a visitor sees. Check the file the page will actually ask for: the
+   vertical poster of a Short, the widescreen still of a long video, and the
+   other one as the fallback the page uses. A 404 answers with YouTube's 120x90
+   grey placeholder, which is a valid image a few hundred bytes long, so a
+   status code alone proves nothing: the size does. Written into the feed so
+   the page (and the edge renderer) never has to ask. */
+{
+  const CHECKED = 12;
+  const seenBytes = new Map();
+  /* Returns the bytes only when they are a real picture: the placeholder that
+     stands in for a missing size is under 2 KB. */
+  const grab = async (url) => {
+    try {
+      const r = await fetch(url, { signal: AbortSignal.timeout(10000) });
+      if (!r.ok) return null;
+      const buf = Buffer.from(await r.arrayBuffer());
+      return buf.length >= 5000 ? buf : null;
+    } catch { return null; }
+  };
+  for (const v of merged.slice(0, CHECKED)) {
+    const isShort = String(v.type || 'SHORTS') !== 'LONG';
+    const poster = `https://i.ytimg.com/vi/${v.videoId}/oar2.jpg`;
+    const wide = `https://i.ytimg.com/vi/${v.videoId}/maxresdefault.jpg`;
+    let buf = isShort ? await grab(poster) : null;
+    let note = isShort && !buf ? 'poster-unusable' : '';
+    if (!buf) {
+      buf = await grab(wide);
+      if (!buf) note = note ? 'poster-and-wide-unusable' : 'missing';
+    }
+    if (!buf) { v.thumbOk = false; v.thumbNote = note; continue; }
+    const digest = createHash('sha1').update(buf).digest('hex');
+    if (seenBytes.has(digest)) { v.thumbOk = false; v.thumbNote = 'duplicate-of-' + seenBytes.get(digest); continue; }
+    seenBytes.set(digest, v.videoId);
+    v.thumbOk = true;
+    delete v.thumbNote;
+  }
+  for (const v of merged.slice(CHECKED)) {
+    if (typeof v.thumbOk !== 'boolean') continue;   // keep what we already know
+  }
 }
 
 /* ---------- channel numbers, per-video views, playlist counts ----------

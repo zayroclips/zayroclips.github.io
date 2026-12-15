@@ -379,7 +379,13 @@
          a widescreen video keeps the 16:9 one. */
       img.src = kind === "SHORTS" ? posterThumb(v.videoId) : bigThumb(v.videoId);
       img.alt = v.title || "";
-      img.onerror = () => { img.onerror = null; img.src = bigThumb(v.videoId); };
+      /* YouTube answers a size it does not have with its 120x90 grey
+         placeholder, which is a real image, so onerror never fires for it.
+         The size is what tells the placeholder apart from a cover. */
+      let swapped = false;
+      const fallback = () => { if (swapped) return; swapped = true; img.onerror = null; img.src = bigThumb(v.videoId); };
+      img.onerror = fallback;
+      img.onload = () => { if (img.naturalWidth <= 120 && img.naturalHeight <= 90) fallback(); };
     }
     host.href = "https://www.youtube.com/watch?v=" + encodeURIComponent(v.videoId);
     const small = host.querySelector("small");
