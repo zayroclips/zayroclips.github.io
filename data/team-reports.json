@@ -112,14 +112,14 @@
       "dept_en": "Risk & Legal"
     },
     {
-      "name": "سبيد",
-      "role_ar": "النشر والتوزيع",
-      "role_en": "Publishing",
+      "name": "سعد",
+      "role_ar": "يوتيوب — تحت دار النشر",
+      "role_en": "YouTube — under Publishing",
       "dept": "publish",
       "status": "working",
-      "note_ar": "يوتيوب ٤٦ فيديو عام · تيك توك ٤ منشور و٢٦ مجدول (قراءة ١٤/١٢ ٨:٥٠ص).",
-      "note_en": "YouTube 46 public videos · TikTok 4 published and 26 scheduled (read 14 Dec 8:50 AM).",
-      "as_of": "2026-12-14",
+      "note_ar": "عيّنه المالك ١٥/١٢ ١١:٣٠ بدل سبيد. مسؤول يوتيوب تحت دار النشر: الرفع والجدولة وإصلاحات الفيديوهات المنشورة.",
+      "note_en": "Appointed by Owner 15/12 11:30 to replace Speedy. Owns YouTube under Publishing: uploads, scheduling and fixes to published videos.",
+      "as_of": "2026-12-15",
       "dept_ar": "النشر والتوزيع",
       "dept_en": "Publishing"
     },
