@@ -452,7 +452,15 @@
       const savedCards = !state.videos.length ? grid.querySelectorAll(".clip-card").length : 0;
       if (!savedCards) grid.innerHTML = list.map(clipCard).join("");
       const empty = $("#emptyState");
-      if (empty) empty.hidden = list.length > 0 || !state.videos.length;
+      if (empty) {
+        empty.hidden = list.length > 0 || !state.videos.length;
+        /* An empty game filter is not a failed search: name the game that has
+           nothing yet instead of telling the visitor their search found nothing. */
+        const gameFilter = !state.query && state.filter !== "all" && state.filter !== "recent" ? state.filter : "";
+        empty.textContent = gameFilter
+          ? t("noGameClips", "No {game} clips yet.").replace("{game}", gameFilter)
+          : t("noMatch", "No clips match your search.");
+      }
       const count = $("#clipCount");
       if (count) count.textContent = clipsCount(savedCards || list.length, true);
       const status = $("#feedStatus");
@@ -473,7 +481,9 @@
       const box = $("#gameGrid-" + key);
       const badge = $("#gameCount-" + key);
       const list = state.videos.filter((v) => gameOf(v) === worlds[key]);
-      if (badge) badge.textContent = clipsCount(list.length);
+      /* A world that is still coming soon shows its label, never a count of nothing. */
+      const comingSoon = !!document.querySelector('.game-card[href="#' + key + '"][data-coming-soon]');
+      if (badge) badge.textContent = comingSoon ? "" : clipsCount(list.length);
       /* A world with nothing in it drops its WATCH THE CLIPS link: a button
          that opens an empty grid is worse than no button. */
       const world = document.getElementById(key);
