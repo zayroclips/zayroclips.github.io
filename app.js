@@ -932,6 +932,9 @@
 
   /* ---------- boot ---------- */
   async function boot() {
+    /* Shared strings arrive per language now (lang/index.js); wait for them so
+       the first paint is already in the visitor's language, not English. */
+    if (window.zayroCoreReady) { try { await window.zayroCoreReady; } catch (e) { /* English still applies */ } }
     const year = $("#year");
     if (year) year.textContent = new Date().getFullYear();
     initTheme(); initSound(); initMenu(); initFilters(); initClicks(); initCommunity(); initPwa();

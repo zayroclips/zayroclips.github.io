@@ -131,7 +131,7 @@ ${body}
   <div class="install-banner" id="installBanner" hidden><span data-i18n="installTitle">INSTALL ZAYRO CLIPS</span><button id="installButton" data-i18n="installButton">INSTALL APP</button><button id="installDismiss" aria-label="Dismiss">×</button></div>
 
   <script src="config.js?v=${V}"></script>
-  <script src="lang.js?v=${V}"></script>
+  <script src="lang/index.js?v=${V}"></script>
   <script src="lang-pages.en.js?v=${V}"></script>
   <script src="app.js?v=${V}" defer></script>
 </body>

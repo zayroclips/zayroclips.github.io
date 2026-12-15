@@ -5,4 +5,5 @@
 # points at the tests explicitly.
 set -e
 cd "$(dirname "$0")"
+node scripts/split-lang.mjs --check || exit 1
 exec node scripts/test-run.mjs
