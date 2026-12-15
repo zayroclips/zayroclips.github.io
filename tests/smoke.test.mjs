@@ -29,7 +29,7 @@ test("every page exists and links the runtime", async () => {
 test("every page carries the full navigation", async () => {
   for (const f of PAGES) {
     const html = await read(f);
-    for (const href of ["index.html", "videos.html", "games.html", "blog.html", "community.html", "socials.html", "about.html", "contact.html"]) {
+    for (const href of ["index.html", "/videos", "games.html", "blog.html", "community.html", "socials.html", "about.html", "contact.html"]) {
       assert.ok(html.includes(`href="${href}"`), `${f} is missing a nav link to ${href}`);
     }
   }

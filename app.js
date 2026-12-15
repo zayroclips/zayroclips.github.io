@@ -182,6 +182,21 @@
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") setOpen(false); });
   }
 
+  /* On short, narrow phones the two main actions need to precede the poster.
+     Move the actual action group so keyboard and visual order agree. */
+  function initCompactHero() {
+    const clip = $(".hero #heroClip");
+    const actions = $(".hero .hero-actions");
+    if (!clip || !actions || clip.parentNode !== actions.parentNode) return;
+    const compact = matchMedia("(max-width: 389px) and (max-height: 820px)");
+    function arrange() {
+      if (compact.matches && actions.nextElementSibling !== clip) clip.before(actions);
+      else if (!compact.matches && clip.nextElementSibling !== actions) clip.after(actions);
+    }
+    arrange();
+    compact.addEventListener("change", arrange);
+  }
+
   /* ---------- boot screen ---------- */
   function hideBoot() {
     const el = $("#bootScreen");
@@ -932,6 +947,7 @@
 
   /* ---------- boot ---------- */
   async function boot() {
+    initCompactHero();
     /* Shared strings arrive per language now (lang/index.js); wait for them so
        the first paint is already in the visitor's language, not English. */
     if (window.zayroCoreReady) { try { await window.zayroCoreReady; } catch (e) { /* English still applies */ } }

@@ -139,7 +139,7 @@ Object.assign(window.ZAYRO_I18N.ar = window.ZAYRO_I18N.ar || {}, {
   metaTitleHome: "ZAYRO CLIPS | Shorts جيمنج GTA VI وFortnite ومشاهد AI",
   metaDescHome: "اتفرج على ZAYRO CLIPS: فوضى GTA VI ولحظات Fortnite الحاسمة ومشاهد AI سينمائية. شوف أحدث مقاطع Shorts واشترك في القناة على YouTube.",
   metaTitleVideos: "Shorts ومقاطع جيمنج | GTA VI وFortnite وAI | ZAYRO CLIPS",
-  metaDescVideos: "تصفّح فيديوهات ZAYRO CLIPS: لحظات GTA VI ولقطات Fortnite ومشاهد AI. فلتر Shorts واختار مقطع واتفرج عليه على YouTube.",
+  metaDescVideos: "شوف فيديوهات ZAYRO CLIPS: لحظات GTA VI ولقطات Fortnite ومشاهد AI. فلتر مقاطع Shorts واختار مقطع واتفرج عليه على YouTube.",
   metaTitleGames: "فيديوهات GTA VI وFortnite وAI | ZAYRO CLIPS",
   metaDescGames: "اكتشف عوالم ZAYRO CLIPS: GTA VI وFortnite ومشاهد AI. اختار لعبة واتفرج على أحدث المقاطع على YouTube.",
   metaTitleBlog: "شروح GTA VI ونصايح Fortnite | مدونة ZAYRO CLIPS",

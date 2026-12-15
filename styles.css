@@ -63,3 +63,6 @@
   /* Keep the buttons clear of the floating chat launcher. */
   .hero-content{padding-bottom:150px}
 }
+
+/* Japanese joins both styled parts of the About heading without a word space. */
+html[lang="ja"] .about-story-title-space{display:none}

@@ -16,7 +16,7 @@ const V = process.env.ASSET_V || new Date().toISOString().replace(/[-:T]/g, "").
 
 const NAV = [
   ["index.html", "navHome", "Home", "home"],
-  ["videos.html", "navClips", "Clips", "videos"],
+  ["/videos", "navClips", "Clips", "videos"],
   ["games.html", "navGames", "Games", "games"],
   ["blog.html", "navBlog", "Blog", "blog"],
   ["community.html", "navCommunity", "Community", "community"],
@@ -109,7 +109,7 @@ ${body}
       <a class="brand" href="index.html"><img class="brand-logo" src="assets/1-logo.jpg" alt="" width="44" height="44"><span class="brand-word">ZAYRO<span>CLIPS</span></span></a>
       <p data-i18n="footerText">Gaming is better when the moment is shared.</p>
       <div class="footer-links">
-        <a href="videos.html" data-i18n="navClips">Clips</a>
+        <a href="/videos" data-i18n="navClips">Clips</a>
         <a href="games.html" data-i18n="navGames">Games</a>
         <a href="blog.html" data-i18n="navBlog">Blog</a>
         <a href="community.html" data-i18n="navCommunity">Community</a>
@@ -471,7 +471,7 @@ pages.push({
     <section class="section wrap about-split">
       <div class="about-art"><img src="assets/zayro-character.png" alt="ZAYRO character" width="620" height="780" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'about-monogram',textContent:'Z'}))"></div>
       <div class="about-copy">
-        <h2><span data-i18n="aboutStoryTitleA">MEET</span> <em data-i18n="aboutStoryTitleB">ZAYRO.</em></h2>
+        <h2><span data-i18n="aboutStoryTitleA">MEET</span><span class="about-story-title-space"> </span><em data-i18n="aboutStoryTitleB">ZAYRO.</em></h2>
         <p data-i18n="aboutStory1">ZAYRO CLIPS is a channel about the moments games hand you for free: the chase that should have ended badly, the build that collapses, the clutch nobody saw coming.</p>
         <p data-i18n="aboutStory2">Every clip is cut for the first three seconds, captioned so it works with the sound off, and uploaded with the game named in the title so you always know what you are walking into.</p>
         <div class="about-facts">
