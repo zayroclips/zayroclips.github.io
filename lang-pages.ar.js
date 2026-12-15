@@ -16,7 +16,7 @@ Object.assign(window.ZAYRO_I18N.ar = window.ZAYRO_I18N.ar || {}, {
   allLanguages: "بتتقرا بكل اللغات",
   articlesWord: "مقالات",
   articlesEmpty: "المقالات مش راضية تتحمل.",
-  videosTitleA: "مقاطع ZAYRO CLIPS",
+  videosTitleA: "مقاطع",
   videosTitleB: "شورتس جيمنج",
   videosLead: "صور الغلاف، المشاهدات، تاريخ النشر، واسم اللعبة على كل مقطع. دوس على تشغيل عشان تتفرج على YouTube.",
   sendUnconfirmed: "ماقدرناش نأكد إن الإرسال وصل. جرّب تاني.",
