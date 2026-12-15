@@ -448,11 +448,12 @@
       /* The pages ship with the last published library already in the HTML
          (scripts/prerender-cards.mjs). If the feed cannot be read, keep those
          cards instead of wiping the grid to an empty page. */
-      if (list.length || !grid.querySelector(".clip-card")) grid.innerHTML = list.map(clipCard).join("");
+      const savedCards = !state.videos.length ? grid.querySelectorAll(".clip-card").length : 0;
+      if (!savedCards) grid.innerHTML = list.map(clipCard).join("");
       const empty = $("#emptyState");
       if (empty) empty.hidden = list.length > 0 || !state.videos.length;
       const count = $("#clipCount");
-      if (count) count.textContent = clipsCount(list.length, true);
+      if (count) count.textContent = clipsCount(savedCards || list.length, true);
       const status = $("#feedStatus");
       if (status) {
         status.textContent = state.videos.length

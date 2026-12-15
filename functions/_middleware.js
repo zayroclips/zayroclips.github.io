@@ -201,13 +201,13 @@ export const onRequest = async (context) => {
           '@context': 'https://schema.org',
           '@type': 'ItemList',
           name: 'ZAYRO CLIPS Gaming Shorts',
-          numberOfItems: list.length,
-          itemListElement: list.slice(0, 50).map((v, i) => ({
+          numberOfItems: shown.length,
+          itemListElement: shown.map((v, i) => ({
             '@type': 'ListItem', position: i + 1,
             name: String(v.title || ''),
             url: 'https://www.youtube.com/watch?v=' + v.videoId
           }))
-        });
+        }).replace(/</g, "\\u003c");
       }
     }
   }
