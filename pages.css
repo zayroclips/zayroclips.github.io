@@ -393,3 +393,9 @@ html[lang="ar"] .game-notice .notice-epic[lang="ar"]{display:block;line-height:1
 .game-notice .notice-mojang{margin-top:12px;padding-top:12px;border-top:1px solid rgba(148,163,184,.35);font-size:clamp(13.5px,1.05vw,15px);letter-spacing:.01em}
 .game-notice-wrap{padding-bottom:26px}
 @media(max-width:720px){.game-notice{padding:14px 16px;margin-bottom:20px}.game-notice p{font-size:14px}.game-notice .notice-mojang{font-size:12.5px}}
+
+/* Tighten only the desktop transition from Spotlight to Archive. */
+@media (min-width:761px) and (hover:hover) and (pointer:fine){
+  body[data-page="home"] #featuredClip{padding-bottom:48px}
+  body[data-page="home"] #featuredClip + #clips{padding-top:48px}
+}
