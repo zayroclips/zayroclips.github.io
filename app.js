@@ -373,11 +373,14 @@
     else host.removeAttribute("data-hero-skipped");
     if (!v || !v.videoId) return;
     const kind = String(v.type || "SHORTS") === "LONG" ? "LONG" : "SHORTS";
+    /* A vertical frame crops a 16:9 still and cuts the words on it, so a Short
+       with no vertical poster of its own is shown in the frame its picture fits. */
+    const wide = kind === "LONG" || v.posterOk === false;
     const img = host.querySelector("img");
     if (img) {
       /* The frame follows the source: a vertical poster gets the vertical file,
          a widescreen video keeps the 16:9 one. */
-      img.src = kind === "SHORTS" ? posterThumb(v.videoId) : bigThumb(v.videoId);
+      img.src = wide ? bigThumb(v.videoId) : posterThumb(v.videoId);
       img.alt = v.title || "";
       /* YouTube answers a size it does not have with its 120x90 grey
          placeholder, which is a real image, so onerror never fires for it.
@@ -390,7 +393,7 @@
     host.href = "https://www.youtube.com/watch?v=" + encodeURIComponent(v.videoId);
     const small = host.querySelector("small");
     const strong = host.querySelector("strong");
-    host.dataset.type = kind;
+    host.dataset.type = wide ? "LONG" : "SHORTS";
     if (small) small.textContent = [gameOf(v), v.publishedAt ? dateLabel(v.publishedAt) : ""].filter(Boolean).join(" · ");
     /* Cut on a space: an ellipsis in the middle of a word reads as a bug. */
     if (strong) strong.textContent = shortTitle(v.title || "", 64);

@@ -198,6 +198,10 @@ for (const v of merged) {
     const poster = `https://i.ytimg.com/vi/${v.videoId}/oar2.jpg`;
     const wide = `https://i.ytimg.com/vi/${v.videoId}/maxresdefault.jpg`;
     let buf = isShort ? await grab(poster) : null;
+    /* The page draws a Short in a 9:16 frame; without a vertical poster that
+       frame crops the 16:9 still and cuts the words on it. Record whether the
+       poster is there so the page can pick the frame the picture fits. */
+    if (isShort) v.posterOk = !!buf; else delete v.posterOk;
     let note = isShort && !buf ? 'poster-unusable' : '';
     if (!buf) {
       buf = await grab(wide);

@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-15T20:13:41.072Z",
+ "updatedAt": "2026-12-15T20:21:07.522Z",
  "source": "youtube-rss+public-status",
  "channelId": "UCbkBJHqhKCcBPc6uUTTG1fA",
  "channel": {
@@ -18,6 +18,7 @@
    "type": "SHORTS",
    "views": 2,
    "duration": "PT2M28S",
+   "posterOk": false,
    "thumbOk": true
   },
   {
@@ -29,6 +30,7 @@
    "type": "SHORTS",
    "views": 28,
    "duration": "PT29S",
+   "posterOk": true,
    "thumbOk": true
   },
   {
@@ -40,6 +42,7 @@
    "type": "SHORTS",
    "views": 1,
    "duration": "PT39S",
+   "posterOk": true,
    "thumbOk": true
   },
   {
@@ -51,6 +54,7 @@
    "type": "SHORTS",
    "views": 51,
    "duration": "PT28S",
+   "posterOk": true,
    "thumbOk": true
   },
   {
@@ -62,6 +66,7 @@
    "type": "SHORTS",
    "views": 383,
    "duration": "PT27S",
+   "posterOk": true,
    "thumbOk": true
   },
   {
@@ -73,6 +78,7 @@
    "type": "SHORTS",
    "views": 65,
    "duration": "PT28S",
+   "posterOk": true,
    "thumbOk": true
   },
   {
@@ -84,6 +90,7 @@
    "type": "SHORTS",
    "views": 167,
    "duration": "PT31S",
+   "posterOk": true,
    "thumbOk": true
   },
   {
@@ -95,6 +102,7 @@
    "type": "SHORTS",
    "views": 1,
    "duration": "PT28S",
+   "posterOk": true,
    "thumbOk": true
   },
   {
@@ -106,6 +114,7 @@
    "type": "SHORTS",
    "views": 457,
    "duration": "PT27S",
+   "posterOk": true,
    "thumbOk": true
   },
   {
@@ -128,6 +137,7 @@
    "type": "SHORTS",
    "views": 753,
    "duration": "PT29S",
+   "posterOk": true,
    "thumbOk": true
   },
   {
@@ -139,6 +149,7 @@
    "type": "SHORTS",
    "views": 193,
    "duration": "PT27S",
+   "posterOk": true,
    "thumbOk": true
   },
   {
