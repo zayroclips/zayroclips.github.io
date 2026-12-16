@@ -146,6 +146,8 @@ if (process.argv.includes('--board')) {
   const byTitle = new Map((db.tasks || []).map((t) => [t.title, t]));
   const aliasOf = new Map(Object.entries(map.aliases || {}));      // عنوان البند العربي -> عنوان المهمة
   const aliasBack = new Map([...aliasOf].map(([board, todo]) => [todo, board]));
+  const retitle = map.retitle || {};
+  const goalTitles = new Set(map.goals || []);
   let nextId = Math.max(0, ...(db.tasks || []).map((t) => Number(String(t.id).replace(/\D/g, '')) || 0)) + 1;
   const now = new Date().toISOString();
   const out = [];
@@ -153,16 +155,18 @@ if (process.argv.includes('--board')) {
   for (const t of todos) {
     const m = map.todos[t.title] || map.defaults;
     const boardTitle = aliasBack.get(t.title);
-    const old = byTitle.get(t.title) || (boardTitle ? byTitle.get(boardTitle) : null);
+    const newTitle = retitle[t.title] || '';
+    const isGoal = goalTitles.has(t.title);
+    const old = byTitle.get(t.title) || (newTitle ? byTitle.get(newTitle) : null) || (boardTitle ? byTitle.get(boardTitle) : null);
     if (old) {
       byTitle.delete(old.title);
       kept++;
-      out.push({ ...old, title: old.title, todoTitle: t.title, dept: m.dept, owner: m.owner, project: m.project,
+      out.push({ ...old, title: newTitle || old.title, todoTitle: t.title, dept: m.dept, owner: m.owner, project: m.project, goal: isGoal || undefined,
         status: old.status === 'done' ? 'done' : (old.status || 'doing'),
         rev: (old.rev || 1) + 1, updated_at: now });
     } else {
       created++;
-      out.push({ id: 'lt-' + nextId++, title: t.title, todoTitle: t.title, project: m.project, dept: m.dept,
+      out.push({ id: 'lt-' + nextId++, title: newTitle || t.title, todoTitle: t.title, project: m.project, dept: m.dept, goal: isGoal || undefined,
         owner: m.owner, ownerLabel: '', due: null, status: 'doing', doneAt: null, output: '',
         sample: false, createdAt: now, history: [], rev: 1, updated_at: now });
     }
@@ -199,7 +203,7 @@ if (process.argv.includes('--board')) {
     const live = JSON.parse(decrypt('office/live.enc').toString('utf8'));
     /* الرقم في سطر التصدير لازم يكون رقم اللوحة نفسه (بعد الـextras)، مش عدد قائمة المهام. */
     const boardOpen = out.filter((t) => t.status !== 'done').length;
-    const boardNeeds = todos.filter((t) => t.needsYou).length;
+    const boardNeeds = todos.filter((t) => t.needsYou && !goalTitles.has(t.title)).length;
     (live.events || []).forEach((ev) => { if (ev && ev.kind === 'export') ev.text = `تحديث مهام المكتب — ${boardOpen} مهمة مفتوحة · ${boardNeeds} مستنية المالك`; });
     encryptTo('office/live.enc', { updated_at: live.updated_at || new Date().toISOString(), events: (live.events || []).slice(0, 200) });
     db.activity = (db.activity || []).filter((a) => !(a && a.kind === 'export'));
