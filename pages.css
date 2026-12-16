@@ -214,6 +214,9 @@ html[data-theme="light"] .contact-form label{color:#4a4358}
 
 /* ---------- RTL ---------- */
 html[dir="rtl"] .game-count{right:auto;left:20px}
+/* Arabic letters carry their marks in the same tiny box, so a 9px badge turns
+   "مقطعًا" into a smudge. It needs a size that can hold them. */
+html[lang="ar"] .game-count{font-size:11px;padding:4px 8px}
 html[dir="rtl"] .hero-art .hero-character{right:auto;left:-4%}
 html[dir="rtl"] .section-top{direction:rtl}
 /* The accent rule sits on the reading side, so in Arabic it belongs on the
