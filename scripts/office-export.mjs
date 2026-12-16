@@ -197,6 +197,11 @@ if (process.argv.includes('--board')) {
      اللي الشريط بيقرا منه، من غير تكرار (مفتاح التسجيل: الوقت + النص). */
   try {
     const live = JSON.parse(decrypt('office/live.enc').toString('utf8'));
+    /* الرقم في سطر التصدير لازم يكون رقم اللوحة نفسه (بعد الـextras)، مش عدد قائمة المهام. */
+    const boardOpen = out.filter((t) => t.status !== 'done').length;
+    const boardNeeds = todos.filter((t) => t.needsYou).length;
+    (live.events || []).forEach((ev) => { if (ev && ev.kind === 'export') ev.text = `تحديث مهام المكتب — ${boardOpen} مهمة مفتوحة · ${boardNeeds} مستنية المالك`; });
+    encryptTo('office/live.enc', { updated_at: live.updated_at || new Date().toISOString(), events: (live.events || []).slice(0, 200) });
     db.activity = (db.activity || []).filter((a) => !(a && a.kind === 'export'));
     const seen = new Set(db.activity.map((a) => String(a.at) + '|' + String(a.text)));
     const add = (live.events || []).slice(0, 12).filter((e) => e && e.ts && e.text && !seen.has(String(e.ts) + '|' + String(e.text)))
