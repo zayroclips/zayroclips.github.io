@@ -30,7 +30,11 @@
     if (pending[code]) return pending[code];
     pending[code] = new Promise(function (resolve) {
       var s = document.createElement("script");
-      s.src = "lang/core." + code + ".js";
+      /* Same stamp as the page: a file fetched by name alone can come back from
+         a cache that predates this deploy. */
+      var tag = document.querySelector('script[src*="lang-pages.en.js?v="]');
+      var m = tag && tag.getAttribute('src').match(/\?v=([0-9a-z]+)/);
+      s.src = "lang/core." + code + ".js" + (m ? "?v=" + m[1] : "");
       s.async = false;
       s.onload = function () { resolve(I[code] ? code : null); };
       /* A language file that will not load is not a blank page: English already

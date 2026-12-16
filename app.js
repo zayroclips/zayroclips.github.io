@@ -60,12 +60,21 @@
   /* Page strings ship one file per language: English with the page, the rest on
      first use. Nothing here changes what a visitor sees, only how much they fetch. */
   const PAGE_STRINGS = { en: true };
+  /* The language files are fetched by name, so without a version a browser or a
+     service worker can keep serving the copy it cached before the last deploy.
+     The page already carries the build version on its English script tag; every
+     language file rides the same stamp. */
+  function assetVersion() {
+    const tag = document.querySelector('script[src*="lang-pages.en.js?v="]');
+    const m = tag && tag.getAttribute("src").match(/\?v=([0-9a-z]+)/);
+    return m ? "?v=" + m[1] : "";
+  }
   function loadPageStrings(lang) {
     if (lang === "en" || PAGE_STRINGS[lang]) return Promise.resolve();
     PAGE_STRINGS[lang] = true;
     return new Promise((resolve) => {
       const s = document.createElement("script");
-      s.src = "lang-pages." + lang + ".js";
+      s.src = "lang-pages." + lang + ".js" + assetVersion();
       s.onload = () => resolve();
       s.onerror = () => resolve();
       document.head.appendChild(s);
