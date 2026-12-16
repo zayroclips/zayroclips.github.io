@@ -774,7 +774,9 @@
         if (!value || send.disabled) return;
         send.disabled = true;
         try {
-          const r = await post({ type: 'idea', value, lang: state.lang });
+          /* The endpoint files every answer under a poll; an idea without one comes
+             back rejected and the visitor is told it could not be confirmed. */
+          const r = await post({ type: 'idea', poll: 'ideas', value, lang: state.lang });
           if (note) note.textContent = r.ok ? t('ideaSent', 'Idea sent to the channel. Thanks.') : t('sendUnconfirmed', 'Could not confirm receipt. Please try again.');
           if (r.ok) { if (input.value.trim() === value) input.value = ''; blip(700); }
         } finally { send.disabled = false; }
