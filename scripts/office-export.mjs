@@ -26,7 +26,8 @@ import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 
 const PASS_FILE = process.env.OFFICE_PASS_FILE || '/home/sandbox/.vault/zayroclips-github-io-office-72c7a4/password';
-const pw = process.env.OFFICE_PASS || fs.readFileSync(PASS_FILE, 'utf8').trim();
+let _pw = null;
+function pass() { if (_pw === null) _pw = (process.env.OFFICE_PASS || fs.readFileSync(PASS_FILE, 'utf8')).trim(); return _pw; }
 
 const arg = (name) => { const i = process.argv.indexOf(name); return i > -1 ? process.argv[i + 1] : null; };
 const check = process.argv.includes('--check');
@@ -36,13 +37,13 @@ const reportsPath = arg('--reports') || (fs.existsSync('data/reports_src.json') 
 const outer = fs.readFileSync('office/index.html', 'utf8');
 const SALT = Buffer.from(/SALT=B\("([^"]+)"\)/.exec(outer)[1], 'base64');
 const ITER = Number(/ITER=(\d+)/.exec(outer)[1]);
-const outerKey = crypto.pbkdf2Sync(pw, SALT, ITER, 32, 'sha256');
+const outerKeyOf = () => crypto.pbkdf2Sync(pass(), SALT, ITER, 32, 'sha256');
 
 function decrypt(file) {
   const env = JSON.parse(fs.readFileSync(file, 'utf8'));
   const key = (env.salt && env.iter)
     ? crypto.pbkdf2Sync(pw, Buffer.from(env.salt, 'base64'), env.iter, 32, 'sha256')
-    : outerKey;
+    : outerKeyOf();
   const d = crypto.createDecipheriv('aes-256-gcm', key, Buffer.from(env.iv, 'base64'));
   const ct = Buffer.from(env.ct, 'base64');
   d.setAuthTag(ct.subarray(ct.length - 16));
@@ -50,35 +51,38 @@ function decrypt(file) {
 }
 function encryptTo(file, payload) {
   const iv = crypto.randomBytes(12);
-  const c = crypto.createCipheriv('aes-256-gcm', outerKey, iv);
+  const c = crypto.createCipheriv('aes-256-gcm', outerKeyOf(), iv);
   const ct = Buffer.concat([c.update(Buffer.from(JSON.stringify(payload), 'utf8')), c.final(), c.getAuthTag()]);
   fs.writeFileSync(file + '.tmp', JSON.stringify({ iv: iv.toString('base64'), ct: ct.toString('base64') }));
   fs.renameSync(file + '.tmp', file);
 }
 const ageHours = (iso) => { const t = Date.parse(iso); return Number.isFinite(t) ? Math.round((Date.now() - t) / 36e5) : null; };
 
-/* ---------- فحص الطزاجة ---------- */
+/* ---------- فحص الطزاجة (من غير باسكود) ---------- */
+/* العمر بيتقاس من تاريخ آخر كوميت لمس الملف — مش من فك التشفير.
+   كده الفحص يشتغل في CI من غير أي سر، ويفضل صادق: الملف ما بيتغيرش غير لما التصدير يجري. */
 if (check) {
-  const rows = [];
-  const read = (file, limit) => {
+  const MAX = Number(process.env.CHECK_MAX_AGE_H || 24);
+  const lastCommit = (file) => {
     try {
-      const j = JSON.parse(decrypt(file).toString('utf8'));
-      const stamp = j.updated_at || j.updatedAt || null;
-      const age = stamp ? ageHours(stamp) : null;
-      const detail = file.includes('tasks-live') ? `${(j.todos || []).length} مهمة`
-        : file.includes('reports') ? `أحدث تقرير ${(j.daily && j.daily[0] && j.daily[0].date) || '—'}`
-        : `${(j.events || []).length} حدث`;
-      rows.push({ file, stamp, age, limit, detail, stale: age === null || age > limit });
-    } catch (e) { rows.push({ file, stamp: null, age: null, limit, detail: 'مش مقروء: ' + e.message, stale: true }); }
+      const iso = execFileSync('git', ['log', '-1', '--format=%cI', '--', file], { encoding: 'utf8' }).trim();
+      return iso ? Date.parse(iso) : null;
+    } catch (e) { return null; }
   };
-  /* الحد 24 ساعة زي التصدير نفسه: التصدير اليومي 8م، فأي حاجة أقدم من يوم كامل
-     معناها تصدير فات، مش مجرد إن النهاردة لسه ماوصلش 8م. الحد 12 كان بيولّع
-     أحمر كل يوم من 8 الصبح لـ8 بالليل من غير ما يكون فيه غلط. */
-  read('office/tasks-live.enc', 24);
-  read('office/reports.enc', 24);
-  read('office/live.enc', 24);
-  rows.forEach((r) => console.log(`${r.stale ? 'STALE' : 'ok   '} ${r.file.padEnd(22)} عمر ${String(r.age).padStart(4)}س (الحد ${r.limit}س) · ${r.detail}`));
+  const rows = [];
+  const read = (file) => {
+    let t = lastCommit(file); let src = 'git';
+    if (!t) { try { t = fs.statSync(file).mtimeMs; src = 'ملف'; } catch (e) { t = null; } }
+    const age = t ? Math.round((Date.now() - t) / 36e5) : null;
+    rows.push({ file, age, src, stale: age === null || age > MAX });
+  };
+  read('office/tasks-live.enc');
+  read('office/reports.enc');
+  read('office/live.enc');
+  read('office/office-db.enc');
+  rows.forEach((r) => console.log((r.stale ? 'STALE' : 'ok   ') + ' ' + r.file.padEnd(22) + ' عمر ' + String(r.age).padStart(4) + 'س (الحد ' + MAX + 'س) · من ' + r.src));
   if (rows.some((r) => r.stale)) { console.error('فيه ملفات بيانات قديمة — شغّل التصدير.'); process.exit(1); }
+  console.log('كل ملفات المكتب طازة.');
   process.exit(0);
 }
 

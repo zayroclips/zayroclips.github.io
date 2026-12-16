@@ -1,51 +1,40 @@
-name: Office export
+name: Office data freshness
 
-# يبني ملفات المكتب المشفّرة (.enc) من مصادرها في الريبو نفسها.
-# المصادر: data/reports_src.json (تقارير) · data/todos_export.json (قائمة المهام)
-#         · data/office-task-map.json (القسم والمسؤول لكل مهمة على اللوحة)
-# مفيش مصدر جوه ساندبوكس وكيل، ومفيش ملف بيتكتب بإيد.
+# شبكة أمان لتصدير المكتب: مش بيعمل تصدير (التصدير محتاج باسكود المكتب، والسر
+# مش في الريبو بالاتفاق). ده بيقيس عمر ملفات المكتب المشفّرة من **تاريخ آخر
+# كوميت** لمسها، ويطلع أحمر لو أي ملف أقدم من ٢٤ ساعة — يعني تصدير فات.
 #
-# مهم: الـworkflow ده بيكوميت على main، و`sync-youtube` بيكوميت على نفس الفرع.
-# الاتنين على نفس الـconcurrency group (office-write) وبيعملوا pull --rebase قبل
-# الـpush، عشان ما يتخانقوش لو اشتغلوا في نفس اللحظة.
+# التصدير نفسه بيتعمل من الوكيل (جولة الـ٨م) أو بإيد، وده الإنذار بس.
 
 on:
+  schedule:
+    - cron: '37 */6 * * *'
   workflow_dispatch:
+    inputs:
+      max_age_h:
+        description: 'أقصى عمر مسموح بالساعات (افتراضي 24)'
+        required: false
+        default: '24'
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: office-write
   cancel-in-progress: false
 
 jobs:
-  export:
+  freshness:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      # مثبتة بالـSHA مش بالـtag — عشان أي تغيير في الأكشن ما يدخلش من غير ما نعرف.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 50
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 20
-      - name: Rebuild the encrypted office data
+      - name: Check how old the encrypted office data is
         env:
-          OFFICE_PASS: ${{ secrets.OFFICE_PASS }}
-        run: |
-          if [ -z "$OFFICE_PASS" ]; then
-            echo "::error::السر OFFICE_PASS مش مضاف على الريبو (Settings → Secrets → Actions)"
-            exit 1
-          fi
-          node scripts/office-export.mjs --board --reports data/reports_src.json
-          node scripts/office-export.mjs --check
-      - name: Commit the rebuilt files
-        run: |
-          git config user.name 'office-export[bot]'
-          git config user.email 'office-export@users.noreply.github.com'
-          git add office/reports.enc office/tasks-live.enc office/office-db.enc office/live.enc
-          if git diff --cached --quiet; then
-            echo "مفيش تغيير في بيانات المكتب — مش هكوميت."
-            exit 0
-          fi
-          git commit -m "chore: rebuild office data from the repo sources"
-          git pull --rebase --autostash origin main
-          git push
+          CHECK_MAX_AGE_H: ${{ github.event.inputs.max_age_h || '24' }}
+        run: node scripts/office-export.mjs --check
