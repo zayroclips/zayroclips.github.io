@@ -215,6 +215,7 @@ Object.assign(window.ZAYRO_I18N.es = window.ZAYRO_I18N.es || {}, {
   weeklyClosed: "La próxima encuesta abre la semana que viene. Una pregunta nueva cada semana."
 });
 Object.assign(window.ZAYRO_I18N.es = window.ZAYRO_I18N.es || {}, {
+  pollEmpty: "Todavía no hay votos.",
   communityLead: "Vota, puntúa y envía ideas. Cada respuesta llega al canal.",
   metaDescCommunity: "Vota el próximo juego, puntúa los clips, responde la encuesta semanal y envía ideas. Cada respuesta llega al dueño del canal.",
   voteNote: "Un voto por dispositivo. Los resultados se actualizan con cada voto.",

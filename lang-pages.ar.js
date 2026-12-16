@@ -189,6 +189,7 @@ Object.assign(window.ZAYRO_I18N.ar = window.ZAYRO_I18N.ar || {}, {
   weeklyClosed: "الاستفتاء الجاي الأسبوع الجاي — سؤال جديد كل أسبوع."
 });
 Object.assign(window.ZAYRO_I18N.ar = window.ZAYRO_I18N.ar || {}, {
+  pollEmpty: "لسه محدش صوّت.",
   communityLead: "صوّت، قيّم، وابعت أفكارك. كل إجابة بتوصل لصاحب القناة.",
   metaDescCommunity: "صوّت على اللعبة الجاية، قيّم المقاطع، جاوب على استطلاع الأسبوع، وابعت أفكارك. كل إجابة بتوصل لصاحب القناة.",
   voteNote: "صوت واحد لكل جهاز. النتايج بتتحدّث أول ما الأصوات تيجي.",

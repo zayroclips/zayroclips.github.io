@@ -141,6 +141,7 @@ html[data-theme="light"] .library-tools select{background:#fff;color:#3a3346}
 .poll-option .bar{flex:1;max-width:140px;height:4px;background:#ffffff14;position:relative;overflow:hidden}
 .poll-option .bar i{position:absolute;inset:0 auto 0 0;width:0;background:var(--pink);transition:width .5s}
 html[dir="rtl"] .poll-option .bar i{left:auto;right:0}
+.poll-empty{margin:14px 0 0;color:var(--muted);font-size:13px;line-height:1.7}
 html[data-theme="light"] .community-full #ideaForm input{background:#fff;color:#1b1626}
 html[data-theme="light"] .rate-row button{color:#00000026}
 

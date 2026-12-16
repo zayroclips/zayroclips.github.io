@@ -727,8 +727,17 @@
       const data = await res.json();
       const apply = (host, counts) => {
         if (!host || !counts) return;
-        const total = Object.values(counts).reduce((a, b) => a + Number(b || 0), 0) || 1;
+        const sum = Object.values(counts).reduce((a, b) => a + Number(b || 0), 0);
+        const total = sum || 1;
+        /* An empty bar reads as a broken page and a row of zeros reads as a
+           poll nobody cares about. Say it in words instead. */
+        let empty = host.querySelector('.poll-empty');
+        if (!sum) {
+          if (!empty) { empty = document.createElement('p'); empty.className = 'poll-empty'; host.appendChild(empty); }
+          empty.textContent = t('pollEmpty', 'No votes yet.');
+        } else if (empty) { empty.remove(); }
         Array.from(host.children).forEach((b) => {
+          if (!b.dataset || !b.dataset.value) return;
           const n = Number(counts[b.dataset.value] || 0);
           const bar = b.querySelector(".bar i");
           if (bar) bar.style.width = Math.round((n / total) * 100) + "%";

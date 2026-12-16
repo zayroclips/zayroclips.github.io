@@ -172,6 +172,7 @@ Object.assign(window.ZAYRO_I18N.en = window.ZAYRO_I18N.en || {}, {
   weeklyClosed: "The next poll opens next week. A new question every week."
 });
 Object.assign(window.ZAYRO_I18N.en = window.ZAYRO_I18N.en || {}, {
+  pollEmpty: "No votes yet.",
   communityLead: "Vote, rate and send ideas. Every answer goes to the channel owner.",
   metaDescCommunity: "Vote on the next game, rate the clips, answer the weekly poll and send ideas. Every answer reaches the channel owner.",
   voteNote: "One vote per device. The results update as votes come in.",
