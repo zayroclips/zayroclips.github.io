@@ -65,7 +65,7 @@
   }
   function load(){
     var raw=''; try { raw=sessionStorage.getItem('zayro.office.key.v1'); } catch(e){}
-    if(!raw) return;
+    if(!raw){ if((window.__apw=(window.__apw||0)+1) < 120){ setTimeout(load, 500); } return; }
     Promise.all([
       crypto.subtle.importKey('raw',bytes(raw),{name:'AES-GCM'},false,['decrypt']),
       fetch('tasks-live.enc',{cache:'no-store'}).then(function(r){ return r.ok?r.json():null; })
