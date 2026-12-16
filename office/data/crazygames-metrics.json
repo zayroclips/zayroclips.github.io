@@ -1,0 +1,29 @@
+{
+ "build": "b436",
+ "measured_at": "2026-12-15T21:30:00+02:00",
+ "note": "قياسات عبده على b436 — القيم اللي بتظهر في عمود عندنا في كارت كريزي جيم.",
+ "metrics": {
+  "initial_download": "≈ 4.8MB (index 92KB + bundle 2.84MB + wasm 1.37MB + env 261KB + 3 خطوط 41KB + cg.js 7KB)",
+  "package_size": "الحزمة النظيفة 28 ملف = 8,419,938 بايت. الفولدر المنشور 305 ملف / 774MB",
+  "file_count": "28 في الحزمة · 305 في الفولدر · 726 في الريبو",
+  "time_to_play": "بدون تقييد 6.5ث · Fast 4G 7.6ث · Slow 4G 16.4ث · Slow 3G 35.7ث (كاش مقفول)",
+  "browsers": "متقاس على Chrome بس · Safari مش متاح في البيئة",
+  "fps": "—",
+  "orientation": "اللعبة portrait/موبايل",
+  "iframe_sizes": "الخمسة اتقاسوا بلقطات في وضع اللعب · 821×462 أضيق حالة وفيها تزاحم زراير",
+  "physics": "Rapier موجود · مفيش قياس على معدلات تحديث مختلفة",
+  "sdk": "cg.js موجود · مفيش سكربت SDK ولا init ولا أي نداء CG من اللعبة",
+  "ads": "الكود فيه midgame وrewarded · الزرار بيتخفي لو مفيش SDK",
+  "fullscreen": "مفيش زرار",
+  "cross_promo": "مفيش أي لينك سوشيال ولا تيليجرام جوه اللعبة",
+  "language": "فيه ?lang=en وترجمة كاملة",
+  "pegi": "مش متقاس",
+  "sitelock": "مفيش sitelock",
+  "paths": "كلها نسبية",
+  "consent": "بيحفظ التقدم في localStorage بس",
+  "account": "مفيش",
+  "landing": "فيه لوبي وشاشة شرح",
+  "multiplayer": "مفيش",
+  "hosting": "GitHub Pages (دومين مستقل)"
+ }
+}
