@@ -1,6 +1,13 @@
 {
  "daily": [
   {
+   "date": "2026-12-16",
+   "title": "تقرير المساء ١٦/١٢",
+   "title_en": "Evening report 16/12",
+   "body": "تقرير المساء ١٦/١٢\nشاكر: تيك توك مجدول لحد ٢٥/١٢ (#25) و#07 نزل في ميعاده.\nسعد: فورتنايت #19 النهاردة ١١م، والفيديو الطويل V03 بكره ٩م.\nفحص الموقع: موقع القناة على كلود فلير صفر مشاكل على الـ١١ لغة.\nعبده: موقع المكتب على جيت هاب اتحدث والاسم مش ظاهر.\nمحمود: مفيش فيديو ناقص النهاردة.\nمينا والباني: لعبة تاكسي القاهرة لايف وشغالة.",
+   "body_en": "Evening report 16/12\nShaker: TikTok scheduled through 25/12 (#25) and #07 went live on time.\nSaad: Fortnite #19 tonight 11 PM, and long video V03 tomorrow 9 PM.\nSite check: the channel site on Cloudflare, zero issues across all 11 languages.\nAbdo: the office site on GitHub was updated and the name is not visible.\nMahmoud: no video missing today.\nMina and the Builder: Cairo Taxi game is live and working."
+  },
+  {
    "date": "2026-12-14",
    "title": "تقرير المساء ١٤/١٢",
    "title_en": "Evening report 14/12",
