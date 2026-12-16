@@ -172,13 +172,13 @@ Object.assign(window.ZAYRO_I18N.en = window.ZAYRO_I18N.en || {}, {
   weeklyClosed: "The next poll opens next week. A new question every week."
 });
 Object.assign(window.ZAYRO_I18N.en = window.ZAYRO_I18N.en || {}, {
-  communityLead: "Vote, rate and send ideas. Votes, ratings and ideas are saved on this device only for now.",
+  communityLead: "Vote, rate and send ideas. Every answer goes to the channel owner.",
   metaDescCommunity: "Vote on the next game, rate the clips, answer the weekly poll and send ideas. Votes stay on your device for now.",
-  voteNote: "One vote per device. Your vote is saved on this device only for now.",
-  bestNote: "Pick the moment that deserves the spotlight. Your pick is saved on this device only for now.",
-  weeklyNote: "A new question every week. Your answer is saved on this device only for now.",
-  ideaNote: "A game, a challenge or a clip idea. Saved on this device only for now.",
-  commIntro: "Choose the next game or send an idea for a future clip. Votes stay on this device for now.",
+  voteNote: "One vote per device. The results update as votes come in.",
+  bestNote: "Pick the moment that deserves the spotlight. Your pick goes to the channel owner.",
+  weeklyNote: "A new question every week. Your answer goes to the channel owner.",
+  ideaNote: "A game, a challenge or a clip idea. Sent straight to the channel owner.",
+  commIntro: "Choose the next game or send an idea for a future clip. Every answer goes to the channel owner.",
   communityLeadShared: "Vote, rate and send ideas. Every answer is saved for the channel owner, not just on your device.",
   metaDescCommunityShared: "Vote on the next game, rate the clips, answer the weekly poll and send ideas. Every answer reaches the channel owner.",
   voteNoteShared: "One vote per person. Results update as votes come in.",

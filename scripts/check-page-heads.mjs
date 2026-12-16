@@ -13,11 +13,7 @@ const c = vm.createContext({window:{}});
 vm.runInContext(readFileSync(root+'lang.js','utf8'), c);
 for (const code of ['en','ar','es','pt','de','hi','id','ja','fr','it','ru']) vm.runInContext(readFileSync(root+'lang-pages.'+code+'.js','utf8'), c);
 const en = c.window.ZAYRO_I18N.en;
-/* Known and waiting on a decision, not drift to fix here: the community page
-   says where an answer goes in two different ways. The browser shows the
-   English string; the markup keeps the older sentence until the channel owner
-   says which one is true. */
-const OPEN = new Set(['community.html:communityLead']);
+const OPEN = new Set();
 /* One page, one title. The edge hands the nine non-English languages the short
    metaTitle for every page, so the English markup carries the same one instead
    of a longer variant that splits the page's signal. */

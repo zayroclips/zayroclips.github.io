@@ -215,13 +215,13 @@ Object.assign(window.ZAYRO_I18N.es = window.ZAYRO_I18N.es || {}, {
   weeklyClosed: "La próxima encuesta abre la semana que viene. Una pregunta nueva cada semana."
 });
 Object.assign(window.ZAYRO_I18N.es = window.ZAYRO_I18N.es || {}, {
-  communityLead: "Vota, puntúa y envía ideas. Los votos, las puntuaciones y las ideas se guardan solo en este dispositivo por ahora.",
+  communityLead: "Vota, puntúa y envía ideas. Cada respuesta llega al canal.",
   metaDescCommunity: "Vota el próximo juego, puntúa los clips, responde la encuesta semanal y envía ideas. Los votos se guardan en tu dispositivo por ahora.",
-  voteNote: "Un voto por dispositivo. Tu voto se guarda solo en este dispositivo por ahora.",
-  bestNote: "Elige el momento que merece el foco. Tu elección se guarda solo en este dispositivo por ahora.",
-  weeklyNote: "Una pregunta nueva cada semana. Tu respuesta se guarda solo en este dispositivo por ahora.",
-  ideaNote: "Un juego, un reto o una idea de clip. Se guarda solo en este dispositivo por ahora.",
-  commIntro: "Elige el próximo juego o envía una idea para un clip. Los votos se guardan en este dispositivo por ahora.",
+  voteNote: "Un voto por dispositivo. Los resultados se actualizan con cada voto.",
+  bestNote: "Elige el momento que merece el foco. Tu elección llega al canal.",
+  weeklyNote: "Una pregunta nueva cada semana. Tu respuesta llega al canal.",
+  ideaNote: "Un juego, un reto o una idea de clip. Va directa al canal.",
+  commIntro: "Elige el próximo juego o envía una idea para un clip. Cada respuesta llega al canal.",
   communityLeadShared: "Vota, puntúa y envía ideas. Cada respuesta se guarda para el dueño del canal, no solo en tu dispositivo.",
   metaDescCommunityShared: "Vota el próximo juego, puntúa los clips, responde la encuesta semanal y envía ideas. Cada respuesta llega al dueño del canal.",
   voteNoteShared: "Un voto por persona. Los resultados se actualizan según llegan los votos.",

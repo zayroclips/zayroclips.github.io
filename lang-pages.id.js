@@ -216,13 +216,13 @@ Object.assign(window.ZAYRO_I18N.id = window.ZAYRO_I18N.id || {}, {
   weeklyClosed: "Polling berikutnya dibuka minggu depan. Pertanyaan baru tiap minggu."
 });
 Object.assign(window.ZAYRO_I18N.id = window.ZAYRO_I18N.id || {}, {
-  communityLead: "Pilih, nilai, dan kirim ide. Suara, penilaian, dan ide disimpan di perangkat ini saja untuk sekarang.",
+  communityLead: "Pilih, nilai, dan kirim ide. Setiap jawaban sampai ke channel.",
   metaDescCommunity: "Pilih game berikutnya, nilai klipnya, jawab polling mingguan, dan kirim ide. Suara disimpan di perangkatmu untuk sekarang.",
-  voteNote: "Satu suara per perangkat. Suaramu disimpan di perangkat ini saja untuk sekarang.",
-  bestNote: "Pilih momen yang layak jadi sorotan. Pilihanmu disimpan di perangkat ini saja untuk sekarang.",
-  weeklyNote: "Pertanyaan baru tiap minggu. Jawabanmu disimpan di perangkat ini saja untuk sekarang.",
-  ideaNote: "Game, tantangan, atau ide klip. Disimpan di perangkat ini saja untuk sekarang.",
-  commIntro: "Pilih game berikutnya atau kirim ide klip. Suara disimpan di perangkat ini untuk sekarang.",
+  voteNote: "Satu suara per perangkat. Hasilnya diperbarui tiap ada suara.",
+  bestNote: "Pilih momen yang layak jadi sorotan. Pilihanmu sampai ke channel.",
+  weeklyNote: "Pertanyaan baru tiap minggu. Jawabanmu sampai ke channel.",
+  ideaNote: "Game, tantangan, atau ide klip. Langsung dikirim ke channel.",
+  commIntro: "Pilih game berikutnya atau kirim ide klip. Setiap jawaban sampai ke channel.",
   communityLeadShared: "Pilih, nilai, dan kirim ide. Setiap jawaban disimpan untuk pemilik kanal, bukan cuma di perangkatmu.",
   metaDescCommunityShared: "Pilih game berikutnya, nilai klipnya, jawab polling mingguan, dan kirim ide. Setiap jawaban sampai ke pemilik kanal.",
   voteNoteShared: "Satu suara per orang. Hasil diperbarui saat suara masuk.",

@@ -215,13 +215,13 @@ Object.assign(window.ZAYRO_I18N.fr = window.ZAYRO_I18N.fr || {}, {
   weeklyClosed: "Le prochain sondage ouvre la semaine prochaine. Une nouvelle question chaque semaine."
 });
 Object.assign(window.ZAYRO_I18N.fr = window.ZAYRO_I18N.fr || {}, {
-  communityLead: "Vote, note et envoie des idées. Votes, notes et idées restent sur cet appareil pour l'instant.",
+  communityLead: "Vote, note et envoie des idées. Chaque réponse arrive à la chaîne.",
   metaDescCommunity: "Vote pour le prochain jeu, note les clips, réponds au sondage de la semaine et envoie des idées. Les votes restent sur ton appareil pour l'instant.",
-  voteNote: "Un vote par appareil. Ton vote reste sur cet appareil pour l'instant.",
-  bestNote: "Choisis le moment qui mérite la lumière. Ton choix reste sur cet appareil pour l'instant.",
-  weeklyNote: "Une nouvelle question chaque semaine. Ta réponse reste sur cet appareil pour l'instant.",
-  ideaNote: "Un jeu, un défi ou une idée de clip. Gardé sur cet appareil pour l'instant.",
-  commIntro: "Choisis le prochain jeu ou envoie une idée de clip. Les votes restent sur cet appareil pour l'instant.",
+  voteNote: "Un vote par appareil. Les résultats se mettent à jour à chaque vote.",
+  bestNote: "Choisis le moment qui mérite la lumière. Ton choix arrive à la chaîne.",
+  weeklyNote: "Une nouvelle question chaque semaine. Ta réponse arrive à la chaîne.",
+  ideaNote: "Un jeu, un défi ou une idée de clip. Envoyé direct à la chaîne.",
+  commIntro: "Choisis le prochain jeu ou envoie une idée de clip. Chaque réponse arrive à la chaîne.",
   communityLeadShared: "Vote, note et envoie des idées. Chaque réponse est enregistrée pour le propriétaire de la chaîne, pas seulement sur ton appareil.",
   metaDescCommunityShared: "Vote pour le prochain jeu, note les clips, réponds au sondage de la semaine et envoie des idées. Chaque réponse arrive au propriétaire de la chaîne.",
   voteNoteShared: "Un vote par personne. Les résultats se mettent à jour au fil des votes.",

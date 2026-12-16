@@ -215,13 +215,13 @@ Object.assign(window.ZAYRO_I18N.de = window.ZAYRO_I18N.de || {}, {
   weeklyClosed: "Die nächste Umfrage startet nächste Woche. Jede Woche eine neue Frage."
 });
 Object.assign(window.ZAYRO_I18N.de = window.ZAYRO_I18N.de || {}, {
-  communityLead: "Abstimmen, bewerten, Ideen schicken. Stimmen, Bewertungen und Ideen liegen vorerst nur auf diesem Gerät.",
+  communityLead: "Abstimmen, bewerten, Ideen schicken. Jede Antwort geht an den Kanal.",
   metaDescCommunity: "Stimm über das nächste Spiel ab, bewerte die Clips, beantworte die Wochenumfrage und schick Ideen. Stimmen bleiben vorerst auf deinem Gerät.",
-  voteNote: "Eine Stimme pro Gerät. Deine Stimme liegt vorerst nur auf diesem Gerät.",
-  bestNote: "Wähle den Moment, der ins Rampenlicht gehört. Deine Wahl liegt vorerst nur auf diesem Gerät.",
-  weeklyNote: "Jede Woche eine neue Frage. Deine Antwort liegt vorerst nur auf diesem Gerät.",
-  ideaNote: "Ein Spiel, eine Challenge oder eine Clip-Idee. Vorerst nur auf diesem Gerät gespeichert.",
-  commIntro: "Stimm fürs nächste Spiel oder schick eine Idee für einen Clip. Stimmen bleiben vorerst auf diesem Gerät.",
+  voteNote: "Eine Stimme pro Gerät. Die Ergebnisse wachsen mit jeder Stimme.",
+  bestNote: "Wähle den Moment, der ins Rampenlicht gehört. Deine Wahl geht an den Kanal.",
+  weeklyNote: "Jede Woche eine neue Frage. Deine Antwort geht an den Kanal.",
+  ideaNote: "Ein Spiel, eine Challenge oder eine Clip-Idee. Geht direkt an den Kanal.",
+  commIntro: "Stimm fürs nächste Spiel oder schick eine Idee für einen Clip. Jede Antwort geht an den Kanal.",
   communityLeadShared: "Abstimmen, bewerten, Ideen schicken. Jede Antwort wird für den Kanalinhaber gespeichert, nicht nur auf deinem Gerät.",
   metaDescCommunityShared: "Stimm über das nächste Spiel ab, bewerte die Clips, beantworte die Wochenumfrage und schick Ideen. Jede Antwort erreicht den Kanalinhaber.",
   voteNoteShared: "Eine Stimme pro Person. Die Ergebnisse aktualisieren sich mit jeder Stimme.",
