@@ -6,4 +6,7 @@
 set -e
 cd "$(dirname "$0")"
 node scripts/split-lang.mjs --check || exit 1
+# The edge renders every page from assets/i18n-pages.json, so a language file
+# edited without rebuilding that bundle never reaches the live page.
+node scripts/build-page-languages.mjs --check || exit 1
 exec node scripts/test-run.mjs
