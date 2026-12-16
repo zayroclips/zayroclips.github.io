@@ -106,7 +106,7 @@
    "dept": "publish",
    "status": "working",
    "note_ar": "عيّنه المالك ١٥/١٢ ١١:٣٠ بدل سبيد. مسؤول يوتيوب تحت دار النشر: الرفع والجدولة وإصلاحات الفيديوهات المنشورة.",
-   "note_en": "Appointed by Owner 15/12 11:30 to replace Speedy. Owns YouTube under Publishing: uploads, scheduling and fixes to published videos.",
+   "note_en": "Appointed by the Owner 15/12 11:30 to replace Speedy. Owns YouTube under Publishing: uploads, scheduling and fixes to published videos.",
    "as_of": "2026-12-15",
    "dept_ar": "النشر والتوزيع",
    "dept_en": "Publishing"
@@ -331,7 +331,7 @@
    "as_of": "2026-12-14T08:51:00+02:00",
    "source": "x.com/ZayroClips1 · قراءة ١٤/١٢ ٨:٥١ص",
    "note_ar": "١٥ بوست — آخر قراءة ١٤/١٢. النشر يدوي بيد المالك، فمفيش قراءة آلية.",
-   "note_en": "15 posts — last read 14 Dec. Posting is manual by Owner, so there is no automated read."
+   "note_en": "15 posts — last read 14 Dec. Posting is manual by the Owner, so there is no automated read."
   }
  ],
  "rule_ar": "كل رقم جنبه تاريخ القراءة والمصدر. مفيش رقم من غير تاريخ. الرقم اللي لسه متقاسش بيتسجل null مش تخمين.",

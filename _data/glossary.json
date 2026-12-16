@@ -166,8 +166,8 @@
   },
   {
    "key": "role.p-owner",
-   "ar": "المالك — المالك",
-   "en": "Owner — Owner",
+   "ar": "المالك",
+   "en": "Owner",
    "group": "role",
    "dept": "mgmt",
    "where": "الفريق / 3D / مالك المهمة",
