@@ -215,6 +215,9 @@ html[data-theme="light"] .contact-form label{color:#4a4358}
 html[dir="rtl"] .game-count{right:auto;left:20px}
 html[dir="rtl"] .hero-art .hero-character{right:auto;left:-4%}
 html[dir="rtl"] .section-top{direction:rtl}
+/* The accent rule sits on the reading side, so in Arabic it belongs on the
+   right, with the corners to match. */
+html[dir="rtl"] .game-epic-note{border-left:0;border-right:3px solid rgba(143,216,255,.55);border-radius:12px 0 0 12px}
 html[dir="rtl"] .hero-video:after{background:linear-gradient(270deg,#09090d 0%,#09090de0 40%,#09090d55 75%,#09090d99 100%)}
 
 /* ---------- Arabic typography ----------
