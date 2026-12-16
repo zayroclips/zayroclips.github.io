@@ -66,7 +66,7 @@ Object.assign(window.ZAYRO_I18N.pt = window.ZAYRO_I18N.pt || {}, {
   videosLead: "Miniaturas, visualizações, datas de publicação e uma etiqueta de jogo em cada clipe. Aperte o play para assistir no YouTube.",
   sendUnconfirmed: "Não foi possível confirmar o recebimento. Tente novamente.",
   gamesPageTitleA: "EXPLORE GTA VI, FORTNITE, MINECRAFT E IA",
-  gamesPageLead: "Quatro mundos, quatro estilos. Cada jogo tem sua seção e sua cor.",
+  gamesPageLead: "Quatro mundos, quatro estilos. Cada jogo tem sua seção e sua cor — e os clipes aparecem ali assim que saem.",
   noGameClips: "Ainda não há clipes de {game}.",
   plDescGamePlan: "A série GAME PLAN: as regras que precisa de saber antes de um grande momento no jogo, um plano de cada vez.",
   plDescMinecraftGuide: "Guias de Minecraft: construções, redstone e planos que correm mal da melhor forma.",

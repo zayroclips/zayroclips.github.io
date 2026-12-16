@@ -67,7 +67,7 @@ Object.assign(window.ZAYRO_I18N.ja = window.ZAYRO_I18N.ja || {}, {
   videosLead: "サムネイル、再生回数、公開日、そして各クリップにゲームタグ。再生を押すとYouTubeで視聴できます。",
   sendUnconfirmed: "受信を確認できませんでした。もう一度お試しください。",
   gamesPageTitleA: "GTA VI・FORTNITE・MINECRAFT・AIを探す",
-  gamesPageLead: "4つの世界、4つの表情。各ゲームに専用のセクションと色があります。",
+  gamesPageLead: "4つの世界、4つの表情。各ゲームに専用のセクションと色があり、クリップは公開され次第そこに並びます。",
   noGameClips: "{game}のクリップはまだありません。",
   plDescGamePlan: "GAME PLANシリーズ：ゲームの大事な場面の前に知っておきたいルールを、1回1プランで。",
   plDescMinecraftGuide: "Minecraftガイド：建築、レッドストーン、そして最高の形で失敗する計画。",

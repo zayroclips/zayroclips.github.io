@@ -21,7 +21,7 @@ Object.assign(window.ZAYRO_I18N.en = window.ZAYRO_I18N.en || {}, {
   videosLead: "Thumbnails, views, publish dates and a game tag on every clip. Press play to watch on YouTube.",
   sendUnconfirmed: "Could not confirm receipt. Please try again.",
   gamesPageTitleA: "EXPLORE GTA VI, FORTNITE, MINECRAFT & AI",
-  gamesPageLead: "Four worlds, four looks. Each game has its own section and its own colour.",
+  gamesPageLead: "Four worlds, four looks. Each game has its own section and its own colour — and clips show up there the moment they go live.",
   noGameClips: "No {game} clips yet.",
   plDescGamePlan: "The GAME PLAN series: the rules to know before a big moment in a game, one plan at a time.",
   plDescMinecraftGuide: "Minecraft guides: builds, redstone and the plans that go wrong in the best way.",
