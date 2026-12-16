@@ -450,6 +450,9 @@
 
   /* Clip counts follow each language's plural rule, so a badge never says "1 CLIPS". */
   function clipsCount(n, pad) {
+    /* Arabic counts a single clip by saying it, not by putting 1 next to the
+       noun: "1 مقطع" is not how anyone writes it. */
+    if (state.lang === "ar" && n === 1) return "مقطع واحد";
     const d = DICT();
     const mine = d[state.lang] || {};
     let cat = "other";
