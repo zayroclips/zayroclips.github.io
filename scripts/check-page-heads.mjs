@@ -18,11 +18,20 @@ const en = c.window.ZAYRO_I18N.en;
    English string; the markup keeps the older sentence until the channel owner
    says which one is true. */
 const OPEN = new Set(['community.html:communityLead']);
+/* One page, one title. The edge hands the nine non-English languages the short
+   metaTitle for every page, so the English markup carries the same one instead
+   of a longer variant that splits the page's signal. */
+const TITLE = {index:'Home',videos:'Videos',playlists:'Playlists',games:'Games',blog:'Blog',community:'Community',socials:'Socials',about:'About',contact:'Contact',privacy:'Privacy',terms:'Terms',copyright:'Copyright'};
 const plain = (s) => s.replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim();
 const problems = [];
 for (const file of readdirSync(root).filter(f => f.endsWith('.html')).sort()) {
   const html = readFileSync(root+file,'utf8');
   const base = file.replace(/\.html$/,'');
+  if (TITLE[base]) {
+    const want = en['metaTitle'+TITLE[base]];
+    const got = plain((html.match(/<title>([\s\S]*?)<\/title>/) || [,''])[1]);
+    if (want && got !== plain(want)) problems.push(`${file}: <title> is "${got}" but every other language gets "${want}"`);
+  }
   for (const m of html.matchAll(/<(h1|p)\b([^>]*class="[^"]*\bpage-lead\b[^"]*"[^>]*)>([\s\S]*?)<\/\1>/g)) {
     const key = (m[2].match(/data-i18n="([^"]+)"/) || [])[1];
     if (!key || typeof en[key] !== 'string') continue;
