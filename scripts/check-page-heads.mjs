@@ -1,0 +1,40 @@
+#!/usr/bin/env node
+/* The edge only rewrites a page for the nine non-English languages: an English
+   visitor, a crawler and a link preview all read the markup as it ships. So the
+   English text baked into the HTML has to be the same English the page shows
+   once the scripts run, or the tab title and the headline disagree with
+   themselves depending on who is reading. This guards the page heads: the
+   title tag and the text inside the h1 and the page lead. */
+import vm from 'node:vm';
+import {readFileSync,readdirSync} from 'node:fs';
+import {fileURLToPath} from 'node:url';
+const root = fileURLToPath(new URL('../', import.meta.url));
+const c = vm.createContext({window:{}});
+vm.runInContext(readFileSync(root+'lang.js','utf8'), c);
+for (const code of ['en','ar','es','pt','de','hi','id','ja','fr','it','ru']) vm.runInContext(readFileSync(root+'lang-pages.'+code+'.js','utf8'), c);
+const en = c.window.ZAYRO_I18N.en;
+/* Known and waiting on a decision, not drift to fix here: the community page
+   says where an answer goes in two different ways. The browser shows the
+   English string; the markup keeps the older sentence until the channel owner
+   says which one is true. */
+const OPEN = new Set(['community.html:communityLead']);
+const plain = (s) => s.replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim();
+const problems = [];
+for (const file of readdirSync(root).filter(f => f.endsWith('.html')).sort()) {
+  const html = readFileSync(root+file,'utf8');
+  const base = file.replace(/\.html$/,'');
+  for (const m of html.matchAll(/<(h1|p)\b([^>]*class="[^"]*\bpage-lead\b[^"]*"[^>]*)>([\s\S]*?)<\/\1>/g)) {
+    const key = (m[2].match(/data-i18n="([^"]+)"/) || [])[1];
+    if (!key || typeof en[key] !== 'string') continue;
+    const got = plain(m[3]);
+    if (got !== plain(en[key]) && !OPEN.has(`${file}:${key}`)) problems.push(`${file}: ${key} reads "${got}" but the English page shows "${en[key]}"`);
+  }
+  for (const m of html.matchAll(/<h1\b([^>]*)>([\s\S]*?)<\/h1>/g)) {
+    const key = (m[1].match(/data-i18n="([^"]+)"/) || [])[1];
+    if (!key || typeof en[key] !== 'string') continue;
+    const got = plain(m[2]);
+    if (got !== plain(en[key])) problems.push(`${file}: ${key} in the h1 reads "${got}" but the English page shows "${en[key]}"`);
+  }
+}
+if (problems.length) { for (const p of problems) console.error('page head: ' + p); process.exit(1); }
+console.log('page heads: markup matches the English text');

@@ -9,4 +9,7 @@ node scripts/split-lang.mjs --check || exit 1
 # The edge renders every page from assets/i18n-pages.json, so a language file
 # edited without rebuilding that bundle never reaches the live page.
 node scripts/build-page-languages.mjs --check || exit 1
+# The English visitor reads the markup itself, so the heads baked into it
+# have to carry the same words the page shows after the scripts run.
+node scripts/check-page-heads.mjs || exit 1
 exec node scripts/test-run.mjs
