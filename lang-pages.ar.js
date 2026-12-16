@@ -216,7 +216,7 @@ Object.assign(window.ZAYRO_I18N.ar = window.ZAYRO_I18N.ar || {}, {
   clipsWordOne: "مقطع",
   clipsWordTwo: "مقطعان",
   clipsWordFew: "مقاطع",
-  clipsWordMany: "مقطعًا",
+  clipsWordMany: "مقطع",
   clipsWordOther: "مقطع"
 });
 Object.assign(window.ZAYRO_I18N.ar = window.ZAYRO_I18N.ar || {}, {
