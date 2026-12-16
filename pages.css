@@ -8,13 +8,14 @@
    the row tightens as the window narrows instead of folding inside a word. */
 .main-nav{flex:1 1 auto;min-width:0;justify-content:flex-end}
 /* Between the phone layout and the wide desktop the row cannot hold the brand,
-   the links and the buttons at once. min-width:0 let the nav shrink under its
-   own content, so the links drew over the wordmark. The nav takes its own row
-   instead, and the links wrap inside it rather than past it. */
-@media(min-width:721px) and (max-width:1100px){
-  .site-header{height:auto;min-height:88px;flex-wrap:wrap;row-gap:2px;padding-top:10px;padding-bottom:10px}
-  .main-nav{order:3;flex:1 1 100%;flex-wrap:wrap;justify-content:flex-start;gap:14px}
+   eleven links and the buttons at once. min-width:0 let the nav shrink under its
+   own content, so the links drew over the wordmark. The nav may no longer shrink
+   below its content, and the header wraps it onto its own row instead. */
+@media(max-width:1100px) and (min-width:721px){
+  .site-header{flex-wrap:wrap;height:auto;padding-top:8px;padding-bottom:8px;row-gap:6px}
+  .brand{order:1}
   .header-actions{order:2;margin-inline-start:auto}
+  .main-nav{order:3;flex:0 1 auto;min-width:auto}
 }
 .main-nav a{white-space:nowrap}
 @media(max-width:1600px){
