@@ -62,7 +62,10 @@ const ageHours = (iso) => { const t = Date.parse(iso); return Number.isFinite(t)
 /* العمر بيتقاس من تاريخ آخر كوميت لمس الملف — مش من فك التشفير.
    كده الفحص يشتغل في CI من غير أي سر، ويفضل صادق: الملف ما بيتغيرش غير لما التصدير يجري. */
 if (check) {
-  const MAX = Number(process.env.CHECK_MAX_AGE_H || 24);
+  const RAW = process.env.CHECK_MAX_AGE_H === undefined || process.env.CHECK_MAX_AGE_H === '' ? '24' : process.env.CHECK_MAX_AGE_H;
+  const MAX = Number(RAW);
+  /* لو الحد مش رقم، الفحص كله بيبقى كدب (المقارنة مع NaN دايمًا false) — بنفشل بصوت عالي. */
+  if (!Number.isFinite(MAX)) { console.error('CHECK_MAX_AGE_H مش رقم: ' + JSON.stringify(RAW)); process.exit(2); }
   const lastCommit = (file) => {
     try {
       const iso = execFileSync('git', ['log', '-1', '--format=%cI', '--', file], { encoding: 'utf8' }).trim();
@@ -71,8 +74,10 @@ if (check) {
   };
   const rows = [];
   const read = (file) => {
-    let t = lastCommit(file); let src = 'git';
-    if (!t) { try { t = fs.statSync(file).mtimeMs; src = 'ملف'; } catch (e) { t = null; } }
+    /* مهم: مفيش تاريخ من git = مش 'طازة'. في CI الملف بيتعمله checkout دلوقتي، فـmtime
+       بيبقى 'الآن' — الاعتماد عليه بيطلّع أخضر كدب لو الملف مش في عمق الـfetch. */
+    const t = lastCommit(file);
+    const src = t ? 'git' : 'مفيش تاريخ في git';
     const age = t ? Math.round((Date.now() - t) / 36e5) : null;
     rows.push({ file, age, src, stale: age === null || age > MAX });
   };
