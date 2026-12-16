@@ -5,7 +5,7 @@
     if (window.ZAYRO_BOT_LOADED) return;
     window.ZAYRO_BOT_LOADED = 1;
     var css = document.createElement("link");
-    css.rel = "stylesheet"; css.href = "bot/bot.css?v=20261214a";
+    css.rel = "stylesheet"; css.href = "bot/bot.css?v=202612160933";
     document.head.appendChild(css);
     var chain = ["bot/kb.js?v=20261211a", "bot/engine.js?v=20261211a", "bot/bot.js?v=20261215a"];
     (function next() {
