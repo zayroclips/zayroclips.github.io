@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-16T01:26:55.100Z",
+ "updatedAt": "2026-12-16T07:14:20.180Z",
  "source": "youtube-rss+public-status",
  "channelId": "UCbkBJHqhKCcBPc6uUTTG1fA",
  "channel": {
@@ -7,7 +7,7 @@
   "views": 12411,
   "videos": 53
  },
- "statsUpdatedAt": "2026-12-16T01:26:55.100Z",
+ "statsUpdatedAt": "2026-12-16T07:14:20.180Z",
  "videos": [
   {
    "videoId": "fj03DH2exeA",
@@ -64,7 +64,7 @@
    "publishedAt": "2026-12-14T16:00:06Z",
    "thumbnail": "https://i.ytimg.com/vi/zeNep7R-z50/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 397,
+   "views": 402,
    "duration": "PT27S",
    "posterOk": true,
    "thumbOk": true
@@ -88,7 +88,7 @@
    "publishedAt": "2026-12-14T09:00:05Z",
    "thumbnail": "https://i.ytimg.com/vi/Lkdtm9GtOds/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 168,
+   "views": 169,
    "duration": "PT31S",
    "posterOk": true,
    "thumbOk": true
@@ -189,7 +189,7 @@
    "publishedAt": "2026-12-12T20:00:20Z",
    "thumbnail": "https://i.ytimg.com/vi/GDFkQ9fdfcE/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 325,
+   "views": 323,
    "duration": "PT33S"
   },
   {
@@ -199,7 +199,7 @@
    "publishedAt": "2026-12-12T18:00:04Z",
    "thumbnail": "https://i.ytimg.com/vi/foFAMNrKsio/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 485,
+   "views": 486,
    "duration": "PT30S"
   },
   {
@@ -269,7 +269,7 @@
    "publishedAt": "2026-12-11T18:00:07Z",
    "thumbnail": "https://i.ytimg.com/vi/dUkkUYpkVJA/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 114,
+   "views": 113,
    "duration": "PT27S"
   },
   {
@@ -299,7 +299,7 @@
    "publishedAt": "2026-12-10T21:00:05Z",
    "thumbnail": "https://i.ytimg.com/vi/F2ylaWTE6aA/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 107,
+   "views": 109,
    "duration": "PT30S"
   },
   {
@@ -329,7 +329,7 @@
    "publishedAt": "2026-12-10T16:00:18Z",
    "thumbnail": "https://i.ytimg.com/vi/gJVIr91vNl4/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 196,
+   "views": 198,
    "duration": "PT33S"
   },
   {
