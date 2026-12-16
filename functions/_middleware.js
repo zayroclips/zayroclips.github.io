@@ -44,18 +44,20 @@ const gameOf = (v) => {
   return 'Other';
 };
 const compactNum = (n) => { try { return new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 }).format(Number(n)); } catch { return String(n); } };
-function cardHtml(v) {
+function cardHtml(v, label, words) {
   const id = String(v.videoId || '');
   const title = String(v.title || 'Gaming moment');
   const when = dayLabel(v.publishedAt);
   const type = String(v.type || 'SHORTS') === 'LONG' ? 'VIDEO' : String(v.type || 'SHORTS');
-  const views = typeof v.views === 'number' ? compactNum(v.views) + ' VIEWS' : 'WATCH MOMENT';
+  const viewsWord = (words && words.views) || 'VIEWS';
+  const noneWord = (words && words.none) || 'WATCH MOMENT';
+  const views = typeof v.views === 'number' ? compactNum(v.views) + ' ' + viewsWord : noneWord;
   return '<article class="clip-card">'
     + '<a class="clip-thumb" href="https://www.youtube.com/watch?v=' + esc(id) + '" target="_blank" rel="noopener" aria-label="Watch ' + esc(title) + ' on YouTube">'
     + '<img loading="lazy" width="480" height="360" src="' + esc(thumbFor(id)) + '" srcset="' + esc(small_thumbFor(id)) + ' 320w, ' + esc(thumbFor(id)) + ' 480w" sizes="(max-width:720px) 92vw, 360px" alt="' + esc(title) + '">'
     + '<i class="play" aria-hidden="true">▶</i><small>' + esc(type) + '</small>'
     + '</a>'
-    + '<span class="clip-info"><small>' + esc(gameOf(v)) + (when ? ' · ' + esc(when) : '') + '</small>'
+    + '<span class="clip-info"><small>' + esc(label ? label(v) : gameOf(v)) + (when ? ' · ' + esc(when) : '') + '</small>'
     + '<strong>' + esc(title) + '</strong>'
     + '<span class="clip-foot"><span class="clip-views">' + esc(views) + '</span>'
     + '<a href="https://www.youtube.com/watch?v=' + esc(id) + '" target="_blank" rel="noopener">YOUTUBE ↗</a></span>'
@@ -120,7 +122,9 @@ function heroClipHtml(v, lang, strings) {
   const id = String(v.videoId || '');
   const title = String(v.title || '');
   const when = dayLabel(v.publishedAt);
-  const meta = [gameOf(v), when].filter(Boolean).join(' · ');
+  const game = gameOf(v);
+  const gameText = game === 'AI Video' ? ((strings[lang] && strings[lang].pollAiVideo) || game) : game;
+  const meta = [gameText, when].filter(Boolean).join(' · ');
   const play = (strings[lang] && strings[lang].watchMoment) || 'WATCH MOMENT ↗';
   /* The frame follows the source: a Short ships a vertical poster, a long video a 16:9 one. */
   const poster = String(v.type || 'SHORTS') !== 'LONG';
@@ -183,7 +187,10 @@ export const onRequest = async (context) => {
         .sort((a, b) => new Date(b.publishedAt || 0) - new Date(a.publishedAt || 0));
       const shown = path === '/videos' ? list : list.slice(0, 4);
       if (shown.length) {
-        cards = shown.map(cardHtml).join('');
+        /* One name for a category everywhere: the same word the poll chips use. */
+        const gameLabel = (v) => { const g = gameOf(v); return g === 'AI Video' ? (translate('pollAiVideo') || g) : g; };
+        const words = { views: translate('viewsLabel') || 'VIEWS', none: translate('watchMoment') || 'WATCH MOMENT' };
+        cards = shown.map((v) => cardHtml(v, gameLabel, words)).join('');
         clipCount = shown.length + ' ' + ((strings[lang] && strings[lang].clipsWord) || 'CLIPS');
       }
       if (path === '/' && list.length) {
