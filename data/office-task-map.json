@@ -305,6 +305,26 @@
    "dept": "design",
    "owner": "p-rami",
    "project": "zayro"
+  },
+  "Permanent legal researcher in the publishing team (YouTube/TikTok)": {
+   "dept": "risk",
+   "owner": "p-mortada",
+   "project": "zayro"
+  },
+  "أغلفة ماينكرافت: تصحيح ٣ أغلفة + قرار ترتيب النشر": {
+   "dept": "design",
+   "owner": "p-rami",
+   "project": "site"
+  },
+  "شورت خبر GTA 6 — راديو الميتال (The Chamber 106.6)": {
+   "dept": "video",
+   "owner": "p-refaat",
+   "project": "zayro"
+  },
+  "محادثة كلود مستمرة لحد آخر اليوم — كلود ماسكها": {
+   "dept": "it",
+   "owner": "p-abdou",
+   "project": "zayro"
   }
  },
  "close": [

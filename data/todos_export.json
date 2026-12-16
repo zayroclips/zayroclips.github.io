@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-15T20:07:05+02:00",
+ "updated_at": "2026-12-16T12:12:20+02:00",
  "todos": [
   {
    "title": "Link hub page for all his accounts",
@@ -37,24 +37,14 @@
    "section": "التسويق"
   },
   {
-   "title": "Permanent legal researcher in the Speedy team",
+   "title": "Permanent legal researcher in the publishing team (YouTube/TikTok)",
    "owner": "agent",
-   "section": "المخاطر والقانوني"
+   "section": "الإدارة"
   },
   {
    "title": "Permanent legal researcher in the Youssef team",
    "owner": "agent",
    "section": "المخاطر والقانوني"
-  },
-  {
-   "title": "باحث قانوني دائم في فريق الشاعر",
-   "owner": "agent",
-   "section": "المخاطر والقانوني"
-  },
-  {
-   "title": "مراجع شامل يراجع فريق الشاعر يوميًا",
-   "owner": "agent",
-   "section": "الجودة والمراجعة"
   },
   {
    "title": "مشروع «فيديوهات طويلة» — خطة وتقرير شامل من رفعت",
@@ -132,11 +122,6 @@
    "section": "التسويق"
   },
   {
-   "title": "مستقل — خطة وحساب وأول 10 عروض",
-   "owner": "agent",
-   "section": "المبيعات والعملاء"
-  },
-  {
    "title": "فحص موقع Zayro كل ساعتين + إصلاح صامت",
    "owner": "agent",
    "section": "تكنولوجيا المعلومات"
@@ -212,24 +197,24 @@
    "section": "التطوير"
   },
   {
-   "title": "متابعة شات كلود على claude.ai — Cairo Taxi",
-   "owner": "agent",
-   "section": "التطوير"
-  },
-  {
    "title": "فورتنايت #19 نزل لايف صح",
    "owner": "agent",
    "section": "النشر والتوزيع"
   },
   {
-   "title": "قراءة شات كلود كاملة واستخراج ملاحظات Cairo Taxi",
+   "title": "أغلفة ماينكرافت: تصحيح ٣ أغلفة + قرار ترتيب النشر",
    "owner": "agent",
-   "section": "التطوير"
+   "section": "الإدارة"
   },
   {
-   "title": "توليد ٣٠ صورة كوفر من شات Gemini",
+   "title": "شورت خبر GTA 6 — راديو الميتال (The Chamber 106.6)",
+   "owner": "user",
+   "section": "الإدارة"
+  },
+  {
+   "title": "محادثة كلود مستمرة لحد آخر اليوم — كلود ماسكها",
    "owner": "agent",
-   "section": "التصميم"
+   "section": "الإدارة"
   }
  ]
 }
