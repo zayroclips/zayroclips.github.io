@@ -189,6 +189,9 @@ Object.assign(window.ZAYRO_I18N.ar = window.ZAYRO_I18N.ar || {}, {
   weeklyClosed: "الاستفتاء الجاي الأسبوع الجاي — سؤال جديد كل أسبوع."
 });
 Object.assign(window.ZAYRO_I18N.ar = window.ZAYRO_I18N.ar || {}, {
+  watchOnYouTube: "شوف {title} على يوتيوب",
+  typeShorts: "شورت",
+  typeLong: "فيديو",
   pollEmpty: "لسه محدش صوّت.",
   communityLead: "صوّت، قيّم، وابعت أفكارك. كل إجابة بتوصل لصاحب القناة.",
   metaDescCommunity: "صوّت على اللعبة الجاية، قيّم المقاطع، جاوب على استطلاع الأسبوع، وابعت أفكارك. كل إجابة بتوصل لصاحب القناة.",

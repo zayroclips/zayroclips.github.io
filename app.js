@@ -412,9 +412,11 @@
   /* ---------- clip cards ---------- */
   /* the data says SHORTS / LONG; the badge says SHORTS / VIDEO, which is what
      a viewer knows from YouTube */
+  /* The type badge is a word, not a brand: it reads the same keys the edge uses
+     when it writes the cards into the HTML. */
   function typeLabel(v) {
-    if (v.type === "LONG") return "VIDEO";
-    return v.type || "SHORT";
+    if (v.type === "LONG") return t("typeLong", "VIDEO");
+    return t("typeShorts", "SHORTS");
   }
 
   function clipCard(v) {

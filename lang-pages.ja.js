@@ -216,6 +216,9 @@ Object.assign(window.ZAYRO_I18N.ja = window.ZAYRO_I18N.ja || {}, {
   weeklyClosed: "次のアンケートは来週スタート。毎週新しい質問です。"
 });
 Object.assign(window.ZAYRO_I18N.ja = window.ZAYRO_I18N.ja || {}, {
+  watchOnYouTube: "{title} を YouTube で見る",
+  typeShorts: "ショート",
+  typeLong: "動画",
   pollEmpty: "まだ投票はありません。",
   communityLead: "投票・評価・アイデア送信。回答はすべてチャンネルに届きます。",
   metaDescCommunity: "次のゲームに投票し、クリップを評価し、週間ポーリングに答え、アイデアを送ろう。すべての回答はチャンネル所有者に届きます。",

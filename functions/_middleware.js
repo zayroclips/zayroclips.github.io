@@ -48,12 +48,14 @@ function cardHtml(v, label, words) {
   const id = String(v.videoId || '');
   const title = String(v.title || 'Gaming moment');
   const when = dayLabel(v.publishedAt);
-  const type = String(v.type || 'SHORTS') === 'LONG' ? 'VIDEO' : String(v.type || 'SHORTS');
+  const shortWord = (words && words.shorts) || 'SHORTS';
+  const longWord = (words && words.video) || 'VIDEO';
+  const type = String(v.type || 'SHORTS') === 'LONG' ? longWord : shortWord;
   const viewsWord = (words && words.views) || 'VIEWS';
   const noneWord = (words && words.none) || 'WATCH MOMENT';
   const views = typeof v.views === 'number' ? compactNum(v.views) + ' ' + viewsWord : noneWord;
   return '<article class="clip-card">'
-    + '<a class="clip-thumb" href="https://www.youtube.com/watch?v=' + esc(id) + '" target="_blank" rel="noopener" aria-label="Watch ' + esc(title) + ' on YouTube">'
+    + '<a class="clip-thumb" href="https://www.youtube.com/watch?v=' + esc(id) + '" target="_blank" rel="noopener" aria-label="' + esc((words && words.watchOn) ? words.watchOn.replace('{title}', title) : ('Watch ' + title + ' on YouTube')) + '">'
     + '<img loading="lazy" width="480" height="360" src="' + esc(thumbFor(id)) + '" srcset="' + esc(small_thumbFor(id)) + ' 320w, ' + esc(thumbFor(id)) + ' 480w" sizes="(max-width:720px) 92vw, 360px" alt="' + esc(title) + '">'
     + '<i class="play" aria-hidden="true">▶</i><small>' + esc(type) + '</small>'
     + '</a>'
@@ -189,7 +191,13 @@ export const onRequest = async (context) => {
       if (shown.length) {
         /* One name for a category everywhere: the same word the poll chips use. */
         const gameLabel = (v) => { const g = gameOf(v); return g === 'AI Video' ? (translate('pollAiVideo') || g) : g; };
-        const words = { views: translate('viewsLabel') || 'VIEWS', none: translate('watchMoment') || 'WATCH MOMENT' };
+        const words = {
+          views: translate('viewsLabel') || 'VIEWS',
+          none: translate('watchMoment') || 'WATCH MOMENT',
+          shorts: translate('typeShorts') || 'SHORTS',
+          video: translate('typeLong') || 'VIDEO',
+          watchOn: translate('watchOnYouTube')
+        };
         cards = shown.map((v) => cardHtml(v, gameLabel, words)).join('');
         clipCount = shown.length + ' ' + ((strings[lang] && strings[lang].clipsWord) || 'CLIPS');
       }

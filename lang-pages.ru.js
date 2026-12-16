@@ -215,6 +215,9 @@ Object.assign(window.ZAYRO_I18N.ru = window.ZAYRO_I18N.ru || {}, {
   weeklyClosed: "Следующий опрос откроется на следующей неделе. Новый вопрос каждую неделю."
 });
 Object.assign(window.ZAYRO_I18N.ru = window.ZAYRO_I18N.ru || {}, {
+  watchOnYouTube: "Смотреть {title} на YouTube",
+  typeShorts: "ШОРТС",
+  typeLong: "ВИДЕО",
   pollEmpty: "Пока нет голосов.",
   communityLead: "Голосуй, оценивай и присылай идеи. Каждый ответ уходит на канал.",
   metaDescCommunity: "Голосуй за следующую игру, оценивай клипы, отвечай на опрос недели и присылай идеи. Каждый ответ доходит до владельца канала.",

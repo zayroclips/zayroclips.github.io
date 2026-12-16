@@ -216,6 +216,9 @@ Object.assign(window.ZAYRO_I18N.hi = window.ZAYRO_I18N.hi || {}, {
   weeklyClosed: "अगला पोल अगले हफ्ते खुलेगा। हर हफ्ते नया सवाल।"
 });
 Object.assign(window.ZAYRO_I18N.hi = window.ZAYRO_I18N.hi || {}, {
+  watchOnYouTube: "{title} YouTube पर देखें",
+  typeShorts: "शॉर्ट्स",
+  typeLong: "वीडियो",
   pollEmpty: "अभी कोई वोट नहीं।",
   communityLead: "वोट करें, रेट करें और आइडिया भेजें। हर जवाब चैनल तक पहुँचता है।",
   metaDescCommunity: "अगले गेम पर वोट करें, क्लिप रेट करें, हफ्ते का पोल भरें और आइडिया भेजें। हर जवाब चैनल मालिक तक पहुँचता है।",

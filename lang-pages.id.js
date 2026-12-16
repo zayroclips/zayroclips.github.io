@@ -216,6 +216,9 @@ Object.assign(window.ZAYRO_I18N.id = window.ZAYRO_I18N.id || {}, {
   weeklyClosed: "Polling berikutnya dibuka minggu depan. Pertanyaan baru tiap minggu."
 });
 Object.assign(window.ZAYRO_I18N.id = window.ZAYRO_I18N.id || {}, {
+  watchOnYouTube: "Tonton {title} di YouTube",
+  typeShorts: "SHORTS",
+  typeLong: "VIDEO",
   pollEmpty: "Belum ada suara.",
   communityLead: "Pilih, nilai, dan kirim ide. Setiap jawaban sampai ke channel.",
   metaDescCommunity: "Pilih game berikutnya, nilai klipnya, jawab polling mingguan, dan kirim ide. Setiap jawaban sampai ke pemilik kanal.",
