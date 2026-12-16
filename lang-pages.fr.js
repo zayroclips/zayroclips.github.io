@@ -269,6 +269,8 @@ Object.assign(window.ZAYRO_I18N.fr = window.ZAYRO_I18N.fr || {}, {
   playEyebrow: "JOUE DANS LE NAVIGATEUR",
   playTitle: "Cairo Taxi",
   playSoon: "Bientôt disponible",
+  playTaxiCta: "JOUER À CAIRO TAXI ↗",
+  playTaxiLead: "Roule dans les rues du Caire. Une course, un tarif, une chance de faire un trajet propre.",
   playDesc: "Notre jeu dans le navigateur : roule dans les rues du Caire, prends des passagers et termine les courses. Il s'ouvre sur mobile et ordinateur, sans rien installer.",
   playBtn: "JOUER MAINTENANT ↗",
   skipToContent: "Aller au contenu",

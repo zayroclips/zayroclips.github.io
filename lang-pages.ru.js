@@ -272,6 +272,8 @@ Object.assign(window.ZAYRO_I18N.ru = window.ZAYRO_I18N.ru || {}, {
   playEyebrow: "ИГРАТЬ В БРАУЗЕРЕ",
   playTitle: "Cairo Taxi",
   playSoon: "Скоро",
+  playTaxiCta: "ИГРАТЬ В CAIRO TAXI ↗",
+  playTaxiLead: "Кати по улицам Каира. Одна поездка, один тариф, один шанс на чистый заезд.",
   playDesc: "Наша игра в браузере: гоняй по улицам Каира, подбирай пассажиров и выполняй заезды. Открывается на телефоне и компьютере без установки.",
   playBtn: "ИГРАТЬ СЕЙЧАС ↗",
   skipToContent: "Перейти к содержимому",

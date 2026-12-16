@@ -267,6 +267,8 @@ Object.assign(window.ZAYRO_I18N.id = window.ZAYRO_I18N.id || {}, {
   playEyebrow: "MAIN DI BROWSER",
   playTitle: "Cairo Taxi",
   playSoon: "Segera hadir",
+  playTaxiCta: "MAINKAN CAIRO TAXI ↗",
+  playTaxiLead: "Berkendara di jalan Kairo. Satu perjalanan, satu tarif, satu kesempatan berkendara bersih.",
   playDesc: "Game kami di browser: berkendara di jalan Kairo, antar penumpang dan selesaikan perjalanan. Terbuka di ponsel dan komputer tanpa unduhan.",
   playBtn: "MAIN SEKARANG ↗",
   skipToContent: "Lompat ke konten",

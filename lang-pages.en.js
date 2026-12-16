@@ -226,6 +226,8 @@ Object.assign(window.ZAYRO_I18N.en = window.ZAYRO_I18N.en || {}, {
   playEyebrow: "PLAY IN THE BROWSER",
   playTitle: "Cairo Taxi",
   playSoon: "Coming soon",
+  playTaxiCta: "PLAY CAIRO TAXI ↗",
+  playTaxiLead: "Drive the Cairo streets. One run, one fare, one shot at a clean ride.",
   playDesc: "Our game in the browser: drive the streets of Cairo, pick up passengers and finish the runs. It opens on phone and desktop with nothing to install.",
   playBtn: "PLAY NOW ↗",
   skipToContent: "Skip to content",
