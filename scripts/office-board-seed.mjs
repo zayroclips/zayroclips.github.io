@@ -36,8 +36,9 @@ const db = JSON.parse(decryptEnvelope('office/office-db.enc').toString('utf8'));
 const tasks = db.tasks || [];
 if (!tasks.length) { console.error('office-db.enc فيه صفر مهام — مش هكتب بذرة فاضية.'); process.exit(1); }
 /* الهاش على الحقول اللي بتفرق فعلًا — لو الـtimestamps بس اللي اتغيرت، النسخة متتحركش. */
+const projects = Array.isArray(db.projects) ? db.projects : [];
 const version = 'board-' + crypto.createHash('sha1')
-  .update(JSON.stringify([tasks.map((t) => [t.id, t.title, t.status, t.dept, t.owner, t.project]), (db.activity || []).slice(0, 12).map((a) => [a.at, a.text])]))
+  .update(JSON.stringify([tasks.map((t) => [t.id, t.title, t.status, t.dept, t.owner, t.project]), projects.map((p) => [p.id, p.name, p.nameEn]), (db.activity || []).slice(0, 12).map((a) => [a.at, a.text])]))
   .digest('hex').slice(0, 10);
 
 const dec = crypto.createDecipheriv('aes-256-gcm', outerKey, IV);
@@ -81,10 +82,20 @@ else { const bc = inner.lastIndexOf('</body>'); inner = bc < 0 ? inner + actBloc
 const before = inner.match(V_RE)[0];
 inner = inner.replace(V_RE, `var V = ${JSON.stringify(version)};`);
 inner = inner.replace(S_RE, `var SEED_TASKS = ${JSON.stringify(tasks)};\n`);
+/* المشاريع كمان من نفس المصدر: بذرة المشاريع جوه OFFICE_SEED = db.projects،
+   عشان مشروع يتشال من البيانات يتشال من اللوحة من غير ما حد يحرّر البذرة بإيده. */
+const P_RE = /(\n  projects: )\[[\s\S]*?\](,\n  tasks: \[)/;
+if (!projects.length) {
+  console.error('office-db.enc فيه صفر مشاريع — سايب بذرة المشاريع زي ما هي.');
+} else if (!P_RE.test(inner)) {
+  console.error('بلوك projects مش موجود جوه OFFICE_SEED — البذرة ما اتلمستش.');
+} else {
+  inner = inner.replace(P_RE, `$1${JSON.stringify(projects)}$2`);
+}
 const versionChanged = before !== `var V = ${JSON.stringify(version)};`;
 const changed = versionChanged || inner !== innerBefore;
 
-console.log(JSON.stringify({ version, tasks: tasks.length, open: tasks.filter(t => t.status !== 'done').length, versionChanged, innerChanged: inner !== innerBefore, changed, dry }, null, 1));
+console.log(JSON.stringify({ version, tasks: tasks.length, open: tasks.filter(t => t.status !== 'done').length, projects: projects.length, versionChanged, innerChanged: inner !== innerBefore, changed, dry }, null, 1));
 if (!changed || dry) process.exit(0);
 
 const iv2 = crypto.randomBytes(12);
