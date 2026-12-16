@@ -216,19 +216,19 @@ Object.assign(window.ZAYRO_I18N.es = window.ZAYRO_I18N.es || {}, {
 });
 Object.assign(window.ZAYRO_I18N.es = window.ZAYRO_I18N.es || {}, {
   communityLead: "Vota, puntúa y envía ideas. Cada respuesta llega al canal.",
-  metaDescCommunity: "Vota el próximo juego, puntúa los clips, responde la encuesta semanal y envía ideas. Los votos se guardan en tu dispositivo por ahora.",
+  metaDescCommunity: "Vota el próximo juego, puntúa los clips, responde la encuesta semanal y envía ideas. Cada respuesta llega al dueño del canal.",
   voteNote: "Un voto por dispositivo. Los resultados se actualizan con cada voto.",
   bestNote: "Elige el momento que merece el foco. Tu elección llega al canal.",
   weeklyNote: "Una pregunta nueva cada semana. Tu respuesta llega al canal.",
   ideaNote: "Un juego, un reto o una idea de clip. Va directa al canal.",
   commIntro: "Elige el próximo juego o envía una idea para un clip. Cada respuesta llega al canal.",
-  communityLeadShared: "Vota, puntúa y envía ideas. Cada respuesta se guarda para el dueño del canal, no solo en tu dispositivo.",
+  communityLeadShared: "Vota, puntúa y envía ideas. Cada respuesta llega al canal.",
   metaDescCommunityShared: "Vota el próximo juego, puntúa los clips, responde la encuesta semanal y envía ideas. Cada respuesta llega al dueño del canal.",
-  voteNoteShared: "Un voto por persona. Los resultados se actualizan según llegan los votos.",
-  bestNoteShared: "Elige el momento que merece el foco. Tu elección se guarda en este dispositivo; el dueño del canal revisa los totales cada semana.",
-  weeklyNoteShared: "Una pregunta nueva cada semana. Los resultados los recoge el dueño del canal.",
-  ideaNoteShared: "Las ideas van directas al dueño del canal. Sin cuenta.",
-  commIntroShared: "Vota por el mejor clip, propón un juego, puntúa los vídeos y elige el momento de la semana. Todo lo que envías llega a la hoja del propio canal.",
+  voteNoteShared: "Un voto por dispositivo. Los resultados se actualizan con cada voto.",
+  bestNoteShared: "Elige el momento que merece el foco. Tu elección llega al canal.",
+  weeklyNoteShared: "Una pregunta nueva cada semana. Tu respuesta llega al canal.",
+  ideaNoteShared: "Un juego, un reto o una idea de clip. Va directa al canal.",
+  commIntroShared: "Elige el próximo juego o envía una idea para un clip. Cada respuesta llega al canal.",
 });
 Object.assign(window.ZAYRO_I18N.es = window.ZAYRO_I18N.es || {}, {
   heroIndex: "01 / ENERGÍA DE VICE CITY",

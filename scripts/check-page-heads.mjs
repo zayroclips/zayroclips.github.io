@@ -41,5 +41,15 @@ for (const file of readdirSync(root).filter(f => f.endsWith('.html')).sort()) {
     if (got !== plain(en[key])) problems.push(`${file}: ${key} in the h1 reads "${got}" but the English page shows "${en[key]}"`);
   }
 }
+/* Two pages can share one string, and the edge then reads the copy named
+   <key>Shared. Two copies drift apart: one page keeps the old sentence after
+   the other is fixed. One string, one copy. */
+for (const [lang, table] of Object.entries(c.window.ZAYRO_I18N)) {
+  for (const key of Object.keys(table)) {
+    if (!key.endsWith('Shared')) continue;
+    const base = key.slice(0, -6);
+    if (base in table && table[base] !== table[key]) problems.push(`${lang}: ${key} and ${base} say different things`);
+  }
+}
 if (problems.length) { for (const p of problems) console.error('page head: ' + p); process.exit(1); }
 console.log('page heads: markup matches the English text');

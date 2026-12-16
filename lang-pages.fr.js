@@ -216,19 +216,19 @@ Object.assign(window.ZAYRO_I18N.fr = window.ZAYRO_I18N.fr || {}, {
 });
 Object.assign(window.ZAYRO_I18N.fr = window.ZAYRO_I18N.fr || {}, {
   communityLead: "Vote, note et envoie des idées. Chaque réponse arrive à la chaîne.",
-  metaDescCommunity: "Vote pour le prochain jeu, note les clips, réponds au sondage de la semaine et envoie des idées. Les votes restent sur ton appareil pour l'instant.",
+  metaDescCommunity: "Vote pour le prochain jeu, note les clips, réponds au sondage de la semaine et envoie des idées. Chaque réponse arrive au propriétaire de la chaîne.",
   voteNote: "Un vote par appareil. Les résultats se mettent à jour à chaque vote.",
   bestNote: "Choisis le moment qui mérite la lumière. Ton choix arrive à la chaîne.",
   weeklyNote: "Une nouvelle question chaque semaine. Ta réponse arrive à la chaîne.",
   ideaNote: "Un jeu, un défi ou une idée de clip. Envoyé direct à la chaîne.",
   commIntro: "Choisis le prochain jeu ou envoie une idée de clip. Chaque réponse arrive à la chaîne.",
-  communityLeadShared: "Vote, note et envoie des idées. Chaque réponse est enregistrée pour le propriétaire de la chaîne, pas seulement sur ton appareil.",
+  communityLeadShared: "Vote, note et envoie des idées. Chaque réponse arrive à la chaîne.",
   metaDescCommunityShared: "Vote pour le prochain jeu, note les clips, réponds au sondage de la semaine et envoie des idées. Chaque réponse arrive au propriétaire de la chaîne.",
-  voteNoteShared: "Un vote par personne. Les résultats se mettent à jour au fil des votes.",
-  bestNoteShared: "Choisis le moment qui mérite la lumière. Ton choix reste sur cet appareil ; le propriétaire de la chaîne lit les totaux chaque semaine.",
-  weeklyNoteShared: "Une nouvelle question chaque semaine. Les résultats sont collectés par le propriétaire de la chaîne.",
-  ideaNoteShared: "Les idées vont droit au propriétaire de la chaîne. Aucun compte nécessaire.",
-  commIntroShared: "Vote pour le meilleur clip, propose un jeu, note les vidéos et choisis le moment de la semaine. Tout ce que tu envoies arrive dans la feuille de la chaîne.",
+  voteNoteShared: "Un vote par appareil. Les résultats se mettent à jour à chaque vote.",
+  bestNoteShared: "Choisis le moment qui mérite la lumière. Ton choix arrive à la chaîne.",
+  weeklyNoteShared: "Une nouvelle question chaque semaine. Ta réponse arrive à la chaîne.",
+  ideaNoteShared: "Un jeu, un défi ou une idée de clip. Envoyé direct à la chaîne.",
+  commIntroShared: "Choisis le prochain jeu ou envoie une idée de clip. Chaque réponse arrive à la chaîne.",
 });
 Object.assign(window.ZAYRO_I18N.fr = window.ZAYRO_I18N.fr || {}, {
   heroIndex: "01 / ÉNERGIE VICE CITY",

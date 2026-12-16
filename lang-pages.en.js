@@ -173,19 +173,19 @@ Object.assign(window.ZAYRO_I18N.en = window.ZAYRO_I18N.en || {}, {
 });
 Object.assign(window.ZAYRO_I18N.en = window.ZAYRO_I18N.en || {}, {
   communityLead: "Vote, rate and send ideas. Every answer goes to the channel owner.",
-  metaDescCommunity: "Vote on the next game, rate the clips, answer the weekly poll and send ideas. Votes stay on your device for now.",
+  metaDescCommunity: "Vote on the next game, rate the clips, answer the weekly poll and send ideas. Every answer reaches the channel owner.",
   voteNote: "One vote per device. The results update as votes come in.",
   bestNote: "Pick the moment that deserves the spotlight. Your pick goes to the channel owner.",
   weeklyNote: "A new question every week. Your answer goes to the channel owner.",
   ideaNote: "A game, a challenge or a clip idea. Sent straight to the channel owner.",
   commIntro: "Choose the next game or send an idea for a future clip. Every answer goes to the channel owner.",
-  communityLeadShared: "Vote, rate and send ideas. Every answer is saved for the channel owner, not just on your device.",
+  communityLeadShared: "Vote, rate and send ideas. Every answer goes to the channel owner.",
   metaDescCommunityShared: "Vote on the next game, rate the clips, answer the weekly poll and send ideas. Every answer reaches the channel owner.",
-  voteNoteShared: "One vote per person. Results update as votes come in.",
-  bestNoteShared: "Pick the moment that deserves the spotlight. Your pick is saved on this device; the channel owner reads the totals weekly.",
-  weeklyNoteShared: "A new question every week. Results are collected by the channel owner.",
-  ideaNoteShared: "Ideas go straight to the channel owner. No account needed.",
-  commIntroShared: "Vote for the best clip, suggest a game, rate the videos and pick the moment of the week. Everything you send lands in the channel's own sheet.",
+  voteNoteShared: "One vote per device. The results update as votes come in.",
+  bestNoteShared: "Pick the moment that deserves the spotlight. Your pick goes to the channel owner.",
+  weeklyNoteShared: "A new question every week. Your answer goes to the channel owner.",
+  ideaNoteShared: "A game, a challenge or a clip idea. Sent straight to the channel owner.",
+  commIntroShared: "Choose the next game or send an idea for a future clip. Every answer goes to the channel owner.",
 });
 Object.assign(window.ZAYRO_I18N.en = window.ZAYRO_I18N.en || {}, {
   heroIndex: "01 / VICE CITY ENERGY",

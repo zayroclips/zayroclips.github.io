@@ -216,19 +216,19 @@ Object.assign(window.ZAYRO_I18N.de = window.ZAYRO_I18N.de || {}, {
 });
 Object.assign(window.ZAYRO_I18N.de = window.ZAYRO_I18N.de || {}, {
   communityLead: "Abstimmen, bewerten, Ideen schicken. Jede Antwort geht an den Kanal.",
-  metaDescCommunity: "Stimm über das nächste Spiel ab, bewerte die Clips, beantworte die Wochenumfrage und schick Ideen. Stimmen bleiben vorerst auf deinem Gerät.",
+  metaDescCommunity: "Stimm über das nächste Spiel ab, bewerte die Clips, beantworte die Wochenumfrage und schick Ideen. Jede Antwort erreicht den Kanalinhaber.",
   voteNote: "Eine Stimme pro Gerät. Die Ergebnisse wachsen mit jeder Stimme.",
   bestNote: "Wähle den Moment, der ins Rampenlicht gehört. Deine Wahl geht an den Kanal.",
   weeklyNote: "Jede Woche eine neue Frage. Deine Antwort geht an den Kanal.",
   ideaNote: "Ein Spiel, eine Challenge oder eine Clip-Idee. Geht direkt an den Kanal.",
   commIntro: "Stimm fürs nächste Spiel oder schick eine Idee für einen Clip. Jede Antwort geht an den Kanal.",
-  communityLeadShared: "Abstimmen, bewerten, Ideen schicken. Jede Antwort wird für den Kanalinhaber gespeichert, nicht nur auf deinem Gerät.",
+  communityLeadShared: "Abstimmen, bewerten, Ideen schicken. Jede Antwort geht an den Kanal.",
   metaDescCommunityShared: "Stimm über das nächste Spiel ab, bewerte die Clips, beantworte die Wochenumfrage und schick Ideen. Jede Antwort erreicht den Kanalinhaber.",
-  voteNoteShared: "Eine Stimme pro Person. Die Ergebnisse aktualisieren sich mit jeder Stimme.",
-  bestNoteShared: "Wähle den Moment, der ins Rampenlicht gehört. Deine Wahl wird auf diesem Gerät gespeichert; der Kanalinhaber sieht die Summen wöchentlich.",
-  weeklyNoteShared: "Jede Woche eine neue Frage. Die Ergebnisse sammelt der Kanalinhaber.",
-  ideaNoteShared: "Ideen gehen direkt an den Kanalinhaber. Kein Konto nötig.",
-  commIntroShared: "Stimm für den besten Clip ab, schlag ein Spiel vor, bewerte die Videos und wähl den Moment der Woche. Alles landet in der eigenen Tabelle des Kanals.",
+  voteNoteShared: "Eine Stimme pro Gerät. Die Ergebnisse wachsen mit jeder Stimme.",
+  bestNoteShared: "Wähle den Moment, der ins Rampenlicht gehört. Deine Wahl geht an den Kanal.",
+  weeklyNoteShared: "Jede Woche eine neue Frage. Deine Antwort geht an den Kanal.",
+  ideaNoteShared: "Ein Spiel, eine Challenge oder eine Clip-Idee. Geht direkt an den Kanal.",
+  commIntroShared: "Stimm fürs nächste Spiel oder schick eine Idee für einen Clip. Jede Antwort geht an den Kanal.",
 });
 Object.assign(window.ZAYRO_I18N.de = window.ZAYRO_I18N.de || {}, {
   heroIndex: "01 / VICE-CITY-ENERGIE",

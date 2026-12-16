@@ -217,19 +217,19 @@ Object.assign(window.ZAYRO_I18N.id = window.ZAYRO_I18N.id || {}, {
 });
 Object.assign(window.ZAYRO_I18N.id = window.ZAYRO_I18N.id || {}, {
   communityLead: "Pilih, nilai, dan kirim ide. Setiap jawaban sampai ke channel.",
-  metaDescCommunity: "Pilih game berikutnya, nilai klipnya, jawab polling mingguan, dan kirim ide. Suara disimpan di perangkatmu untuk sekarang.",
+  metaDescCommunity: "Pilih game berikutnya, nilai klipnya, jawab polling mingguan, dan kirim ide. Setiap jawaban sampai ke pemilik kanal.",
   voteNote: "Satu suara per perangkat. Hasilnya diperbarui tiap ada suara.",
   bestNote: "Pilih momen yang layak jadi sorotan. Pilihanmu sampai ke channel.",
   weeklyNote: "Pertanyaan baru tiap minggu. Jawabanmu sampai ke channel.",
   ideaNote: "Game, tantangan, atau ide klip. Langsung dikirim ke channel.",
   commIntro: "Pilih game berikutnya atau kirim ide klip. Setiap jawaban sampai ke channel.",
-  communityLeadShared: "Pilih, nilai, dan kirim ide. Setiap jawaban disimpan untuk pemilik kanal, bukan cuma di perangkatmu.",
+  communityLeadShared: "Pilih, nilai, dan kirim ide. Setiap jawaban sampai ke channel.",
   metaDescCommunityShared: "Pilih game berikutnya, nilai klipnya, jawab polling mingguan, dan kirim ide. Setiap jawaban sampai ke pemilik kanal.",
-  voteNoteShared: "Satu suara per orang. Hasil diperbarui saat suara masuk.",
-  bestNoteShared: "Pilih momen yang layak jadi sorotan. Pilihanmu disimpan di perangkat ini; pemilik kanal melihat totalnya tiap minggu.",
-  weeklyNoteShared: "Pertanyaan baru tiap minggu. Hasilnya dikumpulkan pemilik kanal.",
-  ideaNoteShared: "Ide langsung ke pemilik kanal. Tanpa akun.",
-  commIntroShared: "Pilih klip terbaik, usulkan game, nilai videonya, dan pilih momen minggu ini. Semua yang kamu kirim masuk ke spreadsheet milik kanal.",
+  voteNoteShared: "Satu suara per perangkat. Hasilnya diperbarui tiap ada suara.",
+  bestNoteShared: "Pilih momen yang layak jadi sorotan. Pilihanmu sampai ke channel.",
+  weeklyNoteShared: "Pertanyaan baru tiap minggu. Jawabanmu sampai ke channel.",
+  ideaNoteShared: "Game, tantangan, atau ide klip. Langsung dikirim ke channel.",
+  commIntroShared: "Pilih game berikutnya atau kirim ide klip. Setiap jawaban sampai ke channel.",
 });
 Object.assign(window.ZAYRO_I18N.id = window.ZAYRO_I18N.id || {}, {
   heroIndex: "01 / ENERGI VICE CITY",
