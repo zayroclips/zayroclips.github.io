@@ -102,9 +102,9 @@ const nextDepts = depts.filter((d) => usedDepts.has(d.id)).map((d) => {
 });
 
 /* ---------- الناس: من الملف، مع الحفاظ على الحقول الزيادة من البذرة ---------- */
-const RENAME = { 'فادي': 'وكيل الرفع', 'ايلينا': 'نور', 'المالك': 'المالك' };   /* المالك بقى «المالك» في البيانات — الـid بيفضل p-owner */
+const RENAME = { 'فادي': 'وكيل الرفع', 'ايلينا': 'نور' };
 /* ids ثابتة للأسماء اللي خريطة المهام بتنادي عليها — لو اتغيّرت اللوحة هتقول «مش معروف» */
-const IDMAP = { 'شاكر': 'p-shaker', 'سامح ٦': 'p-sameh6', 'فادي': 'p-uploader', 'نور': 'p-nour', 'ايلينا': 'p-nour', 'رامي': 'p-rami', 'هالة': 'p-hala', 'أولجا': 'p-olga', 'سعد': 'p-saad' };   /* الاسم القديم في البذرة — الـid بيفضل زي ما هو */
+const IDMAP = { 'شاكر': 'p-shaker', 'سامح ٦': 'p-sameh6', 'فادي': 'p-uploader', 'نور': 'p-nour', 'ايلينا': 'p-nour', 'رامي': 'p-rami', 'هالة': 'p-hala', 'أولجا': 'p-olga', 'سعد': 'p-saad', 'المالك': 'p-owner' };   /* الاسم القديم في البذرة — الـid بيفضل زي ما هو */
 const byName = new Map(oldPeople.map((p) => [p.name, p]));
 Object.entries(RENAME).forEach(([now2, was]) => { const o = byName.get(was); if (o) byName.set(now2, o); });
 const slug = (name) => 'p-' + crypto.createHash('sha1').update(String(name)).digest('hex').slice(0, 6);
