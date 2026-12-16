@@ -1,0 +1,51 @@
+name: Office export
+
+# يبني ملفات المكتب المشفّرة (.enc) من مصادرها في الريبو نفسها.
+# المصادر: data/reports_src.json (تقارير) · data/todos_export.json (قائمة المهام)
+#         · data/office-task-map.json (القسم والمسؤول لكل مهمة على اللوحة)
+# مفيش مصدر جوه ساندبوكس وكيل، ومفيش ملف بيتكتب بإيد.
+#
+# مهم: الـworkflow ده بيكوميت على main، و`sync-youtube` بيكوميت على نفس الفرع.
+# الاتنين على نفس الـconcurrency group (office-write) وبيعملوا pull --rebase قبل
+# الـpush، عشان ما يتخانقوش لو اشتغلوا في نفس اللحظة.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: office-write
+  cancel-in-progress: false
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Rebuild the encrypted office data
+        env:
+          OFFICE_PASS: ${{ secrets.OFFICE_PASS }}
+        run: |
+          if [ -z "$OFFICE_PASS" ]; then
+            echo "::error::السر OFFICE_PASS مش مضاف على الريبو (Settings → Secrets → Actions)"
+            exit 1
+          fi
+          node scripts/office-export.mjs --board --reports data/reports_src.json
+          node scripts/office-export.mjs --check
+      - name: Commit the rebuilt files
+        run: |
+          git config user.name 'office-export[bot]'
+          git config user.email 'office-export@users.noreply.github.com'
+          git add office/reports.enc office/tasks-live.enc office/office-db.enc office/live.enc
+          if git diff --cached --quiet; then
+            echo "مفيش تغيير في بيانات المكتب — مش هكوميت."
+            exit 0
+          fi
+          git commit -m "chore: rebuild office data from the repo sources"
+          git pull --rebase --autostash origin main
+          git push
