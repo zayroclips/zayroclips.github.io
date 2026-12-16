@@ -390,6 +390,20 @@
    "dept": "publish",
    "owner": "p-youssef",
    "project": "site"
+  },
+  {
+   "id": "xt-sec-review",
+   "title": "مراجعة أمنية: توكنات البوت وصلاحيات الحسابات ومين عنده وصول لإيه",
+   "dept": "it",
+   "owner": "p-tarek",
+   "project": "site"
+  },
+  {
+   "id": "xt-shorts-desc",
+   "title": "ترجمة وصف الشورتس عربي/إنجليزي — الإنجليزي الأول والعربي بعده",
+   "dept": "language",
+   "owner": "p-nour",
+   "project": "zayro"
   }
  ],
  "_exclude": [
@@ -397,6 +411,8 @@
   "Permanent legal researcher in the Speedy team",
   "باحث قانوني دائم في فريق الشاعر",
   "مراجع شامل يراجع فريق الشاعر يوميًا",
-  "مستقل — خطة وحساب وأول 10 عروض"
+  "مستقل — خطة وحساب وأول 10 عروض",
+  "Permanent legal researcher in the Youssef team",
+  "Permanent legal researcher in the publishing team (YouTube/TikTok)"
  ]
 }
