@@ -92,7 +92,10 @@ html[data-theme="light"] .library-tools select{background:#fff;color:#3a3346}
 
 /* ---------- games ---------- */
 .game-library{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:10px}
-.game-library .game-card{height:250px;position:relative}
+.game-library .game-card{height:250px;position:relative;text-align:start}
+/* The world's label runs from the start of the line and the count badge sits
+   at the end of it; the card pinned both to the left, so in Arabic the label
+   landed on top of the badge. */
 .game-count{position:absolute;top:18px;right:20px;font-size:9px;font-weight:900;letter-spacing:1.4px;color:#fff;background:#09090da8;padding:5px 9px;border:1px solid #ffffff33}
 .game-card.ai:before{background:linear-gradient(135deg,#0b3a37,#0f8f7f 55%,#8affc1)}
 .game-card.minecraft:before{background:linear-gradient(135deg,#1d3318,#4c9a3f 55%,#ffd166)}
