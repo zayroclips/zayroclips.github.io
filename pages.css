@@ -78,9 +78,10 @@ body[data-page="videos"] .page-title em{display:block}
    rest of the phrase instead of stranding it. */
 body[data-page="games"] .page-title{text-wrap:balance}
 /* The pink half is one phrase: it may start a new line, but it should not begin
-   with a lone word at the end of the white line (English "MINECRAFT AI"). Keeping
-   it as one box moves the whole phrase down together. */
-body[data-page="games"] .page-title em{display:inline-block}
+   with a lone word at the end of the white line (English read "MINECRAFT AI").
+   As one box the whole phrase moves down together. English only: Italian, Hindi
+   and Japanese would each gain a line from the same rule. */
+html[lang="en"] body[data-page="games"] .page-title em{display:inline-block}
 .page-title em{color:var(--pink);text-shadow:3px 3px 0 #51213f}
 .page-lead{max-width:62ch;color:var(--muted);font-size:15px;line-height:1.85;margin:0}
 .muted-line{color:var(--muted);font-size:14px;line-height:1.8;max-width:36ch;margin:18px 0 0}
