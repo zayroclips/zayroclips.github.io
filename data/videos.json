@@ -1,14 +1,26 @@
 {
- "updatedAt": "2026-12-16T18:57:39.348Z",
+ "updatedAt": "2026-12-17T01:14:34.913Z",
  "source": "youtube-rss+public-status",
  "channelId": "UCbkBJHqhKCcBPc6uUTTG1fA",
  "channel": {
   "subscribers": 6,
   "views": 12540,
-  "videos": 53
+  "videos": 54
  },
- "statsUpdatedAt": "2026-12-16T18:57:39.347Z",
+ "statsUpdatedAt": "2026-12-17T01:14:34.912Z",
  "videos": [
+  {
+   "videoId": "TUQJHQBOSME",
+   "title": "FORTNITE GUIDE #19 | How to Play With Your Squad Like a Pro | FORTNITE",
+   "game": "Fortnite",
+   "publishedAt": "2026-12-16T21:00:01Z",
+   "thumbnail": "https://i.ytimg.com/vi/TUQJHQBOSME/maxresdefault.jpg",
+   "type": "SHORTS",
+   "views": 84,
+   "duration": "PT28S",
+   "posterOk": true,
+   "thumbOk": true
+  },
   {
    "videoId": "fj03DH2exeA",
    "title": "How to Survive Your First Night in Minecraft (6 Steps Before Sunrise)",
@@ -64,7 +76,7 @@
    "publishedAt": "2026-12-14T16:00:06Z",
    "thumbnail": "https://i.ytimg.com/vi/zeNep7R-z50/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 409,
+   "views": 410,
    "duration": "PT27S",
    "posterOk": true,
    "thumbOk": true
@@ -88,7 +100,7 @@
    "publishedAt": "2026-12-14T09:00:05Z",
    "thumbnail": "https://i.ytimg.com/vi/Lkdtm9GtOds/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 169,
+   "views": 170,
    "duration": "PT31S",
    "posterOk": true,
    "thumbOk": true
@@ -135,7 +147,7 @@
    "publishedAt": "2026-12-13T18:00:16Z",
    "thumbnail": "https://i.ytimg.com/vi/Wa28JJ7CtRM/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 756,
+   "views": 758,
    "duration": "PT29S",
    "posterOk": true,
    "thumbOk": true
@@ -148,9 +160,7 @@
    "thumbnail": "https://i.ytimg.com/vi/LLuscZ74QhU/maxresdefault.jpg",
    "type": "SHORTS",
    "views": 194,
-   "duration": "PT27S",
-   "posterOk": true,
-   "thumbOk": true
+   "duration": "PT27S"
   },
   {
    "videoId": "GEQhoaEnhdI",
@@ -189,7 +199,7 @@
    "publishedAt": "2026-12-12T20:00:20Z",
    "thumbnail": "https://i.ytimg.com/vi/GDFkQ9fdfcE/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 323,
+   "views": 324,
    "duration": "PT33S"
   },
   {
