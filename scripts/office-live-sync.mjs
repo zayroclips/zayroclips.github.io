@@ -12,24 +12,31 @@
 */
 import fs from 'fs';
 import crypto from 'crypto';
+import { unz, gz } from './office-src-codec.mjs';
 
 const PASS_FILE = process.env.OFFICE_PASS_FILE || '/home/sandbox/.vault/zayroclips-github-io-office-72c7a4/password';
 const pw = process.env.OFFICE_PASS || fs.readFileSync(PASS_FILE, 'utf8').trim();
 const dry = process.argv.includes('--dry');
 
+/* ملفات المكتب المشفّرة نوعين: اللي جواه salt/iter (زي src.enc) واللي بياخد مفتاح الـouter (زي live.enc). */
+const _shell = fs.readFileSync('office/index.html', 'utf8');
+const _outerKey = crypto.pbkdf2Sync(pw, Buffer.from(/SALT=B\("([^"]+)"\)/.exec(_shell)[1], 'base64'), Number(/ITER=(\d+)/.exec(_shell)[1]), 32, 'sha256');
+const keyOf = (env) => (env.salt && env.iter) ? crypto.pbkdf2Sync(pw, Buffer.from(env.salt, 'base64'), env.iter, 32, 'sha256') : _outerKey;
+
 function dec(file) {
   const env = JSON.parse(fs.readFileSync(file, 'utf8'));
-  const k = crypto.pbkdf2Sync(pw, Buffer.from(env.salt, 'base64'), env.iter, 32, 'sha256');
+  const k = keyOf(env);
   const ct = Buffer.from(env.ct, 'base64');
   const d = crypto.createDecipheriv('aes-256-gcm', k, Buffer.from(env.iv, 'base64'));
   d.setAuthTag(ct.subarray(ct.length - 16));
-  return { env, json: JSON.parse(Buffer.concat([d.update(ct.subarray(0, ct.length - 16)), d.final()]).toString('utf8')) };
+  return { env, json: JSON.parse(unz(Buffer.concat([d.update(ct.subarray(0, ct.length - 16)), d.final()]))) };
 }
 function enc(file, env, json) {
   const iv = crypto.randomBytes(12);
-  const k = crypto.pbkdf2Sync(pw, Buffer.from(env.salt, 'base64'), env.iter, 32, 'sha256');
+  const k = keyOf(env);
   const c = crypto.createCipheriv('aes-256-gcm', k, iv);
-  const ct = Buffer.concat([c.update(Buffer.from(JSON.stringify(json), 'utf8')), c.final(), c.getAuthTag()]);
+  const body = /src\.enc$/.test(file) ? gz(json) : Buffer.from(JSON.stringify(json), 'utf8');
+  const ct = Buffer.concat([c.update(body), c.final(), c.getAuthTag()]);
   fs.writeFileSync(file, JSON.stringify({ v: env.v, iter: env.iter, salt: env.salt, iv: iv.toString('base64'), ct: ct.toString('base64') }));
 }
 

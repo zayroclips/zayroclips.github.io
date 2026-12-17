@@ -13,6 +13,8 @@
 */
 import fs from 'node:fs';
 import crypto from 'node:crypto';
+import zlib from 'node:zlib';
+import { unz } from './office-src-codec.mjs';
 
 const PASS_FILE = process.env.OFFICE_PASS_FILE || '/home/sandbox/.vault/zayroclips-github-io-office-72c7a4/password';
 const pw = process.env.OFFICE_PASS || fs.readFileSync(PASS_FILE, 'utf8').trim();
@@ -32,12 +34,13 @@ function decEnv(file) {
   const d = crypto.createDecipheriv('aes-256-gcm', keyFor(env), Buffer.from(env.iv, 'base64'));
   const ct = Buffer.from(env.ct, 'base64');
   d.setAuthTag(ct.subarray(ct.length - 16));
-  return { env, text: Buffer.concat([d.update(ct.subarray(0, ct.length - 16)), d.final()]).toString('utf8') };
+  return { env, text: unz(Buffer.concat([d.update(ct.subarray(0, ct.length - 16)), d.final()])) };
 }
 function encEnv(file, env, text) {
   const iv = crypto.randomBytes(12);
   const c = crypto.createCipheriv('aes-256-gcm', keyFor(env), iv);
-  const ct = Buffer.concat([c.update(Buffer.from(text, 'utf8')), c.final(), c.getAuthTag()]);
+  const body = /src\.enc$/.test(file) ? zlib.gzipSync(Buffer.from(text, 'utf8'), { level: 9 }) : Buffer.from(text, 'utf8');
+  const ct = Buffer.concat([c.update(body), c.final(), c.getAuthTag()]);
   fs.writeFileSync(file + '.tmp', JSON.stringify({ ...env, iv: iv.toString('base64'), ct: ct.toString('base64') }));
   fs.renameSync(file + '.tmp', file);
 }
