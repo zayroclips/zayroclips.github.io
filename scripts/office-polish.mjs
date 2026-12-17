@@ -9,7 +9,7 @@ import fs from 'node:fs';
 import crypto from 'node:crypto';
 import { unz, gz } from './office-src-codec.mjs';
 
-const pw = fs.readFileSync(process.env.OFFICE_PASS_FILE || '/home/sandbox/.vault/zayroclips-github-io-office-72c7a4/password', 'utf8').trim();
+const pw = fs.readFileSync(process.env.OFFICE_PASS_FILE || ((process.env.HOME || '/root') + '/.vault/zayroclips-github-io-office-72c7a4/password'), 'utf8').trim();
 const dry = process.argv.includes('--dry');
 
 const shell = fs.readFileSync('office/index.html', 'utf8');

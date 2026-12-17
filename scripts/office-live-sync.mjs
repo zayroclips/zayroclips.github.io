@@ -14,7 +14,7 @@ import fs from 'fs';
 import crypto from 'crypto';
 import { unz, gz } from './office-src-codec.mjs';
 
-const PASS_FILE = process.env.OFFICE_PASS_FILE || '/home/sandbox/.vault/zayroclips-github-io-office-72c7a4/password';
+const PASS_FILE = process.env.OFFICE_PASS_FILE || ((process.env.HOME || '/root') + '/.vault/zayroclips-github-io-office-72c7a4/password');
 const pw = process.env.OFFICE_PASS || fs.readFileSync(PASS_FILE, 'utf8').trim();
 const dry = process.argv.includes('--dry');
 

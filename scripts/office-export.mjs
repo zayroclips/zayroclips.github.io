@@ -25,7 +25,7 @@ import fs from 'node:fs';
 import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 
-const PASS_FILE = process.env.OFFICE_PASS_FILE || '/home/sandbox/.vault/zayroclips-github-io-office-72c7a4/password';
+const PASS_FILE = process.env.OFFICE_PASS_FILE || ((process.env.HOME || '/root') + '/.vault/zayroclips-github-io-office-72c7a4/password');
 let _pw = null;
 function pass() { if (_pw === null) _pw = (process.env.OFFICE_PASS || fs.readFileSync(PASS_FILE, 'utf8')).trim(); return _pw; }
 

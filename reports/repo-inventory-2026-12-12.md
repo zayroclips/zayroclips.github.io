@@ -42,9 +42,8 @@
 | `functions/` | 1 | Cloudflare function | سليم |
 
 ## 4) ملاحظة أمنية
-`scripts/office-live-sync.mjs` و`scripts/office-reports.mjs` فيهم مسار ملف الباسورد كقيمة افتراضية:
-`/home/sandbox/.vault/zayroclips-github-io-office-72c7a4/password`
-مفيش كلمة سر متسجلة (فحصت)، بس المسار بيخص بيئة واحدة. الأفضل `OFFICE_PASS` من البيئة بس، والمسار يبقى اختياري.
+سكربتات `scripts/office-*.mjs` كانوا بياخدوا مسار ملف الباسورد كقيمة افتراضية بمسار بيئة داخلية. اتشال خلاص (١٧ ديسمبر): الباسورد بيتقرا من `OFFICE_PASS_FILE` من البيئة، ولو مش موجود بيرجع لمسار تحت `$HOME` من غير أي مسار بيئة مكتوب.
+مفيش كلمة سر متسجلة في الريبو (فحصت).
 
 ## 5) المقترح النهائي
 1. `rules.html` و`cairo-taxi-game.html` يتحولوا stubs تحويل (مش صفحات كاملة).
