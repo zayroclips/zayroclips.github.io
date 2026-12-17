@@ -53,6 +53,11 @@ function decrypt(file) {
   return Buffer.concat([d.update(ct.subarray(0, ct.length - 16)), d.final()]);
 }
 function encryptTo(file, payload) {
+  /* لو المحتوى هو هو، منكتبش: كل كتابة بتولّد blob جديد في تاريخ الريبو بحجم ميجا،
+     والفرق الوحيد كان الـiv. المقارنة على النص المفكوك مش على البايتات. */
+  try {
+    if (decrypt(file).toString('utf8') === JSON.stringify(payload)) { console.log('من غير تغيير: ' + file); return; }
+  } catch (e) { /* ملف جديد أو مفتاح مختلف — نكتب عادي */ }
   const iv = crypto.randomBytes(12);
   const c = crypto.createCipheriv('aes-256-gcm', outerKeyOf(), iv);
   const ct = Buffer.concat([c.update(Buffer.from(JSON.stringify(payload), 'utf8')), c.final(), c.getAuthTag()]);

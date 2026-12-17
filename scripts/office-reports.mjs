@@ -38,11 +38,22 @@ try {
   delete src.team; delete src.socials; delete src.team_updated_at;
 }
 
-src.updated_at = new Date().toISOString();
 const env = JSON.parse(fs.readFileSync('office/reports.enc', 'utf8'));
+const rk = crypto.pbkdf2Sync(pw, Buffer.from(env.salt, 'base64'), env.iter, 32, 'sha256');
+/* لو المحتوى هو هو، منكتبش: كل كتابة بتعمل blob جديد في تاريخ الريبو بحجم ميجا. */
+let prev = null;
+try {
+  const d = crypto.createDecipheriv('aes-256-gcm', rk, Buffer.from(env.iv, 'base64'));
+  const b = Buffer.from(env.ct, 'base64'); d.setAuthTag(b.subarray(b.length - 16));
+  prev = JSON.parse(Buffer.concat([d.update(b.subarray(0, b.length - 16)), d.final()]).toString('utf8'));
+} catch (e) { prev = null; }
+src.updated_at = new Date().toISOString();
+if (prev) {
+  const a = { ...prev }, bb = { ...src }; delete a.updated_at; delete bb.updated_at;
+  if (JSON.stringify(a) === JSON.stringify(bb)) { console.log(JSON.stringify({ ok: true, unchanged: true, file: 'office/reports.enc' }, null, 1)); process.exit(0); }
+}
 const iv = crypto.randomBytes(12);
-const k = crypto.pbkdf2Sync(pw, Buffer.from(env.salt, 'base64'), env.iter, 32, 'sha256');
-const c = crypto.createCipheriv('aes-256-gcm', k, iv);
+const c = crypto.createCipheriv('aes-256-gcm', rk, iv);
 const ct = Buffer.concat([c.update(Buffer.from(JSON.stringify(src), 'utf8')), c.final(), c.getAuthTag()]);
 fs.writeFileSync('office/reports.enc', JSON.stringify({ v: env.v, iter: env.iter, salt: env.salt, iv: iv.toString('base64'), ct: ct.toString('base64') }));
 console.log(JSON.stringify({ ok: true, from: srcPath, daily: (src.daily || []).length, weekly: (src.weekly || []).length, interactive: (src.interactive || []).length, broken: (src.broken || []).length, bytes: fs.statSync('office/reports.enc').size }, null, 1));
