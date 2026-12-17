@@ -4,7 +4,7 @@
      can never be pinned to an old copy of app.js or config.js;
    - images are cache-first (they never change under the same name);
    - the cache name carries a version, and activation deletes every other cache. */
-const VERSION = "2026-12-17-v141-202612171130";
+const VERSION = "2026-12-17-v142-202612171150";
 const CACHE = "zayro-clips-" + VERSION;
 const CORE = [
   "./", "./index.html", "./videos.html", "./playlists.html", "./games.html", "./blog.html",
