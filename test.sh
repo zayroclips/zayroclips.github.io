@@ -12,4 +12,8 @@ node scripts/build-page-languages.mjs --check || exit 1
 # The English visitor reads the markup itself, so the heads baked into it
 # have to carry the same words the page shows after the scripts run.
 node scripts/check-page-heads.mjs || exit 1
+# A cache stamp that walks backwards hands out a ?v= link that can open an older
+# cached copy, so the build fails if it is not newer than the committed one.
+node scripts/check-stamp.mjs || exit 1
+
 exec node scripts/test-run.mjs
