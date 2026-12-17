@@ -4,6 +4,7 @@
    paint matches the published feed instead of showing last week's numbers.
    Run from the repo root with OFFICE_PASS set. */
 import fs from 'fs'; import crypto from 'crypto';
+import { unz, gz } from './office-src-codec.mjs';
 const pw = process.env.OFFICE_PASS;
 if (!pw) { console.error('OFFICE_PASS is required'); process.exit(1); }
 const html = fs.readFileSync('office/index.html','utf8');
@@ -20,7 +21,7 @@ const env = JSON.parse(fs.readFileSync('office/src.enc','utf8'));
 const sk = crypto.pbkdf2Sync(pw,Buffer.from(env.salt,'base64'),env.iter,32,'sha256');
 const sd = crypto.createDecipheriv('aes-256-gcm',sk,Buffer.from(env.iv,'base64'));
 const sct = Buffer.from(env.ct,'base64'); sd.setAuthTag(sct.subarray(sct.length-16));
-const B = JSON.parse(Buffer.concat([sd.update(sct.subarray(0,sct.length-16)),sd.final()]).toString('utf8'));
+const B = JSON.parse(unz(Buffer.concat([sd.update(sct.subarray(0,sct.length-16)),sd.final()])));
 
 let dj = B['data.js'];
 function replaceBlock(src, key, value) {
@@ -59,6 +60,6 @@ console.log('inner seed synced');
 
 const iv3 = crypto.randomBytes(12);
 const sc2 = crypto.createCipheriv('aes-256-gcm', k, iv3);
-const sct2 = Buffer.concat([sc2.update(Buffer.from(JSON.stringify(B),'utf8')),sc2.final(),sc2.getAuthTag()]);
+const sct2 = Buffer.concat([sc2.update(gz(B)),sc2.final(),sc2.getAuthTag()]);
 fs.writeFileSync('office/src.enc', JSON.stringify({v:env.v,iter:env.iter,salt:env.salt,iv:iv3.toString('base64'),ct:sct2.toString('base64')}));
 console.log('data.js synced: tasks', db.tasks.length, '| depts', db.departments.length, '| people', db.people.length);

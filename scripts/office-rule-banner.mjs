@@ -1,4 +1,5 @@
 import fs from 'fs'; import crypto from 'crypto';
+import { unz, gz } from './office-src-codec.mjs';
 const pw = process.env.OFFICE_PASS;
 if (!pw) { console.error('OFFICE_PASS is required (office passcode)'); process.exit(1); }
 const h0 = fs.readFileSync('office/index.html','utf8');
@@ -40,11 +41,11 @@ const env = JSON.parse(fs.readFileSync('office/src.enc','utf8'));
 const sk = crypto.pbkdf2Sync(pw,Buffer.from(env.salt,'base64'),env.iter,32,'sha256');
 const sd = crypto.createDecipheriv('aes-256-gcm',sk,Buffer.from(env.iv,'base64'));
 const sct = Buffer.from(env.ct,'base64'); sd.setAuthTag(sct.subarray(sct.length-16));
-const B = JSON.parse(Buffer.concat([sd.update(sct.subarray(0,sct.length-16)),sd.final()]).toString('utf8'));
+const B = JSON.parse(unz(Buffer.concat([sd.update(sct.subarray(0,sct.length-16)),sd.final()])));
 B['index.html'] = inner;
 const iv3 = crypto.randomBytes(12);
 const sc2 = crypto.createCipheriv('aes-256-gcm', crypto.pbkdf2Sync(pw,Buffer.from(env.salt,'base64'),env.iter,32,'sha256'), iv3);
-const sct2 = Buffer.concat([sc2.update(Buffer.from(JSON.stringify(B),'utf8')),sc2.final(),sc2.getAuthTag()]);
+const sct2 = Buffer.concat([sc2.update(gz(B)),sc2.final(),sc2.getAuthTag()]);
 fs.writeFileSync('office/src.enc', JSON.stringify({v:env.v,iter:env.iter,salt:env.salt,iv:iv3.toString('base64'),ct:sct2.toString('base64')}));
 let sw = fs.readFileSync('sw.js','utf8');
 sw = sw.replace(/const VERSION = "[^"]+"/, 'const VERSION = "2026-12-12-v64-1"');

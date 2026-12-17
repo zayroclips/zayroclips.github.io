@@ -11,6 +11,7 @@
 import fs from 'node:fs';
 import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
+import { unz, gz } from './office-src-codec.mjs';
 
 const PASS_FILE = process.env.OFFICE_PASS_FILE || '/home/sandbox/.vault/zayroclips-github-io-office-72c7a4/password';
 const pw = process.env.OFFICE_PASS || fs.readFileSync(PASS_FILE, 'utf8').trim();
@@ -110,10 +111,10 @@ const sk = crypto.pbkdf2Sync(pw, Buffer.from(env.salt,'base64'), env.iter, 32, '
 const sd = crypto.createDecipheriv('aes-256-gcm', sk, Buffer.from(env.iv,'base64'));
 const sct = Buffer.from(env.ct,'base64');
 sd.setAuthTag(sct.subarray(sct.length-16));
-const B = JSON.parse(Buffer.concat([sd.update(sct.subarray(0,sct.length-16)), sd.final()]).toString('utf8'));
+const B = JSON.parse(unz(Buffer.concat([sd.update(sct.subarray(0,sct.length-16)), sd.final()])));
 B['index.html'] = inner;
 const iv3 = crypto.randomBytes(12);
 const sc2 = crypto.createCipheriv('aes-256-gcm', sk, iv3);
-const sct2 = Buffer.concat([sc2.update(Buffer.from(JSON.stringify(B),'utf8')), sc2.final(), sc2.getAuthTag()]);
+const sct2 = Buffer.concat([sc2.update(gz(B)), sc2.final(), sc2.getAuthTag()]);
 fs.writeFileSync('office/src.enc', JSON.stringify({ v: env.v, iter: env.iter, salt: env.salt, iv: iv3.toString('base64'), ct: sct2.toString('base64') }));
 console.log('seed + shell + src.enc updated');
