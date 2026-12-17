@@ -1,14 +1,26 @@
 {
- "updatedAt": "2026-12-17T13:07:03.170Z",
+ "updatedAt": "2026-12-17T18:59:38.940Z",
  "source": "youtube-rss+public-status",
  "channelId": "UCbkBJHqhKCcBPc6uUTTG1fA",
  "channel": {
   "subscribers": 6,
-  "views": 12553,
-  "videos": 54
+  "views": 12662,
+  "videos": 55
  },
- "statsUpdatedAt": "2026-12-17T13:07:03.170Z",
+ "statsUpdatedAt": "2026-12-17T18:59:38.939Z",
  "videos": [
+  {
+   "videoId": "wYcuBiL6rnE",
+   "title": "FORTNITE: Doomsday Island — Pick a Side, Become Ultra Doom",
+   "game": "Fortnite",
+   "publishedAt": "2026-12-17T16:00:26Z",
+   "thumbnail": "https://i.ytimg.com/vi/wYcuBiL6rnE/maxresdefault.jpg",
+   "type": "SHORTS",
+   "views": 4,
+   "duration": "PT33S",
+   "posterOk": true,
+   "thumbOk": true
+  },
   {
    "videoId": "TUQJHQBOSME",
    "title": "FORTNITE GUIDE #19 | How to Play With Your Squad Like a Pro | FORTNITE",
@@ -16,7 +28,7 @@
    "publishedAt": "2026-12-16T21:00:01Z",
    "thumbnail": "https://i.ytimg.com/vi/TUQJHQBOSME/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 97,
+   "views": 106,
    "duration": "PT28S",
    "posterOk": true,
    "thumbOk": true
@@ -28,7 +40,7 @@
    "publishedAt": "2026-12-15T19:00:22Z",
    "thumbnail": "https://i.ytimg.com/vi/fj03DH2exeA/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 3,
+   "views": 4,
    "duration": "PT2M28S",
    "posterOk": false,
    "thumbOk": true
@@ -40,7 +52,7 @@
    "publishedAt": "2026-12-15T05:00:26Z",
    "thumbnail": "https://i.ytimg.com/vi/Xwo6jGEhMTk/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 32,
+   "views": 33,
    "duration": "PT29S",
    "posterOk": true,
    "thumbOk": true
@@ -52,7 +64,7 @@
    "publishedAt": "2026-12-14T19:00:31Z",
    "thumbnail": "https://i.ytimg.com/vi/40AzwJK4rGs/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 2,
+   "views": 3,
    "duration": "PT39S",
    "posterOk": true,
    "thumbOk": true
@@ -64,7 +76,7 @@
    "publishedAt": "2026-12-14T18:00:11Z",
    "thumbnail": "https://i.ytimg.com/vi/NR32h11gl7c/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 56,
+   "views": 57,
    "duration": "PT28S",
    "posterOk": true,
    "thumbOk": true
@@ -147,10 +159,8 @@
    "publishedAt": "2026-12-13T18:00:16Z",
    "thumbnail": "https://i.ytimg.com/vi/Wa28JJ7CtRM/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 760,
-   "duration": "PT29S",
-   "posterOk": true,
-   "thumbOk": true
+   "views": 763,
+   "duration": "PT29S"
   },
   {
    "videoId": "LLuscZ74QhU",
@@ -399,7 +409,7 @@
    "publishedAt": "2026-12-09T14:00:28Z",
    "thumbnail": "https://i.ytimg.com/vi/Tvkpf3NWxu0/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 270,
+   "views": 271,
    "duration": "PT30S"
   },
   {
@@ -489,7 +499,7 @@
    "publishedAt": "2026-12-06T20:00:32Z",
    "thumbnail": "https://i.ytimg.com/vi/gpMgOVJZsqo/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 959,
+   "views": 962,
    "duration": "PT27S"
   },
   {
@@ -509,7 +519,7 @@
    "publishedAt": "2026-12-06T16:00:30Z",
    "thumbnail": "https://i.ytimg.com/vi/_FZhZ2BNdmk/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 649,
+   "views": 653,
    "duration": "PT30S"
   },
   {
@@ -529,7 +539,7 @@
    "publishedAt": "2026-12-05T18:00:28Z",
    "thumbnail": "https://i.ytimg.com/vi/hGjiKWguDUQ/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 971,
+   "views": 974,
    "duration": "PT30S"
   },
   {
@@ -539,7 +549,7 @@
    "publishedAt": "2026-12-05T15:00:37Z",
    "thumbnail": "https://i.ytimg.com/vi/7o-TfIRgQVc/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 1268,
+   "views": 1271,
    "duration": "PT31S"
   },
   {
