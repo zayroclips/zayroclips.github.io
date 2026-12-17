@@ -16,4 +16,8 @@ node scripts/check-page-heads.mjs || exit 1
 # cached copy, so the build fails if it is not newer than the committed one.
 node scripts/check-stamp.mjs || exit 1
 
+# The office page shows counters baked into the encrypted data, so a todos
+# snapshot newer than that data means the export was skipped.
+node scripts/check-office-fresh.mjs || exit 1
+
 exec node scripts/test-run.mjs
