@@ -1,4 +1,5 @@
 name: Sync YouTube uploads
+# smoke: fine-grained token push (contents+workflows) 2026-12-17
 
 on:
   schedule:
