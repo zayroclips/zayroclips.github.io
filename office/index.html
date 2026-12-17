@@ -74,11 +74,6 @@
   function open(key){
     return crypto.subtle.decrypt({name:'AES-GCM',iv:IV},key,CT).then(function(buf){
       var html=new TextDecoder().decode(buf);
-      /* The render layer's live-todo template is missing a + before its closing tags,
-         so that whole script failed to parse and took window.OfficeRender and
-         isLegacyLocal down with it. Patched on the way out until the inner document
-         is rebuilt from a fixed source. */
-      html=html.split(":'))'</div></article>';").join(":'))+'</div></article>';");
       document.open();document.write(html);document.close();
     });
   }
