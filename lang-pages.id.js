@@ -66,7 +66,7 @@ Object.assign(window.ZAYRO_I18N.id = window.ZAYRO_I18N.id || {}, {
   videosTitleB: "SHORTS GAMING.",
   videosLead: "Thumbnail, tayangan, tanggal unggah, dan label game di setiap klip. Tekan putar untuk menonton di YouTube.",
   sendUnconfirmed: "Penerimaan belum bisa dikonfirmasi. Silakan coba lagi.",
-  gamesPageTitleA: "JELAJAHI GTA VI, FORTNITE, MINECRAFT & AI",
+  gamesPageTitleA: "Jelajahi GTA VI, Fortnite, Minecraft",
   gamesPageLead: "Empat dunia, empat gaya. Setiap game punya bagian dan warnanya sendiri — dan klipnya muncul di sana begitu tayang.",
   noGameClips: "Belum ada klip {game}.",
   plDescGamePlan: "Seri GAME PLAN: aturan yang perlu kamu tahu sebelum momen besar di game, satu rencana setiap kali.",

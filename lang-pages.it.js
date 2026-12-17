@@ -65,7 +65,7 @@ Object.assign(window.ZAYRO_I18N.it = window.ZAYRO_I18N.it || {}, {
   videosTitleB: "SHORTS GAMING.",
   videosLead: "Miniature, visualizzazioni, date di pubblicazione e un tag del gioco su ogni clip. Premi play per guardare il video su YouTube.",
   sendUnconfirmed: "Non è stato possibile confermare la ricezione. Riprova.",
-  gamesPageTitleA: "ESPLORA GTA VI, FORTNITE, MINECRAFT E IA",
+  gamesPageTitleA: "Esplora GTA VI, Fortnite, Minecraft",
   gamesPageLead: "Quattro mondi, quattro stili. Ogni gioco ha la sua sezione e il suo colore — e i clip compaiono lì appena escono.",
   noGameClips: "Ancora nessun clip di {game}.",
   plDescGamePlan: "La serie GAME PLAN: le regole da sapere prima di un grande momento di gioco, un piano alla volta.",

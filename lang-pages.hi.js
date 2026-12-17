@@ -66,7 +66,7 @@ Object.assign(window.ZAYRO_I18N.hi = window.ZAYRO_I18N.hi || {}, {
   videosTitleB: "गेमिंग Shorts।",
   videosLead: "हर क्लिप पर थंबनेल, व्यूज़, अपलोड की तारीख और गेम टैग। YouTube पर देखने के लिए प्ले दबाएँ।",
   sendUnconfirmed: "भेजे गए संदेश की पुष्टि नहीं हो सकी। फिर से कोशिश करें।",
-  gamesPageTitleA: "GTA VI, FORTNITE, MINECRAFT और AI देखें",
+  gamesPageTitleA: "GTA VI, Fortnite, Minecraft देखें",
   gamesPageLead: "चार दुनियाएँ, चार अंदाज़। हर गेम का अपना सेक्शन और अपना रंग — और क्लिप निकलते ही वहीं दिखते हैं।",
   noGameClips: "{game} की क्लिप अभी नहीं हैं।",
   plDescGamePlan: "GAME PLAN सीरीज़: गेम के बड़े पल से पहले जानने वाले नियम, एक-एक प्लान।",

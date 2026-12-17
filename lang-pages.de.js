@@ -65,7 +65,7 @@ Object.assign(window.ZAYRO_I18N.de = window.ZAYRO_I18N.de || {}, {
   videosTitleB: "GAMING-SHORTS.",
   videosLead: "Vorschaubilder, Aufrufe, Veröffentlichungsdaten und ein Spiel-Tag bei jedem Clip. Drück auf Play, um den Clip auf YouTube anzusehen.",
   sendUnconfirmed: "Der Empfang konnte nicht bestätigt werden. Bitte versuche es erneut.",
-  gamesPageTitleA: "GTA VI, FORTNITE, MINECRAFT & KI ENTDECKEN",
+  gamesPageTitleA: "Entdecke GTA VI, Fortnite, Minecraft",
   gamesPageLead: "Vier Welten, vier Looks. Jedes Spiel hat seinen eigenen Bereich und seine eigene Farbe — und Clips erscheinen dort, sobald sie online gehen.",
   noGameClips: "Noch keine {game}-Clips.",
   plDescGamePlan: "Die GAME-PLAN-Reihe: die Regeln, die du vor einem großen Moment im Spiel kennen musst, ein Plan nach dem anderen.",
