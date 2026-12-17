@@ -73,6 +73,10 @@ body[data-page="videos"] .page-title em{display:block}
    down on the narrow layouts: four lines at 390, three at 768, and the pink half
    never takes more lines than the white half. Latin keeps the clamp above. */
 @media(max-width:768px){html[lang="ar"] body[data-page="games"] .page-title{font-size:clamp(36px,6vw,46px)}}
+/* The games title is long enough that the last line can come out as one word
+   ("Welten.", "ИИ."). Balancing the line lengths keeps that last line with the
+   rest of the phrase instead of stranding it. */
+body[data-page="games"] .page-title{text-wrap:balance}
 .page-title em{color:var(--pink);text-shadow:3px 3px 0 #51213f}
 .page-lead{max-width:62ch;color:var(--muted);font-size:15px;line-height:1.85;margin:0}
 .muted-line{color:var(--muted);font-size:14px;line-height:1.8;max-width:36ch;margin:18px 0 0}
