@@ -31,7 +31,10 @@ function pass() { if (_pw === null) _pw = (process.env.OFFICE_PASS || fs.readFil
 
 const arg = (name) => { const i = process.argv.indexOf(name); return i > -1 ? process.argv[i + 1] : null; };
 const check = process.argv.includes('--check');
-const todosPath = arg('--todos') || (fs.existsSync('data/todos_export.json') ? 'data/todos_export.json' : null);
+const explicitTodos = arg('--todos');
+const wantsBoard = process.argv.includes('--board');
+const wantsReports = process.argv.includes('--reports');
+const todosPath = explicitTodos || (fs.existsSync('data/todos_export.json') ? 'data/todos_export.json' : null);
 const reportsPath = arg('--reports') || (fs.existsSync('data/reports_src.json') ? 'data/reports_src.json' : null);
 
 const outer = fs.readFileSync('office/index.html', 'utf8');
@@ -94,7 +97,11 @@ if (check) {
 /* ---------- المهام ---------- */
 let wrote = [];
 let feedTodos = null;
-if (todosPath) {
+/* التصدير الضمني من data/todos_export.json بيشتغل بس في الجولة الكاملة (من غير --board و--reports).
+   لو حد طلب --reports أو --board بس، ملفات المهام بتتساب زي ما هي — عشان ملف قديم ميرجّعش اللوحة لورا. */
+const runTodos = !!todosPath && (!!explicitTodos || (!wantsBoard && !wantsReports));
+if (todosPath && !runTodos) console.log('ملفات المهام متلمستش (الطلب --reports/--board بس) — استخدم --todos عشان تحدّثها.');
+if (runTodos) {
   const raw = JSON.parse(fs.readFileSync(todosPath, 'utf8'));
   let list = Array.isArray(raw.todos) ? raw.todos : (Array.isArray(raw) ? raw : null);
   /* مهمات ملغاة بقرار المالك: بتتشال من اللوحة ومش بتتقفل في نظام المهام. */
