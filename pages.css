@@ -69,6 +69,10 @@ html[data-theme="light"] .social-strip .strip-handle{color:#6f6879}
 .page-title span,.page-title em{display:inline;font-style:normal}
 body[data-page="videos"] .page-title em{display:block}
 @media(max-width:400px){html[lang="ar"] body[data-page="videos"] .page-title em{font-size:clamp(32px,11vw,44px)}}
+/* The Arabic games title runs longer than the Latin one, so the display size steps
+   down on the narrow layouts: four lines at 390, three at 768, and the pink half
+   never takes more lines than the white half. Latin keeps the clamp above. */
+@media(max-width:768px){html[lang="ar"] body[data-page="games"] .page-title{font-size:clamp(36px,6vw,46px)}}
 .page-title em{color:var(--pink);text-shadow:3px 3px 0 #51213f}
 .page-lead{max-width:62ch;color:var(--muted);font-size:15px;line-height:1.85;margin:0}
 .muted-line{color:var(--muted);font-size:14px;line-height:1.8;max-width:36ch;margin:18px 0 0}
