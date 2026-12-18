@@ -1,14 +1,37 @@
 {
- "updatedAt": "2026-12-17T18:59:38.940Z",
+ "updatedAt": "2026-12-18T01:16:33.133Z",
  "source": "youtube-rss+public-status",
  "channelId": "UCbkBJHqhKCcBPc6uUTTG1fA",
  "channel": {
   "subscribers": 6,
   "views": 12662,
-  "videos": 55
+  "videos": 57
  },
- "statsUpdatedAt": "2026-12-17T18:59:38.939Z",
+ "statsUpdatedAt": "2026-12-18T01:16:33.133Z",
  "videos": [
+  {
+   "videoId": "bt3qQYSTbto",
+   "title": "FORTNITE GUIDE #20 | Do Headsets Actually Help You Win? | FORTNITE",
+   "game": "Fortnite",
+   "publishedAt": "2026-12-17T21:00:19Z",
+   "thumbnail": "https://i.ytimg.com/vi/bt3qQYSTbto/maxresdefault.jpg",
+   "type": "SHORTS",
+   "views": 3,
+   "duration": "PT29S",
+   "posterOk": true,
+   "thumbOk": true
+  },
+  {
+   "videoId": "KjhOt-TfzcY",
+   "title": "Can You Win Fortnite Using Only Smart Decisions?",
+   "game": "Fortnite",
+   "publishedAt": "2026-12-17T19:00:05Z",
+   "thumbnail": "https://i.ytimg.com/vi/KjhOt-TfzcY/maxresdefault.jpg",
+   "type": "LONG",
+   "views": 2,
+   "duration": "PT3M14S",
+   "thumbOk": true
+  },
   {
    "videoId": "wYcuBiL6rnE",
    "title": "FORTNITE: Doomsday Island — Pick a Side, Become Ultra Doom",
@@ -16,7 +39,7 @@
    "publishedAt": "2026-12-17T16:00:26Z",
    "thumbnail": "https://i.ytimg.com/vi/wYcuBiL6rnE/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 4,
+   "views": 8,
    "duration": "PT33S",
    "posterOk": true,
    "thumbOk": true
@@ -28,7 +51,7 @@
    "publishedAt": "2026-12-16T21:00:01Z",
    "thumbnail": "https://i.ytimg.com/vi/TUQJHQBOSME/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 106,
+   "views": 116,
    "duration": "PT28S",
    "posterOk": true,
    "thumbOk": true
@@ -137,9 +160,7 @@
    "thumbnail": "https://i.ytimg.com/vi/sVgT2LxyfVs/maxresdefault.jpg",
    "type": "SHORTS",
    "views": 462,
-   "duration": "PT27S",
-   "posterOk": true,
-   "thumbOk": true
+   "duration": "PT27S"
   },
   {
    "videoId": "SIIlLMrFLHw",
@@ -149,8 +170,7 @@
    "thumbnail": "https://i.ytimg.com/vi/SIIlLMrFLHw/maxresdefault.jpg",
    "type": "LONG",
    "views": 4,
-   "duration": "PT3M17S",
-   "thumbOk": true
+   "duration": "PT3M17S"
   },
   {
    "videoId": "Wa28JJ7CtRM",
@@ -179,7 +199,7 @@
    "publishedAt": "2026-12-13T13:00:51Z",
    "thumbnail": "https://i.ytimg.com/vi/GEQhoaEnhdI/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 52,
+   "views": 53,
    "duration": "PT33S"
   },
   {
@@ -309,7 +329,7 @@
    "publishedAt": "2026-12-11T14:00:34Z",
    "thumbnail": "https://i.ytimg.com/vi/8Xss2EDuvi0/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 109,
+   "views": 110,
    "duration": "PT26S"
   },
   {
@@ -479,7 +499,7 @@
    "publishedAt": "2026-12-07T18:00:39Z",
    "thumbnail": "https://i.ytimg.com/vi/lbblPYKiaIM/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 88,
+   "views": 90,
    "duration": "PT29S"
   },
   {
@@ -559,7 +579,7 @@
    "publishedAt": "2026-12-05T07:34:56Z",
    "thumbnail": "https://i.ytimg.com/vi/I1neQoJojNc/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 498,
+   "views": 499,
    "duration": "PT33S"
   },
   {
