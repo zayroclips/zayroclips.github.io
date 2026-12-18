@@ -63,6 +63,7 @@ function head({ page, title, desc, titleKey, descKey, path }) {
   <link rel="stylesheet" href="styles.css?v=${V}">
   <link rel="stylesheet" href="enhance.css?v=${V}">
   <link rel="stylesheet" href="pages.css?v=${V}">
+  <noscript><style>.game-notice .notice-epic.off,.game-notice .notice-mojang.off{display:block!important}</style></noscript>
 </head>`;
 }
 
