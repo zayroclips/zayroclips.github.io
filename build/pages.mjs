@@ -326,7 +326,7 @@ pages.push({
 /* GAMES */
 pages.push({
   file: "games.html", page: "games", path: "games.html",
-  title: "Games — ZAYRO CLIPS", desc: "The ZAYRO CLIPS game library: GTA VI, Fortnite, AI video and Minecraft, each with its own look and its own clips.",
+  title: "GTA VI, Fortnite & AI Gaming Videos | ZAYRO CLIPS", desc: "Explore ZAYRO CLIPS gaming worlds: GTA VI, Fortnite and AI-generated scenes. Choose a category and watch the latest clips on YouTube.",
   titleKey: "metaTitleGames", descKey: "metaDescGames",
   body: `${pageHead("gamesIndex", "THE PLAYGROUND", "gamesPageTitleA", "EXPLORE GTA VI, FORTNITE &amp;", "gamesTitleB", "AI GAMING WORLDS.", "gamesPageLead", "Cairo Taxi has its own section and its own colour — and clips show up there the moment they go live.")}
     <section class="section wrap play-band" aria-labelledby="taxi-play-title">
