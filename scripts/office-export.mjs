@@ -103,7 +103,9 @@ if (check) {
     rows.push({ file, stale: age === null || age > MAX, why: age === null ? 'مفيش تاريخ في git' : 'آخر تصدير ' + age + 'س (الحد ' + MAX + 'س)' });
   };
   bySource('office/reports.enc', 'data/reports_src.json');
-  bySource('office/office-db.enc', 'office/tasks-live.enc');
+  /* office-db.enc (لوحة الكانبان) مالهاش مصدر جوه الريبو: بتتحدّث بسكربتات office-db-*
+     لما اللوحة نفسها تتغيّر. مقارنتها بـtasks-live.enc أو بعمرها اليومي = إنذار كداب كل يوم،
+     فمش داخلة في الفحص. */
   byAge('office/tasks-live.enc');
   byAge('office/live.enc');
   rows.forEach((r) => console.log((r.stale ? 'STALE' : 'ok   ') + ' ' + r.file.padEnd(22) + ' · ' + r.why));
