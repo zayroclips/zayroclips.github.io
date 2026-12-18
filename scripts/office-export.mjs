@@ -67,8 +67,13 @@ function encryptTo(file, payload) {
 const ageHours = (iso) => { const t = Date.parse(iso); return Number.isFinite(t) ? Math.round((Date.now() - t) / 36e5) : null; };
 
 /* ---------- فحص الطزاجة (من غير باسكود) ---------- */
-/* العمر بيتقاس من تاريخ آخر كوميت لمس الملف — مش من فك التشفير.
-   كده الفحص يشتغل في CI من غير أي سر، ويفضل صادق: الملف ما بيتغيرش غير لما التصدير يجري. */
+/* القاعدة: الملف «قديم» لما **مصدره اتغيّر بعده** — مش لما الكوميت بقاله يوم.
+   العمر لوحده بيكدب: تقرير مصدره ما اتغيّرش بيطلع STALE كل يوم وهو سليم،
+   والإنذار الكداب بيلوّد عادة إن الناس تعدّي الإنذار الحقيقي.
+   الملفات اللي مصدرها جوه الريبو بتتقارن بتاريخ المصدر.
+   الملفات اللي مصدرها خارجي (قائمة المهام الحية من نظام المهام) ملهاش مصدر في
+   الريبو نقارن بيه من غير سر، فبتفضل على قاعدة العمر — وهي فعلاً بتقيس «التصدير
+   اليومي جرى ولا لأ». */
 if (check) {
   const RAW = process.env.CHECK_MAX_AGE_H === undefined || process.env.CHECK_MAX_AGE_H === '' ? '24' : process.env.CHECK_MAX_AGE_H;
   const MAX = Number(RAW);
@@ -81,20 +86,27 @@ if (check) {
     } catch (e) { return null; }
   };
   const rows = [];
-  const read = (file) => {
-    /* مهم: مفيش تاريخ من git = مش 'طازة'. في CI الملف بيتعمله checkout دلوقتي، فـmtime
-       بيبقى 'الآن' — الاعتماد عليه بيطلّع أخضر كدب لو الملف مش في عمق الـfetch. */
-    const t = lastCommit(file);
-    const src = t ? 'git' : 'مفيش تاريخ في git';
-    const age = t ? Math.round((Date.now() - t) / 36e5) : null;
-    rows.push({ file, age, src, stale: age === null || age > MAX });
+  /* مصدر داخل الريبو: قديم = المصدر اتعدّل بعد آخر تصدير للملف. */
+  const bySource = (file, src) => {
+    const ft = lastCommit(file), st = lastCommit(src);
+    if (ft === null || st === null) {
+      rows.push({ file, stale: true, why: 'مفيش تاريخ في git للملف أو مصدره (' + src + ')' });
+      return;
+    }
+    rows.push({ file, stale: st > ft, why: st > ft ? 'المصدر ' + src + ' اتغيّر بعد آخر تصدير' : 'مطابق لمصدره ' + src });
   };
-  read('office/tasks-live.enc');
-  read('office/reports.enc');
-  read('office/live.enc');
-  read('office/office-db.enc');
-  rows.forEach((r) => console.log((r.stale ? 'STALE' : 'ok   ') + ' ' + r.file.padEnd(22) + ' عمر ' + String(r.age).padStart(4) + 'س (الحد ' + MAX + 'س) · من ' + r.src));
-  if (rows.some((r) => r.stale)) { console.error('فيه ملفات بيانات قديمة — شغّل التصدير.'); process.exit(1); }
+  /* مصدر خارجي: مفيش مصدر في الريبو — بنقيس عمر التصدير نفسه. */
+  const byAge = (file) => {
+    const t = lastCommit(file);
+    const age = t ? Math.round((Date.now() - t) / 36e5) : null;
+    rows.push({ file, stale: age === null || age > MAX, why: age === null ? 'مفيش تاريخ في git' : 'آخر تصدير ' + age + 'س (الحد ' + MAX + 'س)' });
+  };
+  bySource('office/reports.enc', 'data/reports_src.json');
+  bySource('office/office-db.enc', 'office/tasks-live.enc');
+  byAge('office/tasks-live.enc');
+  byAge('office/live.enc');
+  rows.forEach((r) => console.log((r.stale ? 'STALE' : 'ok   ') + ' ' + r.file.padEnd(22) + ' · ' + r.why));
+  if (rows.some((r) => r.stale)) { console.error('فيه ملفات بيانات محتاجة تصدير — شغّل التصدير.'); process.exit(1); }
   console.log('كل ملفات المكتب طازة.');
   process.exit(0);
 }
