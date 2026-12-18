@@ -53,7 +53,10 @@ function cardHtml(v, label, words) {
   const type = String(v.type || 'SHORTS') === 'LONG' ? longWord : shortWord;
   const viewsWord = (words && words.views) || 'VIEWS';
   const noneWord = (words && words.none) || 'WATCH MOMENT';
-  const views = typeof v.views === 'number' ? compactNum(v.views) + ' ' + viewsWord : noneWord;
+  /* One view is a view. The singular comes from the language bundle when it has
+     one; English is the only language here that inflects this label. */
+  const viewOne = (words && words.viewsOne) || 'VIEW';
+  const views = typeof v.views === 'number' ? compactNum(v.views) + ' ' + (v.views === 1 ? viewOne : viewsWord) : noneWord;
   return '<article class="clip-card">'
     + '<a class="clip-thumb" href="https://www.youtube.com/watch?v=' + esc(id) + '" target="_blank" rel="noopener" aria-label="' + esc((words && words.watchOn) ? words.watchOn.replace('{title}', title) : ('Watch ' + title + ' on YouTube')) + '">'
     + '<img loading="lazy" width="480" height="360" src="' + esc(thumbFor(id)) + '" srcset="' + esc(small_thumbFor(id)) + ' 320w, ' + esc(thumbFor(id)) + ' 480w" sizes="(max-width:720px) 92vw, 360px" alt="' + esc(title) + '">'
