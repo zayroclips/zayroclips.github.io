@@ -261,7 +261,6 @@ pages.push({
           <a class="game-card gta" href="games.html#gta"><small><span data-i18n="gameLabel">GAME</span> / 01</small><strong>GTA <em>VI</em></strong><span data-i18n="gameGtaSub">THE CITY IS YOURS ↗</span></a>
           <a class="game-card fortnite" href="games.html#fortnite"><small><span data-i18n="gameLabel">GAME</span> / 02</small><strong>FORTNITE</strong><span data-i18n="gameFortniteSub">DROP IN. STAND OUT. ↗</span></a>
           <a class="game-card ai" href="games.html#ai"><small><span data-i18n="gameLabel">GAME</span> / 03</small><strong>AI <em>VIDEO</em></strong><span data-i18n="gameAiSub">MADE BY MACHINE ↗</span></a>
-          <a class="game-card minecraft" href="games.html#minecraft"><small><span data-i18n="gameLabel">GAME</span> / 04+</small><strong>MINECRAFT</strong><span data-i18n="playSoon">Coming soon</span></a>
         </div>
       </div>
     </section>
@@ -342,7 +341,6 @@ pages.push({
         <a class="game-card gta" href="#gta"><small><span data-i18n="gameLabel">GAME</span> / 01</small><strong>GTA <em>VI</em></strong><span data-i18n="gameGtaSub">THE CITY IS YOURS ↗</span><b class="game-count" id="gameCount-gta"></b></a>
         <a class="game-card fortnite" href="#fortnite"><small><span data-i18n="gameLabel">GAME</span> / 02</small><strong>FORTNITE</strong><span data-i18n="gameFortniteSub">DROP IN. STAND OUT. ↗</span><b class="game-count" id="gameCount-fortnite"></b></a>
         <a class="game-card ai" href="#ai"><small><span data-i18n="gameLabel">GAME</span> / 03</small><strong>AI <em>VIDEO</em></strong><span data-i18n="gameAiSub">MADE BY MACHINE ↗</span><b class="game-count" id="gameCount-ai"></b></a>
-        <a class="game-card minecraft" href="#minecraft"><small><span data-i18n="gameLabel">GAME</span> / 04</small><strong>MINECRAFT</strong><span data-i18n="playSoon">Coming soon</span><b class="game-count" id="gameCount-minecraft"></b></a>
       </div>
     </section>
 
@@ -367,9 +365,7 @@ pages.push({
     </section>
     <section class="game-world minecraft" id="minecraft">
       <div class="wrap game-world-inner">
-        <div class="game-world-copy"><p class="eyebrow"><span data-i18n="gameLabel">GAME</span> / 04</p><h2>MINECRAFT</h2><p data-i18n="gameMinecraftCopy">Builds, redstone and the kind of plans that go wrong in the best way. The calmer world in the ZAYRO universe, until it isn't.</p><a class="text-link" href="videos.html" data-i18n="watchGame">WATCH THE CLIPS ↗</a></div>
       <aside class="game-notice game-notice--mojang"><p class="notice-mojang" lang="en" dir="ltr">NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT</p></aside>
-        <div class="clip-grid game-clips" id="gameGrid-minecraft"></div>
       </div>
     </section>
 
