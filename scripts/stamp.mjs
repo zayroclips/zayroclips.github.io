@@ -44,8 +44,13 @@ for (const f of files) {
 const swPath = root + 'sw.js';
 const sw = readFileSync(swPath, 'utf8');
 const swOut = sw.replace(/const VERSION = "([^"]*?)"/, (m, v) => {
-  const head = v.replace(/-\d{8,}$/, '');
-  return 'const VERSION = "' + head + '-' + next + '"';
+  /* The version carries its own date and the build counter as well as the stamp.
+     Only the stamp used to move, so a service worker from the 17th kept saying
+     the 17th while serving the 18th's files. Take the date from the stamp we
+     just wrote, keep the counter, and never let the date walk backwards. */
+  const date = next.slice(0, 4) + '-' + next.slice(4, 6) + '-' + next.slice(6, 8);
+  const counter = (v.match(/-v(\d+)/) || [])[1];
+  return 'const VERSION = "' + date + (counter ? '-v' + counter : '') + '-' + next + '"';
 });
 if (swOut !== sw) writeFileSync(swPath, swOut);
 
