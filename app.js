@@ -443,7 +443,13 @@
     const q = state.query.trim().toLowerCase();
     let list = state.videos.slice();
     if (q) list = list.filter((v) => (v.title + " " + gameOf(v)).toLowerCase().includes(q));
-    else if (state.filter !== "all" && state.filter !== "recent") list = list.filter((v) => gameOf(v) === state.filter);
+    else if (state.filter !== "all" && state.filter !== "recent") {
+      /* A clip can carry a raw game that the title-based guess overrides:
+         cKNuy3MdQqQ is stored as Other and reads as AI Video from its title.
+         The chip matches either, so no clip is invisible under its own label. */
+      const want = state.filter.toLowerCase();
+      list = list.filter((v) => gameOf(v) === state.filter || String(v.game || "").trim().toLowerCase() === want);
+    }
     if (state.sort === "views") list = list.slice().sort((a, b) => (state.views[b.videoId] || 0) - (state.views[a.videoId] || 0));
     else if (state.sort === "old") list = list.slice().sort((a, b) => new Date(a.publishedAt || 0) - new Date(b.publishedAt || 0));
     const cap = capped !== false && !q && state.filter === "recent";
