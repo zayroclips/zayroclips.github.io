@@ -36,8 +36,13 @@ OFFICE_PASS='…' node scripts/office-rule-banner.mjs
 (`title_en`/`body_en` للتقرير اليومي والأسبوعي، `area_en`/`status_en`/`note_en` للتفاعلي والمكسور)،
 وإلا `office-reports.mjs` بيرفض البناء. أقسام الفريق والسوشيال بتيجي من `data/team-reports.json`.
 
-البناء بيشتغل أوتوماتيك على push لـ`data/reports_src.json` أو `data/todos_export.json`
-(`.github/workflows/office-export.yml`) — محتاج سر `OFFICE_PASS` على الريبو. مفيش مصدر في ساندبوكس وكيل.
+**الوركفلو مش بيعمل تصدير.** `.github/workflows/office-export.yml` بيشغّل `office-export.mjs --check` بس:
+بيقارن كل ملف بيانات بمصدره ويطلع أحمر لو محتاج تصدير. التصدير نفسه بيتعمل من الوكيل اللي معاه باسكود المكتب
+من الفولت — و`OFFICE_PASS` **مش** سر على الريبو، ده قرار المالك ومتحطّش.
+يعني push لـ`data/todos_export.json` أو `data/reports_src.json` **مش** بيحدّث المكتب لوحده.
+
+التصدير بيرفض يشتغل لو `updated_at` في ملف المهام أقدم من ٦ ساعات (أو `TODOS_MAX_AGE_H`) — عشان مايكتبش
+أرقام قديمة بهدوء. لو متأكد إن الملف صح، فيه `--allow-stale`.
 
 ## عام
 | السكربت | بيعمل إيه | إمتى يتشغّل |
