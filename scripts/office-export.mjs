@@ -17,7 +17,8 @@
              بالقسم والمسؤول والمشروع من data/office-task-map.json. أي مهمة على
              اللوحة مش موجودة في القائمة بتتقفل (done) — رقم واحد في كل حتة.
    --reports مصدر التقارير (نفس شكل reports_src.json) — بيتبني بـ office-reports.mjs.
-   --check   ميعملش كتابة: بيطبع عمر كل ملف بيانات ويخرج بكود 1 لو أي ملف أقدم من حده.
+   --check   ميعملش كتابة: بيقارن كل ملف بيانات بمصدره (أو بعمره لو مصدره برّه الريبو)
+             ويخرج بكود 1 لو فيه ملف محتاج تصدير.
 
    الباسورد: OFFICE_PASS أو ملف الفولت (OFFICE_PASS_FILE).
 */
@@ -120,6 +121,14 @@ const runTodos = !!todosPath && (!!explicitTodos || (!wantsBoard && !wantsReport
 if (todosPath && !runTodos) console.log('ملفات المهام متلمستش (الطلب --reports/--board بس) — استخدم --todos عشان تحدّثها.');
 if (runTodos) {
   const raw = JSON.parse(fs.readFileSync(todosPath, 'utf8'));
+  /* حماية: لو الإدخال نفسه قديم، التصدير بيكتب أرقام قديمة على المكتب بهدوء —
+     ودي أسوأ من إنه يفشل. بنوقف ونقول السبب، إلا لو حد طلب --allow-stale. */
+  const inStamp = raw.updated_at || raw.updatedAt || null;
+  const inAgeH = inStamp ? (Date.now() - Date.parse(inStamp)) / 36e5 : NaN;
+  const MAX_IN = Number(process.env.TODOS_MAX_AGE_H || 6);
+  if (!process.argv.includes('--allow-stale') && Number.isFinite(inAgeH) && inAgeH > MAX_IN) {
+    throw new Error('ملف المهام ' + todosPath + ' قديم (' + Math.round(inAgeH) + 'س، الحد ' + MAX_IN + 'س) — وقفت بدل ما أكتب أرقام قديمة على المكتب. حدّث الملف، أو --allow-stale لو متأكد.');
+  }
   let list = Array.isArray(raw.todos) ? raw.todos : (Array.isArray(raw) ? raw : null);
   /* مهمات ملغاة بقرار المالك: بتتشال من اللوحة ومش بتتقفل في نظام المهام. */
   const EXCLUDE_TITLES = new Set((() => { try { return JSON.parse(fs.readFileSync('data/office-task-map.json','utf8'))._exclude || []; } catch (e) { return []; } })());
