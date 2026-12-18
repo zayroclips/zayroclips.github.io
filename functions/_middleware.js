@@ -198,6 +198,9 @@ export const onRequest = async (context) => {
         const gameLabel = (v) => { const g = gameOf(v); return g === 'AI Video' ? (translate('pollAiVideo') || g) : g; };
         const words = {
           views: translate('viewsLabel') || 'VIEWS',
+          /* Only English inflects this label (app.js does the same), so every
+             other language keeps its own single word for a count of one. */
+          viewsOne: translate('viewsLabelOne') || translate('viewsLabel') || 'VIEW',
           none: translate('watchMoment') || 'WATCH MOMENT',
           shorts: translate('typeShorts') || 'SHORTS',
           video: translate('typeLong') || 'VIDEO',
