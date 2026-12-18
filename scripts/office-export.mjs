@@ -271,6 +271,15 @@ if (reportsPath) {
   wrote.push({ file: 'office/reports.enc', from: reportsPath });
 }
 
+/* النسخة الاحتياطية الجوّه الصفحة (window.OFFICE_FALLBACK) بتتحدّث من نفس المصادر.
+   من غيرها، لو الملفات المشفّرة ما وصلتش، الصفحة بتعرض أرقام قديمة وكأنها حقيقية. */
+if (wrote.length) {
+  try {
+    execFileSync(process.execPath, ['scripts/office-fallback-sync.mjs'], { stdio: 'inherit', env: process.env });
+    wrote.push({ file: 'office/index.html', from: 'office-fallback-sync' });
+  } catch (e) { console.error('تحذير: fallback-sync فشل — ' + e.message); }
+}
+
 if (!wrote.length) {
   console.error('مفيش مصدر اتحدد. استخدم --todos و/أو --reports، أو --check لفحص الطزاجة.');
   process.exit(2);
