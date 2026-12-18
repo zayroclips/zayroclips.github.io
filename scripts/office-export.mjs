@@ -87,8 +87,11 @@ if (check) {
     } catch (e) { return null; }
   };
   const rows = [];
-  /* مصدر داخل الريبو: قديم = المصدر اتعدّل بعد آخر تصدير للملف. */
+  const tracked = (file) => { try { execFileSync('git', ['ls-files', '--error-unmatch', file], { stdio: 'ignore' }); return true; } catch (e) { return false; } };
+  /* مصدر داخل الريبو: قديم = المصدر اتعدّل بعد آخر تصدير للملف.
+     لو المصدر مش متتبّع (بقصد، الخصوصية) مفيش تاريخ نقارن بيه — بنقولها صريحة بدل ما نطلع إنذار كداب. */
   const bySource = (file, src) => {
+    if (!tracked(src)) { rows.push({ file, stale: false, why: 'المصدر ' + src + ' مش متتبّع في الريبو (بقصد) — مش بيتفحص' }); return; }
     const ft = lastCommit(file), st = lastCommit(src);
     if (ft === null || st === null) {
       rows.push({ file, stale: true, why: 'مفيش تاريخ في git للملف أو مصدره (' + src + ')' });

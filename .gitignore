@@ -2,3 +2,8 @@
 /.wrangler/
 # لقطة المهام الحية: مش متتبعة — الريبو عام، واللوحة نفسها مشفّرة. الملف بيتكتب محليًا قبل كل تصدير.
 /data/todos_export.json
+# مصادر المكتب الداخلية: مش متتبعة — الريبو عام واللوحة نفسها مشفّرة.
+# النسخة الاحتياطية: /home/sandbox/office-data/ (٦٠٠).
+/data/reports_src.json
+/data/team-reports.json
+/data/office-task-map.json
