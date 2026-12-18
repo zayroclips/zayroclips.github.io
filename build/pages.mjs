@@ -328,7 +328,7 @@ pages.push({
   file: "games.html", page: "games", path: "games.html",
   title: "Games — ZAYRO CLIPS", desc: "The ZAYRO CLIPS game library: GTA VI, Fortnite, AI video and Minecraft, each with its own look and its own clips.",
   titleKey: "metaTitleGames", descKey: "metaDescGames",
-  body: `${pageHead("gamesIndex", "THE PLAYGROUND", "gamesPageTitleA", "EXPLORE GTA VI, FORTNITE &amp; MINECRAFT", "gamesTitleB", "AI GAMING WORLDS.", "gamesPageLead", "Four worlds, four looks. Each game has its own section, its own colour and its own clips.")}
+  body: `${pageHead("gamesIndex", "THE PLAYGROUND", "gamesPageTitleA", "EXPLORE GTA VI, FORTNITE &amp;", "gamesTitleB", "AI GAMING WORLDS.", "gamesPageLead", "Cairo Taxi has its own section and its own colour — and clips show up there the moment they go live.")}
     <section class="section wrap play-band" aria-labelledby="taxi-play-title">
       <div class="play-inner">
         <div class="play-copy">
