@@ -41,6 +41,10 @@ OFFICE_PASS='…' node scripts/office-rule-banner.mjs
 من الفولت — و`OFFICE_PASS` **مش** سر على الريبو، ده قرار المالك ومتحطّش.
 يعني push لـ`data/todos_export.json` أو `data/reports_src.json` **مش** بيحدّث المكتب لوحده.
 
+**`data/todos_export.json` مش متتبّع في الريبو** (بقصد): الريبو عام، واللوحة مشفّرة، فلقطة المهام
+المفتوحة مكانها محليًا — نسخة احتياطية في `/home/sandbox/office-data/todos_export.json`.
+الملف بيتكتب قبل كل تصدير، والتصدير بياخده بـ`--todos` أو من نفس المسار لو موجود.
+
 التصدير بيرفض يشتغل لو `updated_at` في ملف المهام أقدم من ٦ ساعات (أو `TODOS_MAX_AGE_H`) — عشان مايكتبش
 أرقام قديمة بهدوء. لو متأكد إن الملف صح، فيه `--allow-stale`.
 

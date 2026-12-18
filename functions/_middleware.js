@@ -161,7 +161,7 @@ export const onRequest = async (context) => {
   catch { assetPath = '/_data/'; }
   // Also block removed paths while Pages' old-asset cache can still hold them.
   if (/^\/(?:rules(?:\.html)?|office|office-src|reports|scripts|tools|build|tests|_data|assets\/models)(?:\/|$)/i.test(assetPath)
-      || /^\/(?:data\/team-reports\.json|README\.md|package\.json|test\.sh)$/i.test(assetPath)
+      || /^\/(?:data\/(?:team-reports|todos_export|reports_src|office-task-map)\.json|README\.md|package\.json|test\.sh)$/i.test(assetPath)
       || /(?:^|\/)\.[^/]+/.test(assetPath)) {
     return new Response('Not found', { status: 404, headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } });
   }

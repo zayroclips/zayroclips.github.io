@@ -48,7 +48,7 @@ if (touchesTodos && touchesOffice && !touchesOutputs) {
 
 const srcTime = commitTime(SOURCE);
 if (srcTime === null) {
-  console.log('office fresh: no ' + SOURCE + ' in history — nothing to compare');
+  console.log('office fresh: ' + SOURCE + ' is deliberately not tracked (privacy) — nothing to compare');
   process.exit(0);
 }
 
