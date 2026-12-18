@@ -433,7 +433,7 @@
       '</button>' +
       '<span class="clip-info"><small>' + esc(gameLabel) + (when ? " · " + esc(when) : "") + '</small>' +
         '<strong>' + esc(title) + '</strong>' +
-        '<span class="clip-foot"><span class="clip-views">' + (views === undefined ? esc(t("watchMoment", "WATCH MOMENT")) : esc(compact(views)) + " " + esc(t("viewsLabel", "VIEWS"))) + '</span>' +
+        '<span class="clip-foot"><span class="clip-views">' + (views === undefined ? esc(t("watchMoment", "WATCH MOMENT")) : esc(compact(views)) + " " + esc(viewsWord(views))) + '</span>' +
         '<a href="https://www.youtube.com/watch?v=' + esc(id) + '" target="_blank" rel="noopener">YOUTUBE ↗</a></span>' +
       '</span></article>';
   }
@@ -454,6 +454,15 @@
     else if (state.sort === "old") list = list.slice().sort((a, b) => new Date(a.publishedAt || 0) - new Date(b.publishedAt || 0));
     const cap = capped !== false && !q && state.filter === "recent";
     return cap ? list.slice(0, state.limit) : list;
+  }
+
+  /* One view is a view: "1 VIEWS" is the same mistake as "1 CLIPS". Only
+     English inflects this label on the site; every other language uses one
+     word for both counts, so they keep their own label unchanged. */
+  function viewsWord(n) {
+    const many = t("viewsLabel", "VIEWS");
+    if (n !== 1) return many;
+    return t("viewsLabelOne", state.lang === "en" ? "VIEW" : many);
   }
 
   /* Clip counts follow each language's plural rule, so a badge never says "1 CLIPS". */
@@ -534,7 +543,7 @@
             '<span class="featured-play">▶</span><span class="featured-tag">' + esc(gameOf(top)) + '</span></a>' +
           '<div class="featured-copy"><p class="featured-title">' + esc(top.title) + '</p>' +
             '<p class="featured-meta">' + esc(dateLabel(top.publishedAt) || t("newDrop", "NEW")) +
-            (state.views[top.videoId] !== undefined ? " · " + esc(compact(state.views[top.videoId])) + " " + esc(t("viewsLabel", "VIEWS")) : "") + '</p>' +
+            (state.views[top.videoId] !== undefined ? " · " + esc(compact(state.views[top.videoId])) + " " + esc(viewsWord(state.views[top.videoId])) : "") + '</p>' +
             '<div class="featured-actions"><button class="btn primary" type="button" data-video="' + esc(top.videoId) + '" data-title="' + esc(top.title) + '">▶ ' + esc(t("watchMoment", "WATCH MOMENT")) + '</button>' +
             '<a class="btn ghost" href="https://www.youtube.com/watch?v=' + esc(top.videoId) + '" target="_blank" rel="noopener">YOUTUBE ↗</a></div></div>'
         : '<p class="feed-status">' + esc(t("featuredEmpty", "The next drop is on its way.")) + '</p>';

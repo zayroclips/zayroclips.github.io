@@ -25,7 +25,7 @@ Object.assign(window.ZAYRO_I18N.en = window.ZAYRO_I18N.en || {}, {
   noGameClips: "No {game} clips yet.",
   plDescGamePlan: "The GAME PLAN series: the rules to know before a big moment in a game, one plan at a time.",
   plDescMinecraftGuide: "Minecraft guides: builds, redstone and the plans that go wrong in the best way.",
-  blogPageLead: "Every article opens in the page and reads in your language. No redirects, no pop-ups.",
+  blogPageLead: "Every article opens right here, in your language. No redirects, no pop-ups.",
   socialsPageTitleA: "EVERY ACCOUNT.",
   socialsPageTitleB: "ONE PLACE.",
   socialsPageLead: "Follow the channel where you already spend your time. Same clips, same energy.",
