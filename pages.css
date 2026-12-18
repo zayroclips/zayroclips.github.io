@@ -454,3 +454,18 @@ html[lang="ar"] .game-notice .notice-mojang[lang="en"]{display:none}
 
 .game-notice .notice-epic.off,
 .game-notice .notice-mojang.off{display:none!important}
+
+/* Without JavaScript the page cannot work out which notice its own content
+   needs, so the head's noscript rule turns every game notice on at once. Keep
+   that fallback honest: the language the page is served in, Epic's notice only
+   on a page that carries game content, Mojang's only on the two pages that list
+   the Minecraft clip. Same rule the script applies when it is running. */
+html[lang="ar"] .game-notice .notice-epic[lang="en"],
+html[lang="ar"] .game-notice .notice-mojang[lang="en"],
+html:not([lang="ar"]) .game-notice .notice-epic[lang="ar"],
+html:not([lang="ar"]) .game-notice .notice-mojang[lang="ar"]{display:none!important}
+body[data-page="about"] .game-notice .notice-epic.off,
+body[data-page="community"] .game-notice .notice-epic.off,
+body[data-page="contact"] .game-notice .notice-epic.off,
+body[data-page="legal"] .game-notice .notice-epic.off{display:none!important}
+body:not([data-page="videos"]):not([data-page="playlists"]) .game-notice .notice-mojang.off{display:none!important}
