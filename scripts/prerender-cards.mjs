@@ -34,7 +34,9 @@ function card(v) {
   const title = String(v.title || 'Gaming moment');
   const when = day(v.publishedAt);
   const type = String(v.type || 'SHORTS') === 'LONG' ? 'VIDEO' : String(v.type || 'SHORTS');
-  const views = typeof v.views === 'number' ? compact(v.views) + ' VIEWS' : 'WATCH MOMENT';
+  /* One view is a view: the prerendered card must agree with the live one,
+     or the first paint says "1 VIEWS" until the script rewrites it. */
+  const views = typeof v.views === 'number' ? compact(v.views) + (v.views === 1 ? ' VIEW' : ' VIEWS') : 'WATCH MOMENT';
   return '<article class="clip-card">'
     + '<a class="clip-thumb" href="https://www.youtube.com/watch?v=' + esc(id) + '" target="_blank" rel="noopener" aria-label="Watch ' + esc(title) + ' on YouTube">'
     + '<img loading="lazy" width="480" height="360" src="' + esc(thumb(id)) + '" srcset="' + esc(small_thumb(id)) + ' 320w, ' + esc(thumb(id)) + ' 480w" sizes="(max-width:720px) 92vw, 360px" alt="' + esc(title) + '">'
