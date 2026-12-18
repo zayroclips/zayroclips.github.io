@@ -1,14 +1,26 @@
 {
- "updatedAt": "2026-12-18T16:15:32.305Z",
+ "updatedAt": "2026-12-18T19:11:31.350Z",
  "source": "youtube-rss+public-status",
  "channelId": "UCbkBJHqhKCcBPc6uUTTG1fA",
  "channel": {
   "subscribers": 6,
   "views": 12737,
-  "videos": 58
+  "videos": 59
  },
- "statsUpdatedAt": "2026-12-18T16:15:32.302Z",
+ "statsUpdatedAt": "2026-12-18T19:11:31.347Z",
  "videos": [
+  {
+   "videoId": "QFy75DPOFeg",
+   "title": "FORTNITE WINTERFEST 2026: 14 Free Presents Until January 8 | GAME PLAN #02",
+   "game": "Fortnite",
+   "publishedAt": "2026-12-18T17:00:38Z",
+   "thumbnail": "https://i.ytimg.com/vi/QFy75DPOFeg/maxresdefault.jpg",
+   "type": "SHORTS",
+   "views": 1,
+   "duration": "PT38S",
+   "posterOk": true,
+   "thumbOk": true
+  },
   {
    "videoId": "eJAYmnsJNOY",
    "title": "GTA 6's Metal Station Left Avenged Sevenfold Off — Frontman Responds",
@@ -16,7 +28,7 @@
    "publishedAt": "2026-12-18T16:00:11Z",
    "thumbnail": "https://i.ytimg.com/vi/eJAYmnsJNOY/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 0,
+   "views": 2,
    "duration": "PT31S",
    "posterOk": true,
    "thumbOk": true
@@ -63,7 +75,7 @@
    "publishedAt": "2026-12-16T21:00:01Z",
    "thumbnail": "https://i.ytimg.com/vi/TUQJHQBOSME/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 118,
+   "views": 119,
    "duration": "PT28S",
    "posterOk": true,
    "thumbOk": true
@@ -148,9 +160,7 @@
    "thumbnail": "https://i.ytimg.com/vi/Lkdtm9GtOds/maxresdefault.jpg",
    "type": "SHORTS",
    "views": 170,
-   "duration": "PT31S",
-   "posterOk": true,
-   "thumbOk": true
+   "duration": "PT31S"
   },
   {
    "videoId": "f1Z3_qDykIM",
@@ -179,7 +189,7 @@
    "publishedAt": "2026-12-13T19:00:11Z",
    "thumbnail": "https://i.ytimg.com/vi/SIIlLMrFLHw/maxresdefault.jpg",
    "type": "LONG",
-   "views": 4,
+   "views": 5,
    "duration": "PT3M17S"
   },
   {
@@ -339,7 +349,7 @@
    "publishedAt": "2026-12-11T14:00:34Z",
    "thumbnail": "https://i.ytimg.com/vi/8Xss2EDuvi0/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 110,
+   "views": 111,
    "duration": "PT26S"
   },
   {
