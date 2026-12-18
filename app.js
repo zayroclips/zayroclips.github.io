@@ -1054,7 +1054,38 @@
     initHeroLoop();
     hideBoot();
     loadPlaylists();
-    window.ZAYRO_TEST_API = { esc, gameOf, compact, videoIdFrom };
+  /* Game notices follow the page's own content: Epic's notice shows when this
+     page carries a Fortnite item, Mojang's when it carries a Minecraft one.
+     Matched on the card's own identity, never on body copy (a Fortnite blurb
+     that mentions Minecraft must not switch the Minecraft notice on). */
+  (() => {
+    const nodes = document.querySelectorAll("[data-notice-game]");
+    if (!nodes.length) return;
+    const needs = { epic: "fortnite", minecraft: "minecraft" };
+    let tries = 0;
+    const apply = () => {
+      const games = new Set();
+      document.querySelectorAll(".game-card, .game-world").forEach((el) => {
+        const cls = String(el.className || "").toLowerCase();
+        if (cls.includes("fortnite")) games.add("fortnite");
+        if (cls.includes("minecraft")) games.add("minecraft");
+      });
+      document.querySelectorAll(".clip-card, .post-card, .playlist-card").forEach((el) => {
+        const t = (el.textContent || "").toLowerCase();
+        if (t.includes("fortnite")) games.add("fortnite");
+        if (t.includes("minecraft")) games.add("minecraft");
+      });
+      const none = !document.querySelector(".game-card, .game-world, .clip-card, .post-card, .playlist-card");
+      nodes.forEach((n) => {
+        const want = needs[n.dataset.noticeGame];
+        if (!none && want && games.has(want)) n.classList.remove("off");
+        else n.classList.add("off");
+      });
+      if (none && ++tries < 12) setTimeout(apply, 400);
+    };
+    apply();
+  })();
+  window.ZAYRO_TEST_API = { esc, gameOf, compact, videoIdFrom };
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);

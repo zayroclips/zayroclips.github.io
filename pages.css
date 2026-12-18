@@ -448,3 +448,9 @@ html[lang="ar"] .game-notice .notice-epic[lang="ar"],html[lang="ar"] .game-notic
   body[data-page="home"] #featuredClip{padding-bottom:48px}
   body[data-page="home"] #featuredClip + #clips{padding-top:48px}
 }
+
+html[lang="ar"] .game-notice .notice-epic[lang="en"],
+html[lang="ar"] .game-notice .notice-mojang[lang="en"]{display:none}
+
+.game-notice .notice-epic.off,
+.game-notice .notice-mojang.off{display:none!important}
