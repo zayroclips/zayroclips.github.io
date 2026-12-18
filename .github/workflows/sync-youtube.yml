@@ -1,9 +1,12 @@
 name: Sync YouTube uploads
 # smoke: fine-grained token push (contents+workflows) 2026-12-17
+# كل ٣٠ دقيقة، مش كل ٦ ساعات، وعلى الدقيقة ٥ و٣٥ مش ٠ و٣٠: الفيديوهات بتنزل
+# ٢١:٠٠:٠٥ و٢٣:٠٠:١٩، وتشغيل ٢٠:٥٩:٥١ يوم ١٧ ديسمبر سبق فيديو ٢١:٠٠:٠٥ بـ١٤
+# ثانية فضاع لحد التشغيل اللي بعده.
 
 on:
   schedule:
-    - cron: '17 */6 * * *'
+    - cron: '5,35 * * * *'
   workflow_dispatch:
   push:
     branches: [main]
@@ -14,7 +17,9 @@ permissions:
 
 concurrency:
   group: office-write
-  cancel-in-progress: true
+  # مش بنلغي تشغيل شغّال: الإنذار بتاع طزاجة المكتب على نفس الـgroup، وإلغاؤه
+  # في نصه معناه إن إنذار فايت يضيع.
+  cancel-in-progress: false
 
 jobs:
   sync:
@@ -26,11 +31,19 @@ jobs:
           node-version: 20
       - name: Fetch public channel RSS
         run: node scripts/sync-youtube.mjs
-      - name: Commit the updated feed
+      - name: Stamp and commit the updated feed
+        # البوابة على videos.json (الفيد): لو مفيش فيديو جديد منعملش حاجة.
+        # stamp.mjs دايمًا بيزوّد الرقم وconfig.js بيتغيّر فيه asOf كل تشغيل،
+        # فمن غير البوابة دي هيبقى كوميت + إعادة بناء كل ٣٠ دقيقة على الفاضي.
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add data/videos.json
-          git diff --cached --quiet || git commit -m "chore: sync YouTube uploads"
+          if git diff --quiet -- data/videos.json; then
+            echo "no new uploads - nothing to publish"
+            exit 0
+          fi
+          node scripts/stamp.mjs
+          git add data/videos.json data/playlists.json config.js office/channel-stats.json *.html sw.js
+          git commit -m "chore: sync YouTube uploads"
           git pull --rebase --autostash origin main
           git push
