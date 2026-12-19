@@ -1,14 +1,49 @@
 {
- "updatedAt": "2026-12-19T07:17:25.064Z",
+ "updatedAt": "2026-12-19T17:17:23.210Z",
  "source": "youtube-rss+public-status",
  "channelId": "UCbkBJHqhKCcBPc6uUTTG1fA",
  "channel": {
   "subscribers": 6,
-  "views": 12760,
-  "videos": 60
+  "views": 12832,
+  "videos": 63
  },
- "statsUpdatedAt": "2026-12-19T07:17:25.060Z",
+ "statsUpdatedAt": "2026-12-19T17:17:23.210Z",
  "videos": [
+  {
+   "videoId": "eow6KbadNxc",
+   "title": "FORTNITE GUIDE #22 | Map and Ping Tricks That Save Your Match | FORTNITE",
+   "game": "Fortnite",
+   "publishedAt": "2026-12-19T17:00:14Z",
+   "thumbnail": "https://i.ytimg.com/vi/eow6KbadNxc/maxresdefault.jpg",
+   "type": "SHORTS",
+   "views": 1,
+   "duration": "PT27S",
+   "posterOk": true,
+   "thumbOk": true
+  },
+  {
+   "videoId": "c7F465Ut9mI",
+   "title": "Why Impossible Gaming Moments Are Never Luck",
+   "game": "AI Video",
+   "publishedAt": "2026-12-19T17:00:10Z",
+   "thumbnail": "https://i.ytimg.com/vi/c7F465Ut9mI/maxresdefault.jpg",
+   "type": "LONG",
+   "views": 0,
+   "duration": "PT3M13S",
+   "thumbOk": true
+  },
+  {
+   "videoId": "Ha7_wEWdwfg",
+   "title": "GTA 6 MISSABLES: 5 Things You Lose When The Motel Closes | GAME PLAN #03",
+   "game": "GTA VI",
+   "publishedAt": "2026-12-19T16:00:22Z",
+   "thumbnail": "https://i.ytimg.com/vi/Ha7_wEWdwfg/maxresdefault.jpg",
+   "type": "SHORTS",
+   "views": 1,
+   "duration": "PT31S",
+   "posterOk": true,
+   "thumbOk": true
+  },
   {
    "videoId": "xCU7kuJhxXw",
    "title": "FORTNITE GUIDE #21 | How to Get Your Teammate Back in the Match | FORTNITE",
@@ -16,7 +51,7 @@
    "publishedAt": "2026-12-18T21:00:35Z",
    "thumbnail": "https://i.ytimg.com/vi/xCU7kuJhxXw/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 55,
+   "views": 60,
    "duration": "PT26S",
    "posterOk": true,
    "thumbOk": true
@@ -28,7 +63,7 @@
    "publishedAt": "2026-12-18T17:00:38Z",
    "thumbnail": "https://i.ytimg.com/vi/QFy75DPOFeg/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 6,
+   "views": 11,
    "duration": "PT38S",
    "posterOk": true,
    "thumbOk": true
@@ -40,7 +75,7 @@
    "publishedAt": "2026-12-18T16:00:11Z",
    "thumbnail": "https://i.ytimg.com/vi/eJAYmnsJNOY/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 4,
+   "views": 6,
    "duration": "PT31S",
    "posterOk": true,
    "thumbOk": true
@@ -52,7 +87,7 @@
    "publishedAt": "2026-12-17T21:00:19Z",
    "thumbnail": "https://i.ytimg.com/vi/bt3qQYSTbto/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 12,
+   "views": 13,
    "duration": "PT29S",
    "posterOk": true,
    "thumbOk": true
@@ -123,10 +158,8 @@
    "publishedAt": "2026-12-14T19:00:31Z",
    "thumbnail": "https://i.ytimg.com/vi/40AzwJK4rGs/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 4,
-   "duration": "PT39S",
-   "posterOk": true,
-   "thumbOk": true
+   "views": 6,
+   "duration": "PT39S"
   },
   {
    "videoId": "NR32h11gl7c",
@@ -136,9 +169,7 @@
    "thumbnail": "https://i.ytimg.com/vi/NR32h11gl7c/maxresdefault.jpg",
    "type": "SHORTS",
    "views": 58,
-   "duration": "PT28S",
-   "posterOk": true,
-   "thumbOk": true
+   "duration": "PT28S"
   },
   {
    "videoId": "zeNep7R-z50",
@@ -148,9 +179,7 @@
    "thumbnail": "https://i.ytimg.com/vi/zeNep7R-z50/maxresdefault.jpg",
    "type": "SHORTS",
    "views": 412,
-   "duration": "PT27S",
-   "posterOk": true,
-   "thumbOk": true
+   "duration": "PT27S"
   },
   {
    "videoId": "hpUKyu6VL00",
@@ -409,7 +438,7 @@
    "publishedAt": "2026-12-10T14:00:00Z",
    "thumbnail": "https://i.ytimg.com/vi/bl5H8REiZLU/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 254,
+   "views": 255,
    "duration": "PT32S"
   },
   {
@@ -469,7 +498,7 @@
    "publishedAt": "2026-12-08T21:00:22Z",
    "thumbnail": "https://i.ytimg.com/vi/Le6mEr5aZBE/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 461,
+   "views": 462,
    "duration": "PT28S"
   },
   {
