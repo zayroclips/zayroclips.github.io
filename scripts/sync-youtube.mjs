@@ -126,6 +126,26 @@ if (feedOk) {
 
 if (!fresh.length) throw new Error("Neither the feed nor the uploads playlist returned videos; keeping the existing file.");
 
+/* The public feed is served from a cache and GitHub's runners can get an older
+   copy of it than a laptop sees: on 18/12 the 21:00 upload sat missing for
+   twelve hours while every scheduled run exited green with "no change". The
+   uploads playlist comes straight from the API and is never cached, so compare
+   the two and take any upload newer than the newest one the feed knows. The feed
+   still supplies the wording the game label is read from. */
+try {
+  const fromApi = await freshFromApi();
+  const newest = (list) => list.reduce((t, v) => Math.max(t, Date.parse(v.publishedAt || 0) || 0), 0);
+  const feedNewest = newest(fresh);
+  const known = new Set(fresh.map((v) => v.videoId));
+  const extra = fromApi.filter((v) => v && v.videoId && !known.has(v.videoId) && (Date.parse(v.publishedAt || 0) || 0) > feedNewest);
+  if (extra.length) {
+    console.warn(`the public feed is behind: the uploads playlist has ${extra.length} newer upload(s) (${extra.map((v) => v.videoId).join(', ')})`);
+    fresh = [...fresh, ...extra];
+  }
+} catch (e) {
+  console.warn(`uploads playlist unavailable (${e.message}); trusting the public feed alone`);
+}
+
 const candidates = [...fresh];
 for (const old of existing.videos || []) {
   if (!candidates.some((v) => v.videoId === old.videoId)) candidates.push(old);
