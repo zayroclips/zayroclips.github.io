@@ -132,10 +132,22 @@ if (!fresh.length) throw new Error("Neither the feed nor the uploads playlist re
    uploads playlist comes straight from the API and is never cached, so compare
    the two and take any upload newer than the newest one the feed knows. The feed
    still supplies the wording the game label is read from. */
+/* What each source answered, printed on every run: when a run goes quiet the
+   log itself has to say whether the feed was stale, the playlist was
+   unreadable, or the channel really had nothing new. */
+const sources = { rss: fresh.length, rssNewest: null, playlist: null, playlistNewest: null };
+let playlistError = null;
+const newestOf = (list) => list.reduce((t, v) => Math.max(t, Date.parse(v.publishedAt || 0) || 0), 0);
+/* read from the feed alone, before anything can throw, so a failed playlist
+   check still leaves the log saying how stale the feed was */
+sources.rssNewest = newestOf(fresh) ? new Date(newestOf(fresh)).toISOString() : null;
 try {
   const fromApi = await freshFromApi();
-  const newest = (list) => list.reduce((t, v) => Math.max(t, Date.parse(v.publishedAt || 0) || 0), 0);
+  const newest = newestOf;
   const feedNewest = newest(fresh);
+  sources.playlist = fromApi.length;
+  const apiNewest = newest(fromApi);
+  sources.playlistNewest = apiNewest ? new Date(apiNewest).toISOString() : null;
   const known = new Set(fresh.map((v) => v.videoId));
   const extra = fromApi.filter((v) => v && v.videoId && !known.has(v.videoId) && (Date.parse(v.publishedAt || 0) || 0) > feedNewest);
   if (extra.length) {
@@ -143,9 +155,11 @@ try {
     fresh = [...fresh, ...extra];
   }
 } catch (e) {
-  /* A yellow annotation in the run, not a red one: the feed alone still works,
-     but this is the state that froze the site on 18/12 and it must be visible. */
-  console.warn(`::warning::uploads playlist unavailable (${e.message}); the public feed alone decided this run, so a cached feed can hide a new upload`);
+  /* A yellow note here is exactly what let the site freeze on 18/12: the feed
+     was cached, the playlist check failed, and the run still read green. The
+     feed alone still writes a usable file, but the run must not claim success. */
+  playlistError = e;
+  console.warn(`uploads playlist unavailable (${e.message}); the public feed alone decided this run, so a cached feed can hide a new upload`);
 }
 
 const candidates = [...fresh];
@@ -348,7 +362,8 @@ const nextPlaylists = playlistsMoved ? JSON.stringify({ updatedAt: statsUpdatedA
 
 if (nextFile === (await readFile(file, "utf8").catch(() => "")) && nextPlaylists === playlistsBefore) {
   console.log(`No change: ${merged.length} videos, numbers current.`);
-  process.exit(0);
+  reportSources(merged.length);
+  process.exit(process.exitCode || 0);
 }
 
 payload.updatedAt = now;
@@ -406,4 +421,26 @@ if (process.env.GITHUB_ACTIONS === 'true') {
 if (statsError) {
   console.error(`::error::YouTube stats refresh failed (${statsError.message}); the channel numbers were kept and are now stale.`);
   process.exitCode = 1;
+}
+reportSources(merged.length);
+
+/* A green sync run means: both sources were read, and the channel holds no more
+   public videos than the file does. "No change" while a source was unreadable is
+   the failure that went unnoticed for twelve hours on 18/12. */
+function reportSources(fileCount) {
+  const channelCount = channelStats && typeof channelStats.videos === "number" ? channelStats.videos : null;
+  const playlist = sources.playlist === null ? "unreadable" : `${sources.playlist} (newest ${sources.playlistNewest || "none"})`;
+  const line = `sources: rss ${sources.rss} (newest ${sources.rssNewest || "none"}) | playlist ${playlist} | channel videoCount ${channelCount === null ? "unknown" : channelCount} | file ${fileCount}`;
+  console.log(line);
+  /* Also a run annotation: the job log needs repository admin to read, the
+     annotations endpoint does not, so this line is visible from outside. */
+  console.log(`::notice::${line}`);
+  if (playlistError) {
+    console.error(`::error::uploads playlist unavailable (${playlistError.message}); this run could not confirm the channel, so "no change" is not a success.`);
+    process.exitCode = 1;
+  }
+  if (channelCount !== null && channelCount > fileCount) {
+    console.error(`::error::the channel has ${channelCount} public videos but data/videos.json holds ${fileCount}; ${channelCount - fileCount} upload(s) are missing from the site.`);
+    process.exitCode = 1;
+  }
 }

@@ -32,6 +32,9 @@ jobs:
       - name: Fetch public channel RSS
         run: node scripts/sync-youtube.mjs
       - name: Stamp and commit the updated feed
+        # بيشتغل حتى لو خطوة السينك حمّرت: الملفات بتتكتب قبل الفشل، والتصدير
+        # لازم يحصل، والجولة تفضل حمرا عشان العيب يبان.
+        if: always()
         # البوابة على videos.json (الفيد): لو مفيش فيديو جديد منعملش حاجة.
         # stamp.mjs دايمًا بيزوّد الرقم وconfig.js بيتغيّر فيه asOf كل تشغيل،
         # فمن غير البوابة دي هيبقى كوميت + إعادة بناء كل ٣٠ دقيقة على الفاضي.
