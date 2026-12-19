@@ -1,14 +1,26 @@
 {
- "updatedAt": "2026-12-18T19:11:31.350Z",
+ "updatedAt": "2026-12-19T07:17:25.064Z",
  "source": "youtube-rss+public-status",
  "channelId": "UCbkBJHqhKCcBPc6uUTTG1fA",
  "channel": {
   "subscribers": 6,
-  "views": 12737,
-  "videos": 59
+  "views": 12760,
+  "videos": 60
  },
- "statsUpdatedAt": "2026-12-18T19:11:31.347Z",
+ "statsUpdatedAt": "2026-12-19T07:17:25.060Z",
  "videos": [
+  {
+   "videoId": "xCU7kuJhxXw",
+   "title": "FORTNITE GUIDE #21 | How to Get Your Teammate Back in the Match | FORTNITE",
+   "game": "Fortnite",
+   "publishedAt": "2026-12-18T21:00:35Z",
+   "thumbnail": "https://i.ytimg.com/vi/xCU7kuJhxXw/maxresdefault.jpg",
+   "type": "SHORTS",
+   "views": 55,
+   "duration": "PT26S",
+   "posterOk": true,
+   "thumbOk": true
+  },
   {
    "videoId": "QFy75DPOFeg",
    "title": "FORTNITE WINTERFEST 2026: 14 Free Presents Until January 8 | GAME PLAN #02",
@@ -16,7 +28,7 @@
    "publishedAt": "2026-12-18T17:00:38Z",
    "thumbnail": "https://i.ytimg.com/vi/QFy75DPOFeg/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 1,
+   "views": 6,
    "duration": "PT38S",
    "posterOk": true,
    "thumbOk": true
@@ -28,7 +40,7 @@
    "publishedAt": "2026-12-18T16:00:11Z",
    "thumbnail": "https://i.ytimg.com/vi/eJAYmnsJNOY/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 2,
+   "views": 4,
    "duration": "PT31S",
    "posterOk": true,
    "thumbOk": true
@@ -40,7 +52,7 @@
    "publishedAt": "2026-12-17T21:00:19Z",
    "thumbnail": "https://i.ytimg.com/vi/bt3qQYSTbto/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 11,
+   "views": 12,
    "duration": "PT29S",
    "posterOk": true,
    "thumbOk": true
@@ -52,7 +64,7 @@
    "publishedAt": "2026-12-17T19:00:05Z",
    "thumbnail": "https://i.ytimg.com/vi/KjhOt-TfzcY/maxresdefault.jpg",
    "type": "LONG",
-   "views": 2,
+   "views": 4,
    "duration": "PT3M14S",
    "thumbOk": true
   },
@@ -63,7 +75,7 @@
    "publishedAt": "2026-12-17T16:00:26Z",
    "thumbnail": "https://i.ytimg.com/vi/wYcuBiL6rnE/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 15,
+   "views": 20,
    "duration": "PT33S",
    "posterOk": true,
    "thumbOk": true
@@ -75,7 +87,7 @@
    "publishedAt": "2026-12-16T21:00:01Z",
    "thumbnail": "https://i.ytimg.com/vi/TUQJHQBOSME/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 119,
+   "views": 120,
    "duration": "PT28S",
    "posterOk": true,
    "thumbOk": true
@@ -87,7 +99,7 @@
    "publishedAt": "2026-12-15T19:00:22Z",
    "thumbnail": "https://i.ytimg.com/vi/fj03DH2exeA/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 4,
+   "views": 5,
    "duration": "PT2M28S",
    "posterOk": false,
    "thumbOk": true
@@ -111,7 +123,7 @@
    "publishedAt": "2026-12-14T19:00:31Z",
    "thumbnail": "https://i.ytimg.com/vi/40AzwJK4rGs/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 3,
+   "views": 4,
    "duration": "PT39S",
    "posterOk": true,
    "thumbOk": true
@@ -123,7 +135,7 @@
    "publishedAt": "2026-12-14T18:00:11Z",
    "thumbnail": "https://i.ytimg.com/vi/NR32h11gl7c/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 57,
+   "views": 58,
    "duration": "PT28S",
    "posterOk": true,
    "thumbOk": true
@@ -135,7 +147,7 @@
    "publishedAt": "2026-12-14T16:00:06Z",
    "thumbnail": "https://i.ytimg.com/vi/zeNep7R-z50/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 411,
+   "views": 412,
    "duration": "PT27S",
    "posterOk": true,
    "thumbOk": true
@@ -148,9 +160,7 @@
    "thumbnail": "https://i.ytimg.com/vi/hpUKyu6VL00/maxresdefault.jpg",
    "type": "SHORTS",
    "views": 66,
-   "duration": "PT28S",
-   "posterOk": true,
-   "thumbOk": true
+   "duration": "PT28S"
   },
   {
    "videoId": "Lkdtm9GtOds",
@@ -189,7 +199,7 @@
    "publishedAt": "2026-12-13T19:00:11Z",
    "thumbnail": "https://i.ytimg.com/vi/SIIlLMrFLHw/maxresdefault.jpg",
    "type": "LONG",
-   "views": 5,
+   "views": 6,
    "duration": "PT3M17S"
   },
   {
@@ -299,7 +309,7 @@
    "publishedAt": "2026-12-12T04:00:04Z",
    "thumbnail": "https://i.ytimg.com/vi/R0gV6Z59KGs/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 42,
+   "views": 43,
    "duration": "PT30S"
   },
   {
@@ -319,7 +329,7 @@
    "publishedAt": "2026-12-11T20:00:10Z",
    "thumbnail": "https://i.ytimg.com/vi/uz55epxA2mk/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 298,
+   "views": 299,
    "duration": "PT30S"
   },
   {
@@ -349,7 +359,7 @@
    "publishedAt": "2026-12-11T14:00:34Z",
    "thumbnail": "https://i.ytimg.com/vi/8Xss2EDuvi0/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 111,
+   "views": 113,
    "duration": "PT26S"
   },
   {
@@ -499,7 +509,7 @@
    "publishedAt": "2026-12-08T14:00:14Z",
    "thumbnail": "https://i.ytimg.com/vi/GUHhLx_bqjM/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 60,
+   "views": 61,
    "duration": "PT30S"
   },
   {
@@ -569,7 +579,7 @@
    "publishedAt": "2026-12-05T20:00:04Z",
    "thumbnail": "https://i.ytimg.com/vi/_EUAIwdoa7U/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 556,
+   "views": 557,
    "duration": "PT28S"
   },
   {
@@ -579,7 +589,7 @@
    "publishedAt": "2026-12-05T18:00:28Z",
    "thumbnail": "https://i.ytimg.com/vi/hGjiKWguDUQ/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 974,
+   "views": 975,
    "duration": "PT30S"
   },
   {
@@ -599,7 +609,7 @@
    "publishedAt": "2026-12-05T07:34:56Z",
    "thumbnail": "https://i.ytimg.com/vi/I1neQoJojNc/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 499,
+   "views": 500,
    "duration": "PT33S"
   },
   {
