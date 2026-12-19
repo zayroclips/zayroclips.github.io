@@ -183,7 +183,7 @@ Object.assign(window.ZAYRO_I18N.hi = window.ZAYRO_I18N.hi || {}, {
   metaTitleHome: "ZAYRO CLIPS | GTA VI, Fortnite, Minecraft और AI गेमिंग Shorts",
   metaDescHome: "ZAYRO CLIPS देखें: GTA VI की धमाल, Fortnite के क्लच पल, Minecraft के गेमप्ले और सिनेमैटिक AI गेमिंग सीन। नए Shorts देखें और YouTube पर सब्सक्राइब करें।",
   metaTitleVideos: "गेमिंग Shorts | GTA VI, Fortnite, Minecraft और AI | ZAYRO CLIPS",
-  metaDescVideos: "ZAYRO CLIPS के वीडियो देखें: GTA VI के पल, Fortnite की हाइलाइट्स, Minecraft के गेमप्ले और AI सीन। Shorts फ़िल्टर करें, अपनी पसंद का क्लिप चुनें और YouTube पर देखें।",
+  metaDescVideos: "ZAYRO CLIPS के वीडियो: GTA VI के पल, Fortnite हाइलाइट्स, Minecraft गेमप्ले और AI सीन। Shorts फ़िल्टर करें और YouTube पर देखें।",
   metaTitleGames: "GTA VI, Fortnite, Minecraft और AI गेमिंग वीडियो | ZAYRO CLIPS",
   metaDescGames: "ZAYRO CLIPS की गेमिंग दुनिया देखें: GTA VI, Fortnite, Minecraft और AI से बने सीन। अपनी कैटेगरी चुनें और YouTube पर चैनल की सबसे नई क्लिप और Shorts देखें।",
   metaTitleBlog: "GTA VI गाइड और Fortnite टिप्स | ZAYRO CLIPS",
