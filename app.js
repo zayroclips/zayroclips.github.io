@@ -458,11 +458,15 @@
 
   /* One view is a view: "1 VIEWS" is the same mistake as "1 CLIPS". Only
      English inflects this label on the site; every other language uses one
-     word for both counts, so they keep their own label unchanged. */
+     word for both counts, so they keep their own label unchanged.
+     The singular is read from the visitor's own language only: t() falls back
+     to the English dictionary, so asking it for viewsLabelOne put the English
+     "VIEW" on an Arabic card reading "١ VIEW". No English, no fallback. */
   function viewsWord(n) {
     const many = t("viewsLabel", "VIEWS");
     if (n !== 1) return many;
-    return t("viewsLabelOne", state.lang === "en" ? "VIEW" : many);
+    const own = (DICT()[state.lang] || {}).viewsLabelOne;
+    return own || many;
   }
 
   /* Clip counts follow each language's plural rule, so a badge never says "1 CLIPS". */
