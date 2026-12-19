@@ -180,7 +180,7 @@ Object.assign(window.ZAYRO_I18N.it = window.ZAYRO_I18N.it || {}, {
   copy4h: "Richieste",
   copy4p: "Se possiedi un diritto su qualcosa in questo sito e vuoi un credito o la rimozione, usa la pagina contatti con i dettagli e verrà gestito.",
   metaTitleHome: "ZAYRO CLIPS | GTA VI, Fortnite, Minecraft e shorts gaming IA",
-  metaDescHome: "Guarda ZAYRO CLIPS: il caos di GTA VI, i momenti decisivi di Fortnite, partite a Minecraft e scene gaming IA cinematografiche. Scopri i nuovi Shorts e iscriviti su YouTube.",
+  metaDescHome: "Caos di GTA VI, momenti decisivi di Fortnite, partite a Minecraft e scene gaming IA. Scopri i nuovi Shorts di ZAYRO CLIPS e iscriviti.",
   metaTitleVideos: "Shorts e clip gaming | GTA VI, Fortnite, Minecraft e IA | ZAYRO CLIPS",
   metaDescVideos: "Sfoglia i video di ZAYRO CLIPS: momenti di GTA VI, highlight di Fortnite, partite a Minecraft e scene IA. Filtra gli Shorts, scegli una clip e guardala su YouTube.",
   metaTitleGames: "Video GTA VI, Fortnite, Minecraft e IA | ZAYRO CLIPS",

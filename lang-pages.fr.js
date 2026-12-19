@@ -191,7 +191,7 @@ Object.assign(window.ZAYRO_I18N.fr = window.ZAYRO_I18N.fr || {}, {
   metaTitleSocials: "Réseaux — ZAYRO CLIPS",
   metaDescSocials: "Tous les comptes ZAYRO CLIPS au même endroit : YouTube, TikTok et Instagram, avec liens directs et dernières vidéos.",
   metaTitleAbout: "À propos de ZAYRO CLIPS | GTA VI, Fortnite et Minecraft : scènes IA",
-  metaDescAbout: "Découvre ZAYRO CLIPS, une chaîne de Shorts gaming : GTA VI, temps forts Fortnite, parties de Minecraft et scènes IA créatives. Regarde les vidéos et abonne-toi sur YouTube.",
+  metaDescAbout: "ZAYRO CLIPS, chaîne de Shorts gaming : GTA VI, temps forts Fortnite, parties de Minecraft et scènes IA. Regarde les vidéos et abonne-toi.",
   metaTitleContact: "Contact — ZAYRO CLIPS",
   metaDescContact: "Envoie à ZAYRO CLIPS un message, une idée de clip ou une demande de collaboration.",
   metaTitlePrivacy: "Confidentialité — ZAYRO CLIPS",

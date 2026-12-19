@@ -191,7 +191,7 @@ Object.assign(window.ZAYRO_I18N.ru = window.ZAYRO_I18N.ru || {}, {
   metaTitleSocials: "Соцсети — ZAYRO CLIPS",
   metaDescSocials: "Все аккаунты ZAYRO CLIPS в одном месте: YouTube, TikTok и Instagram с прямыми ссылками и свежими видео.",
   metaTitleAbout: "О ZAYRO CLIPS | GTA VI, Fortnite, Minecraft и ИИ-сцены",
-  metaDescAbout: "Знакомься: ZAYRO CLIPS — канал гейминг-Shorts с GTA VI, яркими моментами Fortnite, прохождениями Minecraft и креативными ИИ-сценами. Смотри видео и подписывайся на YouTube.",
+  metaDescAbout: "ZAYRO CLIPS — канал гейминг-Shorts: GTA VI, яркие моменты Fortnite, Minecraft и креативные ИИ-сцены. Смотри видео и подписывайся.",
   metaTitleContact: "Контакты — ZAYRO CLIPS",
   metaDescContact: "Отправь ZAYRO CLIPS сообщение, идею клипа или запрос на сотрудничество.",
   metaTitlePrivacy: "Приватность — ZAYRO CLIPS",
