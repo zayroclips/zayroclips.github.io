@@ -141,7 +141,7 @@ Object.assign(window.ZAYRO_I18N.ar = window.ZAYRO_I18N.ar || {}, {
   metaTitleGames: "فيديوهات GTA VI، Fortnite، Minecraft، AI | ZAYRO CLIPS",
   metaDescGames: "اكتشف عوالم ZAYRO CLIPS: GTA VI، Fortnite، Minecraft ومشاهد AI. اختار قسم واتفرج على أحدث المقاطع على YouTube.",
   metaTitleBlog: "شروح GTA VI ونصايح Fortnite | مدونة ZAYRO CLIPS",
-  metaDescBlog: "شروح عملية لـGTA VI ونصايح Fortnite وملاحظات من ورا الكواليس في ZAYRO CLIPS. استفيد أكتر من كل لعبة وكل شورت.",
+  metaDescBlog: "شروح عملية لـ GTA VI ونصايح Fortnite وملاحظات من ورا الكواليس في ZAYRO CLIPS. استفيد أكتر من كل لعبة وكل شورت.",
   metaTitleCommunity: "المجتمع — ZAYRO CLIPS",
   metaTitleSocials: "حساباتنا — ZAYRO CLIPS",
   metaDescSocials: "كل حسابات ZAYRO CLIPS في مكان واحد: YouTube، TikTok، Instagram، مع لينكات مباشرة وأحدث الفيديوهات.",
@@ -186,7 +186,7 @@ Object.assign(window.ZAYRO_I18N.ar = window.ZAYRO_I18N.ar || {}, {
   weeklyOpt6: "GTA VI: طرق الفلوس",
   weeklyOpt7: "Fortnite: تدريب التصويب",
   weeklyOpt8: "Fortnite: فايتات آخر الماتش",
-  weeklyClosed: "الاستفتاء الجاي الأسبوع الجاي — سؤال جديد كل أسبوع."
+  weeklyClosed: "الاستفتاء الجديد الأسبوع الجاي — سؤال جديد كل أسبوع."
 });
 Object.assign(window.ZAYRO_I18N.ar = window.ZAYRO_I18N.ar || {}, {
   watchOnYouTube: "شوف {title} على يوتيوب",
@@ -223,7 +223,7 @@ Object.assign(window.ZAYRO_I18N.ar = window.ZAYRO_I18N.ar || {}, {
   clipsWordOther: "مقطع"
 });
 Object.assign(window.ZAYRO_I18N.ar = window.ZAYRO_I18N.ar || {}, {
-  loadMore: "شاهد المزيد"
+  loadMore: "شوف المزيد"
 });
 Object.assign(window.ZAYRO_I18N.ar = window.ZAYRO_I18N.ar || {}, {
   notFoundEyebrow: "404 / تايه في فايس سيتي",
