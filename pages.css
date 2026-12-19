@@ -334,6 +334,14 @@ body.has-install-bar{padding-bottom:0}
 
 /* ---------- playlists ---------- */
 @media(min-width:981px){[data-page="playlists"] .page-head+.section{padding-top:42px}[data-page="playlists"] #playlistStatus{margin-block-start:0}}
+/* The blog ships its articles in the HTML, so a crawler and a browser without
+   JavaScript get the text. The page opens them in its own reader; without the
+   script the card is a link and the article it points at opens in place. */
+#postArticles article{display:none}
+#postArticles article:target{display:block;margin:28px 0;padding-top:22px;border-top:1px solid var(--line)}
+#postArticles article h2{font:800 clamp(22px,2.4vw,30px)/1.15 var(--display);margin:6px 0 12px}
+#postArticles article p{color:var(--muted);font-size:15px;line-height:1.75;margin:0 0 12px}
+
 .playlist-grid{display:grid;grid-template-columns:repeat(3,minmax(0,198px));justify-content:center;gap:18px}
 .playlist-card{display:flex;flex-direction:column;align-self:stretch;background:var(--panel);border:1px solid var(--line);overflow:hidden;transition:transform .25s,border-color .25s}
 .playlist-card:hover{border-color:var(--pink)}
