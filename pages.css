@@ -73,6 +73,11 @@ body[data-page="videos"] .page-title em{display:block}
    down on the narrow layouts: four lines at 390, three at 768, and the pink half
    never takes more lines than the white half. Latin keeps the clamp above. */
 @media(max-width:768px){html[lang="ar"] body[data-page="games"] .page-title{font-size:clamp(36px,6vw,46px)}}
+/* The headline runs on a .86 line box that the condensed Latin display font
+   fills exactly. Cairo sets Arabic lower: measured on /games, /videos and /about,
+   the last line's ink reached 7px into the lead sentence below it. The size and
+   the tight look stay; the Arabic title just gets its own room underneath. */
+html[lang="ar"] .page-title{padding-bottom:10px}
 /* The games title is long enough that the last line can come out as one word
    ("Welten.", "ИИ."). Balancing the line lengths keeps that last line with the
    rest of the phrase instead of stranding it. */
