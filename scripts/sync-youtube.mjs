@@ -143,7 +143,9 @@ try {
     fresh = [...fresh, ...extra];
   }
 } catch (e) {
-  console.warn(`uploads playlist unavailable (${e.message}); trusting the public feed alone`);
+  /* A yellow annotation in the run, not a red one: the feed alone still works,
+     but this is the state that froze the site on 18/12 and it must be visible. */
+  console.warn(`::warning::uploads playlist unavailable (${e.message}); the public feed alone decided this run, so a cached feed can hide a new upload`);
 }
 
 const candidates = [...fresh];
