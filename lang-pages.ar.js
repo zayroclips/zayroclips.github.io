@@ -20,7 +20,7 @@ Object.assign(window.ZAYRO_I18N.ar = window.ZAYRO_I18N.ar || {}, {
   videosTitleB: "مقاطع الجيمنج.",
   videosLead: "صور الغلاف، المشاهدات، تاريخ النشر، واسم اللعبة على كل مقطع. دوس على تشغيل عشان تتفرج على YouTube.",
   sendUnconfirmed: "ماقدرناش نأكد إن الإرسال وصل. جرّب تاني.",
-  gamesPageTitleA: "اتفرج على GTA VI، Fortnite",
+  gamesPageTitleA: "اتفرج على GTA VI وFortnite،",
   gamesPageLead: "Cairo Taxi ليها قسمها ولونها — والمقاطع بتظهر فيه أول ما تنزل.",
   noGameClips: "مفيش مقاطع {game} لسه.",
   plDescGamePlan: "سلسلة GAME PLAN: القواعد اللي لازم تعرفها قبل أي موقف كبير في اللعبة، خطة كل مرة.",

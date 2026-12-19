@@ -525,13 +525,16 @@
       const list = state.videos.filter((v) => gameOf(v) === worlds[key]);
       /* A world that is still coming soon shows its label, never a count of nothing. */
       const comingSoon = !!document.querySelector('.game-card[href="#' + key + '"][data-coming-soon]');
-      if (badge) badge.textContent = comingSoon ? "" : clipsCount(list.length);
+      /* The feed is not in yet: an empty list is not a count of zero. Leave the
+         badge blank until the numbers are real, the same way a coming-soon world
+         shows no count at all. */
+      if (badge) badge.textContent = (comingSoon || !worldsSettled) ? "" : clipsCount(list.length);
       /* A world with nothing in it drops its WATCH THE CLIPS link: a button
          that opens an empty grid is worse than no button. */
       const world = document.getElementById(key);
       const watch = world ? world.querySelector(".game-world-copy .text-link") : null;
       if (watch && worldsSettled) watch.style.display = list.length ? "" : "none";
-      if (box) box.innerHTML = list.length ? list.slice(0, 3).map(clipCard).join("") : '<p class="feed-status">' + esc(t("gameNoClips", "No clips for this world yet - it is on the list.")) + '</p>';
+      if (box && (list.length || worldsSettled)) box.innerHTML = list.length ? list.slice(0, 3).map(clipCard).join("") : '<p class="feed-status">' + esc(t("gameNoClips", "No clips for this world yet - it is on the list.")) + '</p>';
     });
     /* socials page: newest three */
     const social = $("#socialGrid");
