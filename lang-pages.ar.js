@@ -21,6 +21,7 @@ Object.assign(window.ZAYRO_I18N.ar = window.ZAYRO_I18N.ar || {}, {
   videosLead: "صور الغلاف، المشاهدات، تاريخ النشر، واسم اللعبة على كل مقطع. دوس على تشغيل عشان تتفرج على YouTube.",
   sendUnconfirmed: "ماقدرناش نأكد إن الإرسال وصل. جرّب تاني.",
   gamesPageTitleA: "اتفرج على GTA VI، Fortnite،",
+  gamesTitleB: "عوالم جيمنج بالـAI.",
   gamesPageLead: "Cairo Taxi ليها قسمها ولونها — والمقاطع بتظهر فيه أول ما تنزل.",
   noGameClips: "مفيش مقاطع {game} لسه.",
   plDescGamePlan: "سلسلة GAME PLAN: القواعد اللي لازم تعرفها قبل أي موقف كبير في اللعبة، خطة كل مرة.",
@@ -237,12 +238,12 @@ Object.assign(window.ZAYRO_I18N.ar = window.ZAYRO_I18N.ar || {}, {
 });
 Object.assign(window.ZAYRO_I18N.ar = window.ZAYRO_I18N.ar || {}, {
   footerNote: "ZAYRO CLIPS مش تابع ولا مدعوم ولا معتمد من أي ناشر ألعاب.",
-  copy2p: "GTA، Grand Theft Auto، Vice City، Rockstar Games علامات تجارية لشركة Take-Two Interactive. Fortnite علامة تجارية لشركة Epic Games. Minecraft علامة تجارية لشركة Mojang Studios. الصور في مقاطعنا رسومات معمولة بـ AI، ومشاهد معاد إنتاجها بأسلوب فني، مش لقطات مسجّلة من اللعب. أسماء الألعاب وعلاماتها ملك أصحابها وبتتستخدم للتعريف والتعليق بس. ZAYRO CLIPS مش تابع ولا مدعوم ولا معتمد من أي ناشر ألعاب.",
+  copy2p: "GTA، Grand Theft Auto، Vice City، Rockstar Games علامات تجارية لشركة Take-Two Interactive. Fortnite علامة تجارية لشركة Epic Games. Minecraft علامة تجارية لشركة Mojang Studios. الصور في مقاطعنا نوعين: مشاهد معمولة بمولّدات AI في GAME PLAN وAI Scenes، ورسومات أصلية من إنتاجنا في باقي السلاسل. مفيش أي لقطات لعب حقيقي في أي مقطع. أسماء الألعاب وعلاماتها ملك أصحابها وبتتستخدم للتعريف والتعليق بس. ZAYRO CLIPS مش تابع ولا مدعوم ولا معتمد من أي ناشر ألعاب.",
   term6h: "مفيش منتجات ولا إعلانات",
   term6p: "الموقع مش بيبيع أي حاجة: مفيش منتجات مدفوعة ولا بيع ولا اشتراكات ولا إعلانات على الصفحات دي. أي دعم للقناة بيحصل على منصات تانية ووفق شروطها."
 });
 Object.assign(window.ZAYRO_I18N.ar = window.ZAYRO_I18N.ar || {}, {
-  term2p: "المقاطع والرسومات وشخصية ZAYRO والنصوص على الموقع دي ملك ZAYRO CLIPS إلا لو مكتوب غير كده. الصور في مقاطعنا رسومات معمولة بـ AI، ومشاهد معاد إنتاجها بأسلوب فني، مش لقطات مسجّلة من اللعب. أسماء الألعاب وعلاماتها ملك أصحابها وبتتستخدم للتعريف والتعليق بس."
+  term2p: "المقاطع والرسومات وشخصية ZAYRO والنصوص على الموقع دي ملك ZAYRO CLIPS إلا لو مكتوب غير كده. الصور في مقاطعنا نوعين: مشاهد معمولة بمولّدات AI في GAME PLAN وAI Scenes، ورسومات أصلية من إنتاجنا في باقي السلاسل. مفيش أي لقطات لعب حقيقي في أي مقطع. أسماء الألعاب وعلاماتها ملك أصحابها وبتتستخدم للتعريف والتعليق بس."
 });
 Object.assign(window.ZAYRO_I18N.ar = window.ZAYRO_I18N.ar || {}, {
   playEyebrow: "العب في المتصفح",

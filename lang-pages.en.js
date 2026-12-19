@@ -21,7 +21,8 @@ Object.assign(window.ZAYRO_I18N.en = window.ZAYRO_I18N.en || {}, {
   videosLead: "Thumbnails, views, publish dates and a game tag on every clip. Press play to watch on YouTube.",
   sendUnconfirmed: "Could not confirm receipt. Please try again.",
   gamesPageTitleA: "EXPLORE GTA VI, FORTNITE &",
-  gamesPageLead: "Cairo Taxi has its own section and its own colour — and clips show up there the moment they go live.",
+  gamesTitleB: "AI GAMING WORLDS.",
+  gamesPageLead: "Cairo Taxi has its own section and its own color — and clips show up there the moment they go live.",
   noGameClips: "No {game} clips yet.",
   plDescGamePlan: "The GAME PLAN series: the rules to know before a big moment in a game, one plan at a time.",
   plDescMinecraftGuide: "Minecraft guides: builds, redstone and the plans that go wrong in the best way.",
@@ -215,12 +216,12 @@ Object.assign(window.ZAYRO_I18N.en = window.ZAYRO_I18N.en || {}, {
 });
 Object.assign(window.ZAYRO_I18N.en = window.ZAYRO_I18N.en || {}, {
   footerNote: "ZAYRO CLIPS is not affiliated with, sponsored by or endorsed by any game publisher.",
-  copy2p: "GTA, Grand Theft Auto, Vice City and Rockstar Games are trademarks of Take-Two Interactive. Fortnite is a trademark of Epic Games. Minecraft is a trademark of Mojang Studios. Visuals in our clips are AI-generated illustrations and stylised recreations, not captured gameplay. Game names and marks belong to their owners and are used for identification and commentary only. ZAYRO CLIPS is not affiliated with, sponsored by or endorsed by any game publisher.",
+  copy2p: "GTA, Grand Theft Auto, Vice City and Rockstar Games are trademarks of Take-Two Interactive. Fortnite is a trademark of Epic Games. Minecraft is a trademark of Mojang Studios. Our clips use two kinds of visuals: AI-generated scenes in GAME PLAN and AI Scenes, and original in-house graphics in the rest of the series. No real gameplay footage appears in any clip. Game names and marks belong to their owners and are used for identification and commentary only. ZAYRO CLIPS is not affiliated with, sponsored by or endorsed by any game publisher.",
   term6h: "No products or advertising",
   term6p: "This site sells nothing. There are no paid products, no sales, no subscriptions and no advertising on these pages; any support for the channel happens on other platforms, under their own terms."
 });
 Object.assign(window.ZAYRO_I18N.en = window.ZAYRO_I18N.en || {}, {
-  term2p: "Clips, artwork, the ZAYRO character and the text on this site belong to ZAYRO CLIPS unless stated otherwise. Visuals in our clips are AI-generated illustrations and stylised recreations, not captured gameplay. Game names and marks belong to their owners and are used for identification and commentary only."
+  term2p: "Clips, artwork, the ZAYRO character and the text on this site belong to ZAYRO CLIPS unless stated otherwise. Our clips use two kinds of visuals: AI-generated scenes in GAME PLAN and AI Scenes, and original in-house graphics in the rest of the series. No real gameplay footage appears in any clip. Game names and marks belong to their owners and are used for identification and commentary only."
 });
 Object.assign(window.ZAYRO_I18N.en = window.ZAYRO_I18N.en || {}, {
   playEyebrow: "PLAY IN THE BROWSER",
