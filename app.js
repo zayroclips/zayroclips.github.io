@@ -1054,6 +1054,14 @@
     const stored = store.get("zayro-language", "");
     const fallback = (stored && Object.hasOwn(DICT(), stored)) ? stored : (document.documentElement.lang || "en");
     setLanguage(Object.hasOwn(DICT(), requested) ? requested : fallback);
+    /* The language files this page just fetched came before the worker existed,
+       so they sit in no cache and an offline reload fell back to English. Hand
+       the worker the language that won, once it is in control. */
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.ready.then((reg) => {
+        if (reg.active) reg.active.postMessage({ type: "cache-language", lang: state.lang });
+      }).catch(() => {});
+    }
     const sel = $("#languageSelect");
     if (sel) sel.addEventListener("change", () => {
       // English is an explicit choice, not a return to automatic detection.

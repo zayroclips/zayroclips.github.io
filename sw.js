@@ -10,7 +10,7 @@ const CORE = [
   "./", "./index.html", "./videos.html", "./playlists.html", "./games.html", "./blog.html",
   "./community.html", "./socials.html", "./about.html", "./contact.html",
   "./styles.css", "./enhance.css", "./pages.css",
-  "./config.js", "./lang.js", "./lang-pages.en.js", "./app.js",
+  "./config.js", "./lang/index.js", "./lang-pages.en.js", "./app.js",
   "./bot/loader.js", "./bot/bot.css", "./bot/kb.js", "./bot/engine.js", "./bot/bot.js",
   "./comments/comments.js", "./comments/comments.css",
   "./manifest.webmanifest", "./assets/1-logo.jpg", "./data/videos.json", "./data/posts-i18n.js"
@@ -34,6 +34,21 @@ self.addEventListener("activate", (event) => {
     await Promise.all(keys.filter((k) => k !== CACHE && !k.startsWith("ct4-")).map((k) => caches.delete(k)));
     await self.clients.claim();
   })());
+});
+
+/* The first visit is not under the worker yet, so the language files the page
+   just fetched are in no cache and offline the site came back in English.
+   app.js hands its language over once the worker is in control; cache that one
+   language, never all eleven. */
+self.addEventListener("message", (event) => {
+  const data = event.data || {};
+  if (data.type !== "cache-language") return;
+  const lang = String(data.lang || "").toLowerCase();
+  if (!/^[a-z]{2}$/.test(lang)) return;
+  const urls = ["lang/core." + lang + ".js"];
+  if (lang !== "en") urls.push("lang-pages." + lang + ".js");
+  event.waitUntil(caches.open(CACHE).then((c) => Promise.all(urls.map((u) =>
+    c.add(new Request(new URL(u, self.registration.scope).href)).catch(() => null)))));
 });
 
 self.addEventListener("fetch", (event) => {
@@ -74,6 +89,13 @@ self.addEventListener("fetch", (event) => {
           const core = CORE.find((entry) => new URL(entry, self.registration.scope).pathname === path);
           if (core) {
             const fallback = await caches.match(new URL(core, self.registration.scope).href);
+            if (fallback && !fallback.redirected) return fallback;
+          } else if (isCode) {
+            /* A file the page loaded by name with the build stamp (?v=...) and the
+               worker cached without it: lang-pages.ar.js and lang/core.ar.js are
+               fetched on demand, so they never reach CORE. Offline they must
+               still answer. */
+            const fallback = await caches.match(variant.href);
             if (fallback && !fallback.redirected) return fallback;
           }
         }
