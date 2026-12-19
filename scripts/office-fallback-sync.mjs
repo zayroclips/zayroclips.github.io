@@ -5,7 +5,7 @@
    وكأنها حقيقية. بتشتغل بعد التصدير (scripts/office-export.mjs) في نفس الجولة.
    الاستخدام: OFFICE_PASS=… node scripts/office-fallback-sync.mjs   (أو من ملف الباسكود الافتراضي)
 */
-import fs from 'node:fs'; import crypto from 'node:crypto';
+import fs from 'node:fs'; import crypto from 'node:crypto'; import zlib from 'node:zlib';
 const pw = fs.readFileSync((process.env.OFFICE_PASS_FILE || ((process.env.HOME || '/root') + '/.vault/zayroclips-github-io-office-72c7a4/password')),'utf8').trim();
 const shell = fs.readFileSync('office/index.html','utf8');
 const SALT=Buffer.from(/SALT=B\("([^"]+)"\)/.exec(shell)[1],'base64');
@@ -29,3 +29,27 @@ console.log('fallback replaced: old',oldLen,'new',JSON.stringify(fb).length);
 const iv2=crypto.randomBytes(12); const c2=crypto.createCipheriv('aes-256-gcm',k,iv2);
 const ct2=Buffer.concat([c2.update(Buffer.from(inner,'utf8')),c2.final(),c2.getAuthTag()]);
 fs.writeFileSync('office/index.html', shell.replace(/IV=B\("[^"]+"\)/,'IV=B("'+iv2.toString('base64')+'")').replace(/CT=B\("[^"]+"\)/,'CT=B("'+ct2.toString('base64')+'")'));
+
+/* نفس النسخة الاحتياطية موجودة كمان جوه office/src.enc (نسخة المصدر اللي الصفحة بتتبني منها).
+   لو ما اتزامنتش، أي إعادة بناء من المصدر بترجّع fallback قديم — وده حصل فعلًا (١٧/١٢ مقابل ١٨/١٢). */
+try {
+  const srcEnv = JSON.parse(fs.readFileSync('office/src.enc','utf8'));
+  const sk = crypto.pbkdf2Sync(pw, Buffer.from(srcEnv.salt,'base64'), srcEnv.iter, 32, 'sha256');
+  const sd = crypto.createDecipheriv('aes-256-gcm', sk, Buffer.from(srcEnv.iv,'base64'));
+  const sct = Buffer.from(srcEnv.ct,'base64'); sd.setAuthTag(sct.subarray(sct.length-16));
+  let sbuf = Buffer.concat([sd.update(sct.subarray(0,sct.length-16)), sd.final()]);
+  if (sbuf[0] === 0x1f) sbuf = zlib.gunzipSync(sbuf);
+  const smap = JSON.parse(sbuf.toString('utf8'));
+  const sHtml = smap['index.html'];
+  const s2 = sHtml.indexOf('window.OFFICE_FALLBACK=') + 'window.OFFICE_FALLBACK='.length;
+  let d2 = 0, e2 = -1;
+  for (let i = s2; i < sHtml.length; i++) { const ch = sHtml[i]; if (ch === '{') d2++; else if (ch === '}') { d2--; if (d2 === 0) { e2 = i + 1; break; } } }
+  if (s2 > 0 && e2 > 0) {
+    smap['index.html'] = sHtml.slice(0, s2) + JSON.stringify(fb) + sHtml.slice(e2);
+    const siv = crypto.randomBytes(12); const sc = crypto.createCipheriv('aes-256-gcm', sk, siv);
+    const sct2 = Buffer.concat([sc.update(zlib.gzipSync(Buffer.from(JSON.stringify(smap),'utf8'),{level:9})), sc.final(), sc.getAuthTag()]);
+    fs.writeFileSync('office/src.enc', JSON.stringify({v:srcEnv.v, iter:srcEnv.iter, salt:srcEnv.salt, iv:siv.toString('base64'), ct:sct2.toString('base64')}));
+    console.log('src.enc fallback synced');
+  } else { console.error('تحذير: fallback مش موجود جوه src.enc'); }
+} catch (e) { console.error('تحذير: src.enc مش اتزامن — ' + e.message); }
+
