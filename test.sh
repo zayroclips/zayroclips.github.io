@@ -20,4 +20,9 @@ node scripts/check-stamp.mjs || exit 1
 # snapshot newer than that data means the export was skipped.
 node scripts/check-office-fresh.mjs || exit 1
 
+# Images and videos are replaced under the same filename, and Pages serves them
+# with max-age=600: an unstamped one shows the old picture to visitors for ten
+# minutes after a publish.
+node scripts/check-images.mjs || exit 1
+
 exec node scripts/test-run.mjs

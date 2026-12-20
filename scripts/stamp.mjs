@@ -29,16 +29,54 @@ const prev = currentStamp();
 const now = nowStamp();
 const next = prev && prev >= now ? String(Number(prev) + 1) : now;
 
+/* الصور كانت من غير ?v=، فصورة بتتبدل بنفس الاسم تفضل في كاش المتصفح ١٠ دقايق
+   عند الزائر. الستامب بقى بيتحط على كل صورة كمان: img src، srcset، وurl() في CSS. */
+const IMG = /^(?:[^?"']+)\.(?:webp|png|jpe?g|gif|svg|avif|mp4|webm)$/i;
+/* الصور اللي على سيرفر تاني (صور يوتيوب) مابنلمسهاش: مش بتتبدل بنفس الاسم،
+   والبارامتر بتاعنا مابيخصناش نضيفه على رابط حد تاني. */
+const EXTERNAL = /^(?:https?:)?\/\//i;
+function stampSrcset(list, stamp) {
+  return list.split(',').map((part) => {
+    const t = part.trim();
+    if (!t) return t;
+    const bits = t.split(/\s+/);
+    if (!IMG.test(bits[0]) || EXTERNAL.test(bits[0]) || /\?v=/.test(bits[0])) return t;
+    bits[0] = bits[0] + '?v=' + stamp;
+    return bits.join(' ');
+  }).join(', ');
+}
+function stampImages(html, stamp) {
+  return html
+    .replace(/(<img\b[^>]*?\bsrc=")([^"?]+)(")/g, (m, a, url, c) => (IMG.test(url) && !EXTERNAL.test(url) ? a + url + '?v=' + stamp + c : m))
+    /* لو رابط خارجي اتلوّث بستامب من تشغيل قديم، بنشيله */
+    .replace(/((?:https?:)?\/\/[^"'\s,]+\.(?:webp|png|jpe?g|gif|svg|avif))\?v=\d{8,}/gi, '$1')
+    .replace(/(\bsrcset=")([^"]*)(")/g, (m, a, list, c) => a + stampSrcset(list, stamp) + c)
+    /* بوستر الفيديو والفيديو المحمّل بالـlazy (data-src) نفس الحكاية */
+    .replace(/(\b(?:poster|data-src)=")([^"?]+)(")/g, (m, a, url, c) => (IMG.test(url) && !EXTERNAL.test(url) ? a + url + '?v=' + stamp + c : m));
+}
+
 const files = readdirSync(root).filter((f) => f.endsWith('.html'));
 let touched = 0;
 for (const f of files) {
   const p = root + f;
   const s = readFileSync(p, 'utf8');
-  const out = s.replace(/\?v=\d{8,}/g, '?v=' + next);
+  const out = stampImages(s.replace(/\?v=\d{8,}/g, '?v=' + next), next);
   if (out !== s) {
     writeFileSync(p, out);
     touched++;
   }
+}
+
+/* صور الـCSS (بانر، بوستر الهيرو) نفس الحكاية */
+for (const f of ['styles.css', 'pages.css', 'enhance.css']) {
+  const p = root + f;
+  let css;
+  try { css = readFileSync(p, 'utf8'); } catch (e) { continue; }
+  const out = css.replace(/url\((["']?)([^)"']+?)(\?v=\d{8,})?\1\)/g, (m, q, url, old) => {
+    if (!IMG.test(url)) return m;
+    return 'url(' + q + url + '?v=' + next + q + ')';
+  });
+  if (out !== css) writeFileSync(p, out);
 }
 
 const swPath = root + 'sw.js';
