@@ -603,6 +603,11 @@
   }
 
   /* ---------- blog ---------- */
+  function fmtNum(n) {
+    const s = String(n);
+    return state.lang === "ar" ? s.replace(/[0-9]/g, (d) => "٠١٢٣٤٥٦٧٨٩"[+d]) : s;
+  }
+
   function renderPosts() {
     const grid = $("#postGrid");
     const posts = Array.isArray(cfg.posts) ? cfg.posts : [];
@@ -614,9 +619,9 @@
       return '<button class="post-card" type="button" data-post="' + i + '"><small>' + esc(p.tag || "ZAYRO BLOG") + '</small><h3>' + esc(title) + '</h3><p>' + esc(excerpt) + '</p><span>' + esc(t("readArticle", "READ ARTICLE ↗")) + '</span></button>';
     }).join("");
     const count = $("#postCount");
-    if (count) count.textContent = posts.length + " " + t("articlesWord", "ARTICLES");
+    if (count) count.textContent = fmtNum(posts.length) + " " + t("articlesWord", "ARTICLES");
     const status = $("#postStatus");
-    if (status) status.textContent = posts.length ? posts.length + " " + t("articlesWord", "ARTICLES") + " · " + t("allLanguages", "READABLE IN EVERY LANGUAGE") : t("articlesEmpty", "Articles could not be loaded.");
+    if (status) status.textContent = posts.length ? fmtNum(posts.length) + " " + t("articlesWord", "ARTICLES") + " · " + t("allLanguages", "READABLE IN EVERY LANGUAGE") : t("articlesEmpty", "Articles could not be loaded.");
   }
 
   function openPost(i) {

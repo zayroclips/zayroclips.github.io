@@ -83,7 +83,7 @@ html[data-theme="light"] #bootScreen{background:#f4f4f8;color:#14141f}
   .header-cta{display:none}
   .site-header{flex-wrap:nowrap;gap:6px;padding-inline:10px}
   .header-actions{margin-inline-start:auto;gap:6px}
-  .language-control select{max-width:74px;padding-inline:6px;font-size:12px}
+  .language-control select{max-width:108px;padding-inline:5px;font-size:11px}
   .brand-word{font-size:15px}
   .brand-logo{width:38px;height:38px}
   .menu-toggle{order:0}
@@ -99,7 +99,7 @@ html[data-theme="light"] #bootScreen{background:#f4f4f8;color:#14141f}
 /* keep the language control inside the phone header */
 @media (max-width:600px){
   #soundToggle{display:none}
-  .language-control select{max-width:60px;min-width:0;padding-inline:4px;font-size:11px}
+  .language-control select{max-width:108px;min-width:0;padding-inline:4px;font-size:10.5px}
   .header-tools{gap:4px}
   .icon-btn{width:32px;height:32px}
   .site-header{overflow:visible}

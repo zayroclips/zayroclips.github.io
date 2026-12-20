@@ -8,7 +8,7 @@ Object.assign(window.ZAYRO_I18N.ar = window.ZAYRO_I18N.ar || {}, {
   taxiSpecFree: "مجانية",
   taxiFiction: "العربيات في اللعبة خيالية.",
 
-  noticeLangNote: "النص الرسمي لصاحب الحقوق — بالإنجليزي.",
+  noticeLangNote: "النص الرسمي لصاحب الحقوق — زي ما هو.",
   accountTelegram: "قناة تيليجرام: كل شورت جديد وأي تحديث سريع بين الفيديوهات.",
   seeMore: "شوف المزيد ↗",
   navHome: "الرئيسية",
@@ -94,7 +94,7 @@ Object.assign(window.ZAYRO_I18N.ar = window.ZAYRO_I18N.ar || {}, {
   factWhereTitle: "فين",
   factWhereBody: "YouTube، TikTok، Instagram",
   factLangTitle: "إحدى عشرة لغة",
-  factLangBody: "كل صفحة وكل مقال في 11 لغة.",
+  factLangBody: "كل صفحة وكل مقال في ١١ لغة.",
   aboutCalloutTitle: "عندك لحظة تستاهل مقطع؟",
   aboutCalloutBody: "ابعتها. أحسن الأفكار بتوصل للقناة.",
   contactFormTitle: "ابعت للقناة",
@@ -109,8 +109,8 @@ Object.assign(window.ZAYRO_I18N.ar = window.ZAYRO_I18N.ar || {}, {
   footerTerms: "الشروط",
   footerCopyright: "حقوق النشر",
   footerLegal: "قانوني",
-  legalUpdated: "آخر تحديث 12 ديسمبر 2026",
-  privUpdated: "آخر تحديث 14 ديسمبر 2026",
+  legalUpdated: "آخر تحديث ١٢ ديسمبر ٢٠٢٦",
+  privUpdated: "آخر تحديث ١٤ ديسمبر ٢٠٢٦",
   privacyTitle: "الخصوصية",
   priv1h: "اللي الموقع بيحفظه على جهازك",
   priv1p: "اللغة والثيم وإعداد الصوت وتصويتك أو تقييمك بيتحفظوا في تخزين المتصفح عشان الموقع يفتكرهم. لو مسحت بيانات المتصفح بيتشالوا.",
@@ -123,7 +123,7 @@ Object.assign(window.ZAYRO_I18N.ar = window.ZAYRO_I18N.ar || {}, {
   priv5h: "اختياراتك",
   priv5p: "تقدر تتصفح الموقع كله من غير ما تصوّت أو تبعت أي حاجة. عايز تشيل تصويت أو تقييم أو رسالة؟ استخدم صفحة التواصل وقول هنشيل إيه.",
   priv6h: "الأطفال",
-  priv6p: "الموقع مش موجه لأطفال تحت 13 سنة ومحتاجش حساب عشان تستخدمه.",
+  priv6p: "الموقع مش موجه لأطفال تحت ١٣ سنة ومحتاجش حساب عشان تستخدمه.",
   termsTitle: "الشروط",
   term1h: "استخدام الموقع",
   term1p: "تقدر تتصفح وتتفرج وتشير لينك الموقع لاستخدام شخصي غير تجاري. ممنوع تحاول تعطّل الموقع أو تسحب بياناته بكميات كبيرة أو تعيد استخدام كوده أو رسوماته كأنها بتاعتك.",
@@ -169,7 +169,7 @@ Object.assign(window.ZAYRO_I18N.ar = window.ZAYRO_I18N.ar || {}, {
   clipsLabel: "جديد من القناة",
   viceA: "ZAYRO",
   viceB: "بعد نص الليل",
-  viceSmall: "ثقافة جيمنج / 2026",
+  viceSmall: "ثقافة جيمنج / ٢٠٢٦",
   blogIndex: "المدونة",
   blogLabel: "اقرأها هنا",
   gamesIndex: "ساحة اللعب",
@@ -217,7 +217,7 @@ Object.assign(window.ZAYRO_I18N.ar = window.ZAYRO_I18N.ar || {}, {
   commIntroShared: "اختار اللعبة الجاية أو ابعت فكرة لمقطع جديد. كل إجابة بتوصل لصاحب القناة.",
 });
 Object.assign(window.ZAYRO_I18N.ar = window.ZAYRO_I18N.ar || {}, {
-  heroIndex: "01 / طاقة ڤايس سيتي",
+  heroIndex: "٠١ / طاقة ڤايس سيتي",
   ticker: "GTA VI　✦　مفيش إعادة　✦　FORTNITE　✦　فوضى مطلقة　✦　أقوى اللحظات　✦　مشاهد AI　✦　GTA VI　✦　مفيش إعادة　✦　",
   gameLabel: "لعبة",
   languageLabel: "اللغة"
@@ -234,7 +234,7 @@ Object.assign(window.ZAYRO_I18N.ar = window.ZAYRO_I18N.ar || {}, {
   loadMore: "شوف المزيد"
 });
 Object.assign(window.ZAYRO_I18N.ar = window.ZAYRO_I18N.ar || {}, {
-  notFoundEyebrow: "404 / تايه في فايس سيتي",
+  notFoundEyebrow: "٤٠٤ / تايه في فايس سيتي",
   notFoundTitleA: "الصفحة دي",
   notFoundTitleB: "راحت خلاص.",
   notFoundText: "اللينك اللي فتحته مش موجود على الموقع. المقاطع كلها لسه هنا.",
@@ -257,7 +257,7 @@ Object.assign(window.ZAYRO_I18N.ar = window.ZAYRO_I18N.ar || {}, {
   playTitle: "Cairo Taxi",
   playSoon: "قريب",
   playTaxiCta: "العب كايرو تاكسي ↗",
-  playTaxiLead: "اسوق في شوارع القاهرة. مشوار واحد، أجرة واحدة، وفرصة واحدة لمشوار نضيف.",
+  playTaxiLead: "سوق في شوارع القاهرة. مشوار واحد، أجرة واحدة، وفرصة واحدة لمشوار نضيف.",
   playDesc: "لعبتنا على المتصفح: سوّق في شوارع القاهرة، شيل الركاب، وخلّص المشاوير. بتفتح على الموبايل والكمبيوتر من غير تحميل.",
   playBtn: "العب دلوقتي ↗",
   skipToContent: "روح للمحتوى",
