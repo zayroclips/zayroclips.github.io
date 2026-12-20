@@ -226,6 +226,10 @@
   function start() {
     var sections = [].slice.call(document.querySelectorAll("[data-comments]"));
     if (!sections.length) return;
+    /* Hidden up front, not when the section scrolls into view: the observer
+       would leave the heading and the "no account needed" note on screen until
+       the visitor reached it. */
+    if (!LIVE) { sections.forEach(function (s) { s.style.display = "none"; }); return; }
     if (!("IntersectionObserver" in window)) { sections.forEach(mount); return; }
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
