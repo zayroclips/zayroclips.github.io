@@ -40,7 +40,7 @@ Object.assign(window.ZAYRO_I18N.fr = window.ZAYRO_I18N.fr || {}, {
   ideaPlaceholder: "Un jeu, un défi ou une idée de vidéo…",
   aboutText: "Chaque vue, chaque commentaire et chaque nouvel abonné aide à construire l'univers Zayro. Merci d'en faire partie.",
   joinCommunity: "REJOINDRE LA COMMUNAUTÉ ↗",
-  statsNote: "Ajoute une clé API YouTube Data dans config.js pour charger les statistiques publiques de la chaîne en direct.",
+  statsNote: "Chiffres enregistrés lors de la dernière mise à jour.",
   footerText: "Le jeu est meilleur quand le moment se partage.",
   installTitle: "INSTALLER ZAYRO CLIPS",
   installButton: "INSTALLER L'APP",

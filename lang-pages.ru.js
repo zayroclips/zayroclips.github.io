@@ -40,7 +40,7 @@ Object.assign(window.ZAYRO_I18N.ru = window.ZAYRO_I18N.ru || {}, {
   ideaPlaceholder: "Игра, челлендж или идея для видео…",
   aboutText: "Каждый просмотр, каждый комментарий и каждый новый подписчик помогают строить вселенную Zayro. Спасибо, что ты часть этого.",
   joinCommunity: "ВСТУПИТЬ В СООБЩЕСТВО ↗",
-  statsNote: "Добавь ключ YouTube Data API в config.js, чтобы подгружать публичную статистику канала.",
+  statsNote: "Сохранённые цифры с последнего обновления.",
   footerText: "Играть лучше, когда момент есть с кем разделить.",
   installTitle: "УСТАНОВИТЬ ZAYRO CLIPS",
   installButton: "УСТАНОВИТЬ ПРИЛОЖЕНИЕ",

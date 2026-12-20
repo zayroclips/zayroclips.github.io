@@ -41,7 +41,7 @@ Object.assign(window.ZAYRO_I18N.ja = window.ZAYRO_I18N.ja || {}, {
   ideaPlaceholder: "ゲーム、チャレンジ、動画のアイデア…",
   aboutText: "再生、コメント、新しい登録者のすべてがZayroの世界を育てます。参加してくれてありがとう。",
   joinCommunity: "コミュニティに参加 ↗",
-  statsNote: "config.jsにYouTube Data APIキーを入れると、チャンネルの公開統計をライブで読み込めます。",
+  statsNote: "最後の更新時の保存値です。",
   footerText: "瞬間を共有するとゲームはもっと楽しくなる。",
   installTitle: "ZAYRO CLIPSをインストール",
   installButton: "アプリをインストール",

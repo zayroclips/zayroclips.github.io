@@ -41,7 +41,7 @@ Object.assign(window.ZAYRO_I18N.hi = window.ZAYRO_I18N.hi || {}, {
   ideaPlaceholder: "कोई गेम, चैलेंज या वीडियो आइडिया…",
   aboutText: "हर व्यू, हर कमेंट और हर नया सब्सक्राइबर Zayro यूनिवर्स बनाने में मदद करता है। इसका हिस्सा होने के लिए शुक्रिया।",
   joinCommunity: "कम्युनिटी जॉइन करें ↗",
-  statsNote: "लाइव सार्वजनिक चैनल आँकड़े लोड करने के लिए config.js में YouTube Data API कुंजी डालें।",
+  statsNote: "पिछले अपडेट से सेव किए गए आँकड़े।",
   footerText: "गेमिंग तब बेहतर है जब पल साझा हो।",
   installTitle: "ZAYRO CLIPS इंस्टॉल करें",
   installButton: "ऐप इंस्टॉल करें",

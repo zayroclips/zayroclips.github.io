@@ -41,7 +41,7 @@ Object.assign(window.ZAYRO_I18N.id = window.ZAYRO_I18N.id || {}, {
   ideaPlaceholder: "Game, tantangan, atau ide video…",
   aboutText: "Setiap tontonan, setiap komentar, dan setiap pelanggan baru membantu membangun semesta Zayro. Terima kasih sudah jadi bagiannya.",
   joinCommunity: "GABUNG KOMUNITAS ↗",
-  statsNote: "Tambahkan kunci YouTube Data API di config.js untuk memuat statistik publik kanal secara langsung.",
+  statsNote: "Angka tersimpan dari pembaruan terakhir.",
   footerText: "Gaming lebih seru kalau momennya dibagi.",
   installTitle: "PASANG ZAYRO CLIPS",
   installButton: "PASANG APLIKASI",
