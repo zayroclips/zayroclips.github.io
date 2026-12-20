@@ -358,6 +358,8 @@ window.ZAYRO_CONFIG = {
        rebuilt. While pollsLive is false the poll blocks are hidden, so a visitor
        never meets a poll that cannot record an answer. */
     pollsLive: false,
+    /* Same deployment: the contact form and the idea box are hidden while it is down. */
+    formsLive: false,
     weeklyPoll:{id:"2026-w51",options:["GTA VI: endings & secrets","GTA VI: money routes","Fortnite: aim drills","Fortnite: late-game fights"]},poll: { question: "What should Zayro play next?", options: ["GTA VI","Fortnite","AI Video","Other"] }
   }
 };

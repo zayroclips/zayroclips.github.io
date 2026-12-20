@@ -745,9 +745,27 @@
     if (home) home.style.display = 'none';
   }
 
+  /* The contact form and the idea box post to the same dead deployment, so they
+     are hidden too rather than left as a form that always answers "could not
+     confirm". The contact page keeps its DIRECT LINKS panel. */
+  function formsOff() {
+    return !!(cfg.community && cfg.community.formsLive === false);
+  }
+
+  function hideDeadForms() {
+    if (!formsOff()) return;
+    ['contactForm', 'ideaForm'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const panel = el.closest('.vote-panel') || el;
+      panel.style.display = 'none';
+    });
+  }
+
   function renderPoll() {
     const host = $('#pollOptions');
     if (!host) return;
+    hideDeadForms();
     if (pollsOff()) { hidePolls(); return; }
     const options = community.pollOptions || community.poll?.options || ['GTA VI', 'Fortnite', 'AI Video', 'Other'];
     // v2 records acknowledged votes only. Legacy keys include unsuccessful submissions.
