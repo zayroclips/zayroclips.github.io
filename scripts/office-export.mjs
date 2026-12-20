@@ -212,6 +212,18 @@ if (process.argv.includes('--board')) {
   const map = JSON.parse(fs.readFileSync('data/office-task-map.json', 'utf8'));
   const todos = feedTodos || JSON.parse(decrypt('office/tasks-live.enc').toString('utf8')).todos || [];
   if (!todos.length) throw new Error('مفيش قائمة مهام أتولّد منها اللوحة');
+  /* قرار المالك مش شغل: أي مهمة التعيين بتاعها على المالك بتحسب «مستنية المالك»
+     في كارت الموافقات. غير كده الكارت بيقول صفر وفيه قرارات مستنية. */
+  let needsFromOwner = 0;
+  for (const t of todos) {
+    const mt = (map.todos || {})[t.title];
+    if (mt && mt.owner === 'p-owner' && !t.needsYou) { t.needsYou = true; needsFromOwner++; }
+  }
+  if (needsFromOwner) {
+    const prev = JSON.parse(decrypt('office/tasks-live.enc').toString('utf8'));
+    encryptTo('office/tasks-live.enc', { updated_at: prev.updated_at || new Date().toISOString(), todos });
+    console.log('مهام المالك اتضافت للموافقات: ' + needsFromOwner);
+  }
   const db = JSON.parse(decrypt('office/office-db.enc').toString('utf8'));
   const byTitle = new Map((db.tasks || []).map((t) => [t.title, t]));
   const aliasOf = new Map(Object.entries(map.aliases || {}));      // عنوان البند العربي -> عنوان المهمة
