@@ -269,6 +269,12 @@ if (process.argv.includes('--board')) {
   }
   /* مفيش مسؤول مش موجود في الفريق: أي owner مش من الأعضاء الحاليين بيبقى غير مُسنَد.
      (موظف اتلغى أو اتشال — المهام بتفضل ظاهرة تحت «غير مُسنَد» لحد ما حد ياخدها.) */
+  /* موظف جديد بيتضاف من الخريطة (map.people) — الخريطة هي مصدر التعيين، فلو حد
+     من الفريق مش موجود في الداتابيز بيتضاف بدل ما شغله يظهر «غير مُسنَد». */
+  for (const p of (Array.isArray(map.people) ? map.people : [])) {
+    if (!p || !p.id) continue;
+    if (!(db.people || []).some((x) => x && x.id === p.id)) (db.people = db.people || []).push({ id: p.id, name: p.name || p.id });
+  }
   const aliveIds = new Set((db.people || []).map((x) => x && x.id).filter(Boolean));
   let unassignedCount = 0;
   out.forEach((t) => { if (t && t.owner && !aliveIds.has(t.owner)) { t.owner = ''; t.ownerLabel = ''; unassignedCount++; } });
