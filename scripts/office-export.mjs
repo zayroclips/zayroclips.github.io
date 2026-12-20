@@ -223,7 +223,9 @@ if (process.argv.includes('--board')) {
   const out = [];
   let created = 0, kept = 0, closed = 0;
   for (const t of todos) {
-    const m = map.todos[t.title] || map.defaults;
+    /* بند مالوش تعيين في الخريطة مايتحطّش على قسم ومسؤول افتراضيين — ده بيداري
+       الشغل غير المتعيّن جوه قسم مش قسمه. بيفضل غير متعيّن وبيظهر كده. */
+    const m = map.todos[t.title] || { ...map.defaults, owner: '', ownerLabel: 'غير متعيّن', unassigned: true };
     const boardTitle = aliasBack.get(t.title);
     const newTitle = retitle[t.title] || '';
     const isGoal = goalTitles.has(t.title);
@@ -231,13 +233,16 @@ if (process.argv.includes('--board')) {
     if (old) {
       byTitle.delete(old.title);
       kept++;
-      out.push({ ...old, title: scrubName(newTitle || old.title), todoTitle: scrubName(t.title), dept: m.dept, owner: m.owner, project: m.project, goal: isGoal || undefined,
-        status: old.status === 'done' ? 'done' : (old.status || 'doing'),
+      out.push({ ...old, title: scrubName(newTitle || old.title), todoTitle: scrubName(t.title), dept: m.dept, owner: m.owner, ownerLabel: m.ownerLabel ?? old.ownerLabel ?? '', unassigned: m.unassigned || undefined, project: m.project, goal: isGoal || undefined,
+        /* البند في قائمة المهام المفتوحة، فاللوحة لازم توريه مفتوح. البند اللي
+           كان مقفول على اللوحة بيتفتح تاني وبيتكتب في تاريخه ليه — لوحة بتقول
+           «خلص» عن شغل لسه مفتوح أسوأ من لوحة ناقصة. */
+        status: old.status === 'done' ? 'doing' : (old.status || 'doing'),
         rev: (old.rev || 1) + 1, updated_at: now });
     } else {
       created++;
       out.push({ id: 'lt-' + nextId++, title: scrubName(newTitle || t.title), todoTitle: scrubName(t.title), project: m.project, dept: m.dept, goal: isGoal || undefined,
-        owner: m.owner, ownerLabel: '', due: null, status: 'doing', doneAt: null, output: '',
+        owner: m.owner, ownerLabel: m.ownerLabel || '', unassigned: m.unassigned || undefined, due: null, status: 'doing', doneAt: null, output: '',
         sample: false, createdAt: now, history: [], rev: 1, updated_at: now });
     }
   }
@@ -247,9 +252,12 @@ if (process.argv.includes('--board')) {
   for (const e of extras) {
     const cur = (db.tasks || []).filter((t) => t.id === e.id)[0];
     const merged = cur
-      ? { ...cur, title: scrubName(e.title), dept: e.dept, owner: e.owner, project: e.project, rev: (cur.rev || 1) + 1, updated_at: now }
-      : { id: e.id, title: e.title, todoTitle: e.title, project: e.project, dept: e.dept, owner: e.owner,
-          ownerLabel: '', due: null, status: 'doing', doneAt: null, output: '', sample: false, createdAt: now, history: [], rev: 1, updated_at: now };
+      ? { ...cur, title: scrubName(e.title), dept: e.dept, owner: e.owner, project: e.project,
+          status: 'done', doneAt: cur.doneAt || now,
+          output: [cur.output, 'بند قسم مالوش مقابل في قائمة المهام المفتوحة — بيتعلّم مقفول'].filter(Boolean).join(' · '),
+          rev: (cur.rev || 1) + 1, updated_at: now }
+      : { id: e.id, title: scrubName(e.title), todoTitle: scrubName(e.title), project: e.project, dept: e.dept, owner: e.owner,
+          ownerLabel: '', due: null, status: 'done', doneAt: now, output: 'بند قسم مالوش مقابل في قائمة المهام المفتوحة', sample: false, createdAt: now, history: [], rev: 1, updated_at: now };
     out.push(merged);
     byTitle.delete(e.title);
   }
