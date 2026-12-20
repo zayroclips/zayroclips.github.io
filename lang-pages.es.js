@@ -2,7 +2,7 @@
    Only English loads with every page; another language is fetched the first
    time it is chosen, so a visitor downloads one language, not eleven. */
 Object.assign(window.ZAYRO_I18N.es = window.ZAYRO_I18N.es || {}, {
-  taxiLead2: "Carreras y encargos por El Cairo. Juega en el navegador, en el móvil o en el portátil.",
+  taxiLead2: "Carreras y encargos en la misma ciudad. Juega en el navegador, en el móvil o en el portátil.",
   taxiSpecBrowser: "Funciona en el navegador",
   taxiSpecDevices: "Móvil y ordenador",
   taxiSpecFree: "Gratis",
