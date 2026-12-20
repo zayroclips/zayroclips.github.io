@@ -268,7 +268,7 @@ Object.assign(window.ZAYRO_I18N.it = window.ZAYRO_I18N.it || {}, {
 Object.assign(window.ZAYRO_I18N.it = window.ZAYRO_I18N.it || {}, {
   playEyebrow: "GIOCA NEL BROWSER",
   playTitle: "Cairo Taxi",
-  playSoon: "Prossimamente",
+  playSoon: "Presto",
   playTaxiCta: "GIOCA A CAIRO TAXI ↗",
   playTaxiLead: "Guida per le strade del Cairo. Una corsa, una tariffa, una possibilità di fare un viaggio pulito.",
   playDesc: "Il nostro gioco nel browser: guida per le strade del Cairo, carica i passeggeri e completa le corse. Si apre su telefono e computer senza installare nulla.",

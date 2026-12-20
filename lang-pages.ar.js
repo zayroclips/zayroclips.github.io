@@ -248,7 +248,7 @@ Object.assign(window.ZAYRO_I18N.ar = window.ZAYRO_I18N.ar || {}, {
 Object.assign(window.ZAYRO_I18N.ar = window.ZAYRO_I18N.ar || {}, {
   playEyebrow: "العب في المتصفح",
   playTitle: "Cairo Taxi",
-  playSoon: "قريبا",
+  playSoon: "قريب",
   playTaxiCta: "العب كايرو تاكسي ↗",
   playTaxiLead: "اسوق في شوارع القاهرة. مشوار واحد، أجرة واحدة، وفرصة واحدة لمشوار نضيف.",
   playDesc: "لعبتنا على المتصفح: سوّق في شوارع القاهرة، شيل الركاب، وخلّص المشاوير. بتفتح على الموبايل والكمبيوتر من غير تحميل.",
