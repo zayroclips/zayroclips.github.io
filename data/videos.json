@@ -1,14 +1,50 @@
 {
- "updatedAt": "2026-12-19T17:17:23.210Z",
+ "updatedAt": "2026-12-20T20:17:13.378Z",
  "source": "youtube-rss+public-status",
  "channelId": "UCbkBJHqhKCcBPc6uUTTG1fA",
  "channel": {
   "subscribers": 6,
-  "views": 12832,
-  "videos": 63
+  "views": 12922,
+  "videos": 66
  },
- "statsUpdatedAt": "2026-12-19T17:17:23.210Z",
+ "statsUpdatedAt": "2026-12-20T20:17:13.378Z",
  "videos": [
+  {
+   "videoId": "TZ-JfFytC80",
+   "title": "FORTNITE GUIDE #23 | Creative: How to Level Up Fast | FORTNITE",
+   "game": "Fortnite",
+   "publishedAt": "2026-12-20T17:00:30Z",
+   "thumbnail": "https://i.ytimg.com/vi/TZ-JfFytC80/maxresdefault.jpg",
+   "type": "SHORTS",
+   "views": 16,
+   "duration": "PT32S",
+   "posterOk": true,
+   "thumbOk": true
+  },
+  {
+   "videoId": "8Qaeg1YcBcI",
+   "title": "GTA 6 FREE WEAPONS: 9 Guns You Can Get in Chapter 1 | GAME PLAN #04",
+   "game": "GTA VI",
+   "publishedAt": "2026-12-20T16:00:03Z",
+   "thumbnail": "https://i.ytimg.com/vi/8Qaeg1YcBcI/maxresdefault.jpg",
+   "type": "SHORTS",
+   "views": 8,
+   "duration": "PT59S",
+   "posterOk": true,
+   "thumbOk": true
+  },
+  {
+   "videoId": "pWi1Hpv6ur0",
+   "title": "GTA 6: Register a Tank — One Time Only | GTA VI",
+   "game": "GTA VI",
+   "publishedAt": "2026-12-20T10:00:30Z",
+   "thumbnail": "https://i.ytimg.com/vi/pWi1Hpv6ur0/maxresdefault.jpg",
+   "type": "SHORTS",
+   "views": 28,
+   "duration": "PT31S",
+   "posterOk": true,
+   "thumbOk": true
+  },
   {
    "videoId": "eow6KbadNxc",
    "title": "FORTNITE GUIDE #22 | Map and Ping Tricks That Save Your Match | FORTNITE",
@@ -16,7 +52,7 @@
    "publishedAt": "2026-12-19T17:00:14Z",
    "thumbnail": "https://i.ytimg.com/vi/eow6KbadNxc/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 1,
+   "views": 38,
    "duration": "PT27S",
    "posterOk": true,
    "thumbOk": true
@@ -39,7 +75,7 @@
    "publishedAt": "2026-12-19T16:00:22Z",
    "thumbnail": "https://i.ytimg.com/vi/Ha7_wEWdwfg/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 1,
+   "views": 22,
    "duration": "PT31S",
    "posterOk": true,
    "thumbOk": true
@@ -51,7 +87,7 @@
    "publishedAt": "2026-12-18T21:00:35Z",
    "thumbnail": "https://i.ytimg.com/vi/xCU7kuJhxXw/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 60,
+   "views": 64,
    "duration": "PT26S",
    "posterOk": true,
    "thumbOk": true
@@ -63,7 +99,7 @@
    "publishedAt": "2026-12-18T17:00:38Z",
    "thumbnail": "https://i.ytimg.com/vi/QFy75DPOFeg/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 11,
+   "views": 18,
    "duration": "PT38S",
    "posterOk": true,
    "thumbOk": true
@@ -75,7 +111,7 @@
    "publishedAt": "2026-12-18T16:00:11Z",
    "thumbnail": "https://i.ytimg.com/vi/eJAYmnsJNOY/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 6,
+   "views": 14,
    "duration": "PT31S",
    "posterOk": true,
    "thumbOk": true
@@ -87,7 +123,7 @@
    "publishedAt": "2026-12-17T21:00:19Z",
    "thumbnail": "https://i.ytimg.com/vi/bt3qQYSTbto/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 13,
+   "views": 15,
    "duration": "PT29S",
    "posterOk": true,
    "thumbOk": true
@@ -123,9 +159,7 @@
    "thumbnail": "https://i.ytimg.com/vi/TUQJHQBOSME/maxresdefault.jpg",
    "type": "SHORTS",
    "views": 120,
-   "duration": "PT28S",
-   "posterOk": true,
-   "thumbOk": true
+   "duration": "PT28S"
   },
   {
    "videoId": "fj03DH2exeA",
@@ -135,9 +169,7 @@
    "thumbnail": "https://i.ytimg.com/vi/fj03DH2exeA/maxresdefault.jpg",
    "type": "SHORTS",
    "views": 5,
-   "duration": "PT2M28S",
-   "posterOk": false,
-   "thumbOk": true
+   "duration": "PT2M28S"
   },
   {
    "videoId": "Xwo6jGEhMTk",
@@ -147,9 +179,7 @@
    "thumbnail": "https://i.ytimg.com/vi/Xwo6jGEhMTk/maxresdefault.jpg",
    "type": "SHORTS",
    "views": 33,
-   "duration": "PT29S",
-   "posterOk": true,
-   "thumbOk": true
+   "duration": "PT29S"
   },
   {
    "videoId": "40AzwJK4rGs",
@@ -218,7 +248,7 @@
    "publishedAt": "2026-12-13T20:00:38Z",
    "thumbnail": "https://i.ytimg.com/vi/sVgT2LxyfVs/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 462,
+   "views": 463,
    "duration": "PT27S"
   },
   {
@@ -248,7 +278,7 @@
    "publishedAt": "2026-12-13T16:00:09Z",
    "thumbnail": "https://i.ytimg.com/vi/LLuscZ74QhU/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 194,
+   "views": 195,
    "duration": "PT27S"
   },
   {
@@ -328,7 +358,7 @@
    "publishedAt": "2026-12-12T05:00:02Z",
    "thumbnail": "https://i.ytimg.com/vi/ORl0Xz6Xwe0/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 319,
+   "views": 320,
    "duration": "PT32S"
   },
   {
@@ -348,7 +378,7 @@
    "publishedAt": "2026-12-11T21:00:07Z",
    "thumbnail": "https://i.ytimg.com/vi/tAhhpYUB0io/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 55,
+   "views": 56,
    "duration": "PT30S"
   },
   {
@@ -388,7 +418,7 @@
    "publishedAt": "2026-12-11T14:00:34Z",
    "thumbnail": "https://i.ytimg.com/vi/8Xss2EDuvi0/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 113,
+   "views": 117,
    "duration": "PT26S"
   },
   {
@@ -648,7 +678,7 @@
    "publishedAt": "2026-12-03T16:15:31Z",
    "thumbnail": "https://i.ytimg.com/vi/cKNuy3MdQqQ/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 71,
+   "views": 72,
    "duration": "PT22S"
   },
   {

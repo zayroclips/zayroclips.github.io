@@ -41,7 +41,11 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          if git diff --quiet -- data/videos.json; then
+          # البوابة على HEAD مش على الشجرة: سكربت السينك بيعمل git add بنفسه
+          # (عشان يجهّز الـsitemap)، فـ`git diff` العادي بيقارن الشجرة بالفهرس
+          # ومالاقيش حاجة — والنتيجة إن كل سينك كان بيقول «مفيش جديد» ويتجاهل
+          # تغيير حقيقي. ٢٠/١٢: الفيد اتأخر يوم كامل بسبب السطر ده.
+          if git diff HEAD --quiet -- data/videos.json; then
             echo "no new uploads - nothing to publish"
             exit 0
           fi
