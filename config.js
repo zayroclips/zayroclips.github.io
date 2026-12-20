@@ -353,7 +353,7 @@ window.ZAYRO_CONFIG = {
   pollOptions:["GTA VI","Fortnite","AI Video","Other Games"],
   community: {
     /* Google Apps Script web app bound to the owner's Sheet. Empty = not connected yet. */
-    endpoint: "https://script.google.com/macros/s/AKfycby0pEmvgtfy1zeR7dncbqSOedYTz8kUiiaBaC5eQUtHQSWRTa5Yw19eFM4fjlhDS59h/exec",
+    endpoint: "",
     /* 20 Dec 2026: the votes/comments deployment disappeared (404) and is being
        rebuilt. While pollsLive is false the poll blocks are hidden, so a visitor
        never meets a poll that cannot record an answer. */
