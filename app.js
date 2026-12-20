@@ -133,6 +133,7 @@
     renderClips();
     renderPosts();
     renderStats();
+    hideDeadForms();
     renderPoll();
     renderBest();
     renderSocials();
@@ -765,7 +766,6 @@
   function renderPoll() {
     const host = $('#pollOptions');
     if (!host) return;
-    hideDeadForms();
     if (pollsOff()) { hidePolls(); return; }
     const options = community.pollOptions || community.poll?.options || ['GTA VI', 'Fortnite', 'AI Video', 'Other'];
     // v2 records acknowledged votes only. Legacy keys include unsuccessful submissions.
