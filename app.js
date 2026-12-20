@@ -464,9 +464,18 @@
      "VIEW" on an Arabic card reading "١ VIEW". No English, no fallback. */
   function viewsWord(n) {
     const many = t("viewsLabel", "VIEWS");
+    const own = DICT()[state.lang] || {};
+    /* Russian has three plural forms, not two: 1/21/31 -> ПРОСМОТР,
+       2-4/22-24 -> ПРОСМОТРА, everything else -> ПРОСМОТРОВ.
+       "11 ПРОСМОТРЫ" is wrong the same way "1 VIEWS" is. */
+    if (state.lang === "ru") {
+      const last2 = Math.abs(n) % 100, last = last2 % 10;
+      if (last === 1 && last2 !== 11) return own.viewsLabelOne || "ПРОСМОТР";
+      if (last >= 2 && last <= 4 && !(last2 >= 12 && last2 <= 14)) return own.viewsLabelFew || "ПРОСМОТРА";
+      return own.viewsLabelMany || many;
+    }
     if (n !== 1) return many;
-    const own = (DICT()[state.lang] || {}).viewsLabelOne;
-    return own || many;
+    return own.viewsLabelOne || many;
   }
 
   /* Clip counts follow each language's plural rule, so a badge never says "1 CLIPS". */
