@@ -53,7 +53,30 @@ function decrypt(file) {
   d.setAuthTag(ct.subarray(ct.length - 16));
   return Buffer.concat([d.update(ct.subarray(0, ct.length - 16)), d.final()]);
 }
+/* بوابة الخصوصية: مفيش ملف مشفّر بيتكتب قبل ما النص المفكوك يعدّى الفحص.
+   الاسم والإيميل والتليفون ومسار محلى وأى توكن — لو واحد منهم ظهر، التصدير
+   بيوقف قبل الكتابة، فالملف القديم بيفضل زي ما هو ومفيش حاجة توصل للحى. */
+const LEAK = [
+  ['الاسم', /(جرجس|gerges)/i],
+  ['إيميل', /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/],
+  ['تليفون', /(\+?20\s?1[0-9]{9})|(\b01[0-9]{9}\b)/],
+  ['مسار محلى', /\/home\/[A-Za-z0-9._-]+/],
+  ['توكن', /(ghp_[A-Za-z0-9]{10,}|github_pat_[A-Za-z0-9_]{10,}|sk-[A-Za-z0-9]{16,}|AKIA[0-9A-Z]{12,}|xox[baprs]-[A-Za-z0-9-]{10,})/]
+];
+function assertClean(text, file) {
+  for (const [kind, re] of LEAK) {
+    const m = text.match(re);
+    if (m) {
+      throw new Error('تسريب ' + kind + ' في ' + file + ': «' + m[0].slice(0, 40) + '» — التصدير وقف، ومفيش ملف اتكتب.');
+    }
+  }
+}
+/* العنوان بيتكتب من الأصل من غير اسم المالك: الاستبدال هنا قبل أى تشفير،
+   مش تصليح بعد ما الاسم دخل. */
+const scrubName = (v) => String(v == null ? '' : v).replace(/(جرجس|gerges)/gi, 'المالك');
+
 function encryptTo(file, payload) {
+  assertClean(JSON.stringify(payload), file);
   /* لو المحتوى هو هو، منكتبش: كل كتابة بتولّد blob جديد في تاريخ الريبو بحجم ميجا،
      والفرق الوحيد كان الـiv. المقارنة على النص المفكوك مش على البايتات. */
   try {
@@ -149,12 +172,12 @@ if (runTodos) {
 
   const bad = [];
   const todos = list.map((t) => {
-    const title = String(t.title || '').trim();
+    const title = scrubName(String(t.title || '').trim());
     /* نظام المهام عنده تلات ملاك: user وagent وworld. الـworld كان بيترفض
        والتصدير كله يقع عشانه — world معناه شغل في الدنيا مش مستني المالك. */
     const owner = t.owner === 'user' ? 'user' : t.owner === 'agent' ? 'agent' : t.owner === 'world' ? 'world' : null;
     if (!title || !owner) { bad.push(JSON.stringify(t).slice(0, 80)); return null; }
-    const section = String(t.section || sectionByTitle.get(title) || 'عام').trim();
+    const section = scrubName(String(t.section || sectionByTitle.get(title) || 'عام').trim());
     return { title, section, status: 'open', needsYou: owner === 'user' };
   }).filter(Boolean);
   if (bad.length) throw new Error('مهام مرفوضة (عنوان أو مسؤول ناقص):\n  ' + bad.join('\n  '));
@@ -208,12 +231,12 @@ if (process.argv.includes('--board')) {
     if (old) {
       byTitle.delete(old.title);
       kept++;
-      out.push({ ...old, title: newTitle || old.title, todoTitle: t.title, dept: m.dept, owner: m.owner, project: m.project, goal: isGoal || undefined,
+      out.push({ ...old, title: scrubName(newTitle || old.title), todoTitle: scrubName(t.title), dept: m.dept, owner: m.owner, project: m.project, goal: isGoal || undefined,
         status: old.status === 'done' ? 'done' : (old.status || 'doing'),
         rev: (old.rev || 1) + 1, updated_at: now });
     } else {
       created++;
-      out.push({ id: 'lt-' + nextId++, title: newTitle || t.title, todoTitle: t.title, project: m.project, dept: m.dept, goal: isGoal || undefined,
+      out.push({ id: 'lt-' + nextId++, title: scrubName(newTitle || t.title), todoTitle: scrubName(t.title), project: m.project, dept: m.dept, goal: isGoal || undefined,
         owner: m.owner, ownerLabel: '', due: null, status: 'doing', doneAt: null, output: '',
         sample: false, createdAt: now, history: [], rev: 1, updated_at: now });
     }
@@ -224,16 +247,16 @@ if (process.argv.includes('--board')) {
   for (const e of extras) {
     const cur = (db.tasks || []).filter((t) => t.id === e.id)[0];
     const merged = cur
-      ? { ...cur, title: e.title, dept: e.dept, owner: e.owner, project: e.project, rev: (cur.rev || 1) + 1, updated_at: now }
+      ? { ...cur, title: scrubName(e.title), dept: e.dept, owner: e.owner, project: e.project, rev: (cur.rev || 1) + 1, updated_at: now }
       : { id: e.id, title: e.title, todoTitle: e.title, project: e.project, dept: e.dept, owner: e.owner,
           ownerLabel: '', due: null, status: 'doing', doneAt: null, output: '', sample: false, createdAt: now, history: [], rev: 1, updated_at: now };
     out.push(merged);
     byTitle.delete(e.title);
   }
   for (const [, old] of byTitle) {
-    if (old.status === 'done' || extraIds.has(old.id)) { out.push(old); continue; }
+    if (old.status === 'done' || extraIds.has(old.id)) { out.push({ ...old, title: scrubName(old.title), todoTitle: scrubName(old.todoTitle) }); continue; }
     closed++;
-    out.push({ ...old, status: 'done', doneAt: now, rev: (old.rev || 1) + 1, updated_at: now,
+    out.push({ ...old, title: scrubName(old.title), todoTitle: scrubName(old.todoTitle), status: 'done', doneAt: now, rev: (old.rev || 1) + 1, updated_at: now,
       output: [old.output, 'اتقفلت في تصدير ' + now.slice(0, 10) + ' — مش موجودة في قائمة المهام المفتوحة'].filter(Boolean).join(' · ') });
   }
   /* مفيش مسؤول مش موجود في الفريق: أي owner مش من الأعضاء الحاليين بيبقى غير مُسنَد.
