@@ -283,6 +283,25 @@ if (wrote.length) {
   } catch (e) { console.error('تحذير: fallback-sync فشل — ' + e.message); }
 }
 
+/* ---------- نسخة احتياطية للمصادر (خصوصية + استمرارية) ----------
+   المصادر الداخلية مش متتبّعة في الريبو (الريبو عام). لو /tmp اتمسح أو الكلون اتعاد،
+   المصدر بيضيع — والتقرير الأسبوعي اللي اتكتب بالإيد يضيع معاه. بنحتفظ بنسخة ٦٠٠
+   في /home/sandbox/office-data بعد كل تصدير، وبنرجّعها لو المصدر مش موجود. */
+const DATA_HOME = process.env.OFFICE_DATA_HOME || ((process.env.HOME || '/root') + '/office-data');
+const SOURCES = ['data/todos_export.json', 'data/reports_src.json', 'data/team-reports.json', 'data/office-task-map.json'];
+try {
+  if (!fs.existsSync(DATA_HOME)) fs.mkdirSync(DATA_HOME, { recursive: true, mode: 0o700 });
+  for (const s of SOURCES) {
+    const b = DATA_HOME + '/' + s.split('/').pop();
+    if (fs.existsSync(s)) {
+      fs.copyFileSync(s, b); try { fs.chmodSync(b, 0o600); } catch (e) {}
+    } else if (fs.existsSync(b)) {
+      fs.copyFileSync(b, s);
+      console.log('المصدر ' + s + ' كان ناقص — اترجّع من النسخة الاحتياطية');
+    }
+  }
+} catch (e) { console.error('تحذير: نسخة المصادر الاحتياطية فشلت — ' + e.message); }
+
 if (!wrote.length) {
   console.error('مفيش مصدر اتحدد. استخدم --todos و/أو --reports، أو --check لفحص الطزاجة.');
   process.exit(2);
