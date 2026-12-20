@@ -261,12 +261,12 @@ Object.assign(window.ZAYRO_I18N.de = window.ZAYRO_I18N.de || {}, {
 });
 Object.assign(window.ZAYRO_I18N.de = window.ZAYRO_I18N.de || {}, {
   footerNote: "ZAYRO CLIPS ist mit keinem Spiele-Publisher verbunden, wird von keinem gesponsert oder unterstützt.",
-  copy2p: "GTA, Grand Theft Auto, Vice City und Rockstar Games sind Marken von Take-Two Interactive. Fortnite ist eine Marke von Epic Games. Minecraft ist eine Marke von Mojang Studios. Die Bilder in unseren Clips sind KI-generierte Illustrationen und stilisierte Nachstellungen, kein aufgenommenes Gameplay. Spielnamen und Marken gehören ihren Inhabern und werden nur zur Kennzeichnung und Kommentierung verwendet. ZAYRO CLIPS ist mit keinem Spiele-Publisher verbunden, wird von keinem gesponsert oder unterstützt.",
+  copy2p: "GTA, Grand Theft Auto, Vice City und Rockstar Games sind Marken von Take-Two Interactive. Fortnite ist eine Marke von Epic Games. Minecraft ist eine Marke von Mojang Studios. Die Bilder in unseren Clips sind zweierlei: KI-generierte Szenen in GAME PLAN und AI Scenes und eigene, selbst erstellte Grafiken in den übrigen Serien. Echtes Gameplay ist in keinem Clip zu sehen. Spielnamen und Marken gehören ihren Inhabern und werden nur zur Kennzeichnung und Kommentierung verwendet. ZAYRO CLIPS ist mit keinem Spiele-Publisher verbunden, wird von keinem gesponsert oder unterstützt.",
   term6h: "Keine Produkte und keine Werbung",
   term6p: "Diese Seite verkauft nichts. Es gibt keine bezahlten Produkte, keine Verkäufe, keine Abos und keine Werbung auf diesen Seiten; Unterstützung für den Kanal findet auf anderen Plattformen nach deren Bedingungen statt."
 });
 Object.assign(window.ZAYRO_I18N.de = window.ZAYRO_I18N.de || {}, {
-  term2p: "Clips, Grafiken, die ZAYRO-Figur und die Texte auf dieser Seite gehören ZAYRO CLIPS, sofern nicht anders angegeben. Die Bilder in unseren Clips sind KI-generierte Illustrationen und stilisierte Nachstellungen, kein aufgenommenes Gameplay. Spielnamen und Marken gehören ihren Inhabern und werden nur zur Kennzeichnung und Kommentierung verwendet."
+  term2p: "Clips, Grafiken, die ZAYRO-Figur und die Texte auf dieser Seite gehören ZAYRO CLIPS, sofern nicht anders angegeben. Die Bilder in unseren Clips sind zweierlei: KI-generierte Szenen in GAME PLAN und AI Scenes und eigene, selbst erstellte Grafiken in den übrigen Serien. Echtes Gameplay ist in keinem Clip zu sehen. Spielnamen und Marken gehören ihren Inhabern und werden nur zur Kennzeichnung und Kommentierung verwendet."
 });
 Object.assign(window.ZAYRO_I18N.de = window.ZAYRO_I18N.de || {}, {
   playEyebrow: "IM BROWSER SPIELEN",

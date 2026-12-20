@@ -256,12 +256,12 @@ Object.assign(window.ZAYRO_I18N.ja = window.ZAYRO_I18N.ja || {}, {
 });
 Object.assign(window.ZAYRO_I18N.ja = window.ZAYRO_I18N.ja || {}, {
   footerNote: "ZAYRO CLIPSはいかなるゲームパブリッシャーとも提携、スポンサー、承認関係にありません。",
-  copy2p: "GTA、Grand Theft Auto、Vice City、Rockstar GamesはTake-Two Interactiveの商標です。FortniteはEpic Gamesの商標です。MinecraftはMojang Studiosの商標です。私たちのクリップの映像はAIで生成したイラストと様式化した再現であり、実際に撮影したゲームプレイではありません。ゲーム名および商標は各所有者に帰属し、識別と解説の目的でのみ使用しています。ZAYRO CLIPSはどのゲームパブリッシャーとも提携・スポンサー・承認関係にありません。",
+  copy2p: "GTA、Grand Theft Auto、Vice City、Rockstar GamesはTake-Two Interactiveの商標です。FortniteはEpic Gamesの商標です。MinecraftはMojang Studiosの商標です。私たちのクリップの映像は2種類です。GAME PLANとAI ScenesではAIで生成したシーン、それ以外のシリーズでは自社制作のオリジナルグラフィックを使用しています。実際のゲームプレイ映像はどのクリップにも含まれていません。ゲーム名および商標は各所有者に帰属し、識別と解説の目的でのみ使用しています。ZAYRO CLIPSはどのゲームパブリッシャーとも提携・スポンサー・承認関係にありません。",
   term6h: "製品・広告はありません",
   term6p: "このサイトは何も販売していません。有料製品、販売、サブスクリプション、広告はこれらのページにありません。チャンネルへの支援は他のプラットフォームで、その規約に従って行われます。"
 });
 Object.assign(window.ZAYRO_I18N.ja = window.ZAYRO_I18N.ja || {}, {
-  term2p: "このサイトのクリップ、アートワーク、ZAYROキャラクター、テキストは、特に記載がない限りZAYRO CLIPSに帰属します。 私たちのクリップの映像はAIで生成したイラストと様式化した再現であり、実際に撮影したゲームプレイではありません。ゲーム名および商標は各所有者に帰属し、識別と解説の目的でのみ使用しています。"
+  term2p: "このサイトのクリップ、アートワーク、ZAYROキャラクター、テキストは、特に記載がない限りZAYRO CLIPSに帰属します。 私たちのクリップの映像は2種類です。GAME PLANとAI ScenesではAIで生成したシーン、それ以外のシリーズでは自社制作のオリジナルグラフィックを使用しています。実際のゲームプレイ映像はどのクリップにも含まれていません。ゲーム名および商標は各所有者に帰属し、識別と解説の目的でのみ使用しています。"
 });
 Object.assign(window.ZAYRO_I18N.ja = window.ZAYRO_I18N.ja || {}, {
   playEyebrow: "ブラウザでプレイ",

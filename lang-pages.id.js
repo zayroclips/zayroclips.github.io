@@ -256,12 +256,12 @@ Object.assign(window.ZAYRO_I18N.id = window.ZAYRO_I18N.id || {}, {
 });
 Object.assign(window.ZAYRO_I18N.id = window.ZAYRO_I18N.id || {}, {
   footerNote: "ZAYRO CLIPS tidak berafiliasi, disponsori, atau didukung penerbit game mana pun.",
-  copy2p: "GTA, Grand Theft Auto, Vice City, dan Rockstar Games adalah merek dagang Take-Two Interactive. Fortnite adalah merek dagang Epic Games. Minecraft adalah merek dagang Mojang Studios. Gambar di klip kami adalah ilustrasi buatan AI dan rekreasi bergaya, bukan gameplay yang direkam. Nama dan merek game milik pemiliknya dan hanya dipakai untuk identifikasi dan komentar. ZAYRO CLIPS tidak berafiliasi, disponsori, atau didukung oleh penerbit game mana pun.",
+  copy2p: "GTA, Grand Theft Auto, Vice City, dan Rockstar Games adalah merek dagang Take-Two Interactive. Fortnite adalah merek dagang Epic Games. Minecraft adalah merek dagang Mojang Studios. Klip kami memakai dua jenis visual: adegan buatan AI di GAME PLAN dan AI Scenes, serta grafis orisinal buatan kami sendiri di seri lainnya. Tidak ada gameplay asli di klip mana pun. Nama dan merek game milik pemiliknya dan hanya dipakai untuk identifikasi dan komentar. ZAYRO CLIPS tidak berafiliasi, disponsori, atau didukung oleh penerbit game mana pun.",
   term6h: "Tanpa produk atau iklan",
   term6p: "Situs ini tidak menjual apa pun. Tidak ada produk berbayar, penjualan, langganan, atau iklan di halaman ini; dukungan untuk kanal terjadi di platform lain sesuai ketentuannya."
 });
 Object.assign(window.ZAYRO_I18N.id = window.ZAYRO_I18N.id || {}, {
-  term2p: "Klip, karya seni, karakter ZAYRO, dan teks di situs ini milik ZAYRO CLIPS kecuali dinyatakan lain. Gambar di klip kami adalah ilustrasi buatan AI dan rekreasi bergaya, bukan gameplay yang direkam. Nama dan merek game milik pemiliknya dan hanya dipakai untuk identifikasi dan komentar."
+  term2p: "Klip, karya seni, karakter ZAYRO, dan teks di situs ini milik ZAYRO CLIPS kecuali dinyatakan lain. Klip kami memakai dua jenis visual: adegan buatan AI di GAME PLAN dan AI Scenes, serta grafis orisinal buatan kami sendiri di seri lainnya. Tidak ada gameplay asli di klip mana pun. Nama dan merek game milik pemiliknya dan hanya dipakai untuk identifikasi dan komentar."
 });
 Object.assign(window.ZAYRO_I18N.id = window.ZAYRO_I18N.id || {}, {
   playEyebrow: "MAIN DI BROWSER",

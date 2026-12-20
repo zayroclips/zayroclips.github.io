@@ -258,12 +258,12 @@ Object.assign(window.ZAYRO_I18N.it = window.ZAYRO_I18N.it || {}, {
 });
 Object.assign(window.ZAYRO_I18N.it = window.ZAYRO_I18N.it || {}, {
   footerNote: "ZAYRO CLIPS non è affiliato, sponsorizzato o approvato da nessun editore di giochi.",
-  copy2p: "GTA, Grand Theft Auto, Vice City e Rockstar Games sono marchi di Take-Two Interactive. Fortnite è un marchio di Epic Games. Minecraft è un marchio di Mojang Studios. Le immagini dei nostri clip sono illustrazioni generate con l'IA e ricreazioni stilizzate, non gameplay registrato. I nomi e i marchi dei giochi appartengono ai loro proprietari e sono usati solo per identificazione e commento. ZAYRO CLIPS non è affiliato, sponsorizzato né approvato da alcun editore di videogiochi.",
+  copy2p: "GTA, Grand Theft Auto, Vice City e Rockstar Games sono marchi di Take-Two Interactive. Fortnite è un marchio di Epic Games. Minecraft è un marchio di Mojang Studios. Le immagini dei nostri clip sono di due tipi: scene generate con l'IA in GAME PLAN e AI Scenes, e grafica originale prodotta da noi nelle altre serie. In nessun clip compare gameplay reale. I nomi e i marchi dei giochi appartengono ai loro proprietari e sono usati solo per identificazione e commento. ZAYRO CLIPS non è affiliato, sponsorizzato né approvato da alcun editore di videogiochi.",
   term6h: "Nessun prodotto e nessuna pubblicità",
   term6p: "Questo sito non vende nulla. Non ci sono prodotti a pagamento, vendite, abbonamenti o pubblicità in queste pagine; qualsiasi sostegno al canale avviene su altre piattaforme, secondo i loro termini."
 });
 Object.assign(window.ZAYRO_I18N.it = window.ZAYRO_I18N.it || {}, {
-  term2p: "I clip, le grafiche, il personaggio ZAYRO e i testi di questo sito appartengono a ZAYRO CLIPS salvo diversa indicazione. Le immagini dei nostri clip sono illustrazioni generate con l'IA e ricreazioni stilizzate, non gameplay registrato. I nomi e i marchi dei giochi appartengono ai loro proprietari e sono usati solo per identificazione e commento."
+  term2p: "I clip, le grafiche, il personaggio ZAYRO e i testi di questo sito appartengono a ZAYRO CLIPS salvo diversa indicazione. Le immagini dei nostri clip sono di due tipi: scene generate con l'IA in GAME PLAN e AI Scenes, e grafica originale prodotta da noi nelle altre serie. In nessun clip compare gameplay reale. I nomi e i marchi dei giochi appartengono ai loro proprietari e sono usati solo per identificazione e commento."
 });
 Object.assign(window.ZAYRO_I18N.it = window.ZAYRO_I18N.it || {}, {
   playEyebrow: "GIOCA NEL BROWSER",
