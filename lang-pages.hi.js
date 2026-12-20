@@ -2,6 +2,12 @@
    Only English loads with every page; another language is fetched the first
    time it is chosen, so a visitor downloads one language, not eleven. */
 Object.assign(window.ZAYRO_I18N.hi = window.ZAYRO_I18N.hi || {}, {
+  taxiLead2: "काहिरा की सड़कों पर सवारियाँ और रेस। ब्राउज़र में खेलें, फ़ोन या लैपटॉप पर।",
+  taxiSpecBrowser: "ब्राउज़र में चलता है",
+  taxiSpecDevices: "मोबाइल और डेस्कटॉप",
+  taxiSpecFree: "मुफ़्त",
+  taxiFiction: "गेम की गाड़ियाँ काल्पनिक हैं।",
+
   noticeLangNote: "अधिकार धारक का आधिकारिक पाठ — अंग्रेज़ी में।",
   accountTelegram: "टेलीग्राम चैनल: हर नया क्लिप और अपलोड के बीच तेज़ अपडेट।",
   clipsWordOne: "क्लिप",

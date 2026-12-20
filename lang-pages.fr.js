@@ -2,6 +2,12 @@
    Only English loads with every page; another language is fetched the first
    time it is chosen, so a visitor downloads one language, not eleven. */
 Object.assign(window.ZAYRO_I18N.fr = window.ZAYRO_I18N.fr || {}, {
+  taxiLead2: "Courses et clients dans Le Caire. Joue dans le navigateur, sur mobile ou sur ordinateur.",
+  taxiSpecBrowser: "Fonctionne dans le navigateur",
+  taxiSpecDevices: "Mobile et ordinateur",
+  taxiSpecFree: "Gratuit",
+  taxiFiction: "Les voitures du jeu sont fictives.",
+
   noticeLangNote: "Texte officiel du titulaire des droits — en anglais.",
   accountTelegram: "Le canal Telegram : chaque nouveau clip et les annonces rapides entre deux vidéos.",
   heroMeta: "GTA VI • FORTNITE • PLUS DE JEUX",
