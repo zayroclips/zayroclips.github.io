@@ -314,6 +314,8 @@ if (process.argv.includes('--board')) {
 
   /* البذرة اللي جوه الـinner هي اللي اللوحة بتقرا منها، فلازم تتحدّث هي كمان. */
   execFileSync(process.execPath, ['scripts/office-board-seed.mjs'], { stdio: 'inherit', env: process.env });
+  /* بوابة النسخ: أي سكربت محمي موجود في النسختين بيوقف التصدير (نسخة ميتة = فخ). */
+  execFileSync(process.execPath, ['scripts/office-guard-check.mjs'], { stdio: 'inherit', env: process.env });
 }
 
 /* ---------- التقارير ---------- */
