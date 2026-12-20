@@ -9,6 +9,7 @@
 
   /* Filled in at deploy time. While empty the block stays hidden. */
   var ENDPOINT = "https://script.google.com/macros/s/AKfycbzp1XN-nQyzU88OcvBdAcEjvt5iBimGCc5AGEnagB6n6ZG06cDAK-itvEWAqPoUqF1oBA/exec";
+  var LIVE = false;
   var MAX_TEXT = 800;
   var MAX_PER_HOUR = 3;
 
@@ -210,7 +211,10 @@
   function mount(section) {
     if (section.dataset.mounted) return;
     section.dataset.mounted = "1";
-    if (!ENDPOINT) return;
+    /* The comments backend is being rebuilt (20 Dec 2026). While it is down the
+       section is hidden rather than shown as a form that always fails. Flip
+       LIVE back to true with the new deployment in place. */
+    if (!LIVE || !ENDPOINT) { section.style.display = "none"; return; }
     buildForm(section);
     var listHead = el("p", "comments-list-title", t("cListTitle", "What visitors said"));
     var listBox = el("div", "comments-list");

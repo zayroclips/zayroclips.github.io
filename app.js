@@ -727,9 +727,28 @@
     return t.getUTCFullYear() + '-w' + String(week).padStart(2, '0');
   }
 
+  /* The votes backend is being rebuilt (20 Dec 2026). Until it is live again the
+     poll blocks are hidden instead of left as buttons that always fail, so no
+     visitor meets a poll that silently cannot record an answer. Set
+     community.pollsLive back to true once the new deployment answers. */
+  function pollsOff() {
+    return !!(cfg.community && cfg.community.pollsLive === false);
+  }
+
+  function hidePolls() {
+    ['pollOptions', 'weeklyOptions', 'bestClipOptions'].forEach((id) => {
+      const el = document.getElementById(id);
+      const panel = el && el.closest('.vote-panel');
+      if (panel) panel.style.display = 'none';
+    });
+    const home = document.getElementById('community');
+    if (home) home.style.display = 'none';
+  }
+
   function renderPoll() {
     const host = $('#pollOptions');
     if (!host) return;
+    if (pollsOff()) { hidePolls(); return; }
     const options = community.pollOptions || community.poll?.options || ['GTA VI', 'Fortnite', 'AI Video', 'Other'];
     // v2 records acknowledged votes only. Legacy keys include unsuccessful submissions.
     pollButtons(host, pollItems(options), {key:'zayro-vote-confirmed', type:'vote', poll:'next-game', note:'#voteNote'});
@@ -751,6 +770,7 @@
   function renderBest() {
     const host = $('#bestClipOptions');
     if (!host) return;
+    if (pollsOff()) { hidePolls(); return; }
     const top = state.videos.slice(0, 4);
     if (!top.length) { host.innerHTML = '<p class="feed-status">' + esc(t('loadingVideos', 'Loading channel videos…')) + '</p>'; return; }
     pollButtons(host, top.map((v) => v.title), {

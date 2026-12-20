@@ -354,6 +354,10 @@ window.ZAYRO_CONFIG = {
   community: {
     /* Google Apps Script web app bound to the owner's Sheet. Empty = not connected yet. */
     endpoint: "https://script.google.com/macros/s/AKfycby0pEmvgtfy1zeR7dncbqSOedYTz8kUiiaBaC5eQUtHQSWRTa5Yw19eFM4fjlhDS59h/exec",
+    /* 20 Dec 2026: the votes/comments deployment disappeared (404) and is being
+       rebuilt. While pollsLive is false the poll blocks are hidden, so a visitor
+       never meets a poll that cannot record an answer. */
+    pollsLive: false,
     weeklyPoll:{id:"2026-w51",options:["GTA VI: endings & secrets","GTA VI: money routes","Fortnite: aim drills","Fortnite: late-game fights"]},poll: { question: "What should Zayro play next?", options: ["GTA VI","Fortnite","AI Video","Other"] }
   }
 };
