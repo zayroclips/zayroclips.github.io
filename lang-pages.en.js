@@ -2,6 +2,7 @@
    Only English loads with every page; another language is fetched the first
    time it is chosen, so a visitor downloads one language, not eleven. */
 Object.assign(window.ZAYRO_I18N.en = window.ZAYRO_I18N.en || {}, {
+  noticeLangNote: "Rights holder's official notice — kept in English.",
   accountTelegram: "The channel feed: new clips, drops and quick updates between uploads.",
   seeMore: "SEE MORE ↗",
   navHome: "Home",

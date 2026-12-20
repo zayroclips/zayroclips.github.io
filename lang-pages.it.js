@@ -2,6 +2,7 @@
    Only English loads with every page; another language is fetched the first
    time it is chosen, so a visitor downloads one language, not eleven. */
 Object.assign(window.ZAYRO_I18N.it = window.ZAYRO_I18N.it || {}, {
+  noticeLangNote: "Testo ufficiale del titolare dei diritti — in inglese.",
   accountTelegram: "Il canale Telegram: ogni nuovo clip e aggiornamenti rapidi tra un video e l'altro.",
   heroMeta: "GTA VI • FORTNITE • ALTRI GIOCHI",
   scrollCue: "SCORRI PER SCOPRIRE ↓",

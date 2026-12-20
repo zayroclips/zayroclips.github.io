@@ -2,6 +2,7 @@
    Only English loads with every page; another language is fetched the first
    time it is chosen, so a visitor downloads one language, not eleven. */
 Object.assign(window.ZAYRO_I18N.ar = window.ZAYRO_I18N.ar || {}, {
+  noticeLangNote: "النص الرسمي لصاحب الحقوق — بالإنجليزي.",
   accountTelegram: "قناة تيليجرام: كل شورت جديد وأي تحديث سريع بين الفيديوهات.",
   seeMore: "شوف المزيد ↗",
   navHome: "الرئيسية",

@@ -463,19 +463,21 @@
      to the English dictionary, so asking it for viewsLabelOne put the English
      "VIEW" on an Arabic card reading "١ VIEW". No English, no fallback. */
   function viewsWord(n) {
-    const many = t("viewsLabel", "VIEWS");
-    const own = DICT()[state.lang] || {};
-    /* Russian has three plural forms, not two: 1/21/31 -> ПРОСМОТР,
-       2-4/22-24 -> ПРОСМОТРА, everything else -> ПРОСМОТРОВ.
-       "11 ПРОСМОТРЫ" is wrong the same way "1 VIEWS" is. */
-    if (state.lang === "ru") {
-      const last2 = Math.abs(n) % 100, last = last2 % 10;
-      if (last === 1 && last2 !== 11) return own.viewsLabelOne || "ПРОСМОТР";
-      if (last >= 2 && last <= 4 && !(last2 >= 12 && last2 <= 14)) return own.viewsLabelFew || "ПРОСМОТРА";
-      return own.viewsLabelMany || many;
-    }
-    if (n !== 1) return many;
-    return own.viewsLabelOne || many;
+    /* Views follow the clip count's plural system: a language that inflects the
+       noun needs one form per category, and one word for every number reads
+       wrong ("1 просмотры", "2 просмотра", "11 просмотров"). Keys are
+       viewsWord<Category>; a language with a single word keeps viewsLabel. */
+    const d = DICT();
+    const mine = d[state.lang] || {};
+    let cat = "other";
+    try { cat = new Intl.PluralRules(state.lang || "en").select(n); } catch (e) { /* keep the plural form */ }
+    if (n === 0 && mine.viewsWordZero) cat = "zero";
+    const key = "viewsWord" + cat.charAt(0).toUpperCase() + cat.slice(1);
+    return mine[key]
+      || (n === 1 && mine.viewsLabelOne)
+      || mine.viewsWordOther
+      || mine.viewsLabel
+      || t("viewsLabel", "VIEWS");
   }
 
   /* Clip counts follow each language's plural rule, so a badge never says "1 CLIPS". */
@@ -1114,6 +1116,10 @@
         if (!none && want && games.has(want)) n.classList.remove("off");
         else n.classList.add("off");
       });
+      /* The line that frames a notice as the rights holder's own English text
+         belongs to the notice: it shows only when one of them is showing. */
+      const anyNotice = [...nodes].some((n) => !n.classList.contains("off"));
+      document.querySelectorAll(".notice-lang").forEach((l) => l.classList.toggle("off", !anyNotice));
       if (none && ++tries < 12) setTimeout(apply, 400);
     };
     apply();
