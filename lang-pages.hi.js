@@ -2,6 +2,14 @@
    Only English loads with every page; another language is fetched the first
    time it is chosen, so a visitor downloads one language, not eleven. */
 Object.assign(window.ZAYRO_I18N.hi = window.ZAYRO_I18N.hi || {}, {
+  commentNote: "नाम और टिप्पणी। समीक्षा के बाद दिखेगी।",
+  commentNamePh: "आपका नाम",
+  commentTextPh: "आपकी टिप्पणी",
+  commentSend: "भेजें",
+  commentPending: "सहेज दिया। समीक्षा के बाद दिखेगी।",
+  commentDelete: "मेरी टिप्पणी हटाएं",
+  commentSlow: "एक मिनट में एक टिप्पणी, कृपया।",
+  commentErr: "भेजा नहीं जा सका। फिर कोशिश करें।",
   commentEmpty: "अभी कोई टिप्पणी नहीं — पहले बनें।",
   voteConsent: "आपका वोट गिना जाता है और आपके बारे में सिर्फ आपके IP पते से बनाया गया हैश सहेजा जाता है, ताकि बार-बार वोटिंग रुके।",
   commentConsent: "टिप्पणी भेजने पर आप सहमत हैं कि हम उसका पाठ, भेजने का समय और आपके IP पते से बनाया गया हैश सहेजते हैं, ताकि हम उसे जांचकर प्रकाशित कर सकें और दुरुपयोग रोक सकें। यह स्वीकृति के बाद ही दिखती है।",
