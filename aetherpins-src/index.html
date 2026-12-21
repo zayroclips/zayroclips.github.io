@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" dir="ltr">
+<html lang="en" dir="ltr" data-build="a5">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
@@ -32,9 +32,15 @@
   #goldst{color:var(--gold)}
   .blue{color:var(--blue)}
   .red{color:var(--red)}
-  #hint{position:fixed;left:50%;transform:translateX(-50%);bottom:10px;z-index:8;max-height:56px;overflow:hidden;cursor:pointer;background:rgba(18,25,60,.9);border:1px solid var(--line);border-radius:14px;padding:8px 12px;font-size:12.5px;line-height:1.5;text-align:center;max-width:min(94vw,760px)}
+  #hint{position:fixed;left:50%;transform:translateX(-50%);bottom:10px;z-index:8;cursor:pointer;background:rgba(18,25,60,.9);border:1px solid var(--line);border-radius:14px;padding:8px 12px;font-size:12.5px;line-height:1.5;text-align:center;max-width:min(94vw,760px)}
 #hint.exp{max-height:62vh;overflow:auto}
-#hint:not(.exp)::after{content:'\25BE';position:absolute;inset-inline-end:9px;bottom:0;font-size:11px;line-height:1;color:#9fb3d9;pointer-events:none}
+#hint:not(.exp){padding-bottom:12px}
+#hint .hintIn{overflow:hidden}
+#hint .hFull{display:none}
+#hint.exp .hFull{display:inline}
+#hint.exp .hMin{display:none}
+#hint:not(.exp) .hintIn{-webkit-mask-image:linear-gradient(#000 calc(100% - 20px),transparent 100%);mask-image:linear-gradient(#000 calc(100% - 20px),transparent 100%)}
+#hintmore{position:fixed;z-index:9;font-size:12px;line-height:1;color:#9fb3d9;pointer-events:none;display:none}
   #hint:empty{display:none}
   body:not(.in-game) .hud,body:not(.in-game) #hint{display:none}
   .tutb{text-align:start;background:#1b2554;border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin:6px 0}
@@ -196,6 +202,7 @@
     <div id="stars"></div>
     <div id="end-msg"></div>
     <div class="row">
+      <button id="b-ad2x" data-act="adx2" data-k="ad_watch" hidden></button>
       <button class="primary" id="next" data-k="next" data-act="next"></button>
       <button data-k="replay" data-act="replay"></button>
       <button data-k="worlds" data-act="worlds"></button>
@@ -225,13 +232,24 @@ window.addEventListener('unhandledrejection',function(e){document.title='REJ:'+(
     var g=document.getElementById('game'),h=document.getElementById('hint'),hud=document.getElementById('hud');
     if(!g||!h||!hud) return;
     if(innerHeight<=innerWidth){ g.style.top=''; h.style.top=''; return; }
-    var hb=hud.getBoundingClientRect().bottom, gh=g.getBoundingClientRect().height;
+    var hb=hud.getBoundingClientRect().bottom, gh=g.offsetHeight;
     if(!gh) return;
     if(!h.dataset.wired){h.dataset.wired='1';h.addEventListener('click',function(){h.classList.toggle('exp');fit();});}
     /* hint sits directly under the HUD at top-centre, board below it */
     h.style.top=(hb+6)+'px';
-    var hh2=h.getBoundingClientRect().height;
-    g.style.top=Math.round(hb+6+hh2+8)+'px';
+    var hh2=h.getBoundingClientRect().height, top=Math.round(hb+6+hh2+8);
+    g.style.top=top+'px';
+    /* لو اللوحة مش داخلة (الـhint اتفتح)، صغّرها بدل ما تطلع تحت الشاشة */
+    var win=h.querySelector('.hintIn');
+    if(win){ var lh=parseFloat(getComputedStyle(win).lineHeight)||19; win.style.maxHeight=h.classList.contains('exp')?'':(Math.floor(2*lh))+'px'; }
+    var more=document.getElementById('hintmore');
+    if(!more){more=document.createElement('div');more.id='hintmore';more.textContent='\u25BE';document.body.appendChild(more);}
+    var hr=h.getBoundingClientRect();
+    more.style.top=(hr.bottom-12)+'px'; more.style.left=(hr.left+hr.width/2)+'px'; more.style.transform='translateX(-50%)';
+    more.style.display=h.classList.contains('exp')?'none':'block';
+    var avail=innerHeight-top-8, sc=Math.min(1, avail/gh);
+    g.style.transformOrigin='top center';
+    g.style.transform=sc<0.995?'scale('+sc.toFixed(3))+'':'';
   }
   addEventListener('resize',fit); addEventListener('orientationchange',fit); addEventListener('load',fit);
   setInterval(fit,400);
