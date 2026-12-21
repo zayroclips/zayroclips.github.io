@@ -30,6 +30,18 @@ export async function onRequest(context) {
   const admin = env.ADMIN_TOKEN && request.headers.get('x-admin') === env.ADMIN_TOKEN;
 
   /* ---------- الإدارة ---------- */
+  if (url.searchParams.get('requests')) {
+    if (!admin) return j({ ok: false, error: 'auth' }, 401);
+    const ids = (await kv.get('ridx', 'json')) || [];
+    const out = [];
+    for (const id of ids.slice(-200)) {
+      const v = await kv.get('r:' + id, 'json');
+      if (v) out.push(v);
+    }
+    out.sort((a, b) => b.at - a.at);
+    return j({ ok: true, requests: out, count: out.filter((x) => x.status === 'new').length });
+  }
+
   if (url.searchParams.get('mod')) {
     if (!admin) return j({ ok: false, error: 'auth' }, 401);
     if (request.method === 'GET') {
@@ -101,7 +113,8 @@ export async function onRequest(context) {
 
   if (request.method === 'GET' && url.searchParams.get('stats')) {
     const pending = Number(await kv.get('meta:pending')) || 0;
-    return new Response(JSON.stringify({ ok: true, pending }), { status: 200, headers: { ...JSONH, 'access-control-allow-origin': '*' } });
+    const requests = Number(await kv.get('meta:requests')) || 0;
+    return new Response(JSON.stringify({ ok: true, pending, requests }), { status: 200, headers: { ...JSONH, 'access-control-allow-origin': '*' } });
   }
 
   /* ---------- قراءة التعليقات المعتمدة ---------- */
@@ -138,7 +151,7 @@ export async function onRequest(context) {
     let noticeFallback = false;
     if (notice.length < 10) {
       /* لو الترجمة ناقصة، بنسجّل نص الإشعار المعتمد بدل ما نرفض الزائر */
-      notice = 'بإرسال التعليق أنت موافق على نشر الاسم والنص اللى كتبته، وممكن تحذفه فى أى وقت.';
+      notice = 'بإرسال التعليق إنت موافق إننا نحفظ نصه ووقت إرساله وبصمة مشتقة من عنوان IP — عشان نراجعه وننشره ونمنع الإساءة. ومش بيظهر غير بعد الموافقة.';
       noticeFallback = true;
     }
     /* حد السبام: تعليق واحد كل ٦٠ ثانية لكل IP */
@@ -159,6 +172,26 @@ export async function onRequest(context) {
     const pend = Number(await kv.get('meta:pending')) || 0;
     await kv.put('meta:pending', String(pend + 1));
     return j({ ok: true, pending: true, id, deleteToken: dt });
+  }
+
+  /* ---------- طلب حذف / معرفة المحفوظ ----------
+     بيتحفظ بحالة new، والرد خلال ٦ أيام عمل. من غير حساب للزائر. */
+  if (type === 'delreq') {
+    const kind = clean(p.kind, 20) === 'stored' ? 'stored' : 'comment';
+    const text = clean(stripTags(p.text || p.message), MAX_MSG);
+    const email = clean(p.email, 80);
+    if (text.length < 5) return j({ ok: false, error: 'short' }, 400);
+    if (!email && !clean(p.name, MAX_NAME)) return j({ ok: false, error: 'contact' }, 400);
+    const id = crypto.randomUUID().slice(0, 12);
+    const item = { id, type: 'delreq', kind, text, email, name: clean(stripTags(p.name), MAX_NAME), lang,
+      at: Date.now(), status: 'new', who, consentAt: p.consent === true ? (Number(p.consentAt) || Date.now()) : null };
+    await kv.put('r:' + id, JSON.stringify(item));
+    const ridx = (await kv.get('ridx', 'json')) || [];
+    ridx.push(id);
+    await kv.put('ridx', JSON.stringify(ridx.slice(-500)));
+    const open = Number(await kv.get('meta:requests')) || 0;
+    await kv.put('meta:requests', String(open + 1));
+    return j({ ok: true, id, days: 6 });
   }
 
   if (type === 'vote' || type === 'rate') {

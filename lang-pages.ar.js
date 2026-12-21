@@ -2,8 +2,8 @@
    Only English loads with every page; another language is fetched the first
    time it is chosen, so a visitor downloads one language, not eleven. */
 Object.assign(window.ZAYRO_I18N.ar = window.ZAYRO_I18N.ar || {}, {
-  commentConsent: "أوافق إن تعليقي يتخزن ويتعرض على الموقع بعد المراجعة، وأقدر أطلب حذفه في أي وقت.",
-  voteConsent: "تصويتك بيتحسب من غير ما نخزن حاجة عنك غير رقم الصوت.",
+  commentConsent: "بإرسال التعليق إنت موافق إننا نحفظ نصه ووقت إرساله وبصمة مشتقة من عنوان IP — عشان نراجعه وننشره ونمنع الإساءة. ومش بيظهر غير بعد الموافقة.",
+  voteConsent: "تصويتك بيتحسب من غير ما نخزن عنك حاجة غير بصمة مشتقة من عنوان IP، لمنع التصويت المتكرر.",
   commTitleC: "اترك تعليق",
   commentNote: "الاسم والتعليق. بيظهر بعد المراجعة.",
   commentNamePh: "اسمك",
@@ -13,7 +13,6 @@ Object.assign(window.ZAYRO_I18N.ar = window.ZAYRO_I18N.ar || {}, {
   commentDelete: "امسح تعليقي",
   commentSlow: "تعليق واحد كل دقيقة.",
   commentErr: "ماحصلش الإرسال. جرّب تاني.",
-  commentConsent: "أوافق إن تعليقي يتخزن ويتعرض على الموقع بعد المراجعة، وأقدر أطلب حذفه في أي وقت.",
   commentEmpty: "مفيش تعليقات لسه — كن أول واحد.",
   catChaos: "فوضى",
   alt1: "كايرو تاكسي ٤.٠: اللوبي، بالتنقل الحر وأوضاع اللعب.",

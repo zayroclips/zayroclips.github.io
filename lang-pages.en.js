@@ -2,8 +2,8 @@
    Only English loads with every page; another language is fetched the first
    time it is chosen, so a visitor downloads one language, not eleven. */
 Object.assign(window.ZAYRO_I18N.en = window.ZAYRO_I18N.en || {}, {
-  commentConsent: "I agree that my comment is stored and shown on the site after review, and that I can ask for it to be deleted at any time.",
-  voteConsent: "Your vote is counted without storing anything about you except the vote itself.",
+  commentConsent: "By sending your comment you agree that we store its text, the time it was sent, and a hash derived from your IP address, so we can review it, publish it and stop abuse. It only appears after approval.",
+  voteConsent: "Your vote is counted without storing anything about you except a hash derived from your IP address, to prevent repeat voting.",
   commTitleC: "LEAVE A COMMENT",
   commentNote: "Name and a comment. It appears after review.",
   commentNamePh: "Your name",
@@ -13,7 +13,6 @@ Object.assign(window.ZAYRO_I18N.en = window.ZAYRO_I18N.en || {}, {
   commentDelete: "Delete my comment",
   commentSlow: "One comment a minute, please.",
   commentErr: "Could not send. Try again.",
-  commentConsent: "I agree that my comment is stored and shown on the site after review, and that I can ask for it to be deleted at any time.",
   commentEmpty: "No comments yet — be the first.",
   catChaos: "CHAOS",
   alt1: "Cairo Taxi 4.0: the lobby, with free roam and the game modes.",

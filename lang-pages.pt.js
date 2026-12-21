@@ -3,7 +3,8 @@
    time it is chosen, so a visitor downloads one language, not eleven. */
 Object.assign(window.ZAYRO_I18N.pt = window.ZAYRO_I18N.pt || {}, {
   commentEmpty: "Ainda não há comentários — seja o primeiro.",
-  commentConsent: "Concordo que o meu comentário seja guardado e mostrado no site após revisão, e que posso pedir a sua eliminação a qualquer momento.",
+  voteConsent: "O teu voto é contado sem guardar nada sobre ti além de um hash derivado do teu endereço IP, para evitar votos repetidos.",
+  commentConsent: "Ao enviar o comentário concordas que guardemos o seu texto, a hora de envio e um hash derivado do teu endereço IP, para o rever, publicar e impedir abusos. Só aparece após aprovação.",
   catChaos: "Caos",
   alt1: "Cairo Taxi 4.0: o lobby, com passeio livre e os modos de jogo.",
   alt2: "Cairo Taxi 4.0: o táxi numa rua do Cairo num cruzamento, com trânsito e pedestres.",
