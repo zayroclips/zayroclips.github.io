@@ -147,6 +147,7 @@ S.lang = setLang(initialLang());
       save();
     }
     endD = { won, stars, c2, c3, pay, wb, time: game.elapsed, limit: game.timeLimit, reason: game.failReason };
+    $('next').textContent = t('next'); // also set here, not only by data-k: a merge must not be able to leave it in English
     $('next').style.display = won && cur < 99 ? '' : 'none';
     setTimeout(() => { if (scr === 'game') show('end'); }, won ? 700 : 500);
   });

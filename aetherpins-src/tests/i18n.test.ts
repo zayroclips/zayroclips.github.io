@@ -169,6 +169,13 @@ describe('no text is hard-coded in the markup', () => {
       .trim();
     expect(text, 'this text belongs in src/utils/strings.ts, read through t()').toBe('');
   });
+  it('keys the win screen buttons in the markup', () => {
+    const html = read('index.html');
+    const end = html.slice(html.indexOf('id="scr-end"'), html.indexOf('id="scr-tut"'));
+    const buttons = [...end.matchAll(/<button[^>]*>/g)].map((m) => m[0]);
+    expect(buttons.length).toBeGreaterThanOrEqual(5);
+    for (const b of buttons) expect(b, b).toContain('data-k=');
+  });
   it('keeps the "·" separator the Worlds screen splits on', () => {
     for (const l of CODES) for (const k of ['w0', 'w1', 'w2'] as const) expect(STRINGS[k][l].includes('·'), `${k}.${l}`).toBe(true);
   });
