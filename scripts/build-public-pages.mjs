@@ -15,7 +15,7 @@ const out = join(root, 'dist');
 rmSync(out, {recursive: true, force: true});
 mkdirSync(out, {recursive: true});
 
-const rootAssets = /^(?:(?:404|about|blog|community|contact|copyright|games|index|playlists|privacy|socials|terms|videos)\.html|(?:styles|enhance|pages)\.css|(?:app|config|lang|redirect-old-host|sw|lang-pages\.[a-z]{2})\.js|_redirects|_headers|manifest\.webmanifest|robots\.txt|sitemap\.xml)$/;
+const rootAssets = /^(?:(?:404|about|blog|community|contact|copyright|delete-request|games|index|playlists|privacy|socials|terms|videos)\.html|(?:styles|enhance|pages)\.css|(?:app|config|lang|redirect-old-host|sw|lang-pages\.[a-z]{2})\.js|_redirects|_headers|manifest\.webmanifest|robots\.txt|sitemap\.xml)$/;
 const assetFiles = /\.(?:png|jpe?g|webp|svg|mp4)$/i;
 const optionalPaths = ['admin', 'assets/i18n-pages.json', 'bot', 'comments', 'data/posts-i18n.js', 'data/videos.json', 'data/playlists.json', 'lang', 'v3'];
 

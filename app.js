@@ -913,6 +913,29 @@
   /* ---------- تعليقات الزوار ----------
      التعليق بيتحفظ pending ومش بيظهر غير بعد الموافقة. الزائر بياخد توكن حذف
      مرة واحدة مع رسالة التأكيد، ويقدر يسحب تعليقه بيه حتى قبل الموافقة. */
+  /* ---------- طلب حذف / معرفة المحفوظ ----------
+     بيتحفظ فى KV بحالة new، والرد خلال ٦ أيام عمل. */
+  function initDeleteRequest() {
+    const form = $("#delReqForm");
+    if (!form) return;
+    const note = $("#delReqStatus");
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const kind = ($("#delReqKind") || {}).value || "comment";
+      const text = (($("#delReqText") || {}).value || "").trim();
+      const name = (($("#delReqName") || {}).value || "").trim();
+      const email = (($("#delReqEmail") || {}).value || "").trim();
+      const send = $("#delReqSend");
+      if (text.length < 5 || (!name && !email)) { if (note) note.textContent = t("drErr", "Could not send. Try again."); return; }
+      if (send) send.disabled = true;
+      try {
+        const r = await post({ type: "delreq", kind, text, name, email, lang: state.lang, consent: true, consentAt: Date.now() });
+        if (note) note.textContent = r.ok ? t("drOk", "Sent. We answer within 6 working days.") : t("drErr", "Could not send. Try again.");
+        if (r.ok) form.reset();
+      } finally { if (send) send.disabled = false; }
+    });
+  }
+
   function initComments() {
     const form = $("#commentForm"), list = $("#commentList"), note = $("#commentStatus");
     if (!form) return;
@@ -1172,7 +1195,7 @@
     if (window.zayroCoreReady) { try { await window.zayroCoreReady; } catch (e) { /* English still applies */ } }
     const year = $("#year");
     if (year) year.textContent = new Date().getFullYear();
-    initTheme(); initSound(); initMenu(); initFilters(); initClicks(); initCommunity(); initComments(); initPwa();
+    initTheme(); initSound(); initMenu(); initFilters(); initClicks(); initCommunity(); initComments(); initDeleteRequest(); initPwa();
     const url = new URL(location.href);
     const requested = url.searchParams.get("lang");
     /* The server picks a language from Accept-Language when the URL has none.
