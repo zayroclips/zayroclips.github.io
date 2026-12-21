@@ -22,7 +22,7 @@ for (const [lang, w, h] of [['ar', 900, 700], ['en', 900, 700], ['ar', 360, 640]
   await page.evaluate(() => document.querySelector('[data-act="play"]')?.click());
   await new Promise((r) => setTimeout(r, 1300));
   const hint = await page.evaluate(() => {
-    const el = document.getElementById('hint');
+    const el = document.querySelector('#hint .hintIn') || document.getElementById('hint');
     const cs = getComputedStyle(el);
     const tops = new Set();
     const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);

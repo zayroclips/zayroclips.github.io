@@ -28,8 +28,13 @@
 
 ## البيلد المعتمد
 
+- **`a7`** · `index-OLM9d0Ei.js` · 4,956,942 B · md5 `2534dd5773ae079d26c873feab6a9a9e` · sha256 `05dba7eee8b29f808f90b412f7ef5e06021a68fdf26ba3521f1101eaabe7e364` · `data-build="a7"` + `console.log('build a7')` · `merge-test 48bb707`.
+  فيه: مولّد طارق dac8c7f (احتكاك الكورة ٠٫٠٨ بدل ٠٫٥ · مصيدة على رف · حارس وقوف · عتبة ٥٥٪) + مادة الدبوس المقفول حسن + inputManager + i18n أيمن 0005–0008 + كويك-فيكس زياد + CrazyGames بوب.
+  أرقام الفحص بعد تغيير الفيزيا: SWEEP 100/100 · TRAP 100/100 · STALL مستوى ٨٢ ٥٠/٥٠ بصفر وقفات · GUARD موجب/سالب تمام.
 - **`a5`** · `index-BiuKi35N.js` · sha256 `fcc593f6c3d2edfb20c45da44011ddab` · `data-build="a5"` + `console.log('build a5')`.
+- (`a6` · `index-Ds9xjX4l.js` — باتش حسن لوحده، اتبنى واتنشر دقيقة واتدمج فى a7.)
 - (السابق: `a4` · `index-C5ex-f_K.js` · `7e539285…` — محفوظ فى تاريخ الفرع لو احتجنا رجوع.)
+- ملاحظة قياس: `scripts/measure-note-and-menu.mjs` لازم يقيس `#hint .hintIn` (العنصر اللى عليه الكلم)، مش `#hint` الغلاف.
 - إعادة البناء: `cd aetherpins-src && npm ci && npm run build` → `dist/`.
 - نسخ البيلد للمعاينة: `rm -rf aetherpins && mkdir aetherpins && cp -r aetherpins-src/dist/* aetherpins/`.
 
