@@ -1,6 +1,7 @@
 import { LANGS, STRINGS, STR_KEYS, TODO, dirOf, isLang, type Dir, type Lang, type StrKey } from './strings';
+import { SAVE_KEY } from './Storage';
 
-export { LANGS, STRINGS, STR_KEYS, TODO, dirOf, isLang };
+export { LANGS, STRINGS, STR_KEYS, TODO, dirOf, isLang, SAVE_KEY };
 export type { Dir, Lang, StrKey };
 
 /** Seconds the "add time" helper gives. The number lives here only; the strings read it as {n}. */
@@ -25,6 +26,25 @@ export const setLang = (l: Lang | string): Lang => {
     h.dir = dirOf(L);
   }
   return L;
+};
+
+/** The browser's language when it is one of ours (ar-EG -> ar); English for anything else. */
+export const detectLang = (tag: string = typeof navigator === 'undefined' ? '' : navigator.language): Lang => {
+  const base = String(tag || '').toLowerCase().split('-')[0];
+  return isLang(base) ? base : 'en';
+};
+
+/**
+ * Language for this load. A language the player picked before always wins - even English - and the
+ * browser only decides on a first run, when the save has no `lang` yet.
+ */
+export const initialLang = (): Lang => {
+  try {
+    const raw = typeof localStorage === 'undefined' ? null : localStorage.getItem(SAVE_KEY);
+    const saved = JSON.parse(raw || '{}');
+    if (isLang(saved?.lang)) return saved.lang;
+  } catch { /* unreadable save: fall through to the browser */ }
+  return detectLang();
 };
 
 const fill = (s: string, v: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, n) => String(v[n] ?? (n === 'n' ? TIME_BONUS : '')));

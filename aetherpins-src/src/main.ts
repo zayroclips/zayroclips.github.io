@@ -7,7 +7,7 @@ import { InputManager } from './input/InputManager';
 import { StandalonePlatform } from './platform/PlatformAdapter';
 import { Sound } from './utils/Sound';
 import { loadSave, writeSave } from './utils/Storage';
-import { t, setLang, applyStatic, dirOf, langInfo, TIME_BONUS } from './utils/i18n';
+import { t, setLang, applyStatic, dirOf, langInfo, TIME_BONUS, initialLang } from './utils/i18n';
 import { openLangPicker } from './utils/langPicker';
  
 type Scr = 'tut' | 'menu' | 'worlds' | 'howto' | 'settings' | 'shop' | 'game' | 'pause' | 'end';
@@ -41,9 +41,10 @@ const ic = (s: string) => s.replace(/\uFE0F/g, '').replace(EMO, (m) => E[m] ?? m
 const lab = (s: string) => { const h = ic(s); const i = h.indexOf('</svg>'); return i < 0 ? `<span class="lbl">${h}</span>` : h.slice(0, i + 6) + `<span class="lbl">${h.slice(i + 6)}</span>`; };
 
 const ltr = (s: string | number) => `<bdi dir="ltr">${s}</bdi>`; // keeps digits/slashes/Latin in order inside RTL text
-/* Language is applied before anything else so an Arabic player never sees an LTR flash. */
+/* Language is applied before anything else so an Arabic player never sees an LTR flash.
+   A language the player picked before wins; on a first run the browser's language decides. */
 const S = loadSave();
-S.lang = setLang(S.lang);
+S.lang = setLang(initialLang());
 (async () => {
   await PhysicsWorld.init();
   const platform = new StandalonePlatform(); await platform.init();

@@ -5,11 +5,11 @@ Translate the **English** column. Keep `{placeholders}` exactly as they are, and
 
 | Language | Ready | Missing |
 | --- | --- | --- |
-| English (en) | 92 | 0 |
-| Arabic (ar, RTL) | 92 | 0 |
-| Hindi (hi) | 92 | 0 |
-| Turkish (tr) | 92 | 0 |
-| Vietnamese (vi) | 92 | 0 |
+| English (en) | 95 | 0 |
+| Arabic (ar, RTL) | 95 | 0 |
+| Hindi (hi) | 95 | 0 |
+| Turkish (tr) | 95 | 0 |
+| Vietnamese (vi) | 95 | 0 |
 
 ## Main screen
 
@@ -170,6 +170,16 @@ _Win / fail card_
 | `f_red` | A red ball entered the container. | - |
 | `f_lost` | A ball fell off the board. | - |
 | `f_trap` | You pulled the pin holding the red balls. | - |
+
+## Ads
+
+_Rewarded ad on the end-of-level screen_
+
+| Key | English | Placeholders |
+| --- | --- | --- |
+| `ad_watch` | Watch an ad · double the coins | - |
+| `ad_unavailable` | No ad available right now | - |
+| `ad_thanks` | Thanks! Coins doubled | - |
 
 ## Pause
 

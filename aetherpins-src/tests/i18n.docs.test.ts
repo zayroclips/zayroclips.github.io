@@ -31,6 +31,7 @@ const GROUPS: { area: string; where: string; keys: string[] }[] = [
   },
   { area: 'New element banner', where: 'Heading of the new-element popup', keys: ['tutnew'] },
   { area: 'End of level', where: 'Win / fail card', keys: ['won', 'allw', 'fail', 'c1', 'c2', 'c3r', 'earn', 'wbonus', 'f_wrong', 'f_red', 'f_lost', 'f_trap'] },
+  { area: 'Ads', where: 'Rewarded ad on the end-of-level screen', keys: ['ad_watch', 'ad_unavailable', 'ad_thanks'] },
   { area: 'Pause', where: 'Pause screen', keys: ['paused'] },
   { area: 'Screen reader', where: 'aria-label of icon-only buttons - never shown on screen', keys: ['a_hint', 'a_time', 'a_skip', 'a_pause', 'a_restart', 'a_lang', 'a_close'] },
   { area: 'Errors', where: 'Only if the game fails to start', keys: ['err_start'] },

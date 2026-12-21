@@ -143,6 +143,10 @@ export const STRINGS = {
   f_lost: E("A ball fell off the board.", "سقطت كرة خارج اللوحة.", "गेंद बोर्ड से नीचे गिर गई।", "Bir top tahtadan düştü.", "Một quả bóng rơi khỏi bàn."),
   f_trap: E("You pulled the pin holding the red balls.", "سحبت الدبوس الذي يحجز الكرات الحمراء.", "आपने लाल गेंदें रोकने वाली पिन खींच दी।", "Kırmızı topları tutan pimi çektin.", "Bạn đã kéo chốt giữ bóng đỏ."),
 
+  // Ads (rewarded, on the end-of-level screen)
+  ad_watch: E("Watch an ad · double the coins", "شاهد إعلاناً · وضاعف العملات", "विज्ञापन देखें · सिक्के दोगुने करें", "Reklam izle · paraları ikiye katla", "Xem quảng cáo · nhân đôi xu"),
+  ad_unavailable: E("No ad available right now", "لا يوجد إعلان متاح الآن", "अभी कोई विज्ञापन उपलब्ध नहीं है", "Şu anda reklam yok", "Hiện chưa có quảng cáo"),
+  ad_thanks: E("Thanks! Coins doubled", "شكراً! تضاعفت العملات", "धन्यवाद! सिक्के दोगुने हो गए", "Teşekkürler! Paralar ikiye katlandı", "Cảm ơn! Xu đã nhân đôi"),
   // Pause
   paused: E("Paused", "إيقاف مؤقت", "रुका हुआ", "Duraklatıldı", "Tạm dừng"),
 

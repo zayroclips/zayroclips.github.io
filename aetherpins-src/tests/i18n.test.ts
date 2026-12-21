@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { LEVELS } from '../src/levels/LevelGenerator';
-import { LANGS, STRINGS, STR_KEYS, TODO, dirOf, getLang, isLang, pendingKeys, readyCount, setLang, t, type Lang } from '../src/utils/i18n';
+import { LANGS, STRINGS, STR_KEYS, TODO, detectLang, dirOf, getLang, initialLang, isLang, pendingKeys, readyCount, setLang, t, type Lang } from '../src/utils/i18n';
 
 const ROOT = process.cwd();
 const read = (p: string) => readFileSync(join(ROOT, p), 'utf8');
@@ -67,6 +67,31 @@ describe('switching language', () => {
     setLang('hi');
     for (const k of pendingKeys('hi')) expect(t(k)).toBe(STRINGS[k].en);
     setLang('en');
+  });
+});
+
+describe('the language of the first run', () => {
+  it('takes the browser language when it is one of ours, English for anything else', () => {
+    expect(detectLang('ar-EG')).toBe('ar');
+    expect(detectLang('ar')).toBe('ar');
+    expect(detectLang('hi-IN')).toBe('hi');
+    expect(detectLang('tr-TR')).toBe('tr');
+    expect(detectLang('vi-VN')).toBe('vi');
+    expect(detectLang('en-GB')).toBe('en');
+    expect(detectLang('de-DE')).toBe('en');
+    expect(detectLang('zh-Hant-TW')).toBe('en');
+    expect(detectLang('')).toBe('en');
+  });
+  it('lets a saved choice win over the browser, even when that choice is English', () => {
+    const store = (raw: string | null) => { (globalThis as { localStorage?: unknown }).localStorage = { getItem: () => raw }; };
+    store('{"lang":"hi"}'); expect(initialLang()).toBe('hi');
+    store('{"lang":"ar","coins":60}'); expect(initialLang()).toBe('ar');
+    store('{"lang":"en"}'); expect(initialLang()).toBe('en');
+    store('{"stars":[]}'); expect(initialLang()).toBe('en'); // no choice stored -> browser (none in node)
+    store('{"lang":"fr"}'); expect(initialLang()).toBe('en'); // unknown value -> browser, not French
+    store('not json'); expect(initialLang()).toBe('en');
+    store(null); expect(initialLang()).toBe('en');
+    delete (globalThis as { localStorage?: unknown }).localStorage;
   });
 });
 
