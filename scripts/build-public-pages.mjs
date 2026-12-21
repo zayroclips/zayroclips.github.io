@@ -17,7 +17,7 @@ mkdirSync(out, {recursive: true});
 
 const rootAssets = /^(?:(?:404|about|blog|community|contact|copyright|games|index|playlists|privacy|socials|terms|videos)\.html|(?:styles|enhance|pages)\.css|(?:app|config|lang|redirect-old-host|sw|lang-pages\.[a-z]{2})\.js|_redirects|_headers|manifest\.webmanifest|robots\.txt|sitemap\.xml)$/;
 const assetFiles = /\.(?:png|jpe?g|webp|svg|mp4)$/i;
-const optionalPaths = ['assets/i18n-pages.json', 'bot', 'comments', 'data/posts-i18n.js', 'data/videos.json', 'data/playlists.json', 'lang', 'v3'];
+const optionalPaths = ['admin', 'assets/i18n-pages.json', 'bot', 'comments', 'data/posts-i18n.js', 'data/videos.json', 'data/playlists.json', 'lang', 'v3'];
 
 function copy(path) {
   cpSync(join(root, path), join(out, path), {recursive: true});
