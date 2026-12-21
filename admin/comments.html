@@ -40,6 +40,11 @@
 <div class="count" id="count"></div>
 <div id="list"></div>
 
+<h2 class="sec">طلبات الحذف والمعرفة</h2>
+<div class="count" id="rcount"></div>
+<div id="reqs"></div>
+<p class="note">الرد على كل طلب خلال <strong>٦ أيام عمل</strong> كحد أقصى، والزائر بياخد توكن حذف وقت الإرسال ويقدر يحذف بنفسه من غير ما يستنى.</p>
+
 <script>
 (function(){
   var KEY='zayro-admin-token';
@@ -70,12 +75,44 @@
     }).catch(function(){ say('مش قادر أوصل للسيرفر.'); });
   }
 
+  function loadReqs(){
+    var t=localStorage.getItem(KEY)||'';
+    var box=document.getElementById('reqs'), rc=document.getElementById('rcount');
+    if(!t||!box) return;
+    fetch('/api?requests=1',{headers:{'x-admin':t},cache:'no-store'}).then(function(r){
+      if(r.status===401) return null;
+      return r.json();
+    }).then(function(d){
+      if(!d||!d.requests) return;
+      rc.textContent = d.count ? ('فيه ' + d.count + ' طلب مفتوح') : 'مفيش طلبات مفتوحة.';
+      if(!d.requests.length){ box.innerHTML='<div class="empty">مفيش طلبات.</div>'; return; }
+      box.innerHTML = d.requests.map(function(q){
+        var kind = q.kind==='stored' ? 'معرفة المحفوظ' : 'حذف تعليق';
+        return '<article data-rid="'+esc(q.id)+'" data-st="'+esc(q.status)+'"><h2>'+esc(kind)+'</h2>'
+          + '<div class="meta">'+esc(q.status==='new'?'جديد':'مغلق')+' · '+esc(when(q.at))+'</div>'
+          + '<p>'+esc(q.text)+'</p>'
+          + '<div class="meta">'+esc(q.name||'')+(q.email?(' · '+esc(q.email)):'')+'</div>'
+          + '<div class="row"><button class="ok" data-ract="close">تم الرد</button><button class="bad" data-ract="delete">حذف الطلب</button></div></article>';
+      }).join('');
+    }).catch(function(){});
+  }
+
+  function actReq(id, action, btn){
+    var t=localStorage.getItem(KEY)||'';
+    btn.disabled=true;
+    var body = action==='delete' ? {id:id,action:'delete'} : {id:id,status:'closed'};
+    fetch('/api?requests=1',{method:'POST',headers:{'x-admin':t,'content-type':'text/plain;charset=utf-8'},body:JSON.stringify(body)})
+      .then(function(r){ return r.json(); })
+      .then(function(d){ if(d&&d.ok){ loadReqs(); } else { btn.disabled=false; } })
+      .catch(function(){ btn.disabled=false; });
+  }
+
   function act(id, action, btn){
     var t=localStorage.getItem(KEY)||'';
     btn.disabled=true;
     fetch('/api?mod=1',{method:'POST',headers:{'x-admin':t,'content-type':'text/plain;charset=utf-8'},body:JSON.stringify({id:id,action:action})})
       .then(function(r){ return r.json(); })
-      .then(function(d){ if(d && d.ok){ load(); } else { say('العملية ما تمتش.'); btn.disabled=false; } })
+      .then(function(d){ if(d && d.ok){ load(); loadReqs(); } else { say('العملية ما تمتش.'); btn.disabled=false; } })
       .catch(function(){ say('مش قادر أوصل للسيرفر.'); btn.disabled=false; });
   }
 
@@ -83,13 +120,19 @@
     localStorage.setItem(KEY, tok.value.trim());
     load();
   };
-  document.getElementById('reload').onclick=load;
+  document.getElementById('reload').onclick=function(){ load(); loadReqs(); };
+  var rbox=document.getElementById('reqs');
+  if(rbox) rbox.addEventListener('click', function(e){
+    var b=e.target.closest('button[data-ract]'); if(!b) return;
+    var art=b.closest('article'); if(!art) return;
+    actReq(art.dataset.rid, b.dataset.ract, b);
+  });
   list.addEventListener('click', function(e){
     var b=e.target.closest('button[data-act]'); if(!b) return;
     var art=b.closest('article'); if(!art) return;
     act(art.dataset.id, b.dataset.act, b);
   });
-  if(localStorage.getItem(KEY)) load();
+  if(localStorage.getItem(KEY)){ load(); loadReqs(); }
 })();
 </script>
 </body>
