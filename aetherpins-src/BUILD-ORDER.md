@@ -28,6 +28,9 @@
 
 ## البيلد المعتمد
 
+- **`a8`** (لايف على main) · `index-2sTeQAJ1.js` · 5,119,154 B · md5 `f760736aa943eb899cc3b46d424c8321` · sha256 `80ff5830467b09bd33021a809484b3069c0bfab2fee518eb063e62ca64595ce7` · `data-build="a8"` · `main 284b8b9`.
+  نفس محرك a7 + المستويات المئة النهائية من ملف `levels100-a7-c9a937ee.ts` (بقى `src/levels/levels100.ts`، و`LevelGenerator.ts` بقى بيصدّر `LEVELS = LEVELS100`).
+  الفحوص: SWEEP 100/100 · TRAP 100/100 · STALL ٨٢ ٥٠/٥٠ صفر وقفات · GUARD موجب/سالب · measure 10/10 · test.sh 15/0.
 - **`a7`** · `index-OLM9d0Ei.js` · 4,956,942 B · md5 `2534dd5773ae079d26c873feab6a9a9e` · sha256 `05dba7eee8b29f808f90b412f7ef5e06021a68fdf26ba3521f1101eaabe7e364` · `data-build="a7"` + `console.log('build a7')` · `merge-test 48bb707`.
   فيه: مولّد طارق dac8c7f (احتكاك الكورة ٠٫٠٨ بدل ٠٫٥ · مصيدة على رف · حارس وقوف · عتبة ٥٥٪) + مادة الدبوس المقفول حسن + inputManager + i18n أيمن 0005–0008 + كويك-فيكس زياد + CrazyGames بوب.
   أرقام الفحص بعد تغيير الفيزيا: SWEEP 100/100 · TRAP 100/100 · STALL مستوى ٨٢ ٥٠/٥٠ بصفر وقفات · GUARD موجب/سالب تمام.
