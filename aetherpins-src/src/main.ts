@@ -1,3 +1,4 @@
+import './styles/fonts.css';
 import { PhysicsWorld } from './physics/PhysicsWorld';
 import { Game } from './core/Game';
 import { LEVELS, WORLDS } from './levels/LevelGenerator';
@@ -6,7 +7,8 @@ import { InputManager } from './input/InputManager';
 import { StandalonePlatform } from './platform/PlatformAdapter';
 import { Sound } from './utils/Sound';
 import { loadSave, writeSave } from './utils/Storage';
-import { t, setLang, applyStatic } from './utils/i18n';
+import { t, setLang, applyStatic, dirOf, langInfo, TIME_BONUS, initialLang } from './utils/i18n';
+import { openLangPicker } from './utils/langPicker';
  
 type Scr = 'tut' | 'menu' | 'worlds' | 'howto' | 'settings' | 'shop' | 'game' | 'pause' | 'end';
 /** Economy: cumulative reward per level by stars (paid as the difference on improvement), world-clear bonus, helper prices. */
@@ -33,16 +35,20 @@ const E: Record<string, string> = {
   '\u{2714}': sv('<path d="M4 12l5 5L20 6"/>'), // check
   '\u{2718}': sv('<path d="M6 6l12 12M18 6L6 18"/>'), // cross
 };
-const EMO = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]\uFE0F?/gu;
+const EMO = /[\u{1F300}-\u{1FAFF}\u{2300}-\u{23FF}\u{2600}-\u{27BF}]\uFE0F?/gu;
 const ic = (s: string) => s.replace(/\uFE0F/g, '').replace(EMO, (m) => E[m] ?? m);
 /** Same as ic(), but marks the words after the icon so a narrow screen can hide them and keep the icon. */
 const lab = (s: string) => { const h = ic(s); const i = h.indexOf('</svg>'); return i < 0 ? `<span class="lbl">${h}</span>` : h.slice(0, i + 6) + `<span class="lbl">${h.slice(i + 6)}</span>`; };
 
 const ltr = (s: string | number) => `<bdi dir="ltr">${s}</bdi>`; // keeps digits/slashes/Latin in order inside RTL text
+/* Language is applied before anything else so an Arabic player never sees an LTR flash.
+   A language the player picked before wins; on a first run the browser's language decides. */
+const S = loadSave();
+S.lang = setLang(initialLang());
 (async () => {
   await PhysicsWorld.init();
   const platform = new StandalonePlatform(); await platform.init();
-  const S = loadSave(), sound = new Sound(); sound.enabled = S.sound; setLang(S.lang);
+  const sound = new Sound(); sound.enabled = S.sound;
   const game = new Game(LEVELS[0]);
   const view = new SceneManager($('game') as HTMLCanvasElement, game); view.setQuality(S.hq);
   let pending: string[] = []; let scr: Scr = 'menu', from: Scr = 'menu', cur = 0, armed = false, wtab = 0, hintUsed = false, endD: any = null;
@@ -52,7 +58,7 @@ const ltr = (s: string | number) => `<bdi dir="ltr">${s}</bdi>`; // keeps digits
     $('level').textContent = t('level', { n: game.level.id }); $('moves').textContent = String(game.moves); $('blue').textContent = `${game.collectedBlue}/${game.level.requiredBlue}`;
     $('goldst').style.display = g?.gold ? '' : 'none'; $('gold').textContent = `${game.collected.gold ?? 0}/${g?.gold ?? 0}`;
     $('coins').innerHTML = ic(`🪙 ${ltr(S.coins)}`); $('time').textContent = `${Math.floor(game.elapsed)}/${game.timeLimit}`;
-    for (const k of ITEMS) $('b-' + k).innerHTML = lab(t('h_' + k)) + ' ' + ltr('×' + S.inv[k]);
+    for (const k of ITEMS) $('b-' + k).innerHTML = lab(t('h_' + k, { n: TIME_BONUS })) + ' ' + ltr('×' + S.inv[k]);
   };
   const note = () => {
     const hn = document.getElementById('hint'); if (hn) hn.classList.remove('exp');
@@ -67,7 +73,7 @@ const ltr = (s: string | number) => `<bdi dir="ltr">${s}</bdi>`; // keeps digits
   };
   const renderShop = () => {
     $('shopcoins').innerHTML = ic(`🪙 ${t('coins')}: ${ltr(S.coins)}`);
-    $('shoplist').innerHTML = ic(ITEMS.map((k) => `<div class="item"><div><b>${t('h_' + k)}</b> <small>${ltr('×' + S.inv[k])}</small><br><small>${t('d_' + k)}</small></div><button data-act="buy" data-i="${k}" ${S.coins < PRICE[k] ? 'disabled' : ''}>${t('buy')} 🪙${ltr(PRICE[k])}</button></div>`).join(''));
+    $('shoplist').innerHTML = ic(ITEMS.map((k) => `<div class="item"><div><b>${t('h_' + k, { n: TIME_BONUS })}</b> <small>${ltr('×' + S.inv[k])}</small><br><small>${t('d_' + k, { n: TIME_BONUS })}</small></div><button data-act="buy" data-i="${k}" ${S.coins < PRICE[k] ? 'disabled' : ''}>${t('buy')} 🪙${ltr(PRICE[k])}</button></div>`).join(''));
   };
   const renderEnd = () => {
     const d = endD; if (!d) return;
@@ -79,7 +85,10 @@ const ltr = (s: string | number) => `<bdi dir="ltr">${s}</bdi>`; // keeps digits
   const blk = (k: string) => `<div class="tutb"><b>${ICON[k]} ${t('tt_' + k)}</b><p>${t('td_' + k)}</p></div>`;
   const renderTut = () => { $('tut-body').innerHTML = ic(pending.map(blk).join('')); $('mechs').innerHTML = ic(`<h3>${t('mechh')}</h3>` + Object.keys(ICON).map(blk).join('')); };
   const renderAll = () => {
-    $('play').textContent = t(S.stars[0] > 0 ? 'cont' : 'play'); $('coins-m').innerHTML = ic(`🪙 ${ltr(S.coins)}`); $('langbtn').innerHTML = ic('🌐 ' + (S.lang === 'en' ? 'العربية' : 'English'));
+    $('play').textContent = t(S.stars[0] > 0 ? 'cont' : 'play'); $('coins-m').innerHTML = ic(`🪙 ${ltr(S.coins)}`);
+    /* the language key always shows the language you are in, in that language's own script */
+    $('langbtn').innerHTML = ic('🌐 ') + `<span lang="${S.lang}" dir="${dirOf(S.lang)}">${langInfo(S.lang).native}</span>`;
+    document.title = 'AETHERPINS 3D — ' + t('tag');
     $('set-sound').textContent = t('sound', { v: t(S.sound ? 'on' : 'off') }); $('set-hq').textContent = t('gfx', { v: t(S.hq ? 'hi' : 'lo') }); $('set-reset').textContent = t(armed ? 'sure' : 'reset');
     renderWorlds(); renderShop(); renderEnd(); renderTut(); hud(); note();
   };
@@ -101,13 +110,16 @@ const ltr = (s: string | number) => `<bdi dir="ltr">${s}</bdi>`; // keeps digits
     back: () => show(from), menu: () => show('menu'), pause: () => show('pause'), resume: () => show('game'),
     restart: () => start(cur), replay: () => start(cur), next: () => start(Math.min(cur + 1, 99)),
     lv: (el) => start(Number(el.dataset.i)), tab: (el) => { wtab = Number(el.dataset.i); renderWorlds(); },
-    lang: () => { S.lang = S.lang === 'en' ? 'ar' : 'en'; setLang(S.lang); applyStatic(); save(); renderAll(); },
+    lang: () => {
+      if (scr === 'game') show('pause'); // never switch language while a level is running
+      openLangPicker({ onPick: (l) => { S.lang = l; applyStatic(); save(); renderAll(); } });
+    },
     sound: () => { S.sound = sound.enabled = !S.sound; save(); renderAll(); },
     hq: () => { S.hq = !S.hq; view.setQuality(S.hq); save(); renderAll(); },
     reset: () => { if (armed) { Object.assign(S, loadSaveDefaults()); save(); armed = false; } else armed = true; renderAll(); },
     buy: (el) => { const k = el.dataset.i as (typeof ITEMS)[number]; if (S.coins >= PRICE[k]) { S.coins -= PRICE[k]; S.inv[k]++; save(); renderAll(); } },
     hint: () => { if (scr !== 'game' || S.inv.hint < 1 || game.state !== 'playing') return; const id = game.nextHint(); if (!id) return; S.inv.hint--; hintUsed = true; view.hintPin = id; save(); hud(); },
-    time: () => { if (scr !== 'game' || S.inv.time < 1) return; S.inv.time--; game.bonusTime += 15; save(); note(); hud(); },
+    time: () => { if (scr !== 'game' || S.inv.time < 1) return; S.inv.time--; game.bonusTime += TIME_BONUS; save(); note(); hud(); },
     skip: () => { if (scr !== 'game' || S.inv.skip < 1 || cur >= 99) return; S.inv.skip--; S.stars[cur] = Math.max(S.stars[cur], 1); save(); start(cur + 1); },
   };
   const loadSaveDefaults = () => { const keep = { lang: S.lang, sound: S.sound, hq: S.hq }; localStorage.removeItem('aetherpins3d.v2'); return { ...loadSave(), ...keep }; };
@@ -135,6 +147,7 @@ const ltr = (s: string | number) => `<bdi dir="ltr">${s}</bdi>`; // keeps digits
       save();
     }
     endD = { won, stars, c2, c3, pay, wb, time: game.elapsed, limit: game.timeLimit, reason: game.failReason };
+    $('next').textContent = t('next'); // also set here, not only by data-k: a merge must not be able to leave it in English
     $('next').style.display = won && cur < 99 ? '' : 'none';
     setTimeout(() => { if (scr === 'game') show('end'); }, won ? 700 : 500);
   });
@@ -150,5 +163,5 @@ const ltr = (s: string | number) => `<bdi dir="ltr">${s}</bdi>`; // keeps digits
     view.render(dt); requestAnimationFrame(loop);
   };
   requestAnimationFrame(loop);
-})().catch((e) => { console.error(e); document.body.insertAdjacentHTML('beforeend', '<p style="color:#fff;position:fixed;top:50%;left:0;right:0;text-align:center;z-index:20">Failed to start the game.</p>'); });
+})().catch((e) => { console.error(e); document.body.insertAdjacentHTML('beforeend', `<p style="color:#fff;position:fixed;top:50%;left:0;right:0;text-align:center;z-index:20">${t('err_start')}</p>`); });
  

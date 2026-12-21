@@ -9,7 +9,10 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "sim": "node scripts/run-sim.mjs"
+    "sim": "node scripts/run-sim.mjs",
+    "i18n:report": "I18N_REPORT=1 vitest run tests/i18n.docs.test.ts",
+    "i18n:check": "vitest run tests/i18n.test.ts tests/i18n.docs.test.ts",
+    "i18n:audit": "node scripts/audit-text.mjs ar"
   },
   "keywords": [],
   "author": "",
@@ -21,6 +24,7 @@
   "devDependencies": {
     "@types/node": "^26.6.12",
     "@types/three": "^0.187.0",
+    "puppeteer-core": "^24.0.0",
     "typescript": "^7.1.2",
     "vite": "^8.4.4",
     "vitest": "^5.1.2"

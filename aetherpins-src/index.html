@@ -7,7 +7,7 @@
 <style>
   :root{--gold:#ffd36b;--blue:#7fb2ff;--green:#37e6a0;--red:#ff6b6b;--bg:#0d1230;--panel:rgba(23,32,72,.92);--line:rgba(127,178,255,.35);--txt:#e8ecff}
   *{box-sizing:border-box}
-  html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Android Emoji";overflow:hidden;-webkit-text-size-adjust:100%}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Devanagari","Nirmala UI","Mangal","Kohinoor Devanagari","Noto Sans Arabic","Geeza Pro","Segoe UI Historic",Arial,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Android Emoji";overflow:hidden;-webkit-text-size-adjust:100%}
   #game{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
   .hide{display:none!important}
   .scr{position:fixed;inset:0;display:none;place-items:center;padding:8px;z-index:10;background:radial-gradient(circle at 50% 40%,rgba(20,28,70,.55),rgba(8,11,32,.82))}
@@ -34,7 +34,7 @@
   .red{color:var(--red)}
   #hint{position:fixed;left:50%;transform:translateX(-50%);bottom:10px;z-index:8;max-height:56px;overflow:hidden;cursor:pointer;background:rgba(18,25,60,.9);border:1px solid var(--line);border-radius:14px;padding:8px 12px;font-size:12.5px;line-height:1.5;text-align:center;max-width:min(94vw,760px)}
 #hint.exp{max-height:62vh;overflow:auto}
-#hint:not(.exp)::after{content:'\25BE';position:absolute;right:9px;bottom:0;font-size:11px;line-height:1;color:#9fb3d9;pointer-events:none}
+#hint:not(.exp)::after{content:'\25BE';position:absolute;inset-inline-end:9px;bottom:0;font-size:11px;line-height:1;color:#9fb3d9;pointer-events:none}
   #hint:empty{display:none}
   body:not(.in-game) .hud,body:not(.in-game) #hint{display:none}
   .tutb{text-align:start;background:#1b2554;border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin:6px 0}
@@ -44,6 +44,7 @@
   .lv small{font-size:10px;color:var(--gold)}
   #tabs{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
   #shoplist .item{display:flex;gap:10px;align-items:center;justify-content:space-between;text-align:start;background:#1b2554;border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin:6px 0}
+  #shoplist .item>button{flex:0 0 auto;min-width:104px;white-space:nowrap} /* buy + price stays on one line in every language */
   #stars{font-size:26px;letter-spacing:6px;color:var(--gold);margin:4px 0}
   #stars .off{opacity:.25}
   #end-msg{font-size:13px;line-height:1.6}
@@ -77,23 +78,44 @@
     #hint{font-size:11px;padding:6px 10px;bottom:4px}
     #mechs{max-height:26vh}
   }
+
+/* ---- language menu (i18n) ---- */
+#langpick{position:fixed;inset:0;z-index:40;display:none;place-items:center;padding:10px;background:rgba(6,9,26,.8)}
+#langpick.show{display:grid}
+#langpick .lp-card{background:linear-gradient(180deg,#1a2352,#141b40);border:1px solid var(--line);border-radius:18px;padding:10px 12px 12px;width:min(94vw,440px);max-height:92vh;overflow:auto;box-shadow:0 18px 50px rgba(0,0,0,.55)}
+#langpick .lp-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 0 8px}
+#langpick h2{margin:0;font-size:16px}
+#langpick .lp-x{background:none;border:0;min-height:36px;min-width:36px;padding:4px;opacity:.8}
+#langpick .lp-list{display:grid;gap:6px}
+#langpick .lp-item{display:flex;align-items:center;gap:10px;width:100%;min-height:54px;padding:8px 12px;background:#1b2554;border:1px solid var(--line);border-radius:12px;text-align:start;cursor:pointer}
+#langpick .lp-item.on{border-color:var(--gold);background:#243066;box-shadow:inset 0 0 0 1px rgba(255,211,107,.45)}
+#langpick .lp-code{font-size:10.5px;font-weight:700;letter-spacing:.08em;opacity:.55;min-width:22px}
+#langpick .lp-nat{flex:1;font-size:17px;font-weight:600;line-height:1.35}
+#langpick .lp-sub{font-size:11px;opacity:.6}
+#langpick .lp-badge{font-size:11px;color:var(--gold);opacity:.9;min-width:34px;text-align:end}
+#langpick .lp-badge.part{opacity:.7;font-size:10px}
+@media (max-width:430px){ #langpick .lp-sub{display:none} }
+/* RTL: letter-spacing breaks Arabic joining, and the tagline is the only tracked text */
+[dir="rtl"] .tag{letter-spacing:normal}
+[dir="rtl"] #hint{text-align:center}
 </style>
 </head>
 <body>
 <div id="stage"><canvas id="game"></canvas>
 
 <div class="hud" id="hud">
-  <span class="pill" id="level">Level 1</span>
-  <span class="pill"><span data-k="pulls">Pulls</span> <b id="moves">0</b></span>
-  <span class="pill"><span data-k="blue">Blue</span> <b id="blue">0/0</b></span>
-  <span class="pill" id="goldst"><span data-k="gold">Gold</span> <b id="gold">0/0</b></span>
+  <span class="pill" id="level"></span>
+  <span class="pill"><span data-k="pulls"></span> <b id="moves">0</b></span>
+  <span class="pill"><span data-k="blue"></span> <b id="blue">0/0</b></span>
+  <span class="pill" id="goldst"><span data-k="gold"></span> <b id="gold">0/0</b></span>
   <span class="pill" id="time">0/0</span>
   <span class="pill" id="coins">🪙 0</span>
-  <button class="pill" id="b-hint" data-act="hint" aria-label="hint"><svg class="ic" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z"/></svg></button>
-  <button class="pill" id="b-time" data-act="time" aria-label="time"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg></button>
-  <button class="pill" id="b-skip" data-act="skip" aria-label="skip"><svg class="ic" viewBox="0 0 24 24"><path d="M6 5l9 7-9 7z"/><path d="M18 5v14"/></svg></button>
-  <button class="pill" data-act="pause" aria-label="pause"><svg class="ic" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg></button>
-  <button class="pill" data-act="restart" aria-label="restart"><svg class="ic" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button>
+  <button class="pill" id="b-hint" data-act="hint" data-a="a_hint"><svg class="ic" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z"/></svg></button>
+  <button class="pill" id="b-time" data-act="time" data-a="a_time"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg></button>
+  <button class="pill" id="b-skip" data-act="skip" data-a="a_skip"><svg class="ic" viewBox="0 0 24 24"><path d="M6 5l9 7-9 7z"/><path d="M18 5v14"/></svg></button>
+  <button class="pill" data-act="pause" data-a="a_pause"><svg class="ic" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg></button>
+  <button class="pill" data-act="restart" data-a="a_restart"><svg class="ic" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button>
+  <button class="pill" id="b-lang" data-act="lang" data-a="a_lang"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2.6 2.6 2.6 13.4 0 16M12 4c-2.6 2.6-2.6 13.4 0 16"/></svg></button>
 </div>
 
 <div id="hint"></div></div>
@@ -101,14 +123,14 @@
 <section class="scr" id="scr-menu">
   <div class="card">
     <h1>AETHERPINS 3D</h1>
-    <p class="tag">THINK. PULL. SOLVE.</p>
+    <p class="tag" data-k="tag"></p>
     <div class="col">
-      <button class="primary full" id="play" data-act="play"><svg class="ic" viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><path d="M8 5l11 7-11 7z"/></svg> Play</button>
-      <button data-k="worlds" data-act="worlds">Worlds</button>
-      <button data-k="shop" data-act="shop">Shop</button>
-      <button data-k="how" data-act="howto">How to play</button>
-      <button data-k="settings" data-act="settings">Settings</button>
-      <button id="langbtn" data-act="lang"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2.5 2.5 2.5 13.5 0 16M12 4c-2.5 2.5-2.5 13.5 0 16"/></svg> العربية</button>
+      <button class="primary full" id="play" data-act="play"><svg class="ic" viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><path d="M8 5l11 7-11 7z"/></svg></button>
+      <button data-k="worlds" data-act="worlds"></button>
+      <button data-k="shop" data-act="shop"></button>
+      <button data-k="how" data-act="howto"></button>
+      <button data-k="settings" data-act="settings"></button>
+      <button id="langbtn" data-act="lang" data-a="a_lang"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2.5 2.5 2.5 13.5 0 16M12 4c-2.5 2.5-2.5 13.5 0 16"/></svg></button>
     </div>
     <div class="row"><span class="pill" id="coins-m">🪙 0</span></div>
   </div>
@@ -116,77 +138,78 @@
 
 <section class="scr" id="scr-worlds">
   <div class="card">
-    <h2 data-k="worlds">Worlds</h2>
+    <h2 data-k="worlds"></h2>
     <div id="tabs"></div>
     <div id="wsum" style="margin-top:8px;font-size:13px;opacity:.9"></div>
     <div id="grid"></div>
-    <div class="row"><button data-k="back" data-act="back">← Back</button></div>
+    <div class="row"><button data-k="back" data-act="back"></button></div>
   </div>
 </section>
 
 <section class="scr" id="scr-shop">
   <div class="card">
-    <h2 data-k="shop">Shop</h2>
+    <h2 data-k="shop"></h2>
     <div id="shopcoins" style="font-size:13px;margin-bottom:6px"></div>
     <div id="shoplist"></div>
-    <div class="row"><button data-k="back" data-act="back">← Back</button></div>
+    <div class="row"><button data-k="back" data-act="back"></button></div>
   </div>
 </section>
 
 <section class="scr" id="scr-howto">
   <div class="card">
-    <h2 data-k="how">How to play</h2>
+    <h2 data-k="how"></h2>
     <ul data-kh="howl"></ul>
     <div id="mechs"></div>
-    <div class="row"><button data-k="ok" data-act="back">Got it</button></div>
+    <div class="row"><button data-k="ok" data-act="back"></button></div>
   </div>
 </section>
 
 <section class="scr" id="scr-settings">
   <div class="card">
-    <h2 data-k="settings">Settings</h2>
+    <h2 data-k="settings"></h2>
     <div class="col">
-      <button id="set-sound" data-act="sound">Sound: On</button>
-      <button id="set-hq" data-act="hq">Graphics: High</button>
-      <button id="set-reset" data-act="reset">Reset progress</button>
-      <button data-k="back" data-act="back">← Back</button>
+      <button id="set-sound" data-act="sound"></button>
+      <button id="set-hq" data-act="hq"></button>
+      <button id="set-reset" data-act="reset"></button>
+      <button data-k="back" data-act="back"></button>
     </div>
   </div>
 </section>
 
 <section class="scr" id="scr-pause">
   <div class="card">
-    <h2 data-k="paused">Paused</h2>
+    <h2 data-k="paused"></h2>
     <div class="col">
-      <button class="primary full" data-k="resume" data-act="resume">▶ Resume</button>
-      <button data-k="restart" data-act="restart">↻ Restart</button>
-      <button data-k="worlds" data-act="worlds">Worlds</button>
-      <button data-k="settings" data-act="settings">Settings</button>
-      <button data-k="menu" data-act="menu">Main menu</button>
+      <button class="primary full" data-k="resume" data-act="resume"></button>
+      <button data-k="restart" data-act="restart"></button>
+      <button data-k="worlds" data-act="worlds"></button>
+      <button data-k="settings" data-act="settings"></button>
+      <button id="langbtn-pause" data-k="a_lang" data-act="lang"></button>
+      <button data-k="menu" data-act="menu"></button>
     </div>
   </div>
 </section>
 
 <section class="scr" id="scr-end">
   <div class="card">
-    <h2 id="end-title">Level Complete!</h2>
+    <h2 id="end-title"></h2>
     <div id="stars"></div>
     <div id="end-msg"></div>
     <div class="row">
-      <button class="primary" id="next" data-act="next">Next level ▶</button>
-      <button data-k="replay" data-act="replay">↻ Replay</button>
-      <button data-k="worlds" data-act="worlds">Worlds</button>
-      <button data-k="shop" data-act="shop">Shop</button>
-      <button data-k="menu" data-act="menu">Main menu</button>
+      <button class="primary" id="next" data-k="next" data-act="next"></button>
+      <button data-k="replay" data-act="replay"></button>
+      <button data-k="worlds" data-act="worlds"></button>
+      <button data-k="shop" data-act="shop"></button>
+      <button data-k="menu" data-act="menu"></button>
     </div>
   </div>
 </section>
 
 <section class="scr" id="scr-tut">
   <div class="card">
-    <h2 data-k="tutnew">New!</h2>
+    <h2 data-k="tutnew"></h2>
     <div id="tut-body"></div>
-    <div class="row"><button class="primary" data-k="ok" data-act="tutok">Got it</button></div>
+    <div class="row"><button class="primary" data-k="ok" data-act="tutok"></button></div>
   </div>
 </section>
 
