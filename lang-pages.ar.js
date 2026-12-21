@@ -105,6 +105,8 @@ Object.assign(window.ZAYRO_I18N.ar = window.ZAYRO_I18N.ar || {}, {
   contactDirectTitle: "لينكات مباشرة",
   contactFasterTitle: "طرق أسرع",
   contactFasterBody: "التقييم على صفحة المجتمع — واللينكات فوق أسرع طريقة توصّلنا.",
+  contactEmailTitle: "إيميل",
+  contactEmailNote: "تفضّل الإيميل؟ اكتبلنا مباشرة. كل رسالة بتوصلنا.",
   footerPrivacy: "الخصوصية",
   footerTerms: "الشروط",
   footerCopyright: "حقوق النشر",
@@ -227,7 +229,7 @@ Object.assign(window.ZAYRO_I18N.ar = window.ZAYRO_I18N.ar || {}, {
   clipsWordOne: "مقطع",
   clipsWordTwo: "مقطعان",
   clipsWordFew: "مقاطع",
-  clipsWordMany: "مقطع",
+  clipsWordMany: "مقطعًا",
   clipsWordOther: "مقطع"
 });
 Object.assign(window.ZAYRO_I18N.ar = window.ZAYRO_I18N.ar || {}, {

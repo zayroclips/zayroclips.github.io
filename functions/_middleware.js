@@ -18,6 +18,19 @@ const pagePath = (p) => p === '/index.html' ? '/' : p.replace(/\.html$/, '');
 const urlFor = (path, lang) => SITE + path + (lang === 'en' ? '' : '?lang=' + lang);
 const LOCALE = { en: 'en_US', ar: 'ar_AR', es: 'es_ES', pt: 'pt_BR', de: 'de_DE', hi: 'hi_IN', id: 'id_ID', ja: 'ja_JP', fr: 'fr_FR', it: 'it_IT', ru: 'ru_RU' };
 const rtl = (s, lang) => lang === 'ar' ? s.replace(/↗/g, '↖').replace(/↘/g, '↙').replace(/→/g, '←') : s;
+/* The clip count follows the language's own plural rule, the same rule app.js
+   clipsCount() uses. Arabic says one and two with the word alone, 3-10 take
+   مقاطع and 11+ take مقطعًا, so a badge never reads "2 مقطعان" or "35 مقاطع". */
+const clipCountText = (n, lang, strings) => {
+  const word = (key, fallback) => (strings[lang] && strings[lang][key]) || fallback;
+  if (lang === 'ar') {
+    if (n === 1) return word('clipsWordOne', 'مقطع') + ' واحد';
+    if (n === 2) return word('clipsWordTwo', 'مقطعان');
+    if (n >= 11) return n + ' ' + word('clipsWordMany', 'مقطعًا');
+    return n + ' ' + word('clipsWordFew', 'مقاطع');
+  }
+  return n + ' ' + word('clipsWord', 'CLIPS');
+};
 const htmlAttr = (s) => s.replace(/[&"<>]/g, c => ({'&':'&amp;','"':'&quot;','<':'&lt;','>':'&gt;'}[c]));
 
 /* ---------- server-rendered video library ----------
@@ -215,7 +228,7 @@ export const onRequest = async (context) => {
           watchOn: translate('watchOnYouTube')
         };
         cards = shown.map((v) => cardHtml(v, gameLabel, words)).join('');
-        clipCount = shown.length + ' ' + ((strings[lang] && strings[lang].clipsWord) || 'CLIPS');
+        clipCount = clipCountText(shown.length, lang, strings);
       }
       if (path === '/' && list.length) {
         HERO_SKIP = await readHeroSkip(context, url);
