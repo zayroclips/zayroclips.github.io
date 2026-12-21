@@ -1,14 +1,26 @@
 {
- "updatedAt": "2026-12-21T15:43:08.911Z",
+ "updatedAt": "2026-12-21T16:41:04.448Z",
  "source": "youtube-rss+public-status",
  "channelId": "UCbkBJHqhKCcBPc6uUTTG1fA",
  "channel": {
   "subscribers": 6,
   "views": 13040,
-  "videos": 66
+  "videos": 67
  },
- "statsUpdatedAt": "2026-12-21T15:43:08.911Z",
+ "statsUpdatedAt": "2026-12-21T16:41:04.448Z",
  "videos": [
+  {
+   "videoId": "FA_O7wGd6-Q",
+   "title": "FORTNITE ROLES: Which of the Four Are You? | GAME PLAN #05",
+   "game": "Fortnite",
+   "publishedAt": "2026-12-21T16:00:35Z",
+   "thumbnail": "https://i.ytimg.com/vi/FA_O7wGd6-Q/maxresdefault.jpg",
+   "type": "SHORTS",
+   "views": 5,
+   "duration": "PT30S",
+   "posterOk": true,
+   "thumbOk": true
+  },
   {
    "videoId": "TZ-JfFytC80",
    "title": "FORTNITE GUIDE #23 | Creative: How to Level Up Fast | FORTNITE",
@@ -40,7 +52,7 @@
    "publishedAt": "2026-12-20T10:00:30Z",
    "thumbnail": "https://i.ytimg.com/vi/pWi1Hpv6ur0/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 44,
+   "views": 49,
    "duration": "PT31S",
    "posterOk": true,
    "thumbOk": true
@@ -147,9 +159,7 @@
    "thumbnail": "https://i.ytimg.com/vi/wYcuBiL6rnE/maxresdefault.jpg",
    "type": "SHORTS",
    "views": 20,
-   "duration": "PT33S",
-   "posterOk": true,
-   "thumbOk": true
+   "duration": "PT33S"
   },
   {
    "videoId": "TUQJHQBOSME",
@@ -308,7 +318,7 @@
    "publishedAt": "2026-12-13T05:00:27Z",
    "thumbnail": "https://i.ytimg.com/vi/qGKywHAgqUU/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 59,
+   "views": 60,
    "duration": "PT34S"
   },
   {
