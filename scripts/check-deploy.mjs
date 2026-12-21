@@ -18,7 +18,7 @@ const localSw = readFileSync(join(root, 'sw.js'), 'utf8');
 const want = stampOf(localHtml);
 if (!want) { console.error('✗ مفيش ستامب محلى فى index.html — شغّل node scripts/stamp.mjs الأول'); process.exit(1); }
 
-const paths = ['/', '/community', '/games', '/blog', '/videos', '/sw.js', '/config.js'];
+const paths = ['/', '/community', '/games', '/blog', '/videos', '/sw.js', '/config.js', '/aetherpins/'];
 async function probe() {
   const bust = '?cb=' + Date.now();
   const out = {};
@@ -52,6 +52,8 @@ const mism = [];
 if (r.got !== want) mism.push(`index.html: حى=${r.got || 'مفيش'} محلى=${want}`);
 if (r.gotSw !== want) mism.push(`sw.js: حى=${r.gotSw || 'مفيش'} محلى=${want}`);
 
+/* الستامب لوحده مش كفاية: كوميت بيضيف مجلد من غير ما يلمس HTML مابيغيّرش الستامب.
+   فالمسارات لازم كلها ترد 200، وأى مسار ناقص = فشل. */
 if (mism.length || bad.length) {
   console.error('✗ النشر فاشل أو لسه ماوصلش:');
   for (const m of mism) console.error('   ' + m);
