@@ -35,7 +35,7 @@ const E: Record<string, string> = {
   '\u{2714}': sv('<path d="M4 12l5 5L20 6"/>'), // check
   '\u{2718}': sv('<path d="M6 6l12 12M18 6L6 18"/>'), // cross
 };
-const EMO = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]\uFE0F?/gu;
+const EMO = /[\u{1F300}-\u{1FAFF}\u{2300}-\u{23FF}\u{2600}-\u{27BF}]\uFE0F?/gu;
 const ic = (s: string) => s.replace(/\uFE0F/g, '').replace(EMO, (m) => E[m] ?? m);
 /** Same as ic(), but marks the words after the icon so a narrow screen can hide them and keep the icon. */
 const lab = (s: string) => { const h = ic(s); const i = h.indexOf('</svg>'); return i < 0 ? `<span class="lbl">${h}</span>` : h.slice(0, i + 6) + `<span class="lbl">${h.slice(i + 6)}</span>`; };
