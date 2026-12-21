@@ -11,7 +11,7 @@ import { unz, gz } from './office-src-codec.mjs';
 const pw = fs.readFileSync(process.env.OFFICE_PASS_FILE || ((process.env.HOME || '/root') + '/.vault/zayroclips-github-io-office-72c7a4/password'), 'utf8').trim();
 const MARK = '__zoCommentsCounters';
 const shell = fs.readFileSync('office/index.html', 'utf8');
-if (shell.includes(MARK)) { console.log('already injected — nothing to do'); process.exit(0); }
+
 
 const CARDS =
   "'<article class=\"zo-stat\" style=\"--zo-accent:#68e4ed\"><span>تعليقات مستنية / PENDING COMMENTS</span><strong id=\"zoCommentsValue\">—</strong><small>بتراجع من شاشة الإدارة</small></article>' +\n      " +
@@ -29,7 +29,11 @@ const BLOCK = `<script>
       r.textContent = (d && typeof d.requests==='number') ? String(d.requests) : '—';
     }).catch(function(){ c.textContent='—'; r.textContent='—'; });
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', paint); else paint();
+  var tries = 0;
+  (function wait(){
+    if (document.getElementById('zoCommentsValue')) { paint(); }
+    else if (tries++ < 40) { setTimeout(wait, 2000); }
+  })();
   setInterval(paint, 120000);
 })();
 </script>`;
@@ -44,11 +48,12 @@ dec.setAuthTag(CT.subarray(CT.length - 16));
 let inner = Buffer.concat([dec.update(CT.subarray(0, CT.length - 16)), dec.final()]).toString('utf8');
 
 const anchor = "'</div>' +\n      '<div class=\"zo-dashboard-grid\">";
-if (!inner.includes(anchor)) { console.error('anchor not found in inner — abort'); process.exit(1); }
-inner = inner.replace(anchor, CARDS + anchor);
+if (!inner.includes(anchor) && !inner.includes('zoCommentsValue')) { console.error('anchor not found in inner — abort'); process.exit(1); }
+if (!inner.includes('zoCommentsValue')) inner = inner.replace(anchor, CARDS + anchor);
+/* استبدال بلوك قديم لو موجود (idempotent) */
+const re = /<script>\n\/\* __zoCommentsCounters[\s\S]*?<\/script>/;
+inner = re.test(inner) ? inner.replace(re, BLOCK) : inner.replace('</body>', BLOCK + '\n</body>');
 
-const bodyClose = inner.lastIndexOf('</body>');
-inner = bodyClose < 0 ? inner + '\n' + BLOCK + '\n' : inner.slice(0, bodyClose) + BLOCK + '\n' + inner.slice(bodyClose);
 
 const iv2 = crypto.randomBytes(12);
 const c2 = crypto.createCipheriv('aes-256-gcm', crypto.pbkdf2Sync(pw, SALT, ITER, 32, 'sha256'), iv2);

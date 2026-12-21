@@ -9,6 +9,10 @@
       r.textContent = (d && typeof d.requests==='number') ? String(d.requests) : '—';
     }).catch(function(){ c.textContent='—'; r.textContent='—'; });
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', paint); else paint();
+  var tries = 0;
+  (function wait(){
+    if (document.getElementById('zoCommentsValue')) { paint(); }
+    else if (tries++ < 40) { setTimeout(wait, 2000); }
+  })();
   setInterval(paint, 120000);
 })();
