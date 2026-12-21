@@ -1,3 +1,4 @@
+import './styles/fonts.css';
 import { PhysicsWorld } from './physics/PhysicsWorld';
 import { Game } from './core/Game';
 import { LEVELS, WORLDS } from './levels/LevelGenerator';
@@ -6,7 +7,8 @@ import { InputManager } from './input/InputManager';
 import { StandalonePlatform } from './platform/PlatformAdapter';
 import { Sound } from './utils/Sound';
 import { loadSave, writeSave } from './utils/Storage';
-import { t, setLang, applyStatic } from './utils/i18n';
+import { t, setLang, applyStatic, dirOf, langInfo } from './utils/i18n';
+import { openLangPicker } from './utils/langPicker';
  
 type Scr = 'tut' | 'menu' | 'worlds' | 'howto' | 'settings' | 'shop' | 'game' | 'pause' | 'end';
 /** Economy: cumulative reward per level by stars (paid as the difference on improvement), world-clear bonus, helper prices. */
@@ -39,10 +41,13 @@ const ic = (s: string) => s.replace(/\uFE0F/g, '').replace(EMO, (m) => E[m] ?? m
 const lab = (s: string) => { const h = ic(s); const i = h.indexOf('</svg>'); return i < 0 ? `<span class="lbl">${h}</span>` : h.slice(0, i + 6) + `<span class="lbl">${h.slice(i + 6)}</span>`; };
 
 const ltr = (s: string | number) => `<bdi dir="ltr">${s}</bdi>`; // keeps digits/slashes/Latin in order inside RTL text
+/* Language is applied before anything else so an Arabic player never sees an LTR flash. */
+const S = loadSave();
+S.lang = setLang(S.lang);
 (async () => {
   await PhysicsWorld.init();
   const platform = new StandalonePlatform(); await platform.init();
-  const S = loadSave(), sound = new Sound(); sound.enabled = S.sound; setLang(S.lang);
+  const sound = new Sound(); sound.enabled = S.sound;
   const game = new Game(LEVELS[0]);
   const view = new SceneManager($('game') as HTMLCanvasElement, game); view.setQuality(S.hq);
   let pending: string[] = []; let scr: Scr = 'menu', from: Scr = 'menu', cur = 0, armed = false, wtab = 0, hintUsed = false, endD: any = null;
@@ -79,7 +84,10 @@ const ltr = (s: string | number) => `<bdi dir="ltr">${s}</bdi>`; // keeps digits
   const blk = (k: string) => `<div class="tutb"><b>${ICON[k]} ${t('tt_' + k)}</b><p>${t('td_' + k)}</p></div>`;
   const renderTut = () => { $('tut-body').innerHTML = ic(pending.map(blk).join('')); $('mechs').innerHTML = ic(`<h3>${t('mechh')}</h3>` + Object.keys(ICON).map(blk).join('')); };
   const renderAll = () => {
-    $('play').textContent = t(S.stars[0] > 0 ? 'cont' : 'play'); $('coins-m').innerHTML = ic(`🪙 ${ltr(S.coins)}`); $('langbtn').innerHTML = ic('🌐 ' + (S.lang === 'en' ? 'العربية' : 'English'));
+    $('play').textContent = t(S.stars[0] > 0 ? 'cont' : 'play'); $('coins-m').innerHTML = ic(`🪙 ${ltr(S.coins)}`);
+    /* the language key always shows the language you are in, in that language's own script */
+    $('langbtn').innerHTML = ic('🌐 ') + `<span lang="${S.lang}" dir="${dirOf(S.lang)}">${langInfo(S.lang).native}</span>`;
+    document.title = 'AETHERPINS 3D — ' + t('tag');
     $('set-sound').textContent = t('sound', { v: t(S.sound ? 'on' : 'off') }); $('set-hq').textContent = t('gfx', { v: t(S.hq ? 'hi' : 'lo') }); $('set-reset').textContent = t(armed ? 'sure' : 'reset');
     renderWorlds(); renderShop(); renderEnd(); renderTut(); hud(); note();
   };
@@ -101,7 +109,10 @@ const ltr = (s: string | number) => `<bdi dir="ltr">${s}</bdi>`; // keeps digits
     back: () => show(from), menu: () => show('menu'), pause: () => show('pause'), resume: () => show('game'),
     restart: () => start(cur), replay: () => start(cur), next: () => start(Math.min(cur + 1, 99)),
     lv: (el) => start(Number(el.dataset.i)), tab: (el) => { wtab = Number(el.dataset.i); renderWorlds(); },
-    lang: () => { S.lang = S.lang === 'en' ? 'ar' : 'en'; setLang(S.lang); applyStatic(); save(); renderAll(); },
+    lang: () => {
+      if (scr === 'game') show('pause'); // never switch language while a level is running
+      openLangPicker({ onPick: (l) => { S.lang = l; applyStatic(); save(); renderAll(); } });
+    },
     sound: () => { S.sound = sound.enabled = !S.sound; save(); renderAll(); },
     hq: () => { S.hq = !S.hq; view.setQuality(S.hq); save(); renderAll(); },
     reset: () => { if (armed) { Object.assign(S, loadSaveDefaults()); save(); armed = false; } else armed = true; renderAll(); },
@@ -150,5 +161,5 @@ const ltr = (s: string | number) => `<bdi dir="ltr">${s}</bdi>`; // keeps digits
     view.render(dt); requestAnimationFrame(loop);
   };
   requestAnimationFrame(loop);
-})().catch((e) => { console.error(e); document.body.insertAdjacentHTML('beforeend', '<p style="color:#fff;position:fixed;top:50%;left:0;right:0;text-align:center;z-index:20">Failed to start the game.</p>'); });
+})().catch((e) => { console.error(e); document.body.insertAdjacentHTML('beforeend', `<p style="color:#fff;position:fixed;top:50%;left:0;right:0;text-align:center;z-index:20">${t('err_start')}</p>`); });
  
