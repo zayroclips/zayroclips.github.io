@@ -1,14 +1,26 @@
 {
- "updatedAt": "2026-12-21T16:41:04.448Z",
+ "updatedAt": "2026-12-21T17:35:18.915Z",
  "source": "youtube-rss+public-status",
  "channelId": "UCbkBJHqhKCcBPc6uUTTG1fA",
  "channel": {
   "subscribers": 6,
   "views": 13040,
-  "videos": 67
+  "videos": 68
  },
- "statsUpdatedAt": "2026-12-21T16:41:04.448Z",
+ "statsUpdatedAt": "2026-12-21T17:35:18.915Z",
  "videos": [
+  {
+   "videoId": "_1lLdSBM1AA",
+   "title": "FORTNITE GUIDE #24 | Why You Still Lose With Great Aim | FORTNITE",
+   "game": "Fortnite",
+   "publishedAt": "2026-12-21T17:00:36Z",
+   "thumbnail": "https://i.ytimg.com/vi/_1lLdSBM1AA/maxresdefault.jpg",
+   "type": "SHORTS",
+   "views": 14,
+   "duration": "PT27S",
+   "posterOk": true,
+   "thumbOk": true
+  },
   {
    "videoId": "FA_O7wGd6-Q",
    "title": "FORTNITE ROLES: Which of the Four Are You? | GAME PLAN #05",
@@ -16,7 +28,7 @@
    "publishedAt": "2026-12-21T16:00:35Z",
    "thumbnail": "https://i.ytimg.com/vi/FA_O7wGd6-Q/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 5,
+   "views": 20,
    "duration": "PT30S",
    "posterOk": true,
    "thumbOk": true
@@ -28,7 +40,7 @@
    "publishedAt": "2026-12-20T17:00:30Z",
    "thumbnail": "https://i.ytimg.com/vi/TZ-JfFytC80/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 38,
+   "views": 37,
    "duration": "PT32S",
    "posterOk": true,
    "thumbOk": true
@@ -40,7 +52,7 @@
    "publishedAt": "2026-12-20T16:00:03Z",
    "thumbnail": "https://i.ytimg.com/vi/8Qaeg1YcBcI/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 21,
+   "views": 24,
    "duration": "PT59S",
    "posterOk": true,
    "thumbOk": true
@@ -148,8 +160,7 @@
    "thumbnail": "https://i.ytimg.com/vi/KjhOt-TfzcY/maxresdefault.jpg",
    "type": "LONG",
    "views": 4,
-   "duration": "PT3M14S",
-   "thumbOk": true
+   "duration": "PT3M14S"
   },
   {
    "videoId": "wYcuBiL6rnE",
@@ -318,7 +329,7 @@
    "publishedAt": "2026-12-13T05:00:27Z",
    "thumbnail": "https://i.ytimg.com/vi/qGKywHAgqUU/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 60,
+   "views": 59,
    "duration": "PT34S"
   },
   {
