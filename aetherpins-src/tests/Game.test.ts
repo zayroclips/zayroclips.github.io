@@ -64,7 +64,8 @@ describe('100 generated levels', () => {
   it('has 100 valid levels in 3 worlds', () => { expect(LEVELS.length).toBe(100); LEVELS.forEach((l) => expect(validateLevel(l)).toEqual([])); expect(new Set(LEVELS.map((l) => l.world)).size).toBe(3); });
   it.each(LEVELS.map((l) => [l.id, l] as const))('level %i solvable within its time limit; decoy pin fails', (_, L) => {
     const g = new Game(L); for (const id of L.solution!) { g.beginPull(id); g.dragPin(id, 99); run(g, 0.4); }
-    for (let i = 0; i < 3600 && g.state === 'playing'; i++) g.tick(1 / 60);
+    const cap = Math.round((L.goal?.time ?? 60) / (1 / 60));
+    for (let i = 0; i < cap && g.state === 'playing'; i++) g.tick(1 / 60);
     expect(g.state).toBe('won'); expect(g.collectedBlue).toBe(L.requiredBlue); expect(g.stars).toBe(3);
     if (L.goal!.red > 0) { const h = new Game(L); h.beginPull('d'); h.dragPin('d', 99); run(h, 1); expect(h.state).toBe('failed'); }
   });

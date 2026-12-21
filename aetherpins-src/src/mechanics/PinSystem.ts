@@ -36,9 +36,16 @@ export class PinSystem {
         if (!open && p.disp > 0 && this.blocked(p)) want = p.disp;
         p.disp += clamp(want - p.disp, DOOR_SPEED * DT); this.place(p); continue;
       }
+      // a pin being pulled is a ghost: a kinematic body sliding up through a ball that happens to rest on its
+      // tip launches that ball out of the board at ~10 m/s. The gate opens the moment the player pulls, so the
+      // collider goes passive while it travels and turns solid again if the player lets go mid-pull.
+      p.body.collider(0).setSensor(p.dragging);
       if (p.def.fragile && !p.removed && this.moves >= p.def.fragile) { p.removed = true; p.target = p.travel; this.onRemoved(p); }
       p.disp += clamp(p.target - p.disp, PIN_SPEED * DT);
-      if (!p.removed && p.disp >= p.travel * 0.85) { p.removed = true; p.dragging = false; p.target = p.travel; this.moves++; this.onRemoved(p); }
+      // a gate opens at just over half its travel, not at 85%: the player drags a pin roughly its own visible
+      // length, and a shorter pin never reached the old threshold, so the gate stayed shut and a chained level
+      // could not advance at all. 0.55 keeps every pin pullable by a normal drag.
+      if (!p.removed && p.disp >= p.travel * 0.55) { p.removed = true; p.dragging = false; p.target = p.travel; this.moves++; this.onRemoved(p); }
       if (p.removed && p.disp >= p.travel - 1e-3) { this.phys.world.removeRigidBody(p.body); p.body = null; continue; }
       this.place(p);
     }

@@ -12,7 +12,7 @@ function play(L: LevelDef) {
   const pending = [...(L.solution ?? [])];
   for (let pass = 0; pass < 4 && pending.length; pass++) for (const id of [...pending]) {
     if (!g.beginPull(id)) continue;
-    g.dragPin(id, 99); run(g, 0.4); pending.splice(pending.indexOf(id), 1);
+    g.dragPin(id, 0.6); run(g, 0.4); g.releasePin(id); pending.splice(pending.indexOf(id), 1);
   }
   for (let i = 0; i < 90 / DT && g.state === 'playing'; i++) g.tick(DT);
   return { won: g.state === 'won', blue: g.collectedBlue, state: g.state, reason: g.failReason };

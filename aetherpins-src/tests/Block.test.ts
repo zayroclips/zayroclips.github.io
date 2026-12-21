@@ -21,7 +21,7 @@ function pullAll(g: Game, ids: string[], v: { delay: number; slow?: boolean; abo
     const tr = g.pinSys.get(id)!.travel;
     if (v.abort) { g.dragPin(id, tr * 0.4); run(g, 0.35); g.releasePin(id); run(g, 0.5); g.beginPull(id); }
     if (v.slow) { for (let i = 1; i <= 120; i++) { g.dragPin(id, (tr * i) / 120); g.tick(DT); } }
-    g.dragPin(id, 99); run(g, v.delay); pending.splice(pending.indexOf(id), 1);
+    g.dragPin(id, 0.6); run(g, v.delay); pending.splice(pending.indexOf(id), 1);
   }
 }
 function play(L: LevelDef, v: V) {
@@ -33,7 +33,9 @@ function play(L: LevelDef, v: V) {
 }
 it('plays one 10-level block with fixed + randomized pull timings', () => {
   const b = Number(process.env.BLOCK ?? 0);
-  const levels = LEVELS.filter((l) => l.id > b * 10 && l.id <= b * 10 + 10);
+  // BLOCK=n runs that block; FROM/TO slice it further when a block is too heavy for one run
+  const from = Number(process.env.FROM ?? b * 10 + 1), to = Number(process.env.TO ?? b * 10 + 10);
+  const levels = LEVELS.filter((l) => l.id >= from && l.id <= to);
   const rows: any[] = []; let plays = 0;
   for (const L of levels) {
     const res = [...VARIANTS, ...fuzz(L, L.id)].map((v) => ({ v, ...play(L, v) }));
