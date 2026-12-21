@@ -3,6 +3,9 @@ import { LANGS, STRINGS, STR_KEYS, TODO, dirOf, isLang, type Dir, type Lang, typ
 export { LANGS, STRINGS, STR_KEYS, TODO, dirOf, isLang };
 export type { Dir, Lang, StrKey };
 
+/** Seconds the "add time" helper gives. The number lives here only; the strings read it as {n}. */
+export const TIME_BONUS = 15;
+
 let L: Lang = 'en';
 
 /** Current language. */
@@ -24,7 +27,7 @@ export const setLang = (l: Lang | string): Lang => {
   return L;
 };
 
-const fill = (s: string, v: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, n) => String(v[n] ?? ''));
+const fill = (s: string, v: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, n) => String(v[n] ?? (n === 'n' ? TIME_BONUS : '')));
 
 /**
  * Translate `key`. While a language is still being written, its `TODO-XX` entries fall back to
@@ -47,6 +50,6 @@ export const applyStatic = () => {
   if (typeof document === 'undefined') return;
   document.querySelectorAll<HTMLElement>('[data-k]').forEach((e) => (e.textContent = t(e.dataset.k!)));
   document.querySelectorAll<HTMLElement>('[data-kh]').forEach((e) => (e.innerHTML = t(e.dataset.kh!)));
-  document.querySelectorAll<HTMLElement>('[data-a]').forEach((e) => e.setAttribute('aria-label', t(e.dataset.a!)));
+  document.querySelectorAll<HTMLElement>('[data-a]').forEach((e) => e.setAttribute('aria-label', t(e.dataset.a!, { n: TIME_BONUS })));
   document.querySelectorAll<HTMLElement>('[data-at]').forEach((e) => e.setAttribute('title', t(e.dataset.at!)));
 };

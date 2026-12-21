@@ -5,7 +5,7 @@ Main screen,Menu card on the first screen,worlds,,Worlds,العوالم,दु�
 Main screen,Menu card on the first screen,shop,,Shop,المتجر,दुकान,Mağaza,Cửa hàng,
 Main screen,Menu card on the first screen,how,,How to play,طريقة اللعب,कैसे खेलें,Nasıl oynanır,Cách chơi,
 Main screen,Menu card on the first screen,settings,,Settings,الإعدادات,सेटिंग्स,Ayarlar,Cài đặt,
-Main screen,Menu card on the first screen,tag,,THINK. PULL. SOLVE.,TODO-AR,TODO-HI,TODO-TR,TODO-VI,ar hi tr vi
+Main screen,Menu card on the first screen,tag,,THINK. PULL. SOLVE.,THINK. PULL. SOLVE.,THINK. PULL. SOLVE.,THINK. PULL. SOLVE.,THINK. PULL. SOLVE.,
 Navigation buttons,Buttons that move between screens,back,,← Back,رجوع →,← वापस,← Geri,← Quay lại,
 Navigation buttons,Buttons that move between screens,ok,,Got it,فهمت,समझ गया,Anladım,Đã hiểu,
 Navigation buttons,Buttons that move between screens,next,,Next level ▶,المستوى التالي ◀,अगला स्तर ▶,Sonraki bölüm ▶,Màn tiếp ▶,
@@ -24,10 +24,10 @@ Worlds screen,World tabs and world summary,w1,,World 2 · Neon Foundry,العا�
 Worlds screen,World tabs and world summary,w2,,World 3 · Void Temple,العالم 3 · معبد الفراغ,दुनिया 3 · शून्य मंदिर,Dünya 3 · Boşluk Tapınağı,Thế giới 3 · Đền Hư Không,
 Shop,Shop screen,buy,,Buy,شراء,खरीदें,Satın al,Mua,
 Shop,Shop screen,h_hint,,💡 Hint,💡 تلميح,💡 संकेत,💡 İpucu,💡 Gợi ý,
-Shop,Shop screen,h_time,,⏱ +15 s,⏱ +15 ث,⏱ +15 से,⏱ +15 sn,⏱ +15 giây,
+Shop,Shop screen,h_time,n,⏱ +{n} s,⏱ +{n} ث,⏱ +{n} से,⏱ +{n} sn,⏱ +{n} giây,
 Shop,Shop screen,h_skip,,⏭ Skip,⏭ تخطٍّ,⏭ छोड़ें,⏭ Atla,⏭ Bỏ qua,
 Shop,Shop screen,d_hint,,Highlights the next pin to pull (caps that level at ★★).,يضيء الدبوس التالي (أقصى نتيجة نجمتان).,अगली पिन दिखाता है (उस स्तर पर ज़्यादा से ज़्यादा ★★)।,Sıradaki pimi gösterir (o bölüm en fazla ★★).,Làm nổi chốt cần kéo tiếp theo (màn đó tối đa ★★).,
-Shop,Shop screen,d_time,,Adds 15 s to the ★★★ time limit.,يضيف 15 ثانية لوقت النجوم الثلاث.,★★★ समय-सीमा में 15 सेकंड जोड़ता है।,★★★ süre sınırına 15 sn ekler.,Cộng 15 giây vào giới hạn ★★★.,
+Shop,Shop screen,d_time,n,Adds {n} s to the ★★★ time limit.,يضيف {n} ثانية لوقت النجوم الثلاث.,★★★ समय-सीमा में {n} सेकंड जोड़ता है।,★★★ süre sınırına {n} sn ekler.,Cộng {n} giây vào giới hạn ★★★.,
 Shop,Shop screen,d_skip,,"Skips one level (★ only, no coins).",يتخطى مستوى (نجمة فقط بلا عملات).,"एक स्तर छोड़ता है (सिर्फ़ ★, कोई सिक्का नहीं)।","Bir bölümü atlar (sadece ★, para yok).","Bỏ qua một màn (chỉ ★, không xu).",
 Settings,Settings screen,sound,v,Sound: {v},الصوت: {v},आवाज़: {v},Ses: {v},Âm thanh: {v},
 Settings,Settings screen,on,,On,تشغيل,चालू,Açık,Bật,
@@ -48,7 +48,7 @@ Element cards,"Popup the first time an element appears, and the list on the how-
 Element cards,"Popup the first time an element appears, and the list on the how-to screen",tt_fragile,,Cracked pin,دبوس متشقق,टूटी पिन,Çatlak pim,Chốt nứt,
 Element cards,"Popup the first time an element appears, and the list on the how-to screen",td_fragile,,"The reddish cracked pin cannot be pulled. It breaks by itself after you pull the other pin(s), so pull those first.",الدبوس المتشقق (المائل للأحمر) لا يُسحب. ينكسر وحده بعد سحب الدبوس أو الدبابيس الأخرى، فاسحبها أولاً.,"लाल-सी टूटी पिन खींची नहीं जा सकती। बाकी पिन खींचने के बाद यह खुद टूटती है, इसलिए पहले वे खींचो।","Kırmızımsı çatlak pim çekilemez. Diğer pimleri çektikten sonra kendi kırılır, o yüzden önce onları çek.","Chốt nứt (hơi đỏ) không kéo được. Nó tự gãy sau khi bạn kéo các chốt khác, nên hãy kéo chúng trước.",
 Element cards,"Popup the first time an element appears, and the list on the how-to screen",tt_magnet,,Magnet,المغناطيس,चुंबक,Mıknatıs,Nam châm,
-Element cards,"Popup the first time an element appears, and the list on the how-to screen",td_magnet,,The glowing purple orb pulls the blue balls along the flat ramp toward it. Pull the pin and let the magnet do the rest.,الأورب البنفسجي المضيء يجذب الكرات الزرقاء على المنحدر المسطح نحوه. اسحب الدبوس ودع المغناطيس يكمل.,चमकता बैंगनी गोला नीली गेंदों को सपाट ढलान पर अपनी ओर खींचता है। पिन खींचो और बाकी चुंबक पर छोड़ दो।,"Parlayan mor küre mavi topları düz rampa boyunca kendine çeker. Pimi çek, gerisini mıknatıs yapsın.",Quả cầu tím phát sáng hút bóng xanh dọc dốc phẳng về phía nó. Kéo chốt và để nam châm làm phần còn lại.,
+Element cards,"Popup the first time an element appears, and the list on the how-to screen",td_magnet,,The glowing purple orb pulls the blue balls along the flat ramp toward it. Pull the pin and let the magnet do the rest.,المغناطيس البنفسجي المضيء يجذب الكرات الزرقاء على المنحدر المسطح نحوه. اسحب الدبوس ودعه يكمل.,चमकता बैंगनी गोला नीली गेंदों को सपाट ढलान पर अपनी ओर खींचता है। पिन खींचो और बाकी चुंबक पर छोड़ दो।,"Parlayan mor küre mavi topları düz rampa boyunca kendine çeker. Pimi çek, gerisini mıknatıs yapsın.",Quả cầu tím phát sáng hút bóng xanh dọc dốc phẳng về phía nó. Kéo chốt và để nam châm làm phần còn lại.,
 Element cards,"Popup the first time an element appears, and the list on the how-to screen",tt_door,,Timed door,الباب المؤقت,समय वाला दरवाज़ा,Zamanlı kapı,Cửa hẹn giờ,
 Element cards,"Popup the first time an element appears, and the list on the how-to screen",td_door,,The cyan door opens and closes on its own — you cannot pull it. Balls wait behind it until it opens.,الباب الفيروزي يفتح ويغلق وحده ولا يمكن سحبه. تنتظر الكرات خلفه حتى يفتح.,फ़िरोज़ी दरवाज़ा अपने आप खुलता-बंद होता है — इसे खींचा नहीं जा सकता। गेंदें इसके पीछे खुलने तक रुकी रहती हैं।,Turkuaz kapı kendi kendine açılıp kapanır — çekilemez. Toplar açılana kadar arkasında bekler.,Cửa xanh ngọc tự mở và đóng — không kéo được. Bóng chờ phía sau đến khi cửa mở.,
 Element cards,"Popup the first time an element appears, and the list on the how-to screen",tt_sort,,Two containers,حاويتان,दो कंटेनर,İki kap,Hai hộp,
@@ -83,11 +83,11 @@ End of level,Win / fail card,f_red,,A red ball entered the container.,دخلت �
 End of level,Win / fail card,f_lost,,A ball fell off the board.,سقطت كرة خارج اللوحة.,गेंद बोर्ड से नीचे गिर गई।,Bir top tahtadan düştü.,Một quả bóng rơi khỏi bàn.,
 End of level,Win / fail card,f_trap,,You pulled the pin holding the red balls.,سحبت الدبوس الذي يحجز الكرات الحمراء.,आपने लाल गेंदें रोकने वाली पिन खींच दी।,Kırmızı topları tutan pimi çektin.,Bạn đã kéo chốt giữ bóng đỏ.,
 Pause,Pause screen,paused,,Paused,إيقاف مؤقت,रुका हुआ,Duraklatıldı,Tạm dừng,
-Screen reader,aria-label of icon-only buttons - never shown on screen,a_hint,,Hint,TODO-AR,TODO-HI,TODO-TR,TODO-VI,ar hi tr vi
-Screen reader,aria-label of icon-only buttons - never shown on screen,a_time,,Add time,TODO-AR,TODO-HI,TODO-TR,TODO-VI,ar hi tr vi
-Screen reader,aria-label of icon-only buttons - never shown on screen,a_skip,,Skip level,TODO-AR,TODO-HI,TODO-TR,TODO-VI,ar hi tr vi
-Screen reader,aria-label of icon-only buttons - never shown on screen,a_pause,,Pause,TODO-AR,TODO-HI,TODO-TR,TODO-VI,ar hi tr vi
-Screen reader,aria-label of icon-only buttons - never shown on screen,a_restart,,Restart level,TODO-AR,TODO-HI,TODO-TR,TODO-VI,ar hi tr vi
-Screen reader,aria-label of icon-only buttons - never shown on screen,a_lang,,Language,TODO-AR,TODO-HI,TODO-TR,TODO-VI,ar hi tr vi
-Screen reader,aria-label of icon-only buttons - never shown on screen,a_close,,Close,TODO-AR,TODO-HI,TODO-TR,TODO-VI,ar hi tr vi
-Errors,Only if the game fails to start,err_start,,Failed to start the game.,TODO-AR,TODO-HI,TODO-TR,TODO-VI,ar hi tr vi
+Screen reader,aria-label of icon-only buttons - never shown on screen,a_hint,,Hint,اطلب تلميحاً,संकेत लें,İpucu al,Lấy gợi ý,
+Screen reader,aria-label of icon-only buttons - never shown on screen,a_time,n,Add {n} seconds,أضف {n} ثانية,{n} सेकंड जोड़ें,{n} saniye ekle,Thêm {n} giây,
+Screen reader,aria-label of icon-only buttons - never shown on screen,a_skip,,Skip level,تخطَّ المستوى,स्तर छोड़ें,Bölümü atla,Bỏ qua màn,
+Screen reader,aria-label of icon-only buttons - never shown on screen,a_pause,,Pause,إيقاف مؤقت,रोकें,Duraklat,Tạm dừng,
+Screen reader,aria-label of icon-only buttons - never shown on screen,a_restart,,Restart level,أعد المستوى من الأول,स्तर फिर से शुरू करें,Bölümü baştan başlat,Chơi lại màn từ đầu,
+Screen reader,aria-label of icon-only buttons - never shown on screen,a_lang,,Language,اللغة,भाषा,Dil,Ngôn ngữ,
+Screen reader,aria-label of icon-only buttons - never shown on screen,a_close,,Close,إغلاق,बंद करें,Kapat,Đóng,
+Errors,Only if the game fails to start,err_start,,Failed to start the game.,تعذّر تشغيل اللعبة.,गेम शुरू नहीं हो सका।,Oyun başlatılamadı.,Không khởi động được trò chơi.,

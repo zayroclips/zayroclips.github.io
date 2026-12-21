@@ -7,7 +7,7 @@ import { InputManager } from './input/InputManager';
 import { StandalonePlatform } from './platform/PlatformAdapter';
 import { Sound } from './utils/Sound';
 import { loadSave, writeSave } from './utils/Storage';
-import { t, setLang, applyStatic, dirOf, langInfo } from './utils/i18n';
+import { t, setLang, applyStatic, dirOf, langInfo, TIME_BONUS } from './utils/i18n';
 import { openLangPicker } from './utils/langPicker';
  
 type Scr = 'tut' | 'menu' | 'worlds' | 'howto' | 'settings' | 'shop' | 'game' | 'pause' | 'end';
@@ -57,7 +57,7 @@ S.lang = setLang(S.lang);
     $('level').textContent = t('level', { n: game.level.id }); $('moves').textContent = String(game.moves); $('blue').textContent = `${game.collectedBlue}/${game.level.requiredBlue}`;
     $('goldst').style.display = g?.gold ? '' : 'none'; $('gold').textContent = `${game.collected.gold ?? 0}/${g?.gold ?? 0}`;
     $('coins').innerHTML = ic(`🪙 ${ltr(S.coins)}`); $('time').textContent = `${Math.floor(game.elapsed)}/${game.timeLimit}`;
-    for (const k of ITEMS) $('b-' + k).innerHTML = lab(t('h_' + k)) + ' ' + ltr('×' + S.inv[k]);
+    for (const k of ITEMS) $('b-' + k).innerHTML = lab(t('h_' + k, { n: TIME_BONUS })) + ' ' + ltr('×' + S.inv[k]);
   };
   const note = () => {
     const hn = document.getElementById('hint'); if (hn) hn.classList.remove('exp');
@@ -72,7 +72,7 @@ S.lang = setLang(S.lang);
   };
   const renderShop = () => {
     $('shopcoins').innerHTML = ic(`🪙 ${t('coins')}: ${ltr(S.coins)}`);
-    $('shoplist').innerHTML = ic(ITEMS.map((k) => `<div class="item"><div><b>${t('h_' + k)}</b> <small>${ltr('×' + S.inv[k])}</small><br><small>${t('d_' + k)}</small></div><button data-act="buy" data-i="${k}" ${S.coins < PRICE[k] ? 'disabled' : ''}>${t('buy')} 🪙${ltr(PRICE[k])}</button></div>`).join(''));
+    $('shoplist').innerHTML = ic(ITEMS.map((k) => `<div class="item"><div><b>${t('h_' + k, { n: TIME_BONUS })}</b> <small>${ltr('×' + S.inv[k])}</small><br><small>${t('d_' + k, { n: TIME_BONUS })}</small></div><button data-act="buy" data-i="${k}" ${S.coins < PRICE[k] ? 'disabled' : ''}>${t('buy')} 🪙${ltr(PRICE[k])}</button></div>`).join(''));
   };
   const renderEnd = () => {
     const d = endD; if (!d) return;
@@ -118,7 +118,7 @@ S.lang = setLang(S.lang);
     reset: () => { if (armed) { Object.assign(S, loadSaveDefaults()); save(); armed = false; } else armed = true; renderAll(); },
     buy: (el) => { const k = el.dataset.i as (typeof ITEMS)[number]; if (S.coins >= PRICE[k]) { S.coins -= PRICE[k]; S.inv[k]++; save(); renderAll(); } },
     hint: () => { if (scr !== 'game' || S.inv.hint < 1 || game.state !== 'playing') return; const id = game.nextHint(); if (!id) return; S.inv.hint--; hintUsed = true; view.hintPin = id; save(); hud(); },
-    time: () => { if (scr !== 'game' || S.inv.time < 1) return; S.inv.time--; game.bonusTime += 15; save(); note(); hud(); },
+    time: () => { if (scr !== 'game' || S.inv.time < 1) return; S.inv.time--; game.bonusTime += TIME_BONUS; save(); note(); hud(); },
     skip: () => { if (scr !== 'game' || S.inv.skip < 1 || cur >= 99) return; S.inv.skip--; S.stars[cur] = Math.max(S.stars[cur], 1); save(); start(cur + 1); },
   };
   const loadSaveDefaults = () => { const keep = { lang: S.lang, sound: S.sound, hq: S.hq }; localStorage.removeItem('aetherpins3d.v2'); return { ...loadSave(), ...keep }; };

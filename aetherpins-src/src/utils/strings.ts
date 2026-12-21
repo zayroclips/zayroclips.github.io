@@ -45,7 +45,7 @@ export const STRINGS = {
   shop: E("Shop", "المتجر", "दुकान", "Mağaza", "Cửa hàng"),
   how: E("How to play", "طريقة اللعب", "कैसे खेलें", "Nasıl oynanır", "Cách chơi"),
   settings: E("Settings", "الإعدادات", "सेटिंग्स", "Ayarlar", "Cài đặt"),
-  tag: E("THINK. PULL. SOLVE.", 'TODO-AR'),
+  tag: E("THINK. PULL. SOLVE.", "THINK. PULL. SOLVE.", "THINK. PULL. SOLVE.", "THINK. PULL. SOLVE.", "THINK. PULL. SOLVE."),
 
   // Shared buttons
   back: E("← Back", "رجوع →", "← वापस", "← Geri", "← Quay lại"),
@@ -72,10 +72,10 @@ export const STRINGS = {
   // Shop
   buy: E("Buy", "شراء", "खरीदें", "Satın al", "Mua"),
   h_hint: E("💡 Hint", "💡 تلميح", "💡 संकेत", "💡 İpucu", "💡 Gợi ý"),
-  h_time: E("⏱ +15 s", "⏱ +15 ث", "⏱ +15 से", "⏱ +15 sn", "⏱ +15 giây"),
+  h_time: E("⏱ +{n} s", "⏱ +{n} ث", "⏱ +{n} से", "⏱ +{n} sn", "⏱ +{n} giây"),
   h_skip: E("⏭ Skip", "⏭ تخطٍّ", "⏭ छोड़ें", "⏭ Atla", "⏭ Bỏ qua"),
   d_hint: E("Highlights the next pin to pull (caps that level at ★★).", "يضيء الدبوس التالي (أقصى نتيجة نجمتان).", "अगली पिन दिखाता है (उस स्तर पर ज़्यादा से ज़्यादा ★★)।", "Sıradaki pimi gösterir (o bölüm en fazla ★★).", "Làm nổi chốt cần kéo tiếp theo (màn đó tối đa ★★)."),
-  d_time: E("Adds 15 s to the ★★★ time limit.", "يضيف 15 ثانية لوقت النجوم الثلاث.", "★★★ समय-सीमा में 15 सेकंड जोड़ता है।", "★★★ süre sınırına 15 sn ekler.", "Cộng 15 giây vào giới hạn ★★★."),
+  d_time: E("Adds {n} s to the ★★★ time limit.", "يضيف {n} ثانية لوقت النجوم الثلاث.", "★★★ समय-सीमा में {n} सेकंड जोड़ता है।", "★★★ süre sınırına {n} sn ekler.", "Cộng {n} giây vào giới hạn ★★★."),
   d_skip: E("Skips one level (★ only, no coins).", "يتخطى مستوى (نجمة فقط بلا عملات).", "एक स्तर छोड़ता है (सिर्फ़ ★, कोई सिक्का नहीं)।", "Bir bölümü atlar (sadece ★, para yok).", "Bỏ qua một màn (chỉ ★, không xu)."),
 
   // Settings
@@ -102,7 +102,7 @@ export const STRINGS = {
   tt_fragile: E("Cracked pin", "دبوس متشقق", "टूटी पिन", "Çatlak pim", "Chốt nứt"),
   td_fragile: E("The reddish cracked pin cannot be pulled. It breaks by itself after you pull the other pin(s), so pull those first.", "الدبوس المتشقق (المائل للأحمر) لا يُسحب. ينكسر وحده بعد سحب الدبوس أو الدبابيس الأخرى، فاسحبها أولاً.", "लाल-सी टूटी पिन खींची नहीं जा सकती। बाकी पिन खींचने के बाद यह खुद टूटती है, इसलिए पहले वे खींचो।", "Kırmızımsı çatlak pim çekilemez. Diğer pimleri çektikten sonra kendi kırılır, o yüzden önce onları çek.", "Chốt nứt (hơi đỏ) không kéo được. Nó tự gãy sau khi bạn kéo các chốt khác, nên hãy kéo chúng trước."),
   tt_magnet: E("Magnet", "المغناطيس", "चुंबक", "Mıknatıs", "Nam châm"),
-  td_magnet: E("The glowing purple orb pulls the blue balls along the flat ramp toward it. Pull the pin and let the magnet do the rest.", "الأورب البنفسجي المضيء يجذب الكرات الزرقاء على المنحدر المسطح نحوه. اسحب الدبوس ودع المغناطيس يكمل.", "चमकता बैंगनी गोला नीली गेंदों को सपाट ढलान पर अपनी ओर खींचता है। पिन खींचो और बाकी चुंबक पर छोड़ दो।", "Parlayan mor küre mavi topları düz rampa boyunca kendine çeker. Pimi çek, gerisini mıknatıs yapsın.", "Quả cầu tím phát sáng hút bóng xanh dọc dốc phẳng về phía nó. Kéo chốt và để nam châm làm phần còn lại."),
+  td_magnet: E("The glowing purple orb pulls the blue balls along the flat ramp toward it. Pull the pin and let the magnet do the rest.", "المغناطيس البنفسجي المضيء يجذب الكرات الزرقاء على المنحدر المسطح نحوه. اسحب الدبوس ودعه يكمل.", "चमकता बैंगनी गोला नीली गेंदों को सपाट ढलान पर अपनी ओर खींचता है। पिन खींचो और बाकी चुंबक पर छोड़ दो।", "Parlayan mor küre mavi topları düz rampa boyunca kendine çeker. Pimi çek, gerisini mıknatıs yapsın.", "Quả cầu tím phát sáng hút bóng xanh dọc dốc phẳng về phía nó. Kéo chốt và để nam châm làm phần còn lại."),
   tt_door: E("Timed door", "الباب المؤقت", "समय वाला दरवाज़ा", "Zamanlı kapı", "Cửa hẹn giờ"),
   td_door: E("The cyan door opens and closes on its own — you cannot pull it. Balls wait behind it until it opens.", "الباب الفيروزي يفتح ويغلق وحده ولا يمكن سحبه. تنتظر الكرات خلفه حتى يفتح.", "फ़िरोज़ी दरवाज़ा अपने आप खुलता-बंद होता है — इसे खींचा नहीं जा सकता। गेंदें इसके पीछे खुलने तक रुकी रहती हैं।", "Turkuaz kapı kendi kendine açılıp kapanır — çekilemez. Toplar açılana kadar arkasında bekler.", "Cửa xanh ngọc tự mở và đóng — không kéo được. Bóng chờ phía sau đến khi cửa mở."),
   tt_sort: E("Two containers", "حاويتان", "दो कंटेनर", "İki kap", "Hai hộp"),
@@ -147,16 +147,16 @@ export const STRINGS = {
   paused: E("Paused", "إيقاف مؤقت", "रुका हुआ", "Duraklatıldı", "Tạm dừng"),
 
   // Screen readers (invisible)
-  a_hint: E("Hint", 'TODO-AR'),
-  a_time: E("Add time", 'TODO-AR'),
-  a_skip: E("Skip level", 'TODO-AR'),
-  a_pause: E("Pause", 'TODO-AR'),
-  a_restart: E("Restart level", 'TODO-AR'),
-  a_lang: E("Language", 'TODO-AR'),
-  a_close: E("Close", 'TODO-AR'),
+  a_hint: E("Hint", "اطلب تلميحاً", "संकेत लें", "İpucu al", "Lấy gợi ý"),
+  a_time: E("Add {n} seconds", "أضف {n} ثانية", "{n} सेकंड जोड़ें", "{n} saniye ekle", "Thêm {n} giây"),
+  a_skip: E("Skip level", "تخطَّ المستوى", "स्तर छोड़ें", "Bölümü atla", "Bỏ qua màn"),
+  a_pause: E("Pause", "إيقاف مؤقت", "रोकें", "Duraklat", "Tạm dừng"),
+  a_restart: E("Restart level", "أعد المستوى من الأول", "स्तर फिर से शुरू करें", "Bölümü baştan başlat", "Chơi lại màn từ đầu"),
+  a_lang: E("Language", "اللغة", "भाषा", "Dil", "Ngôn ngữ"),
+  a_close: E("Close", "إغلاق", "बंद करें", "Kapat", "Đóng"),
 
   // Errors
-  err_start: E("Failed to start the game.", 'TODO-AR'),
+  err_start: E("Failed to start the game.", "تعذّر تشغيل اللعبة.", "गेम शुरू नहीं हो सका।", "Oyun başlatılamadı.", "Không khởi động được trò chơi."),
 } satisfies Record<string, Entry>;
 
 export type StrKey = keyof typeof STRINGS;

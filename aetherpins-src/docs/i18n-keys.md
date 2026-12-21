@@ -6,10 +6,10 @@ Translate the **English** column. Keep `{placeholders}` exactly as they are, and
 | Language | Ready | Missing |
 | --- | --- | --- |
 | English (en) | 92 | 0 |
-| Arabic (ar, RTL) | 83 | 9 |
-| Hindi (hi) | 83 | 9 |
-| Turkish (tr) | 83 | 9 |
-| Vietnamese (vi) | 83 | 9 |
+| Arabic (ar, RTL) | 92 | 0 |
+| Hindi (hi) | 92 | 0 |
+| Turkish (tr) | 92 | 0 |
+| Vietnamese (vi) | 92 | 0 |
 
 ## Main screen
 
@@ -70,10 +70,10 @@ _Shop screen_
 | --- | --- | --- |
 | `buy` | Buy | - |
 | `h_hint` | 💡 Hint | - |
-| `h_time` | ⏱ +15 s | - |
+| `h_time` | ⏱ +{n} s | n |
 | `h_skip` | ⏭ Skip | - |
 | `d_hint` | Highlights the next pin to pull (caps that level at ★★). | - |
-| `d_time` | Adds 15 s to the ★★★ time limit. | - |
+| `d_time` | Adds {n} s to the ★★★ time limit. | n |
 | `d_skip` | Skips one level (★ only, no coins). | - |
 
 ## Settings
@@ -186,7 +186,7 @@ _aria-label of icon-only buttons - never shown on screen_
 | Key | English | Placeholders |
 | --- | --- | --- |
 | `a_hint` | Hint | - |
-| `a_time` | Add time | - |
+| `a_time` | Add {n} seconds | n |
 | `a_skip` | Skip level | - |
 | `a_pause` | Pause | - |
 | `a_restart` | Restart level | - |

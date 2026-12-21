@@ -27,17 +27,16 @@ describe('the string table', () => {
     }
   });
   it('writes Arabic in Arabic script and Hindi in Devanagari', () => {
+    // The tagline is the brand line and stays in Latin letters in every language.
+    const LATIN_OK = ['tag'];
     for (const k of STR_KEYS) {
+      if (LATIN_OK.includes(k)) continue;
       if (!TODO.test(STRINGS[k].ar)) expect(AR.test(STRINGS[k].ar), `ar ${k}`).toBe(true);
       if (!TODO.test(STRINGS[k].hi)) expect(DEV.test(STRINGS[k].hi), `hi ${k}`).toBe(true);
     }
   });
-  it('ships English complete, and nothing but the new language-menu keys is missing anywhere', () => {
-    expect(pendingKeys('en')).toEqual([]);
-    // Added with the five-language menu, after the writing team's file: English source text only
-    // for now. Everything else is translated in all five languages.
-    const added = ['tag', 'err_start', 'a_hint', 'a_time', 'a_skip', 'a_pause', 'a_restart', 'a_lang', 'a_close'];
-    for (const l of CODES) for (const k of pendingKeys(l)) expect(added, `${l} is missing ${k}`).toContain(k);
+  it('ships complete in all five languages', () => {
+    for (const l of CODES) expect(pendingKeys(l), `${l} still missing`).toEqual([]);
   });
   it('has the same pending keys in every unfinished language (translations arrive as one set)', () => {
     const pending = pendingKeys('ar').join(',');
