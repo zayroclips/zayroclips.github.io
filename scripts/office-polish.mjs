@@ -7,7 +7,7 @@
 */
 import fs from 'node:fs';
 import crypto from 'node:crypto';
-import { unz, gz } from './office-src-codec.mjs';
+import { unz, gz, detIv, writeIfChanged } from './office-src-codec.mjs';
 
 const pw = fs.readFileSync(process.env.OFFICE_PASS_FILE || ((process.env.HOME || '/root') + '/.vault/zayroclips-github-io-office-72c7a4/password'), 'utf8').trim();
 const dry = process.argv.includes('--dry');
@@ -177,10 +177,10 @@ if (inner.indexOf('id="zoPolish"') < 0) {
 console.log(JSON.stringify({ dry, changed: inner !== before, applied: log }, null, 1));
 if (dry || inner === before) process.exit(0);
 
-const iv2 = crypto.randomBytes(12);
+const iv2 = detIv(k, Buffer.from(inner, 'utf8'));
 const c2 = crypto.createCipheriv('aes-256-gcm', k, iv2);
 const ct2 = Buffer.concat([c2.update(Buffer.from(inner, 'utf8')), c2.final(), c2.getAuthTag()]);
-fs.writeFileSync('office/index.html', shell
+writeIfChanged('office/index.html', shell
   .replace(/IV=B\("[^"]+"\)/, 'IV=B("' + iv2.toString('base64') + '")')
   .replace(/CT=B\("[^"]+"\)/, 'CT=B("' + ct2.toString('base64') + '")'));
 
@@ -191,8 +191,8 @@ const sct = Buffer.from(env.ct, 'base64');
 sd.setAuthTag(sct.subarray(sct.length - 16));
 const B = JSON.parse(unz(Buffer.concat([sd.update(sct.subarray(0, sct.length - 16)), sd.final()])));
 B['index.html'] = inner;
-const iv3 = crypto.randomBytes(12);
+const iv3 = detIv(sk, gz(B));
 const sc2 = crypto.createCipheriv('aes-256-gcm', sk, iv3);
 const sct2 = Buffer.concat([sc2.update(gz(B)), sc2.final(), sc2.getAuthTag()]);
-fs.writeFileSync('office/src.enc', JSON.stringify({ v: env.v, iter: env.iter, salt: env.salt, iv: iv3.toString('base64'), ct: sct2.toString('base64') }));
+writeIfChanged('office/src.enc', JSON.stringify({ v: env.v, iter: env.iter, salt: env.salt, iv: iv3.toString('base64'), ct: sct2.toString('base64') }));
 console.log('polish written');

@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { detIv } from './office-src-codec.mjs';
 // Run from the repo root with OFFICE_PASS set and a current todo export path.
 import fs from 'node:fs';
 import crypto from 'node:crypto';
@@ -14,7 +15,7 @@ const html = fs.readFileSync('office/index.html', 'utf8');
 const salt = Buffer.from(html.match(/SALT=B\("([^"]+)"\)/)[1], 'base64');
 const iter = Number(html.match(/ITER=(\d+)/)[1]);
 const key = crypto.pbkdf2Sync(process.env.OFFICE_PASS, salt, iter, 32, 'sha256');
-const iv = crypto.randomBytes(12);
+const iv = detIv(key, JSON.stringify({ updated_at: data.updated_at, todos }));
 const cipher = crypto.createCipheriv('aes-256-gcm', key, iv);
 const ct = Buffer.concat([cipher.update(JSON.stringify({ updated_at: data.updated_at, todos }), 'utf8'), cipher.final(), cipher.getAuthTag()]);
 const envelope = JSON.stringify({ iv: iv.toString('base64'), ct: ct.toString('base64') });

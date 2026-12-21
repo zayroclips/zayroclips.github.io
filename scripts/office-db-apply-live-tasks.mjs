@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { detIv, writeIfChanged } from './office-src-codec.mjs';
 /* office-db-apply-live-tasks — folds the live 30-task inventory into office-db.enc:
    the four departments and the one person it references that the DB did not know,
    then the tasks themselves. The DB stays the single source; tasks.json is
@@ -68,8 +69,8 @@ db.tasks = live.map((t, i) => {
 });
 db.updated_at = now;
 
-const iv2 = crypto.randomBytes(12);
+const iv2 = detIv(crypto.pbkdf2Sync(pw,SALT,ITER,32,'sha256'), Buffer.from(JSON.stringify(db),'utf8'));
 const c2 = crypto.createCipheriv('aes-256-gcm', crypto.pbkdf2Sync(pw,SALT,ITER,32,'sha256'), iv2);
 const ct2 = Buffer.concat([c2.update(Buffer.from(JSON.stringify(db),'utf8')),c2.final(),c2.getAuthTag()]);
-fs.writeFileSync('office/office-db.enc', JSON.stringify({v:env.v,iv:iv2.toString('base64'),ct:ct2.toString('base64')}));
+writeIfChanged('office/office-db.enc', JSON.stringify({v:env.v,iv:iv2.toString('base64'),ct:ct2.toString('base64')}));
 console.log('db tasks:', db.tasks.length, '| depts:', db.departments.length, '| people:', db.people.length);

@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { detIv } from './office-src-codec.mjs';
 /* office-export — خط التصدير الواحد لبيانات المكتب المشفّرة.
 
    بياخد مصدر واحد لكل نوع بيانات، ويتحقق منه، ويكتب ملفات .enc اللي المكتب
@@ -82,7 +83,7 @@ function encryptTo(file, payload) {
   try {
     if (decrypt(file).toString('utf8') === JSON.stringify(payload)) { console.log('من غير تغيير: ' + file); return; }
   } catch (e) { /* ملف جديد أو مفتاح مختلف — نكتب عادي */ }
-  const iv = crypto.randomBytes(12);
+  const iv = detIv(outerKeyOf(), Buffer.from(JSON.stringify(payload), 'utf8'));
   const c = crypto.createCipheriv('aes-256-gcm', outerKeyOf(), iv);
   const ct = Buffer.concat([c.update(Buffer.from(JSON.stringify(payload), 'utf8')), c.final(), c.getAuthTag()]);
   fs.writeFileSync(file + '.tmp', JSON.stringify({ iv: iv.toString('base64'), ct: ct.toString('base64') }));

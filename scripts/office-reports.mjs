@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { detIv, writeIfChanged } from './office-src-codec.mjs';
 /* office-reports — يبني office/reports.enc من المصدر الثنائي اللغة.
    القاعدة: كل تقرير بيتكتب عربي + إنجليزي من الأول (title_en / body_en)،
    والسكربت بيرفض أي تقرير ناقص نسخة إنجليزية، عشان مفيش ترجمة بعد النشر.
@@ -52,8 +53,8 @@ if (prev) {
   const a = { ...prev }, bb = { ...src }; delete a.updated_at; delete bb.updated_at;
   if (JSON.stringify(a) === JSON.stringify(bb)) { console.log(JSON.stringify({ ok: true, unchanged: true, file: 'office/reports.enc' }, null, 1)); process.exit(0); }
 }
-const iv = crypto.randomBytes(12);
+const iv = detIv(rk, Buffer.from(JSON.stringify(src), 'utf8'));
 const c = crypto.createCipheriv('aes-256-gcm', rk, iv);
 const ct = Buffer.concat([c.update(Buffer.from(JSON.stringify(src), 'utf8')), c.final(), c.getAuthTag()]);
-fs.writeFileSync('office/reports.enc', JSON.stringify({ v: env.v, iter: env.iter, salt: env.salt, iv: iv.toString('base64'), ct: ct.toString('base64') }));
+writeIfChanged('office/reports.enc', JSON.stringify({ v: env.v, iter: env.iter, salt: env.salt, iv: iv.toString('base64'), ct: ct.toString('base64') }));
 console.log(JSON.stringify({ ok: true, from: srcPath, daily: (src.daily || []).length, weekly: (src.weekly || []).length, interactive: (src.interactive || []).length, broken: (src.broken || []).length, bytes: fs.statSync('office/reports.enc').size }, null, 1));

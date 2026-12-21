@@ -1,5 +1,5 @@
 import fs from 'fs'; import crypto from 'crypto';
-import { unz, gz } from './office-src-codec.mjs';
+import { unz, gz, detIv, writeIfChanged } from './office-src-codec.mjs';
 const pw = process.env.OFFICE_PASS;
 if (!pw) { console.error('OFFICE_PASS is required (office passcode)'); process.exit(1); }
 const h0 = fs.readFileSync('office/index.html','utf8');
@@ -23,21 +23,21 @@ if (n !== 1) process.exit(1);
 inner = inner.replace(OLD, NEW);
 if (!inner.includes('__maxW')) { console.log('patch missing'); process.exit(1); }
 fs.writeFileSync('/tmp/inner_v61.html', inner);
-const iv2 = crypto.randomBytes(12);
+const iv2 = detIv(crypto.pbkdf2Sync(pw,SALT,ITER,32,'sha256'), Buffer.from(inner,'utf8'));
 const c2 = crypto.createCipheriv('aes-256-gcm', crypto.pbkdf2Sync(pw,SALT,ITER,32,'sha256'), iv2);
 const ct2 = Buffer.concat([c2.update(Buffer.from(inner,'utf8')),c2.final(),c2.getAuthTag()]);
 const h = h0.replace(/IV=B\("[^"]+"\)/,'IV=B("'+iv2.toString('base64')+'")').replace(/CT=B\("[^"]+"\)/,'CT=B("'+ct2.toString('base64')+'")');
-fs.writeFileSync('office/index.html', h);
+writeIfChanged('office/index.html', h);
 const env = JSON.parse(fs.readFileSync('office/src.enc','utf8'));
 const sk = crypto.pbkdf2Sync(pw,Buffer.from(env.salt,'base64'),env.iter,32,'sha256');
 const sd = crypto.createDecipheriv('aes-256-gcm',sk,Buffer.from(env.iv,'base64'));
 const sct = Buffer.from(env.ct,'base64'); sd.setAuthTag(sct.subarray(sct.length-16));
 const B = JSON.parse(unz(Buffer.concat([sd.update(sct.subarray(0,sct.length-16)),sd.final()])));
 B['index.html'] = inner;
-const iv3 = crypto.randomBytes(12);
+const iv3 = detIv(crypto.pbkdf2Sync(pw,Buffer.from(env.salt,'base64'),env.iter,32,'sha256'), gz(B));
 const sc2 = crypto.createCipheriv('aes-256-gcm', crypto.pbkdf2Sync(pw,Buffer.from(env.salt,'base64'),env.iter,32,'sha256'), iv3);
 const sct2 = Buffer.concat([sc2.update(gz(B)),sc2.final(),sc2.getAuthTag()]);
-fs.writeFileSync('office/src.enc', JSON.stringify({v:env.v,iter:env.iter,salt:env.salt,iv:iv3.toString('base64'),ct:sct2.toString('base64')}));
+writeIfChanged('office/src.enc', JSON.stringify({v:env.v,iter:env.iter,salt:env.salt,iv:iv3.toString('base64'),ct:sct2.toString('base64')}));
 let sw = fs.readFileSync('sw.js','utf8');
 const before = (sw.match(/const VERSION = "([^"]+)"/)||[])[1];
 sw = sw.replace(/const VERSION = "[^"]+"/, 'const VERSION = "2026-12-12-v61-1"');

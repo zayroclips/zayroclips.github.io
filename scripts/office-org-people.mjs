@@ -19,7 +19,7 @@
 import fs from 'node:fs';
 import crypto from 'node:crypto';
 import zlib from 'node:zlib';
-import { unz } from './office-src-codec.mjs';
+import { unz, detIv, writeIfChanged } from './office-src-codec.mjs';
 
 const PASS_FILE = process.env.OFFICE_PASS_FILE || ((process.env.HOME || '/root') + '/.vault/zayroclips-github-io-office-72c7a4/password');
 const pw = process.env.OFFICE_PASS || fs.readFileSync(PASS_FILE, 'utf8').trim();
@@ -45,9 +45,9 @@ function decEnv(file) {
   return { env, text: unz(Buffer.concat([d.update(ct.subarray(0, ct.length - 16)), d.final()])) };
 }
 function encEnv(file, env, text) {
-  const iv = crypto.randomBytes(12);
-  const c = crypto.createCipheriv('aes-256-gcm', keyFor(env), iv);
   const body = /src\.enc$/.test(file) ? zlib.gzipSync(Buffer.from(text, 'utf8'), { level: 9 }) : Buffer.from(text, 'utf8');
+  const iv = detIv(keyFor(env), body);
+  const c = crypto.createCipheriv('aes-256-gcm', keyFor(env), iv);
   const ct = Buffer.concat([c.update(body), c.final(), c.getAuthTag()]);
   const out = { ...env, iv: iv.toString('base64'), ct: ct.toString('base64') };
   fs.writeFileSync(file + '.tmp', JSON.stringify(out));
@@ -224,10 +224,10 @@ console.log(JSON.stringify({ dry, changed, depts: nextDepts.length, people: next
 if (!changed || dry) process.exit(0);
 
 /* ---------- 5) كتابة الـinner المشفّر ---------- */
-const iv2 = crypto.randomBytes(12);
+const iv2 = detIv(outerKey, Buffer.from(inner, 'utf8'));
 const c2 = crypto.createCipheriv('aes-256-gcm', outerKey, iv2);
 const ct2 = Buffer.concat([c2.update(Buffer.from(inner, 'utf8')), c2.final(), c2.getAuthTag()]);
-fs.writeFileSync('office/index.html', shell
+writeIfChanged('office/index.html', shell
   .replace(/IV=B\("[^"]+"\)/, 'IV=B("' + iv2.toString('base64') + '")')
   .replace(/CT=B\("[^"]+"\)/, 'CT=B("' + ct2.toString('base64') + '")'));
 

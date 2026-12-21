@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { detIv, writeIfChanged } from './office-src-codec.mjs';
 /* office-fallback-sync — بيحدّث النسخة الاحتياطية الجوّه office/index.html (window.OFFICE_FALLBACK)
    من نفس مصادر اللايف: office/reports.enc وoffice/live.enc.
    السبب: النسخة دي بتتعرض لما الملفات المشفّرة ما توصلش، ولو قدمت الصفحة بتوري أرقام قديمة
@@ -26,9 +27,9 @@ if(end<0) throw new Error('fallback not found');
 const oldLen=end-start;
 inner=inner.slice(0,start)+JSON.stringify(fb)+inner.slice(end);
 console.log('fallback replaced: old',oldLen,'new',JSON.stringify(fb).length);
-const iv2=crypto.randomBytes(12); const c2=crypto.createCipheriv('aes-256-gcm',k,iv2);
+const iv2 = detIv(k, Buffer.from(inner,'utf8')); const c2=crypto.createCipheriv('aes-256-gcm',k,iv2);
 const ct2=Buffer.concat([c2.update(Buffer.from(inner,'utf8')),c2.final(),c2.getAuthTag()]);
-fs.writeFileSync('office/index.html', shell.replace(/IV=B\("[^"]+"\)/,'IV=B("'+iv2.toString('base64')+'")').replace(/CT=B\("[^"]+"\)/,'CT=B("'+ct2.toString('base64')+'")'));
+writeIfChanged('office/index.html', shell.replace(/IV=B\("[^"]+"\)/,'IV=B("'+iv2.toString('base64')+'")').replace(/CT=B\("[^"]+"\)/,'CT=B("'+ct2.toString('base64')+'")'));
 
 /* نفس النسخة الاحتياطية موجودة كمان جوه office/src.enc (نسخة المصدر اللي الصفحة بتتبني منها).
    لو ما اتزامنتش، أي إعادة بناء من المصدر بترجّع fallback قديم — وده حصل فعلًا (١٧/١٢ مقابل ١٨/١٢). */
@@ -48,7 +49,7 @@ try {
     smap['index.html'] = sHtml.slice(0, s2) + JSON.stringify(fb) + sHtml.slice(e2);
     const siv = crypto.randomBytes(12); const sc = crypto.createCipheriv('aes-256-gcm', sk, siv);
     const sct2 = Buffer.concat([sc.update(zlib.gzipSync(Buffer.from(JSON.stringify(smap),'utf8'),{level:9})), sc.final(), sc.getAuthTag()]);
-    fs.writeFileSync('office/src.enc', JSON.stringify({v:srcEnv.v, iter:srcEnv.iter, salt:srcEnv.salt, iv:siv.toString('base64'), ct:sct2.toString('base64')}));
+    writeIfChanged('office/src.enc', JSON.stringify({v:srcEnv.v, iter:srcEnv.iter, salt:srcEnv.salt, iv:siv.toString('base64'), ct:sct2.toString('base64')}));
     console.log('src.enc fallback synced');
   } else { console.error('تحذير: fallback مش موجود جوه src.enc'); }
 } catch (e) { console.error('تحذير: src.enc مش اتزامن — ' + e.message); }

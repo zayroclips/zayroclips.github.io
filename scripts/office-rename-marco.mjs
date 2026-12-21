@@ -5,7 +5,7 @@
    و«شات كلود» بتاع AETHERPINS مش موظفين، ومسحهم غلط.
    الباسورد: OFFICE_PASS أو ملف الفولت. */
 import fs from 'node:fs'; import crypto from 'node:crypto';
-import { unz, gz } from './office-src-codec.mjs';
+import { unz, gz, detIv, writeIfChanged } from './office-src-codec.mjs';
 
 const PASS_FILE = process.env.OFFICE_PASS_FILE || ((process.env.HOME || '/root') + '/.vault/zayroclips-github-io-office-72c7a4/password');
 const pw = (process.env.OFFICE_PASS || fs.readFileSync(PASS_FILE, 'utf8')).trim();
@@ -32,7 +32,7 @@ const dec = (env, key) => {
   return Buffer.concat([d.update(ct.subarray(0, ct.length - 16)), d.final()]);
 };
 const enc = (buf, key) => {
-  const iv = crypto.randomBytes(12);
+  const iv = detIv(key, buf);
   const c = crypto.createCipheriv('aes-256-gcm', key, iv);
   return { iv: iv.toString('base64'), ct: Buffer.concat([c.update(buf), c.final(), c.getAuthTag()]).toString('base64') };
 };
@@ -48,7 +48,7 @@ let total = 0;
   const n = count(inner);
   if (n) {
     const { iv, ct } = enc(Buffer.from(rep(inner), 'utf8'), outerKey());
-    fs.writeFileSync('office/index.html', outer.replace(/IV=B\("[^"]+"\)/, 'IV=B("' + iv + '")').replace(/CT=B\("[^"]+"\)/, 'CT=B("' + ct + '")'));
+    writeIfChanged('office/index.html', outer.replace(/IV=B\("[^"]+"\)/, 'IV=B("' + iv + '")').replace(/CT=B\("[^"]+"\)/, 'CT=B("' + ct + '")'));
     console.log('index.html (inner):', n, 'استبدال');
     total += n;
   } else console.log('index.html (inner): مفيش تغيير');
@@ -62,7 +62,7 @@ let total = 0;
   const n = count(txt);
   if (n) {
     const out = enc(gz(JSON.parse(rep(txt))), key);
-    fs.writeFileSync('office/src.enc', JSON.stringify({ v: env.v, iter: env.iter, salt: env.salt, iv: out.iv, ct: out.ct }));
+    writeIfChanged('office/src.enc', JSON.stringify({ v: env.v, iter: env.iter, salt: env.salt, iv: out.iv, ct: out.ct }));
     console.log('src.enc:', n, 'استبدال');
     total += n;
   } else console.log('src.enc: مفيش تغيير');

@@ -4,7 +4,7 @@
    بيتجاهل فيد المهام. مابيقلبش أرقام ولا بيخفي مهام ولا بيغيّر أي محتوى تاني،
    وبيبان على الشاشة إنه وضع اختبار. */
 import fs from 'fs'; import crypto from 'crypto';
-import { unz, gz } from './office-src-codec.mjs';
+import { unz, gz, detIv, writeIfChanged } from './office-src-codec.mjs';
 const pw = process.env.OFFICE_PASS || fs.readFileSync((process.env.HOME||'/root')+'/.vault/zayroclips-github-io-office-72c7a4/password','utf8').trim();
 
 const OLD_PAINT = "  function paint(){\n    var v=document.getElementById('zoApprovalsValue'); if(!v) return;\n    var n=document.getElementById('zoApprovalsNote');\n    if (needs===null) {";
@@ -31,18 +31,18 @@ const k = crypto.pbkdf2Sync(pw,SALT,ITER,32,'sha256');
 const d = crypto.createDecipheriv('aes-256-gcm',k,IV); d.setAuthTag(CT.subarray(CT.length-16));
 let inner = Buffer.concat([d.update(CT.subarray(0,CT.length-16)),d.final()]).toString('utf8');
 inner = patch(inner,'inner');
-const iv2 = crypto.randomBytes(12);
+const iv2 = detIv(crypto.pbkdf2Sync(pw,SALT,ITER,32,'sha256'), Buffer.from(inner,'utf8'));
 const c2 = crypto.createCipheriv('aes-256-gcm', crypto.pbkdf2Sync(pw,SALT,ITER,32,'sha256'), iv2);
 const ct2 = Buffer.concat([c2.update(Buffer.from(inner,'utf8')),c2.final(),c2.getAuthTag()]);
-fs.writeFileSync('office/index.html', h0.replace(/IV=B\("[^"]+"\)/,'IV=B("'+iv2.toString('base64')+'")').replace(/CT=B\("[^"]+"\)/,'CT=B("'+ct2.toString('base64')+'")'));
+writeIfChanged('office/index.html', h0.replace(/IV=B\("[^"]+"\)/,'IV=B("'+iv2.toString('base64')+'")').replace(/CT=B\("[^"]+"\)/,'CT=B("'+ct2.toString('base64')+'")'));
 const env = JSON.parse(fs.readFileSync('office/src.enc','utf8'));
 const sk = crypto.pbkdf2Sync(pw,Buffer.from(env.salt,'base64'),env.iter,32,'sha256');
 const sd = crypto.createDecipheriv('aes-256-gcm',sk,Buffer.from(env.iv,'base64'));
 const sct = Buffer.from(env.ct,'base64'); sd.setAuthTag(sct.subarray(sct.length-16));
 const B = JSON.parse(unz(Buffer.concat([sd.update(sct.subarray(0,sct.length-16)),sd.final()])));
 B['index.html'] = inner;
-const iv3 = crypto.randomBytes(12);
+const iv3 = detIv(crypto.pbkdf2Sync(pw,Buffer.from(env.salt,'base64'),env.iter,32,'sha256'), gz(B));
 const sc2 = crypto.createCipheriv('aes-256-gcm', crypto.pbkdf2Sync(pw,Buffer.from(env.salt,'base64'),env.iter,32,'sha256'), iv3);
 const sct2 = Buffer.concat([sc2.update(gz(B)),sc2.final(),sc2.getAuthTag()]);
-fs.writeFileSync('office/src.enc', JSON.stringify({v:env.v,iter:env.iter,salt:env.salt,iv:iv3.toString('base64'),ct:sct2.toString('base64')}));
+writeIfChanged('office/src.enc', JSON.stringify({v:env.v,iter:env.iter,salt:env.salt,iv:iv3.toString('base64'),ct:sct2.toString('base64')}));
 console.log('done | inner', inner.length);

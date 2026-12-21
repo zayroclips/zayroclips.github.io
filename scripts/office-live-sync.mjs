@@ -12,7 +12,7 @@
 */
 import fs from 'fs';
 import crypto from 'crypto';
-import { unz, gz } from './office-src-codec.mjs';
+import { unz, gz, detIv } from './office-src-codec.mjs';
 
 const PASS_FILE = process.env.OFFICE_PASS_FILE || ((process.env.HOME || '/root') + '/.vault/zayroclips-github-io-office-72c7a4/password');
 const pw = process.env.OFFICE_PASS || fs.readFileSync(PASS_FILE, 'utf8').trim();
@@ -32,10 +32,10 @@ function dec(file) {
   return { env, json: JSON.parse(unz(Buffer.concat([d.update(ct.subarray(0, ct.length - 16)), d.final()]))) };
 }
 function enc(file, env, json) {
-  const iv = crypto.randomBytes(12);
   const k = keyOf(env);
-  const c = crypto.createCipheriv('aes-256-gcm', k, iv);
   const body = /src\.enc$/.test(file) ? gz(json) : Buffer.from(JSON.stringify(json), 'utf8');
+  const iv = detIv(k, body);
+  const c = crypto.createCipheriv('aes-256-gcm', k, iv);
   const ct = Buffer.concat([c.update(body), c.final(), c.getAuthTag()]);
   fs.writeFileSync(file, JSON.stringify({ v: env.v, iter: env.iter, salt: env.salt, iv: iv.toString('base64'), ct: ct.toString('base64') }));
 }

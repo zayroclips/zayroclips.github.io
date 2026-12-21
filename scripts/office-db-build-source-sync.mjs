@@ -4,7 +4,7 @@
    paint matches the published feed instead of showing last week's numbers.
    Run from the repo root with OFFICE_PASS set. */
 import fs from 'fs'; import crypto from 'crypto';
-import { unz, gz } from './office-src-codec.mjs';
+import { unz, gz, detIv, writeIfChanged } from './office-src-codec.mjs';
 const pw = process.env.OFFICE_PASS;
 if (!pw) { console.error('OFFICE_PASS is required'); process.exit(1); }
 const html = fs.readFileSync('office/index.html','utf8');
@@ -52,14 +52,14 @@ let inner = Buffer.concat([id_.update(CT.subarray(0,CT.length-16)),id_.final()])
 inner = replaceBlock(inner, 'tasks', db.tasks);
 inner = replaceBlock(inner, 'departments', db.departments);
 inner = replaceBlock(inner, 'people', db.people);
-const iv2 = crypto.randomBytes(12);
+const iv2 = detIv(k, Buffer.from(inner,'utf8'));
 const ic = crypto.createCipheriv('aes-256-gcm', k, iv2);
 const ict = Buffer.concat([ic.update(Buffer.from(inner,'utf8')),ic.final(),ic.getAuthTag()]);
-fs.writeFileSync('office/index.html', h0.replace(/IV=B\("[^"]+"\)/,'IV=B("'+iv2.toString('base64')+'")').replace(/CT=B\("[^"]+"\)/,'CT=B("'+ict.toString('base64')+'")'));
+writeIfChanged('office/index.html', h0.replace(/IV=B\("[^"]+"\)/,'IV=B("'+iv2.toString('base64')+'")').replace(/CT=B\("[^"]+"\)/,'CT=B("'+ict.toString('base64')+'")'));
 console.log('inner seed synced');
 
-const iv3 = crypto.randomBytes(12);
+const iv3 = detIv(k, gz(B));
 const sc2 = crypto.createCipheriv('aes-256-gcm', k, iv3);
 const sct2 = Buffer.concat([sc2.update(gz(B)),sc2.final(),sc2.getAuthTag()]);
-fs.writeFileSync('office/src.enc', JSON.stringify({v:env.v,iter:env.iter,salt:env.salt,iv:iv3.toString('base64'),ct:sct2.toString('base64')}));
+writeIfChanged('office/src.enc', JSON.stringify({v:env.v,iter:env.iter,salt:env.salt,iv:iv3.toString('base64'),ct:sct2.toString('base64')}));
 console.log('data.js synced: tasks', db.tasks.length, '| depts', db.departments.length, '| people', db.people.length);

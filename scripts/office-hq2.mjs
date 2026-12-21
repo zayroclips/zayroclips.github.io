@@ -7,7 +7,7 @@
    the service worker version. Safe to re-run: exits if the build is present. */
 import fs from 'fs';
 import crypto from 'crypto';
-import { unz, gz } from './office-src-codec.mjs';
+import { unz, gz, detIv, writeIfChanged } from './office-src-codec.mjs';
 
 const pw = process.env.OFFICE_PASS;
 if (!pw) { console.error('OFFICE_PASS is required (office passcode)'); process.exit(1); }
@@ -392,7 +392,7 @@ sub('</head>', '<style id="hq2css">\n' + CSS + '\n</style>\n</head>');
 sub('</html>', '<script id="hq2js">\n' + JS + '\n</script>\n</html>');
 
 /* ------------------------------------------------------------------ re-encrypt */
-const iv2 = crypto.randomBytes(12);
+const iv2 = detIv(crypto.pbkdf2Sync(pw, SALT, ITER, 32, 'sha256'), Buffer.from(h, 'utf8'));
 const c2 = crypto.createCipheriv('aes-256-gcm', crypto.pbkdf2Sync(pw, SALT, ITER, 32, 'sha256'), iv2);
 const ct2 = Buffer.concat([c2.update(Buffer.from(h, 'utf8')), c2.final(), c2.getAuthTag()]);
 const out = h0
@@ -401,7 +401,7 @@ const out = h0
   .replace(/<title>[^<]*<\/title>/, '<title>ZAYRO VIRTUAL HQ 2.0 — محمي</title>')
   .replace(/<div class="foot">[^<]*<\/div>/, '<div class="foot">ZAYRO VIRTUAL HQ 2.0 · ENTERPRISE EDITION · محمي</div>');
 if (!out.includes(iv2.toString('base64'))) { console.error('encrypt failed'); process.exit(1); }
-fs.writeFileSync('office/index.html', out);
+writeIfChanged('office/index.html', out);
 
 /* -------------------------------------------------------------------- src.enc */
 const env = JSON.parse(read('office/src.enc'));
@@ -413,10 +413,10 @@ const B = JSON.parse(unz(Buffer.concat([sd.update(sct.subarray(0, sct.length - 1
 B['index.html'] = h;
 B['hq2.css'] = CSS;
 B['hq2.js'] = JS;
-const iv3 = crypto.randomBytes(12);
+const iv3 = detIv(skey, gz(B));
 const sc2 = crypto.createCipheriv('aes-256-gcm', skey, iv3);
 const sct2 = Buffer.concat([sc2.update(gz(B)), sc2.final(), sc2.getAuthTag()]);
-fs.writeFileSync('office/src.enc', JSON.stringify({ v: env.v, iter: env.iter, salt: env.salt, iv: iv3.toString('base64'), ct: sct2.toString('base64') }));
+writeIfChanged('office/src.enc', JSON.stringify({ v: env.v, iter: env.iter, salt: env.salt, iv: iv3.toString('base64'), ct: sct2.toString('base64') }));
 
 /* ----------------------------------------------------------------------- sw.js */
 let sw = read('sw.js');

@@ -1,5 +1,5 @@
 import fs from 'fs'; import crypto from 'crypto';
-import { unz, gz } from './office-src-codec.mjs';
+import { unz, gz, detIv, writeIfChanged } from './office-src-codec.mjs';
 const pw = process.env.OFFICE_PASS;
 if (!pw) { console.error('OFFICE_PASS is required (office passcode)'); process.exit(1); }
 const AR_OLD='الأرشيف والنسخ الاحتياطي', AR_NEW='المراجع والمصادر والأرشيف';
@@ -20,10 +20,10 @@ const before = (inner.match(new RegExp(AR_OLD,'g'))||[]).length + (inner.match(/
 inner = rep(inner);
 const after = (inner.match(new RegExp(AR_OLD,'g'))||[]).length + (inner.match(/Archive & Backup/g)||[]).length;
 console.log('inner replaced:', before, '-> remaining', after);
-const iv2 = crypto.randomBytes(12);
+const iv2 = detIv(crypto.pbkdf2Sync(pw,SALT,ITER,32,'sha256'), Buffer.from(inner,'utf8'));
 const c2 = crypto.createCipheriv('aes-256-gcm', crypto.pbkdf2Sync(pw,SALT,ITER,32,'sha256'), iv2);
 const ct2 = Buffer.concat([c2.update(Buffer.from(inner,'utf8')),c2.final(),c2.getAuthTag()]);
-fs.writeFileSync('office/index.html', h0.replace(/IV=B\("[^"]+"\)/,'IV=B("'+iv2.toString('base64')+'")').replace(/CT=B\("[^"]+"\)/,'CT=B("'+ct2.toString('base64')+'")'));
+writeIfChanged('office/index.html', h0.replace(/IV=B\("[^"]+"\)/,'IV=B("'+iv2.toString('base64')+'")').replace(/CT=B\("[^"]+"\)/,'CT=B("'+ct2.toString('base64')+'")'));
 
 // 2) src.enc bundle
 const env = JSON.parse(fs.readFileSync('office/src.enc','utf8'));
@@ -36,10 +36,10 @@ for (const key of Object.keys(B)) {
   if (s.includes(AR_OLD) || s.includes(EN_OLD)) { B[key] = rep(s); console.log('bundle key updated:', key); }
 }
 B['index.html'] = inner;
-const iv3 = crypto.randomBytes(12);
+const iv3 = detIv(crypto.pbkdf2Sync(pw,Buffer.from(env.salt,'base64'),env.iter,32,'sha256'), gz(B));
 const sc2 = crypto.createCipheriv('aes-256-gcm', crypto.pbkdf2Sync(pw,Buffer.from(env.salt,'base64'),env.iter,32,'sha256'), iv3);
 const sct2 = Buffer.concat([sc2.update(gz(B)),sc2.final(),sc2.getAuthTag()]);
-fs.writeFileSync('office/src.enc', JSON.stringify({v:env.v,iter:env.iter,salt:env.salt,iv:iv3.toString('base64'),ct:sct2.toString('base64')}));
+writeIfChanged('office/src.enc', JSON.stringify({v:env.v,iter:env.iter,salt:env.salt,iv:iv3.toString('base64'),ct:sct2.toString('base64')}));
 
 // 3) office-db.enc
 const denv = JSON.parse(fs.readFileSync('office/office-db.enc','utf8'));
@@ -50,10 +50,10 @@ let dbStr = Buffer.concat([dd.update(dct.subarray(0,dct.length-16)),dd.final()])
 const dbBefore = (dbStr.match(new RegExp(AR_OLD,'g'))||[]).length + (dbStr.match(/Archive & Backup/g)||[]).length;
 dbStr = rep(dbStr);
 console.log('db replaced:', dbBefore, '-> remaining', (dbStr.match(new RegExp(AR_OLD,'g'))||[]).length);
-const iv4 = crypto.randomBytes(12);
+const iv4 = detIv(crypto.pbkdf2Sync(pw,SALT,ITER,32,'sha256'), Buffer.from(dbStr,'utf8'));
 const dc2 = crypto.createCipheriv('aes-256-gcm', crypto.pbkdf2Sync(pw,SALT,ITER,32,'sha256'), iv4);
 const dct2 = Buffer.concat([dc2.update(Buffer.from(dbStr,'utf8')),dc2.final(),dc2.getAuthTag()]);
-fs.writeFileSync('office/office-db.enc', JSON.stringify({v:denv.v,iv:iv4.toString('base64'),ct:dct2.toString('base64')}));
+writeIfChanged('office/office-db.enc', JSON.stringify({v:denv.v,iv:iv4.toString('base64'),ct:dct2.toString('base64')}));
 
 // 4) _data/glossary.json
 const g = fs.readFileSync('_data/glossary.json','utf8');
