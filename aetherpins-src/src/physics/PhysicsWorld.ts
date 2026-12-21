@@ -1,4 +1,5 @@
 import RAPIER from '@dimforge/rapier3d-compat';
+import { MATS, type MatId } from './Materials';
 export const G = { STATIC: 1, BALL: 2, PIN: 4 };
 /**
  * Feel tuning for the whole game.
@@ -21,9 +22,11 @@ export class PhysicsWorld {
     this.world = new RAPIER.World({ x: 0, y: TUNE.gravity, z: 0 });
     this.world.timestep = PhysicsWorld.DT;
   }
-  addStatic(x: number, y: number, hx: number, hy: number, rot = 0, hz = 0.6, bounce?: number) {
+  /** `mat` gives the ramp its surface behaviour: ice runs fast and grippy stone slows the ball down. */
+  addStatic(x: number, y: number, hx: number, hy: number, rot = 0, hz = 0.6, bounce?: number, mat?: MatId) {
+    const m = mat ? MATS[mat] : null;
     const body = this.world.createRigidBody(RAPIER.RigidBodyDesc.fixed().setTranslation(x, y, 0).setRotation({ x: 0, y: 0, z: Math.sin(rot / 2), w: Math.cos(rot / 2) }));
-    const cd = RAPIER.ColliderDesc.cuboid(hx, hy, hz).setFriction(0.6).setRestitution(bounce ?? 0.1).setCollisionGroups(grp(G.STATIC, G.BALL));
+    const cd = RAPIER.ColliderDesc.cuboid(hx, hy, hz).setFriction(m ? m.friction : 0.6).setRestitution(bounce ?? (m ? m.restitution : 0.1)).setCollisionGroups(grp(G.STATIC, G.BALL));
     if (bounce) cd.setRestitutionCombineRule(RAPIER.CoefficientCombineRule.Max); // a bouncy pad returns (nearly) all the ball's energy
     this.world.createCollider(cd, body);
     return body;
