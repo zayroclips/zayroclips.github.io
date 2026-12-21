@@ -8,3 +8,7 @@
 /cairo-taxi-game      /games  301
 /cairo-taxi-game.html /games  301
 /cairo-taxi-game/     /games  301
+
+# الاسم الصح للعبة AETHERPINS بالـe. اللينك القديم بالـi بيتحوّل عليه.
+/aitherpins/*  /aetherpins/:splat  301
+/aitherpins    /aetherpins  301
