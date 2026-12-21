@@ -1,0 +1,57 @@
+# ترتيب بناء AETHERPINS (فرع `merge-test`)
+
+الفرع ده مش فرع تطوير — ده **تجميعة** لشغل خمسة، مبنية بالترتيب اللى تحت. أى حد يبغى يعيد بناءه يمشى على السطور بالترتيب، وما يعملش merge عشوائى.
+
+## الترتيب
+
+| # | المصدر | الكوميت | إيه فيه |
+|---|---|---|---|
+| 0 | `hasan/pins-speed` @ `9c0b0f7` | الأساس | سورس اللعبة كامل (٣٢ ملف) + `README-hasan.md` + استثناء `aetherpins-src/` من بيلد الموقع |
+| 1 | باتش طارق `tariq-levels-110a794b.patch` | `69d8548` | المولّد الجديد + خامات فيزيا + مصيدة على رف + حارس وقوف + **عتبة سحب ٥٥٪** + تستات بمسار الإدخال الحقيقى |
+| 2 | باتش حسن `hasan-inputmanager-fix.patch` | `177d40e` | `setPointerCapture` محمى — الدبوس مايفضلش معلّق |
+| 3 | `ayman/i18n` @ `f3e440a` | `5d6e012` | الخمس لغات + منيو اللغة + RTL + 0005 (لغة النظام + مفاتيح إعلان) + 0006 (زرار Next + audit) + 0007 (أيقونات SVG + audit لكل لغة) |
+| 4 | باتش أيمن `0008-one-tick-and-decisions.patch` | `8f0cff0` | العلامة ✓ على اللغة النشطة بس + قرارات الـi18n مكتوبة |
+| 5 | `ziad/cg-quickfix` @ `4a37ed9` | `5d71d8d` | `deploy.mjs` · `user-select:none` · `AudioGate` (setMuted) |
+| 6 | شغل بوب (zip: `bob-crazygames-patch`) | `e3979df` | `CrazyGamesPlatform.ts` · `CloudSave.ts` + دوال `main.ts` + زرار `b-ad2x` + إصلاح `#hint` |
+| 7 | إصلاح المقطوع فى الـhint | `e3979df` | `maxHeight = floor(2 × line-height)` بالظبط ⇒ ٠ بكسل من السطر التالت |
+
+## تعارضات اتحلّت
+
+- **`index.html`** عند دمج زياد: خطوط أيمن الموسّعة (Devanagari/عربي) ضد `user-select:none` بتاع زياد. الحل: خطوط أيمن **+** قواعد زياد فى نفس السطر.
+- **`package.json`** عند 0007: الباتش بيطلب `puppeteer-core ^24`، والفرع فيه `^26.3.0`. سايبينه `^26` والـ`audit` شغال عليه ومقيس.
+
+## إيه اللى **ما** دخلش (لسه)
+
+- **`0009`** (دورة اللغة) — ما وصلش. فحص «٤ ضغطات ترجّع لإنجليزى» مستنى الباتش.
+- **منطقة لمس الدبوس (٩×٣١px) بتاع حسن** — ما وصلتش.
+- مفاتيح بوب `adx2`/`adx2done`: استُبدلت بمفاتيح أيمن `ad_watch`.
+
+## البيلد المعتمد
+
+- **`a7`** · `index-OLM9d0Ei.js` · 4,956,942 B · md5 `2534dd5773ae079d26c873feab6a9a9e` · sha256 `05dba7eee8b29f808f90b412f7ef5e06021a68fdf26ba3521f1101eaabe7e364` · `data-build="a7"` + `console.log('build a7')` · `merge-test 48bb707`.
+  فيه: مولّد طارق dac8c7f (احتكاك الكورة ٠٫٠٨ بدل ٠٫٥ · مصيدة على رف · حارس وقوف · عتبة ٥٥٪) + مادة الدبوس المقفول حسن + inputManager + i18n أيمن 0005–0008 + كويك-فيكس زياد + CrazyGames بوب.
+  أرقام الفحص بعد تغيير الفيزيا: SWEEP 100/100 · TRAP 100/100 · STALL مستوى ٨٢ ٥٠/٥٠ بصفر وقفات · GUARD موجب/سالب تمام.
+- **`a5`** · `index-BiuKi35N.js` · sha256 `fcc593f6c3d2edfb20c45da44011ddab` · `data-build="a5"` + `console.log('build a5')`.
+- (`a6` · `index-Ds9xjX4l.js` — باتش حسن لوحده، اتبنى واتنشر دقيقة واتدمج فى a7.)
+- (السابق: `a4` · `index-C5ex-f_K.js` · `7e539285…` — محفوظ فى تاريخ الفرع لو احتجنا رجوع.)
+- ملاحظة قياس: `scripts/measure-note-and-menu.mjs` لازم يقيس `#hint .hintIn` (العنصر اللى عليه الكلم)، مش `#hint` الغلاف.
+- إعادة البناء: `cd aetherpins-src && npm ci && npm run build` → `dist/`.
+- نسخ البيلد للمعاينة: `rm -rf aetherpins && mkdir aetherpins && cp -r aetherpins-src/dist/* aetherpins/`.
+
+## التحقق اللى لازم يعدى
+
+```
+cd aetherpins-src
+npx tsc --noEmit                 # نضيف
+npm run i18n:check               # 21/21
+npx vitest run tests/Sweep.test.ts tests/Trap.test.ts tests/Stall.test.ts tests/Guard.test.ts
+                                 # SWEEP 100/100 · TRAP 100/100 · STALL 0 · GUARD إيجابى/سلبى
+npm run build
+python3 -m http.server 8099 --directory dist &
+node scripts/measure-note-and-menu.mjs   # ١٠ قياسات: صفر مقطوع · سطرين · ٠ من التالت
+cd .. && node scripts/build-public-pages.mjs && bash test.sh   # 98 ملف · 15/0
+```
+
+## ملاحظة على زرار الإعلان
+
+`#b-ad2x` مخفى بره كريزى جيم عن قصد: الشرط فى `renderEnd` هو `!!cg && d.won && d.pay > 0`، و`cg` بيتولد من `hasSDK()`. على الموقع العادى مفيش مزوّد إعلانات.

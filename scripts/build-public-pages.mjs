@@ -48,7 +48,7 @@ const published = new Set(walk(out));
 const IGNORE = [
   /^\.git\//, /^node_modules\//, /^dist\//, /^\.wrangler\//, /^\.cache\//,
   /^office\//, /^office-src\//, /^reports\//, /^scripts\//, /^tools\//, /^tests\//,
-  /^build\//, /^functions\//, /^_data\//, /^\.github\//, /^\.githooks\//, /^docs\//,
+  /^build\//, /^functions\//, /^_data\//, /^\.github\//, /^\.githooks\//, /^docs\//, /^aetherpins-src\//,
   /^assets\/models\//,
   /^data\/(?!posts-i18n\.js$|videos\.json$|playlists\.json$)/,
   /^[^/]+\.md$/, /^[^/]+\.patch$/, /^[^/]+\.json\.bak$/,
