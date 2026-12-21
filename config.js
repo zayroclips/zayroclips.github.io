@@ -356,7 +356,7 @@ window.ZAYRO_CONFIG = {
     endpoint: "/api",
     /* التعليقات بتظهر لما الـKV يتربط على كلاود فلير. لغاية ساعتها الفورم مخفى —
        زائر بيكتب تعليق ومايقدرش يبعته أسوأ من قسم مش ظاهر. */
-    commentsLive: false,
+    commentsLive: true,
     /* 20 Dec 2026: the votes/comments deployment disappeared (404) and is being
        rebuilt. While pollsLive is false the poll blocks are hidden, so a visitor
        never meets a poll that cannot record an answer. */

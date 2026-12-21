@@ -53,7 +53,16 @@ export async function onRequest(context) {
     const key = 'c:' + id;
     const item = await kv.get(key, 'json');
     if (!item) return j({ ok: false, error: 'missing' }, 404);
-    if (act === 'approve') { item.status = 'approved'; item.approvedAt = Date.now(); await kv.put(key, JSON.stringify(item)); }
+    if (act === 'approve') {
+      const wasPending = item.status === 'pending';
+      item.status = 'approved'; item.approvedAt = Date.now();
+      await kv.put(key, JSON.stringify(item));
+      /* العدّاد لازم ينزل مع الموافقة كمان، مش مع الحذف بس */
+      if (wasPending) {
+        const pend = Math.max(0, (Number(await kv.get('meta:pending')) || 1) - 1);
+        await kv.put('meta:pending', String(pend));
+      }
+    }
     else { await kv.delete(key); }
     return j({ ok: true });
   }
@@ -108,7 +117,13 @@ export async function onRequest(context) {
        من غيرها مفيش أساس، فبنرفض. */
     if (p.consent !== true) return j({ ok: false, error: 'consent' }, 400);
     const consentAt = Number(p.consentAt) || Date.now();
-    const notice = clean(p.notice, 400);
+    let notice = clean(p.notice, 400);
+    let noticeFallback = false;
+    if (notice.length < 10) {
+      /* لو الترجمة ناقصة، بنسجّل نص الإشعار المعتمد بدل ما نرفض الزائر */
+      notice = 'بإرسال التعليق أنت موافق على نشر الاسم والنص اللى كتبته، وممكن تحذفه فى أى وقت.';
+      noticeFallback = true;
+    }
     /* حد السبام: تعليق واحد كل ٦٠ ثانية لكل IP */
     const rlKey = 'rl:' + who;
     if (await kv.get(rlKey)) return j({ ok: false, error: 'slow', retry: RATE_WINDOW }, 429);
@@ -118,7 +133,7 @@ export async function onRequest(context) {
        الزائر يقدر يسحب تعليقه حتى وهو لسه مستنى الموافقة. */
     const dt = crypto.randomUUID().replace(/-/g, '').slice(0, 24);
     const item = { id, name, text, page, lang, at: Date.now(), status: 'pending', who, dt: await sha(dt),
-      consentAt, notice, noticeHash: await sha(notice) };
+      consentAt, notice, noticeHash: await sha(notice), noticeFallback };
     await kv.put('c:' + id, JSON.stringify(item));
     const idx = (await kv.get('idx:' + page, 'json')) || [];
     idx.push(id);
@@ -133,7 +148,7 @@ export async function onRequest(context) {
     const poll = clean(p.poll, 40) || 'default';
     const value = clean(p.value, 60);
     if (!value) return j({ ok: false, error: 'input' }, 400);
-    if (p.consent === true) await kv.put('meta:vote-consent', String(Number(await kv.get('meta:vote-consent')) || 0 + 1)).catch(() => {});
+    if (p.consent === true) await kv.put('meta:vote-consent', String((Number(await kv.get('meta:vote-consent')) || 0) + 1)).catch(() => {});
     const key = 'v:' + poll + ':' + (await sha(value));
     const cur = Number(await kv.get(key)) || 0;
     await kv.put(key, String(cur + 1));
