@@ -134,7 +134,18 @@ export async function onRequest(context) {
       cursor = page.list_complete ? null : page.cursor;
     } while (cursor);
     await kv.put('meta:pending', String(pending));
-    return j({ ok: true, pending, scanned: seen });
+    /* ونفس الحكاية لطلبات الحذف */
+    let cursor2, openReqs = 0;
+    do {
+      const page2 = await kv.list({ prefix: 'r:', cursor: cursor2 });
+      for (const k of page2.keys) {
+        const v = await kv.get(k.name, 'json');
+        if (v && v.status === 'new') openReqs++;
+      }
+      cursor2 = page2.list_complete ? null : page2.cursor;
+    } while (cursor2);
+    await kv.put('meta:requests', String(openReqs));
+    return j({ ok: true, pending, requests: openReqs, scanned: seen });
   }
 
   if (request.method === 'GET' && url.searchParams.get('stats')) {
