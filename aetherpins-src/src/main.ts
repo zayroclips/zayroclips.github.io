@@ -5,6 +5,8 @@ import { LEVELS, WORLDS } from './levels/LevelGenerator';
 import { SceneManager } from './rendering/SceneManager';
 import { InputManager } from './input/InputManager';
 import { StandalonePlatform } from './platform/PlatformAdapter';
+import { CrazyGamesPlatform, hasSDK } from './platform/CrazyGamesPlatform';
+import { cloudLoad, cloudSave } from './platform/CloudSave';
 import { Sound } from './utils/Sound';
 import { loadSave, writeSave } from './utils/Storage';
 import { t, setLang, applyStatic, dirOf, langInfo, TIME_BONUS, initialLang } from './utils/i18n';
@@ -47,12 +49,43 @@ const S = loadSave();
 S.lang = setLang(initialLang());
 (async () => {
   await PhysicsWorld.init();
-  const platform = new StandalonePlatform(); await platform.init();
+  const cg = hasSDK() ? new CrazyGamesPlatform() : null;
+  let adBusy = false;
+  const platform = cg ?? new StandalonePlatform();
+  (platform as unknown as { loadingStart?: () => void }).loadingStart?.();
+  await platform.init();
   const sound = new Sound(); sound.enabled = S.sound;
+  cg?.onMuteChange((m: boolean) => { sound.enabled = !m && S.sound; }); cg?.applyMute();
+  /* Cloud save: adopt it only when this device has no local progress yet, so a stale cloud copy
+     can never wipe newer local progress. Same JSON schema, no migration needed. */
+  if (cg) {
+    try {
+      const local = localStorage.getItem('aetherpins3d.v2');
+      const cloud = cloudLoad();
+      if (!local && cloud) {
+        const p = JSON.parse(cloud) as Record<string, unknown>;
+        Object.assign(S, p);
+        if (!Array.isArray(S.stars) || S.stars.length !== 100) S.stars = Array(100).fill(0);
+        if (!Array.isArray(S.seen)) S.seen = [];
+        writeSave(S); cloudSave(JSON.stringify(S));
+      } else if (local) cloudSave(local);
+    } catch { /* cloud unavailable: keep playing on local */ }
+  }
+  /** Mute the game while an ad is on screen; restore the player's own setting afterwards. */
+  const adMute = (on: boolean) => { sound.enabled = on ? false : (S.sound && !(cg?.isMuted() ?? false)); };
+  /** Midgame ad before a level transition. Runs `then` exactly once, whatever the ad does. */
+  const midAd = (then: () => void) => {
+    if (!cg || adBusy) { then(); return; }
+    let ran = false; const go = () => { if (ran) return; ran = true; then(); };
+    adBusy = true; adMute(true);
+    const ok = cg.requestAd('midgame', { done: () => { adBusy = false; adMute(false); go(); } });
+    if (!ok) { adBusy = false; adMute(false); go(); }
+  };
+  console.log('build a7');
   const game = new Game(LEVELS[0]);
   const view = new SceneManager($('game') as HTMLCanvasElement, game); view.setQuality(S.hq);
   let pending: string[] = []; let scr: Scr = 'menu', from: Scr = 'menu', cur = 0, armed = false, wtab = 0, hintUsed = false, endD: any = null;
-  const save = () => writeSave(S), unlocked = (i: number) => i === 0 || S.stars[i - 1] > 0;
+  const save = () => { writeSave(S); cloudSave(JSON.stringify(S)); }, unlocked = (i: number) => i === 0 || S.stars[i - 1] > 0;
   const hud = () => {
     const g = game.level.goal;
     $('level').textContent = t('level', { n: game.level.id }); $('moves').textContent = String(game.moves); $('blue').textContent = `${game.collectedBlue}/${game.level.requiredBlue}`;
@@ -63,7 +96,12 @@ S.lang = setLang(initialLang());
   const note = () => {
     const hn = document.getElementById('hint'); if (hn) hn.classList.remove('exp');
     const L = game.level, g = L.goal; if (!g) { $('hint').innerHTML = ''; return; }
-    $('hint').innerHTML = ic((g.gold ? t('note2', { b: g.blue, g: g.gold }) : t('note', { b: g.blue })) + (g.red ? t('noteR', { r: g.red }) : '') + '<br>' + (L.mech ?? []).map((k) => k === 'door' && !L.pins.some((p) => p.door?.link) ? t('mn_door_timed') : t('mn_' + k)).join(' · ') + '<br>' + t('noteP', { n: ltr(L.par ?? 0) }) + `<br><small>${t('noteS', { n: ltr(game.timeLimit) })}</small>`);
+    const HEAD = ic((g.gold ? t('note2', { b: g.blue, g: g.gold }) : t('note', { b: g.blue })) + (g.red ? t('noteR', { r: g.red }) : '') + '<br>' + (L.mech ?? []).map((k) => k === 'door' && !L.pins.some((p) => p.door?.link) ? t('mn_door_timed') : t('mn_' + k)).join(' · ') + '<br>' + t('noteP', { n: ltr(L.par ?? 0) }) + `<br><small>${t('noteS', { n: ltr(game.timeLimit) })}</small>`);
+    const MINI = ic((g.gold ? t('note2', { b: g.blue, g: g.gold }) : t('note', { b: g.blue })) + (g.red ? t('noteR', { r: g.red }) : '') + '<br>' + (L.mech ?? []).map((k) => k === 'door' && !L.pins.some((p) => p.door?.link) ? t('mn_door_timed') : t('mn_' + k)).join(' · '));
+    $('hint').innerHTML = '<div class="hintIn"><span class="hMin">' + MINI + '</span><span class="hFull">' + HEAD + '</span></div>';
+    const wi = document.querySelector('#hint .hintIn') as HTMLElement | null;
+    /* سطرين بالظبط: maxHeight = 2 × line-height من غير تقريب — التقريب لتحت كان بيسيب جزء من السطر التالت */
+    if (wi) { const lh = parseFloat(getComputedStyle(wi).lineHeight) || 19; wi.style.maxHeight = (2 * lh) + 'px'; }
   };
   const renderWorlds = () => {
     $('tabs').innerHTML = [0, 1, 2].map((w) => `<button class="${w === wtab ? '' : 'alt'}" data-act="tab" data-i="${w}">${t('w' + w).split('·')[0]}</button>`).join('');
@@ -80,6 +118,8 @@ S.lang = setLang(initialLang());
     $('end-title').textContent = d.won ? t(cur >= 99 ? 'allw' : 'won') : t('fail');
     $('stars').innerHTML = d.won ? [1, 2, 3].map((n) => `<span class="${n <= d.stars ? '' : 'off'}">★</span>`).join('') : '';
     $('end-msg').innerHTML = ic(d.won ? `✔ ${t('c1')}<br>${d.c2 ? '✔' : '✘'} ${t('c2')}<br>${d.c3 ? '✔' : '✘'} ${t('c3r', { ab: ltr(`${Math.floor(d.time)}/${d.limit}`) })}<br><b>${d.pay ? t('earn', { n: ltr(d.pay) }) : ''}</b>${d.wb ? '<br>' + t('wbonus', { n: ltr(WB) }) : ''}` : t('f_' + d.reason));
+    const b2 = $('b-ad2x') as HTMLButtonElement | null;
+    if (b2) { const on = !!cg && d.won && d.pay > 0; b2.hidden = !on; b2.textContent = on ? t('ad_watch') : ''; }
   };
   const ICON: Record<string, string> = { trap: '⚠️', ordered: '🔒', wind: '💨', fragile: '🧱', magnet: '🧲', door: '🚪', sort: '🎨', bounce: '🟠' };
   const blk = (k: string) => `<div class="tutb"><b>${ICON[k]} ${t('tt_' + k)}</b><p>${t('td_' + k)}</p></div>`;
@@ -97,6 +137,7 @@ S.lang = setLang(initialLang());
     for (const id of ['tut', 'menu', 'worlds', 'howto', 'settings', 'shop', 'pause', 'end']) $('scr-' + id).classList.toggle('show', id === s);
     document.body.classList.toggle('in-game', s === 'game' || s === 'pause' || s === 'end');
     if (s === 'game') platform.gameplayStart(); else platform.gameplayStop();
+    if (s === 'menu') (platform as unknown as { loadingEnd?: () => void }).loadingEnd?.();
     renderAll();
   };
   const open = (s: Scr) => { from = scr; show(s); };
@@ -108,7 +149,7 @@ S.lang = setLang(initialLang());
     tutok: () => { S.seen.push(...pending); pending = []; save(); show('game'); },
     worlds: () => open('worlds'), shop: () => open('shop'), howto: () => open('howto'), settings: () => open('settings'),
     back: () => show(from), menu: () => show('menu'), pause: () => show('pause'), resume: () => show('game'),
-    restart: () => start(cur), replay: () => start(cur), next: () => start(Math.min(cur + 1, 99)),
+    restart: () => midAd(() => start(cur)), replay: () => midAd(() => start(cur)), next: () => midAd(() => start(Math.min(cur + 1, 99))),
     lv: (el) => start(Number(el.dataset.i)), tab: (el) => { wtab = Number(el.dataset.i); renderWorlds(); },
     lang: () => {
       if (scr === 'game') show('pause'); // never switch language while a level is running
@@ -120,15 +161,24 @@ S.lang = setLang(initialLang());
     buy: (el) => { const k = el.dataset.i as (typeof ITEMS)[number]; if (S.coins >= PRICE[k]) { S.coins -= PRICE[k]; S.inv[k]++; save(); renderAll(); } },
     hint: () => { if (scr !== 'game' || S.inv.hint < 1 || game.state !== 'playing') return; const id = game.nextHint(); if (!id) return; S.inv.hint--; hintUsed = true; view.hintPin = id; save(); hud(); },
     time: () => { if (scr !== 'game' || S.inv.time < 1) return; S.inv.time--; game.bonusTime += TIME_BONUS; save(); note(); hud(); },
+    adx2: () => {
+      if (!cg || adBusy || !endD?.won || !(endD.pay > 0)) return;
+      adBusy = true; adMute(true);
+      const pay = endD.pay;
+      cg.requestAd('rewarded', {
+        rewarded: () => { S.coins += pay; save(); },
+        done: () => { adBusy = false; adMute(false); renderAll(); },
+      });
+    },
     skip: () => { if (scr !== 'game' || S.inv.skip < 1 || cur >= 99) return; S.inv.skip--; S.stars[cur] = Math.max(S.stars[cur], 1); save(); start(cur + 1); },
   };
   const loadSaveDefaults = () => { const keep = { lang: S.lang, sound: S.sound, hq: S.hq }; localStorage.removeItem('aetherpins3d.v2'); return { ...loadSave(), ...keep }; };
   document.addEventListener('click', (e) => {
     const el = (e.target as HTMLElement).closest('[data-act]') as HTMLElement | null;
-    if (el && !(el as HTMLButtonElement).disabled) { sound.unlock(); sound.play(440, 0.06); A[el.dataset.act!]?.(el); }
+    if (el && !(el as HTMLButtonElement).disabled && !adBusy) { sound.unlock(); sound.play(440, 0.06); A[el.dataset.act!]?.(el); }
   });
   const input = new InputManager($('game'), view.cam.camera, () => view.pinHits, {
-    pick: (id) => { if (scr !== 'game') return false; sound.unlock(); $('hint').classList.add('hide'); return game.beginPull(id); },
+    pick: (id) => { if (scr !== 'game' || adBusy) return false; sound.unlock(); $('hint').classList.add('hide'); return game.beginPull(id); },
     drag: (id, d) => game.dragPin(id, d), release: (id) => game.releasePin(id),
     dir: (id) => { const p = game.pinSys.get(id); return p ? [p.def.dx, p.def.dy] : null; },
   });
