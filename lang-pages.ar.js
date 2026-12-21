@@ -2,6 +2,16 @@
    Only English loads with every page; another language is fetched the first
    time it is chosen, so a visitor downloads one language, not eleven. */
 Object.assign(window.ZAYRO_I18N.ar = window.ZAYRO_I18N.ar || {}, {
+  commTitleC: "اترك تعليق",
+  commentNote: "الاسم والتعليق. بيظهر بعد المراجعة.",
+  commentNamePh: "اسمك",
+  commentTextPh: "تعليقك",
+  commentSend: "إرسال",
+  commentPending: "اتحفظ. هيظهر بعد المراجعة.",
+  commentDelete: "امسح تعليقي",
+  commentSlow: "تعليق واحد كل دقيقة.",
+  commentErr: "ماحصلش الإرسال. جرّب تاني.",
+  commentEmpty: "مفيش تعليقات لسه.",
   catChaos: "فوضى",
   alt1: "كايرو تاكسي ٤.٠: اللوبي، بالتنقل الحر وأوضاع اللعب.",
   alt2: "كايرو تاكسي ٤.٠: التاكسي في شارع قاهري عند تقاطع، وسط المرور والمشاة.",

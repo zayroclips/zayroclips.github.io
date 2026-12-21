@@ -909,6 +909,57 @@
     }
   }
 
+  /* ---------- تعليقات الزوار ----------
+     التعليق بيتحفظ pending ومش بيظهر غير بعد الموافقة. الزائر بياخد توكن حذف
+     مرة واحدة مع رسالة التأكيد، ويقدر يسحب تعليقه بيه حتى قبل الموافقة. */
+  function initComments() {
+    const form = $("#commentForm"), list = $("#commentList"), note = $("#commentStatus");
+    if (!form) return;
+    if (!cfg.community || cfg.community.commentsLive !== true) {
+      const panel = $("#commentPanel"); if (panel) panel.hidden = true;
+      return;
+    }
+    const esc2 = (v) => String(v == null ? "" : v).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    const paint = async () => {
+      if (!list) return;
+      try {
+        const r = await fetch("/api?comments=community", { cache: "no-store" });
+        const d = await r.json();
+        const items = (d && d.comments) || [];
+        list.innerHTML = items.length
+          ? items.map((c) => '<article class="comment"><strong>' + esc2(c.name || "زائر") + '</strong><p>' + esc2(c.text) + '</p></article>').join("")
+          : '<p class="local-note">' + esc2(t("commentEmpty", "No comments yet.")) + '</p>';
+      } catch (e) { /* الشبكة وقعت — القائمة القديمة تفضل */ }
+    };
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const name = ($("#commentName") || {}).value || "";
+      const text = ($("#commentText") || {}).value || "";
+      if (!text.trim()) return;
+      const btn = $('button[type="submit"]', form);
+      if (btn) btn.disabled = true;
+      try {
+        const res = await fetch("/api", { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ type: "comment", name, text, page: "community", lang: state.lang }) });
+        const d = await res.json();
+        if (d && d.ok) {
+          if (note) {
+            note.innerHTML = esc2(t("commentPending", "Saved. It appears after review."));
+            if (d.deleteToken && d.id) {
+              const u = location.origin + "/api?delete=" + encodeURIComponent(d.deleteToken) + "&id=" + encodeURIComponent(d.id);
+              note.innerHTML += ' · <a class="text-link" href="' + u + '">' + esc2(t("commentDelete", "Delete my comment")) + '</a>';
+            }
+          }
+          form.reset(); paint();
+        } else if (note) {
+          note.textContent = (d && d.error === "slow") ? t("commentSlow", "One comment a minute, please.") : t("commentErr", "Could not send. Try again.");
+        }
+      } catch (e2) { if (note) note.textContent = t("commentErr", "Could not send. Try again."); }
+      finally { if (btn) btn.disabled = false; }
+    });
+    paint();
+  }
+
   /* ---------- socials ---------- */
   /* Every account card on the site renders from cfg.platforms: one map holds the
      platform's icon, name, handle, link and follow-label key, so no list can
@@ -1111,7 +1162,7 @@
     if (window.zayroCoreReady) { try { await window.zayroCoreReady; } catch (e) { /* English still applies */ } }
     const year = $("#year");
     if (year) year.textContent = new Date().getFullYear();
-    initTheme(); initSound(); initMenu(); initFilters(); initClicks(); initCommunity(); initPwa();
+    initTheme(); initSound(); initMenu(); initFilters(); initClicks(); initCommunity(); initComments(); initPwa();
     const url = new URL(location.href);
     const requested = url.searchParams.get("lang");
     /* The server picks a language from Accept-Language when the URL has none.
