@@ -16,7 +16,7 @@ export class Game {
   private build() {
     this.phys = new PhysicsWorld();
     this.collected = {}; this.failReason = ''; this.elapsed = 0; this.bonusTime = 0;
-    for (const s of this.level.statics) this.phys.addStatic(s.x, s.y, s.hx, s.hy, s.rot ?? 0, 0.6, s.bounce);
+    for (const s of this.level.statics) this.phys.addStatic(s.x, s.y, s.hx, s.hy, s.rot ?? 0, 0.6, s.bounce, s.mat);
     this.balls = createBalls(this.phys, this.level);
     this.pinSys = new PinSystem(this.phys, this.level.pins,
       (p) => { this.bus.emit('pinRemoved', p); if (p.def.trap) { this.failReason = 'trap'; this.setState('failed'); } },
