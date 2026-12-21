@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-21T22:08:39.506Z",
+ "updatedAt": "2026-12-21T23:07:25.724Z",
  "source": "youtube-rss+public-status",
  "channelId": "UCbkBJHqhKCcBPc6uUTTG1fA",
  "channel": {
@@ -7,7 +7,7 @@
   "views": 13040,
   "videos": 68
  },
- "statsUpdatedAt": "2026-12-21T22:08:39.506Z",
+ "statsUpdatedAt": "2026-12-21T23:07:25.724Z",
  "videos": [
   {
    "videoId": "_1lLdSBM1AA",
@@ -16,7 +16,7 @@
    "publishedAt": "2026-12-21T17:00:36Z",
    "thumbnail": "https://i.ytimg.com/vi/_1lLdSBM1AA/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 33,
+   "views": 36,
    "duration": "PT27S",
    "posterOk": true,
    "thumbOk": true
@@ -28,7 +28,7 @@
    "publishedAt": "2026-12-21T16:00:35Z",
    "thumbnail": "https://i.ytimg.com/vi/FA_O7wGd6-Q/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 32,
+   "views": 30,
    "duration": "PT30S",
    "posterOk": true,
    "thumbOk": true
@@ -52,7 +52,7 @@
    "publishedAt": "2026-12-20T16:00:03Z",
    "thumbnail": "https://i.ytimg.com/vi/8Qaeg1YcBcI/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 26,
+   "views": 27,
    "duration": "PT59S",
    "posterOk": true,
    "thumbOk": true
