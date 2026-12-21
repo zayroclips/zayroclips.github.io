@@ -178,7 +178,7 @@ window.ZAYRO_CONFIG = {
     {
       "tag": "CHAOS",
       "title": {
-        "ar": "إزاي تعمل أحسن لقطات Chaos وتسجلها زي المحترفين؟",
+        "ar": "إزاي تعمل أحسن لقطات الفوضى وتسجلها زي المحترفين؟",
         "en": "How to capture the best Chaos clips and record them like a pro"
       },
       "excerpt": {
