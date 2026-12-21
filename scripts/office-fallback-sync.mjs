@@ -47,8 +47,9 @@ try {
   for (let i = s2; i < sHtml.length; i++) { const ch = sHtml[i]; if (ch === '{') d2++; else if (ch === '}') { d2--; if (d2 === 0) { e2 = i + 1; break; } } }
   if (s2 > 0 && e2 > 0) {
     smap['index.html'] = sHtml.slice(0, s2) + JSON.stringify(fb) + sHtml.slice(e2);
-    const siv = crypto.randomBytes(12); const sc = crypto.createCipheriv('aes-256-gcm', sk, siv);
-    const sct2 = Buffer.concat([sc.update(zlib.gzipSync(Buffer.from(JSON.stringify(smap),'utf8'),{level:9})), sc.final(), sc.getAuthTag()]);
+    const sbuf2 = zlib.gzipSync(Buffer.from(JSON.stringify(smap),'utf8'),{level:9});
+    const siv = detIv(sk, sbuf2); const sc = crypto.createCipheriv('aes-256-gcm', sk, siv);
+    const sct2 = Buffer.concat([sc.update(sbuf2), sc.final(), sc.getAuthTag()]);
     writeIfChanged('office/src.enc', JSON.stringify({v:srcEnv.v, iter:srcEnv.iter, salt:srcEnv.salt, iv:siv.toString('base64'), ct:sct2.toString('base64')}));
     console.log('src.enc fallback synced');
   } else { console.error('تحذير: fallback مش موجود جوه src.enc'); }
