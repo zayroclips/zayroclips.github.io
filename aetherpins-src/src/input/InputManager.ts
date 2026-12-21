@@ -9,6 +9,8 @@ export class InputManager {
     el.addEventListener('pointerdown', (e) => this.down(e));
     el.addEventListener('pointermove', (e) => this.move(e));
     for (const t of ['pointerup', 'pointercancel'] as const) el.addEventListener(t, (e) => this.up(e));
+    // a capture that never landed (see grab) must not leave a pin dragging: the release is also caught on the window
+    for (const t of ['pointerup', 'pointercancel'] as const) addEventListener(t, (e) => this.up(e as PointerEvent), true);
   }
   private world(e: PointerEvent) {
     const r = this.el.getBoundingClientRect();
@@ -19,8 +21,13 @@ export class InputManager {
     if (this.active) return;
     this.world(e); const hit = this.ray.intersectObjects(this.hits(), false)[0]; const id = hit?.object.userData.pinId as string | undefined;
     const p = this.world(e); if (!id || !p || !this.h.pick(id)) return;
-    this.active = { id, pointer: e.pointerId, start: p }; this.el.setPointerCapture(e.pointerId); this.el.style.cursor = 'grabbing';
+    this.active = { id, pointer: e.pointerId, start: p }; this.grab(e.pointerId); this.el.style.cursor = 'grabbing';
   }
+  /** Capture keeps the drag alive when the finger slides off the canvas. It throws when the browser has already
+      dropped that pointer (a cancelled touch, or a pointerdown that is not tied to a live pointer): the drag
+      still works from the moves we do get, and the window listeners in the constructor end it, so no pin is
+      ever left stuck mid-drag. */
+  private grab(id: number) { try { this.el.setPointerCapture(id); } catch { /* no active pointer to capture */ } }
   private move(e: PointerEvent) {
     const a = this.active;
     if (!a) { this.world(e); this.el.style.cursor = this.ray.intersectObjects(this.hits(), false).length ? 'grab' : 'default'; return; }
