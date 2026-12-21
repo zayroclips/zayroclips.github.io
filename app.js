@@ -139,6 +139,7 @@
     renderBest();
     renderSocials();
     renderPlaylists();
+    if (window.__paintComments) window.__paintComments();
     if (state.lang !== "en" && !PAGE_STRINGS[state.lang]) {
       const wanted = state.lang;
       loadPageStrings(wanted).then(() => { if (state.lang === wanted) setLanguage(wanted); });
@@ -931,6 +932,8 @@
           : '<p class="local-note">' + esc2(t("commentEmpty", "No comments yet.")) + '</p>';
       } catch (e) { /* الشبكة وقعت — القائمة القديمة تفضل */ }
     };
+    /* اللغة ممكن توصل بعد رسم القائمة — setLanguage بيعيد الرسم */
+    window.__paintComments = paint;
     const box = $("#commentConsentBox"), sendBtn = $("#commentSendBtn");
     if (box && sendBtn) {
       const sync = () => { sendBtn.disabled = !box.checked; };

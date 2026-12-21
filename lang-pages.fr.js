@@ -2,6 +2,8 @@
    Only English loads with every page; another language is fetched the first
    time it is chosen, so a visitor downloads one language, not eleven. */
 Object.assign(window.ZAYRO_I18N.fr = window.ZAYRO_I18N.fr || {}, {
+  commentEmpty: "Pas encore de commentaires — soyez le premier.",
+  commentConsent: "J'accepte que mon commentaire soit enregistré et affiché sur le site après vérification, et je peux demander sa suppression à tout moment.",
   catChaos: "Chaos",
   alt1: "Cairo Taxi 4.0 : le hall, avec la libre circulation et les modes de jeu.",
   alt2: "Cairo Taxi 4.0 : le taxi dans une rue du Caire à un carrefour, avec circulation et piétons.",

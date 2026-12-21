@@ -2,6 +2,8 @@
    Only English loads with every page; another language is fetched the first
    time it is chosen, so a visitor downloads one language, not eleven. */
 Object.assign(window.ZAYRO_I18N.id = window.ZAYRO_I18N.id || {}, {
+  commentEmpty: "Belum ada komentar — jadilah yang pertama.",
+  commentConsent: "Saya setuju komentar saya disimpan dan ditampilkan di situs setelah ditinjau, dan saya dapat meminta penghapusannya kapan saja.",
   catChaos: "Kekacauan",
   alt1: "Cairo Taxi 4.0: lobi, dengan jelajah bebas dan mode permainan.",
   alt2: "Cairo Taxi 4.0: taksi di jalan Kairo di persimpangan, dengan lalu lintas dan pejalan kaki.",
