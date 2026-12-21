@@ -20,10 +20,11 @@ if (!want) { console.error('✗ مفيش ستامب محلى فى index.html —
 
 const paths = ['/', '/community', '/games', '/blog', '/videos', '/sw.js', '/config.js', '/aetherpins/'];
 async function probe() {
-  const bust = '?cb=' + Date.now();
+  /* مفيش cache-busting: Cloudflare بيخزّن كل URL بكويرى مختلف لوحده، فـ?cb=
+     بيرجّع نسخ قديمة ويعطي نتيجة غلط. الصفحات بتتبعت بـmust-revalidate. */
   const out = {};
   for (const p of paths) {
-    const r = await fetch(host + p + (p.includes('?') ? '&' : '') + bust, { redirect: 'follow' });
+    const r = await fetch(host + p, { redirect: 'follow', headers: { 'cache-control': 'no-cache' } });
     out[p] = { code: r.status, body: await r.text() };
   }
   const liveHtml = out['/'].body;
@@ -62,8 +63,19 @@ if (mism.length || bad.length) {
   process.exit(1);
 }
 
+/* اللعبة: الصفحة لازم تحمّل asset موجود فعلاً — مش بس ترجع 200 */
+let assetOk = true, assetNote = '';
+const gameHtml = await (await fetch(host + '/aetherpins/', { redirect: 'follow' })).text();
+const m = /assets\/index-[A-Za-z0-9]+\.js/.exec(gameHtml);
+if (m) {
+  const ar = await fetch(host + '/aetherpins/' + m[0], { redirect: 'follow' });
+  assetOk = ar.status === 200;
+  assetNote = m[0] + ' → ' + ar.status;
+}
+
 /* الفورم لازم يكون موجود على الحى، مش بس الكود */
 const hasForm = r.html.includes('id="commentForm"') || (await (await fetch(host + '/community?cb=' + Date.now())).text()).includes('id="commentForm"');
 const consent = (await (await fetch(host + '/community?cb=' + Date.now())).text()).includes('commentConsentBox');
-console.log(`✓ النشر ناجح — الستامب الحى ${want} = المحلى، ${paths.length} مسار كلهم 200، فورم التعليقات ${hasForm ? 'موجود' : 'ناقص'}، checkbox ${consent ? 'موجود' : 'ناقص'}`);
+if (!assetOk) { console.error('✗ الصفحة بتشاور على asset مش موجود: ' + assetNote); process.exit(1); }
+console.log(`✓ النشر ناجح — الستامب الحى ${want} = المحلى، ${paths.length} مسار كلهم 200، asset اللعبة ${assetNote || 'مش على الصفحة'}، فورم التعليقات ${hasForm ? 'موجود' : 'ناقص'}، checkbox ${consent ? 'موجود' : 'ناقص'}`);
 process.exit(hasForm && consent ? 0 : 1);
