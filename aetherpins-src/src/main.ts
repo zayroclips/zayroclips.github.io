@@ -81,7 +81,7 @@ S.lang = setLang(initialLang());
     const ok = cg.requestAd('midgame', { done: () => { adBusy = false; adMute(false); go(); } });
     if (!ok) { adBusy = false; adMute(false); go(); }
   };
-  console.log('build a7');
+  console.log('build a8');
   const game = new Game(LEVELS[0]);
   const view = new SceneManager($('game') as HTMLCanvasElement, game); view.setQuality(S.hq);
   let pending: string[] = []; let scr: Scr = 'menu', from: Scr = 'menu', cur = 0, armed = false, wtab = 0, hintUsed = false, endD: any = null;
