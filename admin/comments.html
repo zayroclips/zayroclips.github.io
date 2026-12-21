@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>تعليقات الزوار — إدارة</title>
+<style>
+  :root{--bg:#0b0d13;--card:#151b28;--line:#243044;--txt:#e8ecf4;--mut:#8b97ab;--pink:#ff4d9d;--ok:#3ddc97;--bad:#ff6b6b}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.6 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;padding:24px}
+  h1{font-size:20px;margin:0 0 4px}
+  .sub{color:var(--mut);font-size:13px;margin-bottom:18px}
+  .bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+  input[type=password]{flex:1;min-width:240px;background:var(--card);border:1px solid var(--line);color:var(--txt);padding:10px 12px;border-radius:10px;font:inherit}
+  button{background:var(--card);border:1px solid var(--line);color:var(--txt);padding:10px 14px;border-radius:10px;font:inherit;cursor:pointer}
+  button:hover{border-color:var(--pink)}
+  button.ok{border-color:var(--ok);color:var(--ok)}
+  button.bad{border-color:var(--bad);color:var(--bad)}
+  .count{color:var(--mut);font-size:13px;margin-bottom:12px}
+  article{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px}
+  article h2{font-size:14px;margin:0 0 6px;color:var(--pink)}
+  article p{margin:0 0 10px;white-space:pre-wrap;word-break:break-word}
+  article .meta{color:var(--mut);font-size:12px;margin-bottom:10px}
+  article .row{display:flex;gap:8px}
+  .empty{color:var(--mut);padding:24px 0;text-align:center}
+  .msg{font-size:13px;margin:10px 0;min-height:20px}
+</style>
+</head>
+<body>
+<h1>تعليقات الزوار — الإدارة</h1>
+<div class="sub">التعليقات مش بتظهر على الموقع غير لما توافق عليها هنا.</div>
+
+<div class="bar">
+  <input id="tok" type="password" placeholder="التوكن (x-admin)" autocomplete="off">
+  <button id="save">حفظ واتصال</button>
+  <button id="reload">تحديث القائمة</button>
+</div>
+<div class="msg" id="msg"></div>
+<div class="count" id="count"></div>
+<div id="list"></div>
+
+<script>
+(function(){
+  var KEY='zayro-admin-token';
+  var tok=document.getElementById('tok'), list=document.getElementById('list'), msg=document.getElementById('msg'), cnt=document.getElementById('count');
+  tok.value=localStorage.getItem(KEY)||'';
+  function say(t){ msg.textContent=t||''; }
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  function when(ms){ try{ return new Date(ms).toLocaleString('ar-EG',{dateStyle:'short',timeStyle:'short',timeZone:'Africa/Cairo'}); }catch(e){ return ''; } }
+
+  function load(){
+    var t=localStorage.getItem(KEY)||'';
+    if(!t){ say('اكتب التوكن الأول.'); return; }
+    say('بنقرا…');
+    fetch('/api?mod=1',{headers:{'x-admin':t},cache:'no-store'}).then(function(r){
+      if(r.status===401){ say('التوكن غلط.'); return null; }
+      return r.json();
+    }).then(function(d){
+      if(!d) return;
+      say('');
+      cnt.textContent = d.count ? ('فيه ' + d.count + ' تعليق مستنى الموافقة') : 'مفيش تعليقات مستنية.';
+      if(!d.pending || !d.pending.length){ list.innerHTML='<div class="empty">مفيش حاجة مستنية.</div>'; return; }
+      list.innerHTML = d.pending.map(function(c){
+        return '<article data-id="'+esc(c.id)+'"><h2>'+esc(c.name||'زائر')+'</h2>'
+          + '<div class="meta">'+esc(c.page||'community')+' · '+esc(when(c.at))+'</div>'
+          + '<p>'+esc(c.text)+'</p>'
+          + '<div class="row"><button class="ok" data-act="approve">موافقة</button><button class="bad" data-act="reject">رفض</button></div></article>';
+      }).join('');
+    }).catch(function(){ say('مش قادر أوصل للسيرفر.'); });
+  }
+
+  function act(id, action, btn){
+    var t=localStorage.getItem(KEY)||'';
+    btn.disabled=true;
+    fetch('/api?mod=1',{method:'POST',headers:{'x-admin':t,'content-type':'text/plain;charset=utf-8'},body:JSON.stringify({id:id,action:action})})
+      .then(function(r){ return r.json(); })
+      .then(function(d){ if(d && d.ok){ load(); } else { say('العملية ما تمتش.'); btn.disabled=false; } })
+      .catch(function(){ say('مش قادر أوصل للسيرفر.'); btn.disabled=false; });
+  }
+
+  document.getElementById('save').onclick=function(){
+    localStorage.setItem(KEY, tok.value.trim());
+    load();
+  };
+  document.getElementById('reload').onclick=load;
+  list.addEventListener('click', function(e){
+    var b=e.target.closest('button[data-act]'); if(!b) return;
+    var art=b.closest('article'); if(!art) return;
+    act(art.dataset.id, b.dataset.act, b);
+  });
+  if(localStorage.getItem(KEY)) load();
+})();
+</script>
+</body>
+</html>
