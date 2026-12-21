@@ -118,6 +118,7 @@
     $$("[data-i18n-ph]").forEach((el) => { const v = t(el.dataset.i18nPh, ""); if (v) el.setAttribute("placeholder", v); });
     $$("[data-i18n-label]").forEach((el) => { const v = t(el.dataset.i18nLabel, ""); if (v) el.setAttribute("aria-label", v); });
     $$("[data-i18n-title]").forEach((el) => { const v = t(el.dataset.i18nTitle, ""); if (v) el.setAttribute("title", v); });
+    $$("[data-i18n-alt]").forEach((el) => { const v = t(el.dataset.i18nAlt, ""); if (v) el.setAttribute("alt", v); });
     $$("[data-i18n-content]").forEach((el) => { const key = (shared && el.dataset.i18nContentShared) ? el.dataset.i18nContentShared : el.dataset.i18nContent; const v = t(key, ""); if (v) el.setAttribute("content", v); });
 
     /* The three legal pages share data-page="legal", so pick their meta by file name. */
@@ -614,6 +615,10 @@
     return state.lang === "ar" ? s.replace(/[0-9]/g, (d) => "٠١٢٣٤٥٦٧٨٩"[+d]) : s;
   }
 
+  /* الشيب CHAOS في config.js بيتحوّل لمفتاح ترجمة: «فوضى» في العربي.
+     أي وسم تاني بيفضل زي ما هو. */
+  const postTag = (p) => (p.tag === "CHAOS" ? t("catChaos", "CHAOS") : (p.tag || "ZAYRO BLOG"));
+
   function renderPosts() {
     const grid = $("#postGrid");
     const posts = Array.isArray(cfg.posts) ? cfg.posts : [];
@@ -622,7 +627,7 @@
     grid.innerHTML = posts.map((p, i) => {
       const title = (p.title && (p.title[state.lang] || p.title.en)) || "ZAYRO ARTICLE";
       const excerpt = (p.excerpt && (p.excerpt[state.lang] || p.excerpt.en)) || "";
-      return '<button class="post-card" type="button" data-post="' + i + '"><small>' + esc(p.tag || "ZAYRO BLOG") + '</small><h3>' + esc(title) + '</h3><p>' + esc(excerpt) + '</p><span>' + esc(t("readArticle", "READ ARTICLE ↗")) + '</span></button>';
+      return '<button class="post-card" type="button" data-post="' + i + '"><small>' + esc(postTag(p)) + '</small><h3>' + esc(title) + '</h3><p>' + esc(excerpt) + '</p><span>' + esc(t("readArticle", "READ ARTICLE ↗")) + '</span></button>';
     }).join("");
     const count = $("#postCount");
     if (count) count.textContent = fmtNum(posts.length) + " " + t("articlesWord", "ARTICLES");
@@ -637,7 +642,7 @@
     const body = (p.body && (p.body[state.lang] || p.body.en)) || [];
     const box = $("#readerContent");
     if (!box) return;
-    box.innerHTML = '<p class="eyebrow">' + esc(p.tag || "ZAYRO BLOG") + '</p><h2>' + esc(title) + '</h2>' +
+    box.innerHTML = '<p class="eyebrow">' + esc(postTag(p)) + '</p><h2>' + esc(title) + '</h2>' +
       (Array.isArray(body) ? body.map((x) => '<p>' + esc(x) + '</p>').join("") : '<p>' + esc(body) + '</p>');
     const modal = $("#readerModal");
     if (modal) { modal.classList.add("open"); modal.setAttribute("aria-hidden", "false"); document.body.classList.add("locked"); }

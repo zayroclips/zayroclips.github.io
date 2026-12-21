@@ -2,6 +2,11 @@
    Only English loads with every page; another language is fetched the first
    time it is chosen, so a visitor downloads one language, not eleven. */
 Object.assign(window.ZAYRO_I18N.en = window.ZAYRO_I18N.en || {}, {
+  catChaos: "CHAOS",
+  alt1: "Cairo Taxi 4.0: the lobby, with free roam and the game modes.",
+  alt2: "Cairo Taxi 4.0: the taxi on a Cairo street at a crossing, with traffic and pedestrians.",
+  alt3: "Cairo Taxi 4.0: driving down a Cairo street at 21 km/h.",
+  alt4: "Cairo Taxi 4.0: the garage, with the cars on sale and their prices.",
   taxiLead2: "Fares and races in the same city. Play in the browser, on your phone or on a laptop.",
   taxiSpecBrowser: "Runs in the browser",
   taxiSpecDevices: "Mobile and desktop",

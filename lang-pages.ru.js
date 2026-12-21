@@ -2,6 +2,11 @@
    Only English loads with every page; another language is fetched the first
    time it is chosen, so a visitor downloads one language, not eleven. */
 Object.assign(window.ZAYRO_I18N.ru = window.ZAYRO_I18N.ru || {}, {
+  catChaos: "Хаос",
+  alt1: "Cairo Taxi 4.0: лобби со свободной ездой и игровыми режимами.",
+  alt2: "Cairo Taxi 4.0: такси на каирской улице у перекрёстка, с машинами и пешеходами.",
+  alt3: "Cairo Taxi 4.0: езда по каирской улице на скорости 21 км/ч.",
+  alt4: "Cairo Taxi 4.0: гараж с выставленными на продажу машинами и их ценами.",
   taxiLead2: "Заказы и гонки в том же городе. Играй в браузере, на телефоне или на ноутбуке.",
   taxiSpecBrowser: "Работает в браузере",
   taxiSpecDevices: "Телефон и компьютер",

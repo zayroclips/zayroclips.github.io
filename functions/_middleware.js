@@ -284,8 +284,8 @@ export const onRequest = async (context) => {
     .on('title', { element(e) { const text = META[path] && translate('metaTitle'+META[path]); if (text) e.setInnerContent(text); } })
     .on('#languageSelect option', { element(e) { if(e.getAttribute('value')===lang)e.setAttribute('selected',''); else e.removeAttribute('selected'); } })
     .on('[data-i18n]', { element(e) { const text = translate(e.getAttribute('data-i18n-shared') || e.getAttribute('data-i18n')); if (text) e.setInnerContent(text); } })
-    .on('[data-i18n-content], [data-i18n-ph], [data-i18n-label]', { element(e) {
-      for (const [data, attr] of [['content','content'],['ph','placeholder'],['label','aria-label'],['title','title']]) {
+    .on('[data-i18n-content], [data-i18n-ph], [data-i18n-label], [data-i18n-alt]', { element(e) {
+      for (const [data, attr] of [['content','content'],['ph','placeholder'],['label','aria-label'],['title','title'],['alt','alt']]) {
         const text = translate(e.getAttribute('data-i18n-'+data+'-shared') || e.getAttribute('data-i18n-'+data));
         if (text) e.setAttribute(attr,htmlAttr(text));
       }
