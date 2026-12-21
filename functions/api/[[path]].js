@@ -104,6 +104,11 @@ export async function onRequest(context) {
     const text = clean(stripTags(p.text || p.message), MAX_TEXT);
     const page = clean(p.page, 40) || 'community';
     if (text.length < 2) return j({ ok: false, error: 'short' }, 400);
+    /* الموافقة أساس المعالجة (قانون ١٥١/٢٠٢٠): بنسجّل وقتها ونسخة الإشعار المعروض.
+       من غيرها مفيش أساس، فبنرفض. */
+    if (p.consent !== true) return j({ ok: false, error: 'consent' }, 400);
+    const consentAt = Number(p.consentAt) || Date.now();
+    const notice = clean(p.notice, 400);
     /* حد السبام: تعليق واحد كل ٦٠ ثانية لكل IP */
     const rlKey = 'rl:' + who;
     if (await kv.get(rlKey)) return j({ ok: false, error: 'slow', retry: RATE_WINDOW }, 429);
@@ -112,7 +117,8 @@ export async function onRequest(context) {
     /* توكن حذف للزائر: بيتخزن hash بس، وبيترجع مرة واحدة وقت الإرسال.
        الزائر يقدر يسحب تعليقه حتى وهو لسه مستنى الموافقة. */
     const dt = crypto.randomUUID().replace(/-/g, '').slice(0, 24);
-    const item = { id, name, text, page, lang, at: Date.now(), status: 'pending', who, dt: await sha(dt) };
+    const item = { id, name, text, page, lang, at: Date.now(), status: 'pending', who, dt: await sha(dt),
+      consentAt, notice, noticeHash: await sha(notice) };
     await kv.put('c:' + id, JSON.stringify(item));
     const idx = (await kv.get('idx:' + page, 'json')) || [];
     idx.push(id);
@@ -127,6 +133,7 @@ export async function onRequest(context) {
     const poll = clean(p.poll, 40) || 'default';
     const value = clean(p.value, 60);
     if (!value) return j({ ok: false, error: 'input' }, 400);
+    if (p.consent === true) await kv.put('meta:vote-consent', String(Number(await kv.get('meta:vote-consent')) || 0 + 1)).catch(() => {});
     const key = 'v:' + poll + ':' + (await sha(value));
     const cur = Number(await kv.get(key)) || 0;
     await kv.put(key, String(cur + 1));

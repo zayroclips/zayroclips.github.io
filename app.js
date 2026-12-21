@@ -859,7 +859,7 @@
         store.set("zayro-rate", String(n));
         paint(n);
         const s = $("#rateStatus");
-        const r = await post({ type: "rate", poll: "videos", value: n, lang: state.lang });
+        const r = await post({ type: "rate", poll: "videos", value: n, lang: state.lang, consent: true, consentAt: Date.now(), notice: t("voteConsent", "") });
         rateRow.removeAttribute("aria-busy");
         if (s) s.textContent = r.ok ? t("rateThanks", "Rating saved. Thanks.") : t("voteLocal", "Saved on this device. The shared counter is not connected yet.");
       };
@@ -931,8 +931,14 @@
           : '<p class="local-note">' + esc2(t("commentEmpty", "No comments yet.")) + '</p>';
       } catch (e) { /* الشبكة وقعت — القائمة القديمة تفضل */ }
     };
+    const box = $("#commentConsentBox"), sendBtn = $("#commentSendBtn");
+    if (box && sendBtn) {
+      const sync = () => { sendBtn.disabled = !box.checked; };
+      box.addEventListener("change", sync); sync();
+    }
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
+      if (box && !box.checked) return;
       const name = ($("#commentName") || {}).value || "";
       const text = ($("#commentText") || {}).value || "";
       if (!text.trim()) return;
@@ -940,7 +946,8 @@
       if (btn) btn.disabled = true;
       try {
         const res = await fetch("/api", { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ type: "comment", name, text, page: "community", lang: state.lang }) });
+          body: JSON.stringify({ type: "comment", name, text, page: "community", lang: state.lang,
+            consent: true, consentAt: Date.now(), notice: t("commentConsent", "") }) });
         const d = await res.json();
         if (d && d.ok) {
           if (note) {
