@@ -42,6 +42,10 @@ export async function onRequest(context) {
       const wasOpen = item.status === 'new';
       if (b.action === 'delete') {
         await kv.delete('r:' + rid);
+        if (wasOpen) {
+          const n0 = Math.max(0, (Number(await kv.get('meta:requests')) || 1) - 1);
+          await kv.put('meta:requests', String(n0));
+        }
       } else {
         const st = clean(b.status, 12) === 'closed' ? 'closed' : 'new';
         item.status = st;
@@ -136,7 +140,7 @@ export async function onRequest(context) {
   if (request.method === 'GET' && url.searchParams.get('stats')) {
     const pending = Number(await kv.get('meta:pending')) || 0;
     const requests = Number(await kv.get('meta:requests')) || 0;
-    return new Response(JSON.stringify({ ok: true, pending, requests }), { status: 200, headers: { ...JSONH, 'access-control-allow-origin': '*' } });
+    return new Response(JSON.stringify({ ok: true, pending, requests, api: 3 }), { status: 200, headers: { ...JSONH, 'access-control-allow-origin': '*' } });
   }
 
   /* ---------- قراءة التعليقات المعتمدة ---------- */
