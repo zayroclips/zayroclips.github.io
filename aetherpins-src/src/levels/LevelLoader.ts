@@ -1,7 +1,9 @@
+import type { MatId } from '../physics/Materials';
 export type BallColor = 'blue' | 'red' | 'gold';
 export interface Field { kind: 'wind' | 'magnet'; x?: number; y?: number; hx?: number; hy?: number; ax?: number; ay?: number; cx?: number; cy?: number; k?: number; r?: number; color?: BallColor }
-export interface Cont { x: number; y: number; hx: number; hy: number; color: BallColor }
-export interface StaticDef { x: number; y: number; hx: number; hy: number; rot?: number; bounce?: number }
+export interface Cont { x: number; y: number; hx: number; hy: number; color: BallColor; mat?: MatId }
+/** `mat` names the surface material; physics and colour both read it from physics/Materials.ts. */
+export interface StaticDef { x: number; y: number; hx: number; hy: number; rot?: number; bounce?: number; mat?: MatId }
 export interface PinDef { id: string; x: number; y: number; halfLen: number; dx: number; dy: number; trap?: boolean; after?: string; fragile?: number; door?: { period: number; open: number; link?: string } }
 export interface LevelDef {
   id: number; name: string; ballRadius: number;
