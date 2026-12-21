@@ -82,6 +82,23 @@ export async function onRequest(context) {
   }
 
   /* ---------- عدّاد عام (بيدخله المكتب) ---------- */
+  /* ---------- إعادة عدّ المعلّق من الـKV (تصحيح ذاتى للعدّاد) ---------- */
+  if (url.searchParams.get('recount')) {
+    if (!admin) return j({ ok: false, error: 'auth' }, 401);
+    let cursor, pending = 0, seen = 0;
+    do {
+      const page = await kv.list({ prefix: 'c:', cursor });
+      for (const k of page.keys) {
+        const v = await kv.get(k.name, 'json');
+        seen++;
+        if (v && v.status === 'pending') pending++;
+      }
+      cursor = page.list_complete ? null : page.cursor;
+    } while (cursor);
+    await kv.put('meta:pending', String(pending));
+    return j({ ok: true, pending, scanned: seen });
+  }
+
   if (request.method === 'GET' && url.searchParams.get('stats')) {
     const pending = Number(await kv.get('meta:pending')) || 0;
     return new Response(JSON.stringify({ ok: true, pending }), { status: 200, headers: { ...JSONH, 'access-control-allow-origin': '*' } });
