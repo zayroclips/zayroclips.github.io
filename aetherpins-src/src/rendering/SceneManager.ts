@@ -177,7 +177,7 @@ export class SceneManager {
         b.rotation.z = s * 0.04; b.castShadow = true; g.add(b);
       }
     } else {
-      const body = new THREE.Mesh(box(w, ht, 0.5, PIN_R * 0.9), mat); body.castShadow = body.receiveShadow = true; g.add(body);
+      const body = new THREE.Mesh(box(w, ht, 0.5, PIN_R * 0.9), mat); body.castShadow = body.receiveShadow = true; g.add(body); g.userData.body = body;
     }
     if (kind !== 'fragile') {
       const capL = Math.min(0.1, long * 0.16), cw = short * 1.1; // bright machined ends: the same grip on every kind
@@ -242,7 +242,14 @@ export class SceneManager {
       g.userData.s = [sLong, sShort];
       const shrink = p.removed ? Math.max(0.01, 1 - (p.disp / p.travel - 0.85) / 0.15) : 1;
       g.scale.set((horiz ? sLong : sShort) * shrink, (horiz ? sShort : sLong) * shrink, 1);
-      if (p.def.after) { const lk = g.userData.lock as THREE.Object3D | undefined; if (lk) lk.visible = this.game.pinSys.isLocked(p); }
+      if (p.def.after && !p.def.door && !p.def.fragile) {
+        // an `after` pin starts locked and becomes a normal pin once its key is out: the metal has to change with
+        // the lock, not just the little padlock, or a player reads an open pin as still locked
+        const locked = this.game.pinSys.isLocked(p);
+        const lk = g.userData.lock as THREE.Object3D | undefined; if (lk) lk.visible = locked;
+        const body = g.userData.body as THREE.Mesh | undefined;
+        if (body && body.material !== (locked ? this.pinMats.locked : this.pinMats.normal)) body.material = locked ? this.pinMats.locked : this.pinMats.normal;
+      }
       const ring = this.gripRings[i]; ring.visible = drag;
       if (drag) { const pulse = 0.5 + 0.5 * Math.sin(this.t * 15); ring.scale.setScalar(1 + 0.07 * pulse); (ring.material as THREE.MeshBasicMaterial).opacity = 0.3 + 0.35 * pulse; }
       const hl = this.halos[i]; hl.visible = (this.hintPin === p.def.id || drag) && !p.removed;
