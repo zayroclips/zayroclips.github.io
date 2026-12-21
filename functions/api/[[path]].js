@@ -58,6 +58,20 @@ export async function onRequest(context) {
     return j({ ok: true });
   }
 
+  /* ---------- حذف تعليق بتوكن صاحبه ---------- */
+  if (url.searchParams.get('delete')) {
+    const id = clean(url.searchParams.get('id'), 40);
+    const tok = String(url.searchParams.get('delete') || '');
+    const item = id && await kv.get('c:' + id, 'json');
+    if (!item || !item.dt || (await sha(tok)) !== item.dt) return j({ ok: false, error: 'token' }, 403);
+    await kv.delete('c:' + id);
+    if (item.status === 'pending') {
+      const pend = Math.max(0, (Number(await kv.get('meta:pending')) || 1) - 1);
+      await kv.put('meta:pending', String(pend));
+    }
+    return j({ ok: true, deleted: true });
+  }
+
   /* ---------- عدّاد عام (بيدخله المكتب) ---------- */
   if (request.method === 'GET' && url.searchParams.get('stats')) {
     const pending = Number(await kv.get('meta:pending')) || 0;
@@ -95,7 +109,10 @@ export async function onRequest(context) {
     if (await kv.get(rlKey)) return j({ ok: false, error: 'slow', retry: RATE_WINDOW }, 429);
     await kv.put(rlKey, '1', { expirationTtl: RATE_WINDOW });
     const id = crypto.randomUUID().slice(0, 12);
-    const item = { id, name, text, page, lang, at: Date.now(), status: 'pending', who };
+    /* توكن حذف للزائر: بيتخزن hash بس، وبيترجع مرة واحدة وقت الإرسال.
+       الزائر يقدر يسحب تعليقه حتى وهو لسه مستنى الموافقة. */
+    const dt = crypto.randomUUID().replace(/-/g, '').slice(0, 24);
+    const item = { id, name, text, page, lang, at: Date.now(), status: 'pending', who, dt: await sha(dt) };
     await kv.put('c:' + id, JSON.stringify(item));
     const idx = (await kv.get('idx:' + page, 'json')) || [];
     idx.push(id);
@@ -103,7 +120,7 @@ export async function onRequest(context) {
     /* عدّاد المعلّق — صفحة المكتب بتقراه */
     const pend = Number(await kv.get('meta:pending')) || 0;
     await kv.put('meta:pending', String(pend + 1));
-    return j({ ok: true, pending: true });
+    return j({ ok: true, pending: true, id, deleteToken: dt });
   }
 
   if (type === 'vote' || type === 'rate') {
