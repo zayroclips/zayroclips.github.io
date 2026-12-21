@@ -87,9 +87,10 @@ const paint = () => {
     b.classList.toggle('on', on);
     const badge = b.querySelector<HTMLElement>('.lp-badge')!;
     const n = readyCount(code);
-    // Players see a tick on finished languages; the "83/92" progress figure is for us, in dev only.
+    // One tick, on the language you are in - otherwise every finished language shows one and the
+    // player cannot tell where they are. The "83/92" progress figure is for us, in dev only.
     const dev = typeof import.meta !== 'undefined' && !!(import.meta as { env?: { DEV?: boolean } }).env?.DEV;
-    badge.textContent = n === total ? '✓' : dev ? `${n}/${total}` : '';
+    badge.textContent = on ? '✓' : dev && n !== total ? `${n}/${total}` : '';
     badge.classList.toggle('part', n !== total);
     b.setAttribute('aria-label', `${langInfo(code).native} - ${langInfo(code).name}${n === total ? '' : ` (${n}/${total})`}`);
   });
