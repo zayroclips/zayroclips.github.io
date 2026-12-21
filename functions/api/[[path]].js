@@ -32,6 +32,28 @@ export async function onRequest(context) {
   /* ---------- الإدارة ---------- */
   if (url.searchParams.get('requests')) {
     if (!admin) return j({ ok: false, error: 'auth' }, 401);
+    /* تحديث حالة طلب: new / closed / deleted */
+    if (request.method === 'POST') {
+      let b = {};
+      try { b = JSON.parse(await request.text()); } catch (e) { return j({ ok: false, error: 'json' }, 400); }
+      const rid = clean(b.id, 40);
+      const item = rid && await kv.get('r:' + rid, 'json');
+      if (!item) return j({ ok: false, error: 'missing' }, 404);
+      const wasOpen = item.status === 'new';
+      if (b.action === 'delete') {
+        await kv.delete('r:' + rid);
+      } else {
+        const st = clean(b.status, 12) === 'closed' ? 'closed' : 'new';
+        item.status = st;
+        item.closedAt = st === 'closed' ? Date.now() : null;
+        await kv.put('r:' + rid, JSON.stringify(item));
+        if (wasOpen && st !== 'new') {
+          const n = Math.max(0, (Number(await kv.get('meta:requests')) || 1) - 1);
+          await kv.put('meta:requests', String(n));
+        }
+      }
+      return j({ ok: true });
+    }
     const ids = (await kv.get('ridx', 'json')) || [];
     const out = [];
     for (const id of ids.slice(-200)) {
