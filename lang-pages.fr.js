@@ -2,15 +2,15 @@
    Only English loads with every page; another language is fetched the first
    time it is chosen, so a visitor downloads one language, not eleven. */
 Object.assign(window.ZAYRO_I18N.fr = window.ZAYRO_I18N.fr || {}, {
-  commentNote: "Nom et commentaire. Il apparaît après vérification.",
+  commentNote: "Un nom et un commentaire. Il apparaît après vérification.",
   commentNamePh: "Ton nom",
   commentTextPh: "Ton commentaire",
   commentSend: "ENVOYER",
   commentPending: "Enregistré. Il apparaît après vérification.",
   commentDelete: "Supprimer mon commentaire",
   commentSlow: "Un commentaire par minute, s'il te plaît.",
-  commentErr: "L'envoi a échoué. Réessaie.",
-  commentEmpty: "Pas encore de commentaires — soyez le premier.",
+  commentErr: "Envoi impossible. Réessaie.",
+  commentEmpty: "Pas encore de commentaires — sois le premier.",
   voteConsent: "Ton vote est compté sans conserver d'information sur toi hormis un hachage dérivé de ton adresse IP, pour éviter les votes répétés.",
   commentConsent: "En envoyant ton commentaire, tu acceptes que nous conservions son texte, l'heure d'envoi et un hachage dérivé de ton adresse IP, pour le vérifier, le publier et empêcher les abus. Il n'apparaît qu'après validation.",
   catChaos: "Chaos",

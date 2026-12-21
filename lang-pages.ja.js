@@ -3,12 +3,12 @@
    time it is chosen, so a visitor downloads one language, not eleven. */
 Object.assign(window.ZAYRO_I18N.ja = window.ZAYRO_I18N.ja || {}, {
   commentNote: "名前とコメント。確認後に表示されます。",
-  commentNamePh: "あなたの名前",
-  commentTextPh: "あなたのコメント",
+  commentNamePh: "お名前",
+  commentTextPh: "コメント",
   commentSend: "送信",
   commentPending: "保存しました。確認後に表示されます。",
   commentDelete: "自分のコメントを削除",
-  commentSlow: "1分に1件までです。",
+  commentSlow: "コメントは1分に1回までです。",
   commentErr: "送信できませんでした。もう一度お試しください。",
   commentEmpty: "まだコメントはありません — 最初の一人になりませんか。",
   voteConsent: "投票は、IPアドレスから生成したハッシュ以外にあなたの情報を保存せずに集計されます（重複投票の防止のため）。",

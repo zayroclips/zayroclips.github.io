@@ -3,7 +3,7 @@
    time it is chosen, so a visitor downloads one language, not eleven. */
 Object.assign(window.ZAYRO_I18N.ru = window.ZAYRO_I18N.ru || {}, {
   commentNote: "Имя и комментарий. Появится после проверки.",
-  commentNamePh: "Ваше имя",
+  commentNamePh: "Твоё имя",
   commentTextPh: "Ваш комментарий",
   commentSend: "ОТПРАВИТЬ",
   commentPending: "Сохранено. Появится после проверки.",

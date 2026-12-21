@@ -7,7 +7,7 @@ Object.assign(window.ZAYRO_I18N.id = window.ZAYRO_I18N.id || {}, {
   commentTextPh: "Komentarmu",
   commentSend: "KIRIM",
   commentPending: "Tersimpan. Tampil setelah ditinjau.",
-  commentDelete: "Hapus komentarku",
+  commentDelete: "Hapus komentar saya",
   commentSlow: "Satu komentar per menit, ya.",
   commentErr: "Gagal mengirim. Coba lagi.",
   commentEmpty: "Belum ada komentar — jadilah yang pertama.",
