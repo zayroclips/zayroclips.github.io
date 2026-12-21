@@ -327,4 +327,5 @@ Object.assign(window.ZAYRO_I18N.de = window.ZAYRO_I18N.de || {}, {
   sortLabel: "Clips sortieren",
   homeLabel: "ZAYRO CLIPS — Startseite",
   heroArtLabel: "ZAYRO CLIPS auf YouTube",
+  commTitleC: "KOMMENTAR SCHREIBEN",
 });

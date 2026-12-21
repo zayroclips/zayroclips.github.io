@@ -322,4 +322,5 @@ Object.assign(window.ZAYRO_I18N.ja = window.ZAYRO_I18N.ja || {}, {
   sortLabel: "クリップを並べ替え",
   homeLabel: "ZAYRO CLIPS — ホーム",
   heroArtLabel: "ZAYRO CLIPS — YouTube",
+  commTitleC: "コメントを書く",
 });

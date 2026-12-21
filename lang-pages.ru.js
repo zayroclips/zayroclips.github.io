@@ -327,4 +327,5 @@ Object.assign(window.ZAYRO_I18N.ru = window.ZAYRO_I18N.ru || {}, {
   sortLabel: "Сортировать клипы",
   homeLabel: "ZAYRO CLIPS — главная",
   heroArtLabel: "ZAYRO CLIPS на YouTube",
+  commTitleC: "ОСТАВИТЬ КОММЕНТАРИЙ",
 });

@@ -322,4 +322,5 @@ Object.assign(window.ZAYRO_I18N.hi = window.ZAYRO_I18N.hi || {}, {
   sortLabel: "क्लिप क्रमबद्ध करें",
   homeLabel: "ZAYRO CLIPS — होम",
   heroArtLabel: "ZAYRO CLIPS YouTube पर",
+  commTitleC: "टिप्पणी लिखें",
 });

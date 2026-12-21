@@ -322,4 +322,5 @@ Object.assign(window.ZAYRO_I18N.id = window.ZAYRO_I18N.id || {}, {
   sortLabel: "Urutkan klip",
   homeLabel: "ZAYRO CLIPS — beranda",
   heroArtLabel: "ZAYRO CLIPS di YouTube",
+  commTitleC: "TINGGALKAN KOMENTAR",
 });

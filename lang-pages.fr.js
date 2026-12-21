@@ -16,7 +16,7 @@ Object.assign(window.ZAYRO_I18N.fr = window.ZAYRO_I18N.fr || {}, {
   drLead: "Demande la suppression d'un commentaire que tu as écrit, ou dis-nous ce que nous conservons sur toi. Nous répondons sous 6 jours ouvrés.",
   drKindLabel: "Quelle est la demande ?",
   drKindComment: "Supprimer un commentaire que j'ai écrit",
-  drKindStored: "Dis-moi ce que vous conservez sur moi",
+  drKindStored: "Dis-moi ce que tu conserves sur moi",
   drTextLabel: "Détails",
   drTextPh: "Quel commentaire ou quelle page — tout ce qui nous aide à le retrouver",
   drNamePh: "Ton nom",
@@ -324,4 +324,5 @@ Object.assign(window.ZAYRO_I18N.fr = window.ZAYRO_I18N.fr || {}, {
   sortLabel: "Trier les clips",
   homeLabel: "ZAYRO CLIPS — accueil",
   heroArtLabel: "ZAYRO CLIPS sur YouTube",
+  commTitleC: "LAISSER UN COMMENTAIRE",
 });
