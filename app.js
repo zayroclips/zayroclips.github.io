@@ -232,6 +232,10 @@
     setTimeout(() => el.remove(), 700);
   }
 
+  /* The page behind the boot screen is already painted, so a feed request that
+     never answers must not keep the visitor on a black screen with the logo. */
+  setTimeout(hideBoot, 3000);
+
   /* ---------- formatting ---------- */
   const locale = () => ({ ar: "ar-EG", hi: "hi-IN", ja: "ja-JP", ru: "ru-RU", id: "id-ID" }[state.lang] || state.lang);
   function compact(n) {
@@ -1126,13 +1130,17 @@
     });
     renderStats();
     renderHeroClip();
-    /* one source for the page: the synced feed. No YouTube call from the browser. */
-    await loadFeed();
-    renderStats();
-    renderSocials();
-    renderBest();
-    initHeroLoop();
-    hideBoot();
+    try {
+      /* one source for the page: the synced feed. No YouTube call from the browser. */
+      await loadFeed();
+      renderStats();
+      renderSocials();
+      renderBest();
+      initHeroLoop();
+    } finally {
+      /* Whatever the feed did, the visitor gets the page. */
+      hideBoot();
+    }
     loadPlaylists();
   /* Game notices follow the page's own content: Epic's notice shows when this
      page carries a Fortnite item, Mojang's when it carries a Minecraft one.
