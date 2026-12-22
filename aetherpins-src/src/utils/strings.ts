@@ -58,7 +58,7 @@ export const STRINGS = {
 
   // HUD
   level: E("Level {n}", "المستوى {n}", "स्तर {n}", "Bölüm {n}", "Màn {n}"),
-  pulls: E("Pulls", "السحبات", "खिंचाव", "Çekiş", "Lượt kéo"),
+  pulls: E("Pins out", "دبابيس مخلوعة", "निकली पिन", "Çıkan pim", "Chốt đã rút"),
   blue: E("Blue", "الزرقاء", "नीली", "Mavi", "Xanh dương"),
   gold: E("Gold", "الذهبية", "सोना", "Altın", "Vàng"),
   time: E("Time", "الوقت", "समय", "Süre", "Thời gian"),

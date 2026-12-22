@@ -81,10 +81,10 @@ S.lang = setLang(initialLang());
     const ok = cg.requestAd('midgame', { done: () => { adBusy = false; adMute(false); go(); } });
     if (!ok) { adBusy = false; adMute(false); go(); }
   };
-  console.log('build a9');
+  console.log('build a10');
   const game = new Game(LEVELS[0]);
   const view = new SceneManager($('game') as HTMLCanvasElement, game); view.setQuality(S.hq);
-  let pending: string[] = []; let scr: Scr = 'menu', from: Scr = 'menu', cur = 0, armed = false, wtab = 0, hintUsed = false, endD: any = null;
+  let hintOpen = false; let pending: string[] = []; let scr: Scr = 'menu', from: Scr = 'menu', cur = 0, armed = false, wtab = 0, hintUsed = false, endD: any = null;
   /* QA: `?qa=1` يفتح كل المستويات، و`?level=34` يبدأ المستوى ده على طول (١..١٠٠).
      من غير باراميتر مفيش أى فرق عن اللعب العادى. للتست بس — بيتشال بعد مراجعة الجودة. */
   const QS = new URLSearchParams(location.search);
@@ -99,14 +99,17 @@ S.lang = setLang(initialLang());
     for (const k of ITEMS) $('b-' + k).innerHTML = lab(t('h_' + k, { n: TIME_BONUS })) + ' ' + ltr('×' + S.inv[k]);
   };
   const note = () => {
-    const hn = document.getElementById('hint'); if (hn) hn.classList.remove('exp');
+    const hn = document.getElementById('hint');
     const L = game.level, g = L.goal; if (!g) { $('hint').innerHTML = ''; return; }
     const HEAD = ic((g.gold ? t('note2', { b: g.blue, g: g.gold }) : t('note', { b: g.blue })) + (g.red ? t('noteR', { r: g.red }) : '') + '<br>' + (L.mech ?? []).map((k) => k === 'door' && !L.pins.some((p) => p.door?.link) ? t('mn_door_timed') : t('mn_' + k)).join(' · ') + '<br>' + t('noteP', { n: ltr(L.par ?? 0) }) + `<br><small>${t('noteS', { n: ltr(game.timeLimit) })}</small>`);
     const MINI = ic((g.gold ? t('note2', { b: g.blue, g: g.gold }) : t('note', { b: g.blue })) + (g.red ? t('noteR', { r: g.red }) : '') + '<br>' + (L.mech ?? []).map((k) => k === 'door' && !L.pins.some((p) => p.door?.link) ? t('mn_door_timed') : t('mn_' + k)).join(' · '));
-    $('hint').innerHTML = '<div class="hintIn"><span class="hMin">' + MINI + '</span><span class="hFull">' + HEAD + '</span></div>';
+    /* نسخة واحدة بس فى الـDOM، والاختيار هنا فى الـJS: ما ينفعش CSS يخفى نسخة
+       وتطلع التانية مرسومة فوقها لو الـCSS وصل ناقص (ده اللى حصل على a8). */
+    $('hint').innerHTML = '<div class="hintIn">' + (hintOpen ? HEAD : MINI) + '</div>';
+    if (hn) hn.classList.toggle('exp', hintOpen);
     const wi = document.querySelector('#hint .hintIn') as HTMLElement | null;
     /* سطرين بالظبط: maxHeight = 2 × line-height من غير تقريب — التقريب لتحت كان بيسيب جزء من السطر التالت */
-    if (wi) { const lh = parseFloat(getComputedStyle(wi).lineHeight) || 19; wi.style.maxHeight = (2 * lh) + 'px'; }
+    if (wi) { const lh = parseFloat(getComputedStyle(wi).lineHeight) || 19; wi.style.maxHeight = hintOpen ? '' : (2 * lh) + 'px'; }
   };
   const renderWorlds = () => {
     $('tabs').innerHTML = [0, 1, 2].map((w) => `<button class="${w === wtab ? '' : 'alt'}" data-act="tab" data-i="${w}">${t('w' + w).split('·')[0]}</button>`).join('');
@@ -126,6 +129,8 @@ S.lang = setLang(initialLang());
     const b2 = $('b-ad2x') as HTMLButtonElement | null;
     if (b2) { const on = !!cg && d.won && d.pay > 0; b2.hidden = !on; b2.textContent = on ? t('ad_watch') : ''; }
   };
+  /* فتح/قفل صندوق التعليمات. الصفحة بتنادى الدالة دى بس — مفيش توجل على الكلاس من برّه. */
+  (window as unknown as { AetherHint: { toggle: () => void } }).AetherHint = { toggle: () => { hintOpen = !hintOpen; note(); } };
   const ICON: Record<string, string> = { trap: '⚠️', ordered: '🔒', wind: '💨', fragile: '🧱', magnet: '🧲', door: '🚪', sort: '🎨', bounce: '🟠' };
   const blk = (k: string) => `<div class="tutb"><b>${ICON[k]} ${t('tt_' + k)}</b><p>${t('td_' + k)}</p></div>`;
   const renderTut = () => { $('tut-body').innerHTML = ic(pending.map(blk).join('')); $('mechs').innerHTML = ic(`<h3>${t('mechh')}</h3>` + Object.keys(ICON).map(blk).join('')); };
@@ -146,7 +151,7 @@ S.lang = setLang(initialLang());
     renderAll();
   };
   const open = (s: Scr) => { from = scr; show(s); };
-  const start = (i: number) => { cur = i; hintUsed = false; game.load(LEVELS[i]); $('hint').classList.remove('hide');
+  const start = (i: number) => { cur = i; hintUsed = false; hintOpen = false; game.load(LEVELS[i]); $('hint').classList.remove('hide');
     const L = LEVELS[i]; pending = QA ? [] : [...(L.mech ?? []).filter((k) => k !== 'gate'), ...(L.goal?.red ? ['trap'] : [])].filter((k) => !S.seen.includes(k)); // one-time explainer for each new element
     show(pending.length ? 'tut' : 'game'); };
   const A: Record<string, (el: HTMLElement) => void> = {
