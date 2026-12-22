@@ -83,7 +83,7 @@ S.lang = setLang(initialLang());
     const ok = cg.requestAd('midgame', { done: () => { adBusy = false; adMute(false); go(); } });
     if (!ok) { adBusy = false; adMute(false); go(); }
   };
-  console.log('build a11');
+  console.log('build a12');
   const game = new Game(LEVELS[0]);
   const view = new SceneManager($('game') as HTMLCanvasElement, game); view.setQuality(S.hq);
   let hintOpen = false; let pending: string[] = []; let scr: Scr = 'menu', from: Scr = 'menu', cur = 0, armed = false, wtab = 0, hintUsed = false, endD: any = null;
@@ -115,7 +115,14 @@ S.lang = setLang(initialLang());
     if (hn) hn.classList.toggle('exp', hintOpen);
     const wi = document.querySelector('#hint .hintIn') as HTMLElement | null;
     /* سطرين بالظبط: maxHeight = 2 × line-height من غير تقريب — التقريب لتحت كان بيسيب جزء من السطر التالت */
-    if (wi) { const lh = parseFloat(getComputedStyle(wi).lineHeight) || 19; wi.style.maxHeight = hintOpen ? '' : (2 * lh) + 'px'; }
+    if (wi) {
+      /* سطرين + حشو/حدود العنصر + ٢px، وبرّه لتحت: الكلم بالظبط 2×line-height كان بيقطع
+         نهاية السطر التانى (الخطوط العربية نازلة تحت خط الأساس). */
+      const cs2 = getComputedStyle(wi);
+      const extra = (parseFloat(cs2.paddingTop) || 0) + (parseFloat(cs2.paddingBottom) || 0) + (parseFloat(cs2.borderTopWidth) || 0) + (parseFloat(cs2.borderBottomWidth) || 0);
+      const lh = parseFloat(cs2.lineHeight) || 19;
+      wi.style.maxHeight = hintOpen ? '' : Math.ceil(2 * lh + extra + 2) + 'px';
+    }
   };
   const renderWorlds = () => {
     $('tabs').innerHTML = [0, 1, 2].map((w) => `<button class="${w === wtab ? '' : 'alt'}" data-act="tab" data-i="${w}">${t('w' + w).split('·')[0]}</button>`).join('');
