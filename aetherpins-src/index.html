@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" dir="ltr" data-build="a8">
+<html lang="en" dir="ltr" data-build="a9">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
@@ -249,7 +249,7 @@ window.addEventListener('unhandledrejection',function(e){document.title='REJ:'+(
     more.style.display=h.classList.contains('exp')?'none':'block';
     var avail=innerHeight-top-8, sc=Math.min(1, avail/gh);
     g.style.transformOrigin='top center';
-    g.style.transform=sc<0.995?'scale('+sc.toFixed(3))+'':'';
+    g.style.transform=sc<0.995?'scale('+sc.toFixed(3)+')':'';
   }
   addEventListener('resize',fit); addEventListener('orientationchange',fit); addEventListener('load',fit);
   setInterval(fit,400);
