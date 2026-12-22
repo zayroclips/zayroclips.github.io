@@ -28,6 +28,9 @@
 
 ## البيلد المعتمد
 
+- **`a9`** (لايف على main) · `index-CzOPmgjv.js` · 5,119,359 B · md5 `59332fb8fd14e6eb25e10ee287553fc7` · sha256 `76727d7b9e2214a6e847fa7d0a53bc731ae82c278a93278c1150e3c36cc75c62` · `main ce12363`.
+  فيه: مفتاح QA (`?level=N` · `?qa=1`) · إصلاح الغلط النحوى فى سكريبت البورتريه (كان بيمنع تمركز/تصغير اللوحة على الموبايل) · `dt` ممنوع يبقى سالب (كان العدّاد بيقف على ‑1).
+  الفحوص: SWEEP 100/100 · TRAP 100/100 · STALL ٨٢ ٥٠/٥٠ · GUARD موجب/سالب · measure 10/10 · `node --check` على سكربتات الصفحة الحية · الكونسول نضيف على 360×640 (ما عدا `/favicon.ico` 404 من الجذر).
 - **`a8`** (لايف على main) · `index-2sTeQAJ1.js` · 5,119,154 B · md5 `f760736aa943eb899cc3b46d424c8321` · sha256 `80ff5830467b09bd33021a809484b3069c0bfab2fee518eb063e62ca64595ce7` · `data-build="a8"` · `main 284b8b9`.
   نفس محرك a7 + المستويات المئة النهائية من ملف `levels100-a7-c9a937ee.ts` (بقى `src/levels/levels100.ts`، و`LevelGenerator.ts` بقى بيصدّر `LEVELS = LEVELS100`).
   الفحوص: SWEEP 100/100 · TRAP 100/100 · STALL ٨٢ ٥٠/٥٠ صفر وقفات · GUARD موجب/سالب · measure 10/10 · test.sh 15/0.
