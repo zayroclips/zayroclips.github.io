@@ -1,14 +1,26 @@
 {
- "updatedAt": "2026-12-22T14:43:53.527Z",
+ "updatedAt": "2026-12-22T16:42:27.684Z",
  "source": "youtube-rss+public-status",
  "channelId": "UCbkBJHqhKCcBPc6uUTTG1fA",
  "channel": {
   "subscribers": 6,
-  "views": 13142,
-  "videos": 68
+  "views": 13149,
+  "videos": 69
  },
- "statsUpdatedAt": "2026-12-22T14:43:53.527Z",
+ "statsUpdatedAt": "2026-12-22T16:42:27.684Z",
  "videos": [
+  {
+   "videoId": "0xe6M3gsy2c",
+   "title": "FORTNITE LOADOUT: Five Slots, What Should You Carry? | GAME PLAN #06",
+   "game": "Fortnite",
+   "publishedAt": "2026-12-22T16:00:21Z",
+   "thumbnail": "https://i.ytimg.com/vi/0xe6M3gsy2c/maxresdefault.jpg",
+   "type": "SHORTS",
+   "views": 59,
+   "duration": "PT32S",
+   "posterOk": true,
+   "thumbOk": true
+  },
   {
    "videoId": "_1lLdSBM1AA",
    "title": "FORTNITE GUIDE #24 | Why You Still Lose With Great Aim | FORTNITE",
@@ -28,7 +40,7 @@
    "publishedAt": "2026-12-21T16:00:35Z",
    "thumbnail": "https://i.ytimg.com/vi/FA_O7wGd6-Q/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 33,
+   "views": 34,
    "duration": "PT30S",
    "posterOk": true,
    "thumbOk": true
@@ -40,7 +52,7 @@
    "publishedAt": "2026-12-20T17:00:30Z",
    "thumbnail": "https://i.ytimg.com/vi/TZ-JfFytC80/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 41,
+   "views": 44,
    "duration": "PT32S",
    "posterOk": true,
    "thumbOk": true
@@ -64,7 +76,7 @@
    "publishedAt": "2026-12-20T10:00:30Z",
    "thumbnail": "https://i.ytimg.com/vi/pWi1Hpv6ur0/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 58,
+   "views": 57,
    "duration": "PT31S",
    "posterOk": true,
    "thumbOk": true
@@ -147,10 +159,8 @@
    "publishedAt": "2026-12-17T21:00:19Z",
    "thumbnail": "https://i.ytimg.com/vi/bt3qQYSTbto/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 15,
-   "duration": "PT29S",
-   "posterOk": true,
-   "thumbOk": true
+   "views": 16,
+   "duration": "PT29S"
   },
   {
    "videoId": "KjhOt-TfzcY",
