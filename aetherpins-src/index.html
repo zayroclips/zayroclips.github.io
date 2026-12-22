@@ -1,8 +1,9 @@
 <!doctype html>
-<html lang="en" dir="ltr" data-build="a10">
+<html lang="en" dir="ltr" data-build="a14">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<link rel="icon" href="./favicon.ico" />
 <title>AETHERPINS 3D — Think. Pull. Solve.</title>
 <style>
   :root{--gold:#ffd36b;--blue:#7fb2ff;--green:#37e6a0;--red:#ff6b6b;--bg:#0d1230;--panel:rgba(23,32,72,.92);--line:rgba(127,178,255,.35);--txt:#e8ecff}
@@ -34,12 +35,12 @@
   .red{color:var(--red)}
   #hint{position:fixed;left:50%;transform:translateX(-50%);bottom:10px;z-index:8;cursor:pointer;background:rgba(18,25,60,.9);border:1px solid var(--line);border-radius:14px;padding:8px 12px;font-size:12.5px;line-height:1.5;text-align:center;max-width:min(94vw,760px)}
 #hint.exp{max-height:62vh;overflow:auto}
-#hint:not(.exp){padding-bottom:12px}
+#hint:not(.exp){padding-bottom:12px;position:fixed}#hint:not(.exp):after{content:"\2026";position:absolute;bottom:1px;right:10px;font-size:13px;line-height:1;color:#9fb3d9;pointer-events:none}[dir=rtl] #hint:not(.exp):after{right:auto;left:10px}
 #hint .hintIn{overflow:hidden}
 #hint .hFull{display:none}
 #hint.exp .hFull{display:inline}
 #hint.exp .hMin{display:none}
-#hint:not(.exp) .hintIn{-webkit-mask-image:linear-gradient(#000 calc(100% - 20px),transparent 100%);mask-image:linear-gradient(#000 calc(100% - 20px),transparent 100%)}
+/* التلاشى تحت اتشال: كان بيبلع السطر التانى كامل فى صندوق ٣٧px؛ النقط (…) هى إشارة «فيه المزيد» */
 #hintmore{position:fixed;z-index:9;transform:translateX(-50%);font-size:12px;line-height:1;color:#9fb3d9;pointer-events:none;display:none}
   #hint:empty{display:none}
   body:not(.in-game) .hud,body:not(.in-game) #hint{display:none}
@@ -231,6 +232,8 @@ window.addEventListener('unhandledrejection',function(e){document.title='REJ:'+(
   function fit(){
     var g=document.getElementById('game'),h=document.getElementById('hint'),hud=document.getElementById('hud');
     if(!g||!h||!hud) return;
+    /* قبل ما اللعب يبدأ الشريط مخفى (bottom=0) فكان بيحط الصندوق على ٦px لفريم؛ نستنى اللعب */
+    if(!document.body.classList.contains('in-game')) return;
     if(innerHeight<=innerWidth){ g.style.top=''; h.style.top=''; return; }
     var hb=hud.getBoundingClientRect().bottom, gh=g.offsetHeight;
     if(!gh) return;
@@ -241,7 +244,9 @@ window.addEventListener('unhandledrejection',function(e){document.title='REJ:'+(
     g.style.top=top+'px';
     /* لو اللوحة مش داخلة (الـhint اتفتح)، صغّرها بدل ما تطلع تحت الشاشة */
     var win=h.querySelector('.hintIn');
-    if(win){ var lh=parseFloat(getComputedStyle(win).lineHeight)||19; win.style.maxHeight=h.classList.contains('exp')?'':(2*lh)+'px'; }
+    if(win){ var lh=parseFloat(getComputedStyle(win).lineHeight)||19, cs2=getComputedStyle(win);
+      var extra=(parseFloat(cs2.paddingTop)||0)+(parseFloat(cs2.paddingBottom)||0)+(parseFloat(cs2.borderTopWidth)||0)+(parseFloat(cs2.borderBottomWidth)||0);
+      win.style.maxHeight=h.classList.contains('exp')?'':Math.ceil(2*lh+extra+2)+'px'; }
     var more=document.getElementById('hintmore');
     if(!more){more=document.createElement('div');more.id='hintmore';more.textContent='\u25BE';document.body.appendChild(more);}
     var hr=h.getBoundingClientRect();

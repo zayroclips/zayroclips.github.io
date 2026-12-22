@@ -12,6 +12,8 @@ import { loadSave, writeSave } from './utils/Storage';
 import { t, setLang, applyStatic, dirOf, langInfo, TIME_BONUS, initialLang } from './utils/i18n';
 import { openLangPicker } from './utils/langPicker';
  
+declare const __QA__: boolean; // from vite define: true on the site, false in the CrazyGames package
+
 type Scr = 'tut' | 'menu' | 'worlds' | 'howto' | 'settings' | 'shop' | 'game' | 'pause' | 'end';
 /** Economy: cumulative reward per level by stars (paid as the difference on improvement), world-clear bonus, helper prices. */
 const REW = [0, 10, 20, 35], WB = 100, PRICE = { hint: 30, time: 25, skip: 120 }, ITEMS = ['hint', 'time', 'skip'] as const;
@@ -81,15 +83,19 @@ S.lang = setLang(initialLang());
     const ok = cg.requestAd('midgame', { done: () => { adBusy = false; adMute(false); go(); } });
     if (!ok) { adBusy = false; adMute(false); go(); }
   };
-  console.log('build a10');
+  console.log('build a14');
   const game = new Game(LEVELS[0]);
   const view = new SceneManager($('game') as HTMLCanvasElement, game); view.setQuality(S.hq);
   let hintOpen = false; let pending: string[] = []; let scr: Scr = 'menu', from: Scr = 'menu', cur = 0, armed = false, wtab = 0, hintUsed = false, endD: any = null;
   /* QA: `?qa=1` يفتح كل المستويات، و`?level=34` يبدأ المستوى ده على طول (١..١٠٠).
-     من غير باراميتر مفيش أى فرق عن اللعب العادى. للتست بس — بيتشال بعد مراجعة الجودة. */
-  const QS = new URLSearchParams(location.search);
-  const QA = QS.get('qa') === '1' || QS.has('level');
-  const qaLevel = (() => { const v = Number(QS.get('level')); return Number.isInteger(v) && v >= 1 && v <= LEVELS.length ? v - 1 : -1; })();
+     القيمة جاية من البناء (`__QA__`): فى حزمة كريزى جيم بتتولد `false`، فالكود والباراميتر
+     بيتشالوا من الباندل نفسه وقت البناء — مش باتش بعد البناء. */
+  const QA = __QA__;
+  const qaLevel = (() => {
+    if (!QA) return -1;
+    const v = Number(new URLSearchParams(location.search).get('level'));
+    return Number.isInteger(v) && v >= 1 && v <= LEVELS.length ? v - 1 : -1;
+  })();
   const save = () => { writeSave(S); cloudSave(JSON.stringify(S)); }, unlocked = (i: number) => QA || i === 0 || S.stars[i - 1] > 0;
   const hud = () => {
     const g = game.level.goal;
@@ -109,7 +115,14 @@ S.lang = setLang(initialLang());
     if (hn) hn.classList.toggle('exp', hintOpen);
     const wi = document.querySelector('#hint .hintIn') as HTMLElement | null;
     /* سطرين بالظبط: maxHeight = 2 × line-height من غير تقريب — التقريب لتحت كان بيسيب جزء من السطر التالت */
-    if (wi) { const lh = parseFloat(getComputedStyle(wi).lineHeight) || 19; wi.style.maxHeight = hintOpen ? '' : (2 * lh) + 'px'; }
+    if (wi) {
+      /* سطرين + حشو/حدود العنصر + ٢px، وبرّه لتحت: الكلم بالظبط 2×line-height كان بيقطع
+         نهاية السطر التانى (الخطوط العربية نازلة تحت خط الأساس). */
+      const cs2 = getComputedStyle(wi);
+      const extra = (parseFloat(cs2.paddingTop) || 0) + (parseFloat(cs2.paddingBottom) || 0) + (parseFloat(cs2.borderTopWidth) || 0) + (parseFloat(cs2.borderBottomWidth) || 0);
+      const lh = parseFloat(cs2.lineHeight) || 19;
+      wi.style.maxHeight = hintOpen ? '' : Math.ceil(2 * lh + extra + 2) + 'px';
+    }
   };
   const renderWorlds = () => {
     $('tabs').innerHTML = [0, 1, 2].map((w) => `<button class="${w === wtab ? '' : 'alt'}" data-act="tab" data-i="${w}">${t('w' + w).split('·')[0]}</button>`).join('');
