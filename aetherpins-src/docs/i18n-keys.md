@@ -46,7 +46,7 @@ _While a level is running_
 | Key | English | Placeholders |
 | --- | --- | --- |
 | `level` | Level {n} | n |
-| `pulls` | Pulls | - |
+| `pulls` | Pins out | - |
 | `blue` | Blue | - |
 | `gold` | Gold | - |
 | `time` | Time | - |

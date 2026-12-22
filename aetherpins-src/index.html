@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" dir="ltr" data-build="a9">
+<html lang="en" dir="ltr" data-build="a10">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
@@ -40,7 +40,7 @@
 #hint.exp .hFull{display:inline}
 #hint.exp .hMin{display:none}
 #hint:not(.exp) .hintIn{-webkit-mask-image:linear-gradient(#000 calc(100% - 20px),transparent 100%);mask-image:linear-gradient(#000 calc(100% - 20px),transparent 100%)}
-#hintmore{position:fixed;z-index:9;font-size:12px;line-height:1;color:#9fb3d9;pointer-events:none;display:none}
+#hintmore{position:fixed;z-index:9;transform:translateX(-50%);font-size:12px;line-height:1;color:#9fb3d9;pointer-events:none;display:none}
   #hint:empty{display:none}
   body:not(.in-game) .hud,body:not(.in-game) #hint{display:none}
   .tutb{text-align:start;background:#1b2554;border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin:6px 0}
@@ -234,7 +234,7 @@ window.addEventListener('unhandledrejection',function(e){document.title='REJ:'+(
     if(innerHeight<=innerWidth){ g.style.top=''; h.style.top=''; return; }
     var hb=hud.getBoundingClientRect().bottom, gh=g.offsetHeight;
     if(!gh) return;
-    if(!h.dataset.wired){h.dataset.wired='1';h.addEventListener('click',function(){h.classList.toggle('exp');fit();});}
+    if(!h.dataset.wired){h.dataset.wired='1';h.addEventListener('click',function(){var A=window.AetherHint;if(A){A.toggle();}else{h.classList.toggle('exp');}fit();});}
     /* hint sits directly under the HUD at top-centre, board below it */
     h.style.top=(hb+6)+'px';
     var hh2=h.getBoundingClientRect().height, top=Math.round(hb+6+hh2+8);
