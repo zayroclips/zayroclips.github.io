@@ -81,11 +81,16 @@ S.lang = setLang(initialLang());
     const ok = cg.requestAd('midgame', { done: () => { adBusy = false; adMute(false); go(); } });
     if (!ok) { adBusy = false; adMute(false); go(); }
   };
-  console.log('build a8');
+  console.log('build a9');
   const game = new Game(LEVELS[0]);
   const view = new SceneManager($('game') as HTMLCanvasElement, game); view.setQuality(S.hq);
   let pending: string[] = []; let scr: Scr = 'menu', from: Scr = 'menu', cur = 0, armed = false, wtab = 0, hintUsed = false, endD: any = null;
-  const save = () => { writeSave(S); cloudSave(JSON.stringify(S)); }, unlocked = (i: number) => i === 0 || S.stars[i - 1] > 0;
+  /* QA: `?qa=1` يفتح كل المستويات، و`?level=34` يبدأ المستوى ده على طول (١..١٠٠).
+     من غير باراميتر مفيش أى فرق عن اللعب العادى. للتست بس — بيتشال بعد مراجعة الجودة. */
+  const QS = new URLSearchParams(location.search);
+  const QA = QS.get('qa') === '1' || QS.has('level');
+  const qaLevel = (() => { const v = Number(QS.get('level')); return Number.isInteger(v) && v >= 1 && v <= LEVELS.length ? v - 1 : -1; })();
+  const save = () => { writeSave(S); cloudSave(JSON.stringify(S)); }, unlocked = (i: number) => QA || i === 0 || S.stars[i - 1] > 0;
   const hud = () => {
     const g = game.level.goal;
     $('level').textContent = t('level', { n: game.level.id }); $('moves').textContent = String(game.moves); $('blue').textContent = `${game.collectedBlue}/${game.level.requiredBlue}`;
@@ -142,7 +147,7 @@ S.lang = setLang(initialLang());
   };
   const open = (s: Scr) => { from = scr; show(s); };
   const start = (i: number) => { cur = i; hintUsed = false; game.load(LEVELS[i]); $('hint').classList.remove('hide');
-    const L = LEVELS[i]; pending = [...(L.mech ?? []).filter((k) => k !== 'gate'), ...(L.goal?.red ? ['trap'] : [])].filter((k) => !S.seen.includes(k)); // one-time explainer for each new element
+    const L = LEVELS[i]; pending = QA ? [] : [...(L.mech ?? []).filter((k) => k !== 'gate'), ...(L.goal?.red ? ['trap'] : [])].filter((k) => !S.seen.includes(k)); // one-time explainer for each new element
     show(pending.length ? 'tut' : 'game'); };
   const A: Record<string, (el: HTMLElement) => void> = {
     play: () => { const i = S.stars.findIndex((s) => s === 0); start(i < 0 ? 99 : i); },
@@ -204,10 +209,12 @@ S.lang = setLang(initialLang());
   addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (scr === 'game') show('pause'); else if (scr === 'pause') show('game'); } });
   document.addEventListener('visibilitychange', () => { input.cancel(); if (document.hidden && scr === 'game') show('pause'); });
   (window as any).__aether = { game, view };
-  applyStatic(); show('menu');
+  applyStatic(); if (qaLevel >= 0) start(qaLevel); else show('menu');
   let last = performance.now();
   const loop = (now: number) => {
-    const dt = Math.min((now - last) / 1000, 0.1); last = now;
+    /* الإطار الأول ممكن يوصّل زمن أقدم من `last` (الطابع بيبقى بداية الفريم) فيطلع dt سالب:
+       العدّاد كان بيقف على ‑1 والفيزيا تاخد خطوة لورا. صفر هو الأرضية. */
+    const dt = Math.max(0, Math.min((now - last) / 1000, 0.1)); last = now;
     if (scr === 'game' || scr === 'end') game.tick(dt);
     if (scr === 'game') $('time').textContent = `${Math.floor(game.elapsed)}/${game.timeLimit}`;
     view.render(dt); requestAnimationFrame(loop);
