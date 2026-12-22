@@ -1,14 +1,26 @@
 {
- "updatedAt": "2026-12-22T16:42:27.684Z",
+ "updatedAt": "2026-12-22T17:38:41.433Z",
  "source": "youtube-rss+public-status",
  "channelId": "UCbkBJHqhKCcBPc6uUTTG1fA",
  "channel": {
   "subscribers": 6,
   "views": 13149,
-  "videos": 69
+  "videos": 70
  },
- "statsUpdatedAt": "2026-12-22T16:42:27.684Z",
+ "statsUpdatedAt": "2026-12-22T17:38:41.433Z",
  "videos": [
+  {
+   "videoId": "mfl4GQfMjRo",
+   "title": "FORTNITE GUIDE #25 | How to Control Your Inventory Like a Pro | FORTNITE",
+   "game": "Fortnite",
+   "publishedAt": "2026-12-22T17:00:14Z",
+   "thumbnail": "https://i.ytimg.com/vi/mfl4GQfMjRo/maxresdefault.jpg",
+   "type": "SHORTS",
+   "views": 1,
+   "duration": "PT27S",
+   "posterOk": true,
+   "thumbOk": true
+  },
   {
    "videoId": "0xe6M3gsy2c",
    "title": "FORTNITE LOADOUT: Five Slots, What Should You Carry? | GAME PLAN #06",
@@ -28,7 +40,7 @@
    "publishedAt": "2026-12-21T17:00:36Z",
    "thumbnail": "https://i.ytimg.com/vi/_1lLdSBM1AA/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 41,
+   "views": 40,
    "duration": "PT27S",
    "posterOk": true,
    "thumbOk": true
@@ -52,7 +64,7 @@
    "publishedAt": "2026-12-20T17:00:30Z",
    "thumbnail": "https://i.ytimg.com/vi/TZ-JfFytC80/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 44,
+   "views": 43,
    "duration": "PT32S",
    "posterOk": true,
    "thumbOk": true
@@ -76,7 +88,7 @@
    "publishedAt": "2026-12-20T10:00:30Z",
    "thumbnail": "https://i.ytimg.com/vi/pWi1Hpv6ur0/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 57,
+   "views": 58,
    "duration": "PT31S",
    "posterOk": true,
    "thumbOk": true
@@ -148,9 +160,7 @@
    "thumbnail": "https://i.ytimg.com/vi/eJAYmnsJNOY/maxresdefault.jpg",
    "type": "SHORTS",
    "views": 15,
-   "duration": "PT31S",
-   "posterOk": true,
-   "thumbOk": true
+   "duration": "PT31S"
   },
   {
    "videoId": "bt3qQYSTbto",
@@ -159,7 +169,7 @@
    "publishedAt": "2026-12-17T21:00:19Z",
    "thumbnail": "https://i.ytimg.com/vi/bt3qQYSTbto/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 16,
+   "views": 15,
    "duration": "PT29S"
   },
   {
