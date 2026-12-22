@@ -34,6 +34,9 @@
 
 ## البيلد المعتمد
 
+- **`a14`** (لايف على main) · `index-tmU2VkHo.js` · 5,119,381 B · sha256 `b22412034292f9ba58db20f940795beea9c80811504d0e1a7e78f5cba44f7824` · `main 6e67f52`.
+  فيه: كلم الهنت ٣٧px بحشو+٢، النقط `…` آخر النص المطوى، وشيل `mask-image` (كان بيبلع السطر التانى كامل)، وأيقونة `/aetherpins/favicon.ico`.
+  **قاعدة:** اسم ملف الباندل هو hash المحتوى — لو الاسم مطابق والبايتات مختلفة، ده بيلد مش من نفس المصدر. اتأكد من الـsha256 بعد كل دفع (حصلت مرة فى دمج a14 ورجّعت النسخة المقاسة).
 - **`a10`** (لايف على main) · `index-CC7bVd-T.js` · 5,119,399 B · md5 `18ff87b008ad7a8668fa4e2767811875` · sha256 `c5d9742960caafde355a3a5117c7713fd08ebb26a4520011c8e7556fcdca865c` · `main d7f8de4`.
   فيه: صندوق التعليمات نسخة واحدة فى الـDOM والاختيار فى الـJS (`window.AetherHint.toggle()`) · ليبل «Pins out / دبابيس مخلوعة» · `favicon.ico` فى الجذر ومضاف للـallowlist فى `build-public-pages.mjs`.
 - **`a9`** (لايف على main) · `index-CzOPmgjv.js` · 5,119,359 B · md5 `59332fb8fd14e6eb25e10ee287553fc7` · sha256 `76727d7b9e2214a6e847fa7d0a53bc731ae82c278a93278c1150e3c36cc75c62` · `main ce12363`.
