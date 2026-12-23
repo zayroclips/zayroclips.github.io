@@ -1,14 +1,26 @@
 {
- "updatedAt": "2026-12-23T16:42:02.176Z",
+ "updatedAt": "2026-12-23T17:39:47.014Z",
  "source": "youtube-rss+public-status",
  "channelId": "UCbkBJHqhKCcBPc6uUTTG1fA",
  "channel": {
   "subscribers": 6,
   "views": 13352,
-  "videos": 71
+  "videos": 72
  },
- "statsUpdatedAt": "2026-12-23T16:42:02.176Z",
+ "statsUpdatedAt": "2026-12-23T17:39:47.013Z",
  "videos": [
+  {
+   "videoId": "g0hrF0HoCE0",
+   "title": "FORTNITE GUIDE #26 | Challenge: Win Without Chasing Kills | FORTNITE",
+   "game": "Fortnite",
+   "publishedAt": "2026-12-23T17:00:25Z",
+   "thumbnail": "https://i.ytimg.com/vi/g0hrF0HoCE0/maxresdefault.jpg",
+   "type": "SHORTS",
+   "views": 9,
+   "duration": "PT28S",
+   "posterOk": true,
+   "thumbOk": true
+  },
   {
    "videoId": "0adH-2tF9Lw",
    "title": "FORTNITE HIGH GROUND: Height Is a Trap Without an Exit | GAME PLAN #07",
@@ -148,9 +160,7 @@
    "thumbnail": "https://i.ytimg.com/vi/xCU7kuJhxXw/maxresdefault.jpg",
    "type": "SHORTS",
    "views": 64,
-   "duration": "PT26S",
-   "posterOk": true,
-   "thumbOk": true
+   "duration": "PT26S"
   },
   {
    "videoId": "QFy75DPOFeg",
