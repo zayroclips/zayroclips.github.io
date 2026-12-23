@@ -1,14 +1,26 @@
 {
- "updatedAt": "2026-12-23T15:41:44.925Z",
+ "updatedAt": "2026-12-23T16:42:02.176Z",
  "source": "youtube-rss+public-status",
  "channelId": "UCbkBJHqhKCcBPc6uUTTG1fA",
  "channel": {
   "subscribers": 6,
-  "views": 13330,
-  "videos": 70
+  "views": 13352,
+  "videos": 71
  },
- "statsUpdatedAt": "2026-12-23T15:41:44.925Z",
+ "statsUpdatedAt": "2026-12-23T16:42:02.176Z",
  "videos": [
+  {
+   "videoId": "0adH-2tF9Lw",
+   "title": "FORTNITE HIGH GROUND: Height Is a Trap Without an Exit | GAME PLAN #07",
+   "game": "Fortnite",
+   "publishedAt": "2026-12-23T16:00:37Z",
+   "thumbnail": "https://i.ytimg.com/vi/0adH-2tF9Lw/maxresdefault.jpg",
+   "type": "SHORTS",
+   "views": 19,
+   "duration": "PT30S",
+   "posterOk": true,
+   "thumbOk": true
+  },
   {
    "videoId": "mfl4GQfMjRo",
    "title": "FORTNITE GUIDE #25 | How to Control Your Inventory Like a Pro | FORTNITE",
@@ -148,9 +160,7 @@
    "thumbnail": "https://i.ytimg.com/vi/QFy75DPOFeg/maxresdefault.jpg",
    "type": "SHORTS",
    "views": 18,
-   "duration": "PT38S",
-   "posterOk": true,
-   "thumbOk": true
+   "duration": "PT38S"
   },
   {
    "videoId": "eJAYmnsJNOY",
