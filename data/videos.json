@@ -1,14 +1,26 @@
 {
- "updatedAt": "2026-12-24T16:40:46.626Z",
+ "updatedAt": "2026-12-24T17:35:58.620Z",
  "source": "youtube-rss+public-status",
  "channelId": "UCbkBJHqhKCcBPc6uUTTG1fA",
  "channel": {
   "subscribers": 6,
   "views": 13478,
-  "videos": 73
+  "videos": 74
  },
- "statsUpdatedAt": "2026-12-24T16:40:46.626Z",
+ "statsUpdatedAt": "2026-12-24T17:35:58.620Z",
  "videos": [
+  {
+   "videoId": "yoR092AFCR4",
+   "title": "FORTNITE GUIDE #27 | Challenge: No Fights in the First Minute | FORTNITE",
+   "game": "Fortnite",
+   "publishedAt": "2026-12-24T17:00:19Z",
+   "thumbnail": "https://i.ytimg.com/vi/yoR092AFCR4/maxresdefault.jpg",
+   "type": "SHORTS",
+   "views": 12,
+   "duration": "PT29S",
+   "posterOk": true,
+   "thumbOk": true
+  },
   {
    "videoId": "lMw91zUHpVU",
    "title": "FORTNITE EDITS: Three Edits, Not Forty | GAME PLAN #08",
@@ -16,7 +28,7 @@
    "publishedAt": "2026-12-24T16:00:16Z",
    "thumbnail": "https://i.ytimg.com/vi/lMw91zUHpVU/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 3,
+   "views": 8,
    "duration": "PT29S",
    "posterOk": true,
    "thumbOk": true
@@ -40,7 +52,7 @@
    "publishedAt": "2026-12-23T16:00:37Z",
    "thumbnail": "https://i.ytimg.com/vi/0adH-2tF9Lw/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 64,
+   "views": 65,
    "duration": "PT30S",
    "posterOk": true,
    "thumbOk": true
@@ -64,7 +76,7 @@
    "publishedAt": "2026-12-22T16:00:21Z",
    "thumbnail": "https://i.ytimg.com/vi/0xe6M3gsy2c/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 80,
+   "views": 82,
    "duration": "PT32S",
    "posterOk": true,
    "thumbOk": true
@@ -149,8 +161,7 @@
    "thumbnail": "https://i.ytimg.com/vi/c7F465Ut9mI/maxresdefault.jpg",
    "type": "LONG",
    "views": 0,
-   "duration": "PT3M13S",
-   "thumbOk": true
+   "duration": "PT3M13S"
   },
   {
    "videoId": "Ha7_wEWdwfg",
@@ -159,7 +170,7 @@
    "publishedAt": "2026-12-19T16:00:22Z",
    "thumbnail": "https://i.ytimg.com/vi/Ha7_wEWdwfg/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 28,
+   "views": 29,
    "duration": "PT31S"
   },
   {
