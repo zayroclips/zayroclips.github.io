@@ -1,14 +1,26 @@
 {
- "updatedAt": "2026-12-24T15:41:23.487Z",
+ "updatedAt": "2026-12-24T16:40:46.626Z",
  "source": "youtube-rss+public-status",
  "channelId": "UCbkBJHqhKCcBPc6uUTTG1fA",
  "channel": {
   "subscribers": 6,
   "views": 13478,
-  "videos": 72
+  "videos": 73
  },
- "statsUpdatedAt": "2026-12-24T15:41:23.487Z",
+ "statsUpdatedAt": "2026-12-24T16:40:46.626Z",
  "videos": [
+  {
+   "videoId": "lMw91zUHpVU",
+   "title": "FORTNITE EDITS: Three Edits, Not Forty | GAME PLAN #08",
+   "game": "Fortnite",
+   "publishedAt": "2026-12-24T16:00:16Z",
+   "thumbnail": "https://i.ytimg.com/vi/lMw91zUHpVU/maxresdefault.jpg",
+   "type": "SHORTS",
+   "views": 3,
+   "duration": "PT29S",
+   "posterOk": true,
+   "thumbOk": true
+  },
   {
    "videoId": "g0hrF0HoCE0",
    "title": "FORTNITE GUIDE #26 | Challenge: Win Without Chasing Kills | FORTNITE",
@@ -16,7 +28,7 @@
    "publishedAt": "2026-12-23T17:00:25Z",
    "thumbnail": "https://i.ytimg.com/vi/g0hrF0HoCE0/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 29,
+   "views": 25,
    "duration": "PT28S",
    "posterOk": true,
    "thumbOk": true
@@ -148,9 +160,7 @@
    "thumbnail": "https://i.ytimg.com/vi/Ha7_wEWdwfg/maxresdefault.jpg",
    "type": "SHORTS",
    "views": 28,
-   "duration": "PT31S",
-   "posterOk": true,
-   "thumbOk": true
+   "duration": "PT31S"
   },
   {
    "videoId": "xCU7kuJhxXw",
