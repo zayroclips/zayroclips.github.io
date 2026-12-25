@@ -14,7 +14,7 @@ window.ZAYRO_CONFIG = {
        Add an id here when its cover is wrong; fix the cover on YouTube too,
        because this list hides the symptom, not the cause. */
     heroSkip: ["NR32h11gl7c"],
-    statsFallback: { subscribers: 6, views: 13552, videos: 76, asOf: "2026-12-25T19:39:25.617Z" },
+    statsFallback: { subscribers: 6, views: 13552, videos: 76, asOf: "2026-12-25T22:02:11.164Z" },
     maxVideos: 50
   },
 
