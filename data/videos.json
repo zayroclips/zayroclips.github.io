@@ -1,14 +1,26 @@
 {
- "updatedAt": "2026-12-25T16:08:24.962Z",
+ "updatedAt": "2026-12-25T17:08:52.116Z",
  "source": "youtube-rss+public-status",
  "channelId": "UCbkBJHqhKCcBPc6uUTTG1fA",
  "channel": {
   "subscribers": 6,
   "views": 13552,
-  "videos": 75
+  "videos": 76
  },
- "statsUpdatedAt": "2026-12-25T16:08:24.962Z",
+ "statsUpdatedAt": "2026-12-25T17:08:52.116Z",
  "videos": [
+  {
+   "videoId": "tnma9PQpFR0",
+   "title": "FORTNITE GUIDE #28 | 3 Signs You're in a Fight You Can't Win | FORTNITE",
+   "game": "Fortnite",
+   "publishedAt": "2026-12-25T17:00:30Z",
+   "thumbnail": "https://i.ytimg.com/vi/tnma9PQpFR0/maxresdefault.jpg",
+   "type": "SHORTS",
+   "views": 0,
+   "duration": "PT28S",
+   "posterOk": true,
+   "thumbOk": true
+  },
   {
    "videoId": "r1-R6bnBdR4",
    "title": "FORTNITE ENDGAME: Last One Alive, Every Rule Flips | GAME PLAN #09",
@@ -16,7 +28,7 @@
    "publishedAt": "2026-12-25T16:00:15Z",
    "thumbnail": "https://i.ytimg.com/vi/r1-R6bnBdR4/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 0,
+   "views": 1,
    "duration": "PT22S",
    "posterOk": true,
    "thumbOk": true
@@ -40,7 +52,7 @@
    "publishedAt": "2026-12-24T16:00:16Z",
    "thumbnail": "https://i.ytimg.com/vi/lMw91zUHpVU/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 28,
+   "views": 27,
    "duration": "PT29S",
    "posterOk": true,
    "thumbOk": true
@@ -149,9 +161,7 @@
    "thumbnail": "https://i.ytimg.com/vi/pWi1Hpv6ur0/maxresdefault.jpg",
    "type": "SHORTS",
    "views": 57,
-   "duration": "PT31S",
-   "posterOk": true,
-   "thumbOk": true
+   "duration": "PT31S"
   },
   {
    "videoId": "eow6KbadNxc",
