@@ -1,14 +1,26 @@
 {
- "updatedAt": "2026-12-25T15:10:27.701Z",
+ "updatedAt": "2026-12-25T16:08:24.962Z",
  "source": "youtube-rss+public-status",
  "channelId": "UCbkBJHqhKCcBPc6uUTTG1fA",
  "channel": {
   "subscribers": 6,
-  "views": 13539,
-  "videos": 74
+  "views": 13552,
+  "videos": 75
  },
- "statsUpdatedAt": "2026-12-25T15:10:27.701Z",
+ "statsUpdatedAt": "2026-12-25T16:08:24.962Z",
  "videos": [
+  {
+   "videoId": "r1-R6bnBdR4",
+   "title": "FORTNITE ENDGAME: Last One Alive, Every Rule Flips | GAME PLAN #09",
+   "game": "Fortnite",
+   "publishedAt": "2026-12-25T16:00:15Z",
+   "thumbnail": "https://i.ytimg.com/vi/r1-R6bnBdR4/maxresdefault.jpg",
+   "type": "SHORTS",
+   "views": 0,
+   "duration": "PT22S",
+   "posterOk": true,
+   "thumbOk": true
+  },
   {
    "videoId": "yoR092AFCR4",
    "title": "FORTNITE GUIDE #27 | Challenge: No Fights in the First Minute | FORTNITE",
@@ -16,7 +28,7 @@
    "publishedAt": "2026-12-24T17:00:19Z",
    "thumbnail": "https://i.ytimg.com/vi/yoR092AFCR4/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 52,
+   "views": 51,
    "duration": "PT29S",
    "posterOk": true,
    "thumbOk": true
@@ -28,7 +40,7 @@
    "publishedAt": "2026-12-24T16:00:16Z",
    "thumbnail": "https://i.ytimg.com/vi/lMw91zUHpVU/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 26,
+   "views": 28,
    "duration": "PT29S",
    "posterOk": true,
    "thumbOk": true
@@ -149,9 +161,7 @@
    "thumbnail": "https://i.ytimg.com/vi/eow6KbadNxc/maxresdefault.jpg",
    "type": "SHORTS",
    "views": 40,
-   "duration": "PT27S",
-   "posterOk": true,
-   "thumbOk": true
+   "duration": "PT27S"
   },
   {
    "videoId": "c7F465Ut9mI",
