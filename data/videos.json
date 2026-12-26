@@ -1,13 +1,13 @@
 {
- "updatedAt": "2026-12-26T21:26:51.406Z",
+ "updatedAt": "2026-12-26T21:59:38.337Z",
  "source": "youtube-rss+public-status",
  "channelId": "UCbkBJHqhKCcBPc6uUTTG1fA",
  "channel": {
-  "subscribers": 6,
+  "subscribers": 7,
   "views": 13621,
   "videos": 78
  },
- "statsUpdatedAt": "2026-12-26T21:26:51.406Z",
+ "statsUpdatedAt": "2026-12-26T21:59:38.337Z",
  "videos": [
   {
    "videoId": "zndE0tcOdBE",
@@ -16,7 +16,7 @@
    "publishedAt": "2026-12-26T17:00:00Z",
    "thumbnail": "https://i.ytimg.com/vi/zndE0tcOdBE/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 128,
+   "views": 156,
    "duration": "PT28S",
    "posterOk": true,
    "thumbOk": true
