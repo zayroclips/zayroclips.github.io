@@ -1,14 +1,26 @@
 {
- "updatedAt": "2026-12-26T15:59:05.799Z",
+ "updatedAt": "2026-12-26T16:29:17.391Z",
  "source": "youtube-rss+public-status",
  "channelId": "UCbkBJHqhKCcBPc6uUTTG1fA",
  "channel": {
   "subscribers": 6,
   "views": 13621,
-  "videos": 76
+  "videos": 77
  },
- "statsUpdatedAt": "2026-12-26T15:59:05.799Z",
+ "statsUpdatedAt": "2026-12-26T16:29:17.391Z",
  "videos": [
+  {
+   "videoId": "7-P_CWxbubw",
+   "title": "FORTNITE HIGH PING: You Don't Lose Fights, You Lose Time | GAME PLAN #10",
+   "game": "Fortnite",
+   "publishedAt": "2026-12-26T16:00:14Z",
+   "thumbnail": "https://i.ytimg.com/vi/7-P_CWxbubw/maxresdefault.jpg",
+   "type": "SHORTS",
+   "views": 4,
+   "duration": "PT31S",
+   "posterOk": true,
+   "thumbOk": true
+  },
   {
    "videoId": "tnma9PQpFR0",
    "title": "FORTNITE GUIDE #28 | 3 Signs You're in a Fight You Can't Win | FORTNITE",
@@ -16,7 +28,7 @@
    "publishedAt": "2026-12-25T17:00:30Z",
    "thumbnail": "https://i.ytimg.com/vi/tnma9PQpFR0/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 36,
+   "views": 37,
    "duration": "PT28S",
    "posterOk": true,
    "thumbOk": true
@@ -28,7 +40,7 @@
    "publishedAt": "2026-12-25T16:00:15Z",
    "thumbnail": "https://i.ytimg.com/vi/r1-R6bnBdR4/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 23,
+   "views": 24,
    "duration": "PT22S",
    "posterOk": true,
    "thumbOk": true
@@ -52,7 +64,7 @@
    "publishedAt": "2026-12-24T16:00:16Z",
    "thumbnail": "https://i.ytimg.com/vi/lMw91zUHpVU/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 31,
+   "views": 33,
    "duration": "PT29S",
    "posterOk": true,
    "thumbOk": true
@@ -149,9 +161,7 @@
    "thumbnail": "https://i.ytimg.com/vi/8Qaeg1YcBcI/maxresdefault.jpg",
    "type": "SHORTS",
    "views": 32,
-   "duration": "PT59S",
-   "posterOk": true,
-   "thumbOk": true
+   "duration": "PT59S"
   },
   {
    "videoId": "pWi1Hpv6ur0",
