@@ -1,14 +1,26 @@
 {
- "updatedAt": "2026-12-26T16:29:17.391Z",
+ "updatedAt": "2026-12-26T17:01:53.289Z",
  "source": "youtube-rss+public-status",
  "channelId": "UCbkBJHqhKCcBPc6uUTTG1fA",
  "channel": {
   "subscribers": 6,
   "views": 13621,
-  "videos": 77
+  "videos": 78
  },
- "statsUpdatedAt": "2026-12-26T16:29:17.391Z",
+ "statsUpdatedAt": "2026-12-26T17:01:53.289Z",
  "videos": [
+  {
+   "videoId": "zndE0tcOdBE",
+   "title": "FORTNITE GUIDE #29 | Are You an Aggressive or Tactical Player? | FORTNITE",
+   "game": "Fortnite",
+   "publishedAt": "2026-12-26T17:00:00Z",
+   "thumbnail": "https://i.ytimg.com/vi/zndE0tcOdBE/maxresdefault.jpg",
+   "type": "SHORTS",
+   "views": 0,
+   "duration": "PT28S",
+   "posterOk": true,
+   "thumbOk": true
+  },
   {
    "videoId": "7-P_CWxbubw",
    "title": "FORTNITE HIGH PING: You Don't Lose Fights, You Lose Time | GAME PLAN #10",
@@ -149,9 +161,7 @@
    "thumbnail": "https://i.ytimg.com/vi/TZ-JfFytC80/maxresdefault.jpg",
    "type": "SHORTS",
    "views": 46,
-   "duration": "PT32S",
-   "posterOk": true,
-   "thumbOk": true
+   "duration": "PT32S"
   },
   {
    "videoId": "8Qaeg1YcBcI",
