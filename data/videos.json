@@ -1,14 +1,26 @@
 {
- "updatedAt": "2026-12-27T16:29:09.080Z",
+ "updatedAt": "2026-12-27T17:01:54.604Z",
  "source": "youtube-rss+public-status",
  "channelId": "UCbkBJHqhKCcBPc6uUTTG1fA",
  "channel": {
   "subscribers": 7,
   "views": 13932,
-  "videos": 79
+  "videos": 80
  },
- "statsUpdatedAt": "2026-12-27T16:29:09.080Z",
+ "statsUpdatedAt": "2026-12-27T17:01:54.604Z",
  "videos": [
+  {
+   "videoId": "98CCbsXVR2Q",
+   "title": "FORTNITE GUIDE #30 | 5 Tips That Will Change How You Play | FORTNITE",
+   "game": "Fortnite",
+   "publishedAt": "2026-12-27T17:00:25Z",
+   "thumbnail": "https://i.ytimg.com/vi/98CCbsXVR2Q/maxresdefault.jpg",
+   "type": "SHORTS",
+   "views": 0,
+   "duration": "PT29S",
+   "posterOk": true,
+   "thumbOk": true
+  },
   {
    "videoId": "8OCPiEgDPDE",
    "title": "FORTNITE MATERIALS: You Don't Lose on Aim, You Lose Empty | GAME PLAN #11",
@@ -16,7 +28,7 @@
    "publishedAt": "2026-12-27T16:00:30Z",
    "thumbnail": "https://i.ytimg.com/vi/8OCPiEgDPDE/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 60,
+   "views": 68,
    "duration": "PT33S",
    "posterOk": true,
    "thumbOk": true
@@ -28,7 +40,7 @@
    "publishedAt": "2026-12-26T17:00:00Z",
    "thumbnail": "https://i.ytimg.com/vi/zndE0tcOdBE/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 248,
+   "views": 253,
    "duration": "PT28S",
    "posterOk": true,
    "thumbOk": true
@@ -76,7 +88,7 @@
    "publishedAt": "2026-12-24T17:00:19Z",
    "thumbnail": "https://i.ytimg.com/vi/yoR092AFCR4/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 56,
+   "views": 55,
    "duration": "PT29S",
    "posterOk": true,
    "thumbOk": true
@@ -149,9 +161,7 @@
    "thumbnail": "https://i.ytimg.com/vi/_1lLdSBM1AA/maxresdefault.jpg",
    "type": "SHORTS",
    "views": 52,
-   "duration": "PT27S",
-   "posterOk": true,
-   "thumbOk": true
+   "duration": "PT27S"
   },
   {
    "videoId": "FA_O7wGd6-Q",
