@@ -1,14 +1,26 @@
 {
- "updatedAt": "2026-12-27T15:59:56.457Z",
+ "updatedAt": "2026-12-27T16:29:09.080Z",
  "source": "youtube-rss+public-status",
  "channelId": "UCbkBJHqhKCcBPc6uUTTG1fA",
  "channel": {
   "subscribers": 7,
-  "views": 13867,
-  "videos": 78
+  "views": 13932,
+  "videos": 79
  },
- "statsUpdatedAt": "2026-12-27T15:59:56.457Z",
+ "statsUpdatedAt": "2026-12-27T16:29:09.080Z",
  "videos": [
+  {
+   "videoId": "8OCPiEgDPDE",
+   "title": "FORTNITE MATERIALS: You Don't Lose on Aim, You Lose Empty | GAME PLAN #11",
+   "game": "Fortnite",
+   "publishedAt": "2026-12-27T16:00:30Z",
+   "thumbnail": "https://i.ytimg.com/vi/8OCPiEgDPDE/maxresdefault.jpg",
+   "type": "SHORTS",
+   "views": 60,
+   "duration": "PT33S",
+   "posterOk": true,
+   "thumbOk": true
+  },
   {
    "videoId": "zndE0tcOdBE",
    "title": "FORTNITE GUIDE #29 | Are You an Aggressive or Tactical Player? | FORTNITE",
@@ -16,7 +28,7 @@
    "publishedAt": "2026-12-26T17:00:00Z",
    "thumbnail": "https://i.ytimg.com/vi/zndE0tcOdBE/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 254,
+   "views": 248,
    "duration": "PT28S",
    "posterOk": true,
    "thumbOk": true
@@ -149,9 +161,7 @@
    "thumbnail": "https://i.ytimg.com/vi/FA_O7wGd6-Q/maxresdefault.jpg",
    "type": "SHORTS",
    "views": 44,
-   "duration": "PT30S",
-   "posterOk": true,
-   "thumbOk": true
+   "duration": "PT30S"
   },
   {
    "videoId": "TZ-JfFytC80",
