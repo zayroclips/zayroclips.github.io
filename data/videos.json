@@ -1,14 +1,26 @@
 {
- "updatedAt": "2026-12-28T09:28:03.167Z",
+ "updatedAt": "2026-12-28T20:15:31.869Z",
  "source": "youtube-rss+public-status",
  "channelId": "UCbkBJHqhKCcBPc6uUTTG1fA",
  "channel": {
   "subscribers": 7,
-  "views": 14261,
+  "views": 14286,
   "videos": 80
  },
- "statsUpdatedAt": "2026-12-28T09:28:03.167Z",
+ "statsUpdatedAt": "2026-12-28T20:15:31.869Z",
  "videos": [
+  {
+   "videoId": "X1Ue52rwcLs",
+   "title": "FORTNITE KILL FEED: A Map, Not a Scoreboard | GAME PLAN #12",
+   "game": "Fortnite",
+   "publishedAt": "2026-12-28T16:00:17Z",
+   "thumbnail": "https://i.ytimg.com/vi/X1Ue52rwcLs/maxresdefault.jpg",
+   "type": "SHORTS",
+   "views": 11,
+   "duration": "PT30S",
+   "posterOk": true,
+   "thumbOk": true
+  },
   {
    "videoId": "98CCbsXVR2Q",
    "title": "FORTNITE GUIDE #30 | 5 Tips That Will Change How You Play | FORTNITE",
@@ -16,7 +28,7 @@
    "publishedAt": "2026-12-27T17:00:25Z",
    "thumbnail": "https://i.ytimg.com/vi/98CCbsXVR2Q/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 229,
+   "views": 244,
    "duration": "PT29S",
    "posterOk": true,
    "thumbOk": true
@@ -28,7 +40,7 @@
    "publishedAt": "2026-12-27T16:00:30Z",
    "thumbnail": "https://i.ytimg.com/vi/8OCPiEgDPDE/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 82,
+   "views": 76,
    "duration": "PT33S",
    "posterOk": true,
    "thumbOk": true
@@ -40,7 +52,7 @@
    "publishedAt": "2026-12-26T17:00:00Z",
    "thumbnail": "https://i.ytimg.com/vi/zndE0tcOdBE/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 275,
+   "views": 288,
    "duration": "PT28S",
    "posterOk": true,
    "thumbOk": true
@@ -149,9 +161,7 @@
    "thumbnail": "https://i.ytimg.com/vi/0xe6M3gsy2c/maxresdefault.jpg",
    "type": "SHORTS",
    "views": 82,
-   "duration": "PT32S",
-   "posterOk": true,
-   "thumbOk": true
+   "duration": "PT32S"
   },
   {
    "videoId": "_1lLdSBM1AA",
