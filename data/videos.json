@@ -1,14 +1,26 @@
 {
- "updatedAt": "2026-12-29T11:29:51.218Z",
+ "updatedAt": "2026-12-29T19:00:32.038Z",
  "source": "youtube-rss+public-status",
  "channelId": "UCbkBJHqhKCcBPc6uUTTG1fA",
  "channel": {
   "subscribers": 7,
-  "views": 14322,
-  "videos": 81
+  "views": 14326,
+  "videos": 82
  },
- "statsUpdatedAt": "2026-12-29T11:29:51.218Z",
+ "statsUpdatedAt": "2026-12-29T19:00:32.038Z",
  "videos": [
+  {
+   "videoId": "V5DZ6-bu-K4",
+   "title": "FORTNITE 1V2: They Win by Staying Together | GAME PLAN #13",
+   "game": "Fortnite",
+   "publishedAt": "2026-12-29T16:00:37Z",
+   "thumbnail": "https://i.ytimg.com/vi/V5DZ6-bu-K4/maxresdefault.jpg",
+   "type": "SHORTS",
+   "views": 24,
+   "duration": "PT30S",
+   "posterOk": true,
+   "thumbOk": true
+  },
   {
    "videoId": "X1Ue52rwcLs",
    "title": "FORTNITE KILL FEED: A Map, Not a Scoreboard | GAME PLAN #12",
@@ -16,7 +28,7 @@
    "publishedAt": "2026-12-28T16:00:17Z",
    "thumbnail": "https://i.ytimg.com/vi/X1Ue52rwcLs/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 11,
+   "views": 12,
    "duration": "PT30S",
    "posterOk": true,
    "thumbOk": true
@@ -28,7 +40,7 @@
    "publishedAt": "2026-12-27T17:00:25Z",
    "thumbnail": "https://i.ytimg.com/vi/98CCbsXVR2Q/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 254,
+   "views": 255,
    "duration": "PT29S",
    "posterOk": true,
    "thumbOk": true
@@ -148,10 +160,8 @@
    "publishedAt": "2026-12-22T17:00:14Z",
    "thumbnail": "https://i.ytimg.com/vi/mfl4GQfMjRo/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 123,
-   "duration": "PT27S",
-   "posterOk": true,
-   "thumbOk": true
+   "views": 125,
+   "duration": "PT27S"
   },
   {
    "videoId": "0xe6M3gsy2c",
@@ -760,7 +770,7 @@
    "publishedAt": "2026-12-06T20:00:32Z",
    "thumbnail": "https://i.ytimg.com/vi/gpMgOVJZsqo/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 962,
+   "views": 963,
    "duration": "PT27S"
   },
   {
