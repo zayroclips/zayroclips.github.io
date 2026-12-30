@@ -1,14 +1,26 @@
 {
- "updatedAt": "2026-12-29T19:00:32.038Z",
+ "updatedAt": "2026-12-30T00:12:39.302Z",
  "source": "youtube-rss+public-status",
  "channelId": "UCbkBJHqhKCcBPc6uUTTG1fA",
  "channel": {
   "subscribers": 7,
   "views": 14326,
-  "videos": 82
+  "videos": 83
  },
- "statsUpdatedAt": "2026-12-29T19:00:32.038Z",
+ "statsUpdatedAt": "2026-12-30T00:12:39.302Z",
  "videos": [
+  {
+   "videoId": "nhyFu22HjQ8",
+   "title": "MOVEMENT: Every Move Tells Them Something | GAME PLAN #14",
+   "game": "AI Video",
+   "publishedAt": "2026-12-29T22:00:02Z",
+   "thumbnail": "https://i.ytimg.com/vi/nhyFu22HjQ8/maxresdefault.jpg",
+   "type": "SHORTS",
+   "views": 31,
+   "duration": "PT29S",
+   "posterOk": true,
+   "thumbOk": true
+  },
   {
    "videoId": "V5DZ6-bu-K4",
    "title": "FORTNITE 1V2: They Win by Staying Together | GAME PLAN #13",
@@ -16,7 +28,7 @@
    "publishedAt": "2026-12-29T16:00:37Z",
    "thumbnail": "https://i.ytimg.com/vi/V5DZ6-bu-K4/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 24,
+   "views": 28,
    "duration": "PT30S",
    "posterOk": true,
    "thumbOk": true
@@ -52,7 +64,7 @@
    "publishedAt": "2026-12-27T16:00:30Z",
    "thumbnail": "https://i.ytimg.com/vi/8OCPiEgDPDE/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 76,
+   "views": 77,
    "duration": "PT33S",
    "posterOk": true,
    "thumbOk": true
@@ -149,9 +161,7 @@
    "thumbnail": "https://i.ytimg.com/vi/0adH-2tF9Lw/maxresdefault.jpg",
    "type": "SHORTS",
    "views": 67,
-   "duration": "PT30S",
-   "posterOk": true,
-   "thumbOk": true
+   "duration": "PT30S"
   },
   {
    "videoId": "mfl4GQfMjRo",
