@@ -1,14 +1,26 @@
 {
- "updatedAt": "2026-12-31T17:03:33.613Z",
+ "updatedAt": "2026-12-31T22:36:41.675Z",
  "source": "youtube-rss+public-status",
  "channelId": "UCbkBJHqhKCcBPc6uUTTG1fA",
  "channel": {
   "subscribers": 7,
-  "views": 14426,
-  "videos": 84
+  "views": 14437,
+  "videos": 85
  },
- "statsUpdatedAt": "2026-12-31T17:03:33.613Z",
+ "statsUpdatedAt": "2026-12-31T22:36:41.675Z",
  "videos": [
+  {
+   "videoId": "5NjKwzolMAE",
+   "title": "REVIEW: Ten Minutes, One Death | GAME PLAN #16",
+   "game": "AI Video",
+   "publishedAt": "2026-12-31T22:00:20Z",
+   "thumbnail": "https://i.ytimg.com/vi/5NjKwzolMAE/maxresdefault.jpg",
+   "type": "SHORTS",
+   "views": 2,
+   "duration": "PT27S",
+   "posterOk": true,
+   "thumbOk": true
+  },
   {
    "videoId": "_7DsehZ3ugA",
    "title": "VEHICLES: The Loudest Thing in a Quiet Lobby | GAME PLAN #15",
@@ -149,9 +161,7 @@
    "thumbnail": "https://i.ytimg.com/vi/lMw91zUHpVU/maxresdefault.jpg",
    "type": "SHORTS",
    "views": 34,
-   "duration": "PT29S",
-   "posterOk": true,
-   "thumbOk": true
+   "duration": "PT29S"
   },
   {
    "videoId": "g0hrF0HoCE0",
