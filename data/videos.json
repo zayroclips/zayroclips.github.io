@@ -1,14 +1,26 @@
 {
- "updatedAt": "2026-12-30T21:06:29.907Z",
+ "updatedAt": "2026-12-31T01:51:19.953Z",
  "source": "youtube-rss+public-status",
  "channelId": "UCbkBJHqhKCcBPc6uUTTG1fA",
  "channel": {
   "subscribers": 7,
   "views": 14415,
-  "videos": 83
+  "videos": 84
  },
- "statsUpdatedAt": "2026-12-30T21:06:29.907Z",
+ "statsUpdatedAt": "2026-12-31T01:51:19.953Z",
  "videos": [
+  {
+   "videoId": "_7DsehZ3ugA",
+   "title": "VEHICLES: The Loudest Thing in a Quiet Lobby | GAME PLAN #15",
+   "game": "AI Video",
+   "publishedAt": "2026-12-30T22:00:38Z",
+   "thumbnail": "https://i.ytimg.com/vi/_7DsehZ3ugA/maxresdefault.jpg",
+   "type": "SHORTS",
+   "views": 8,
+   "duration": "PT29S",
+   "posterOk": true,
+   "thumbOk": true
+  },
   {
    "videoId": "nhyFu22HjQ8",
    "title": "MOVEMENT: Every Move Tells Them Something | GAME PLAN #14",
@@ -28,7 +40,7 @@
    "publishedAt": "2026-12-29T16:00:37Z",
    "thumbnail": "https://i.ytimg.com/vi/V5DZ6-bu-K4/maxresdefault.jpg",
    "type": "SHORTS",
-   "views": 40,
+   "views": 42,
    "duration": "PT30S",
    "posterOk": true,
    "thumbOk": true
@@ -149,9 +161,7 @@
    "thumbnail": "https://i.ytimg.com/vi/g0hrF0HoCE0/maxresdefault.jpg",
    "type": "SHORTS",
    "views": 25,
-   "duration": "PT28S",
-   "posterOk": true,
-   "thumbOk": true
+   "duration": "PT28S"
   },
   {
    "videoId": "0adH-2tF9Lw",
