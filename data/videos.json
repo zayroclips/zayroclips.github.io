@@ -1,14 +1,26 @@
 {
- "updatedAt": "2027-01-01T19:32:58.091Z",
+ "updatedAt": "2027-01-02T00:54:26.422Z",
  "source": "youtube-rss+public-status",
  "channelId": "UCbkBJHqhKCcBPc6uUTTG1fA",
  "channel": {
   "subscribers": 7,
   "views": 14456,
-  "videos": 85
+  "videos": 86
  },
- "statsUpdatedAt": "2027-01-01T19:32:58.091Z",
+ "statsUpdatedAt": "2027-01-02T00:54:26.422Z",
  "videos": [
+  {
+   "videoId": "jKSEjzhdhR4",
+   "title": "TILT: It's Not a Feeling | GAME PLAN #17",
+   "game": "AI Video",
+   "publishedAt": "2027-01-01T22:00:20Z",
+   "thumbnail": "https://i.ytimg.com/vi/jKSEjzhdhR4/maxresdefault.jpg",
+   "type": "SHORTS",
+   "views": 0,
+   "duration": "PT31S",
+   "posterOk": true,
+   "thumbOk": true
+  },
   {
    "videoId": "5NjKwzolMAE",
    "title": "REVIEW: Ten Minutes, One Death | GAME PLAN #16",
@@ -149,9 +161,7 @@
    "thumbnail": "https://i.ytimg.com/vi/yoR092AFCR4/maxresdefault.jpg",
    "type": "SHORTS",
    "views": 57,
-   "duration": "PT29S",
-   "posterOk": true,
-   "thumbOk": true
+   "duration": "PT29S"
   },
   {
    "videoId": "lMw91zUHpVU",
